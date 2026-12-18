@@ -515,7 +515,7 @@ $('memStart').onclick=startMem;startMem();$('memOverlay').classList.remove('hide
 /* Arqueira — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
 let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
-let cross={x:160,y:160},archPlaying=false,hitFx=null,archPh=0;
+let cross={x:160,y:160},archPlaying=false,hitFx=null,archPh=0,archSpeed=1,archGen=0;
 function targetPos(){
   return {x:160+Math.sin(archPh*1.3)*100,y:160+Math.sin(archPh*1.9)*100};
 }
@@ -533,7 +533,11 @@ function drawArch(){
   actx.moveTo(cross.x,cross.y-22);actx.lineTo(cross.x,cross.y+22);actx.stroke();
   return t;
 }
-function archLoop(){archPh+=0.016*(1+(10-arrows)*0.12);drawArch();if(archPlaying||hitFx)archAnim=requestAnimationFrame(archLoop)}
+function archLoop(gen){
+  if(gen!==archGen)return;
+  archPh+=0.016*archSpeed;drawArch();
+  if(archPlaying||hitFx)archAnim=requestAnimationFrame(()=>archLoop(gen));
+}
 function moveCross(e){
   const r=ac.getBoundingClientRect();
   cross.x=(e.clientX-r.left)*ac.width/r.width;
@@ -543,9 +547,9 @@ function moveCross(e){
 ac.addEventListener('pointermove',moveCross);
 ac.addEventListener('pointerdown',e=>{moveCross(e);if(archPlaying)archShoot()});
 $('archStart').onclick=()=>{$('archOverlay').classList.add('hide');
-  archPts=0;arrows=10;shots=[];centers=0;archT=Math.random()*10;archPlaying=true;
+  archPts=0;arrows=10;shots=[];centers=0;archSpeed=1;archPh=Math.random()*10;archPlaying=true;
   $('archPoints').textContent=0;$('archArrows').textContent=arrows;$('archMsg').textContent='';
-  cancelAnimationFrame(archAnim);archLoop();
+  cancelAnimationFrame(archAnim);archLoop(++archGen);
 };
 function archShoot(){
   if(!archPlaying||arrows<=0)return;
@@ -553,11 +557,11 @@ function archShoot(){
   const d=Math.hypot(cross.x-t.x,cross.y-t.y);
   const pts=d<=11?50:d<=22?30:d<=33?20:d<=44?10:d<=56?5:0;
   if(pts===50)centers++;
-  archPts+=pts;arrows--;if(pts>0)shots.push({dx:cross.x-t.x,dy:cross.y-t.y});hitFx={x:cross.x,y:cross.y,at:performance.now()};
+  archPts+=pts;arrows--;archSpeed=1+(10-arrows)*0.12;if(pts>0)shots.push({dx:cross.x-t.x,dy:cross.y-t.y});hitFx={x:cross.x,y:cross.y,at:performance.now()};
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
   $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
-    archPlaying=false;archLoop();
+    archPlaying=false;archLoop(archGen);
     const r=store.saveScore('acerte-o-alvo',archPts);
     $('archMsg').textContent='';
     showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'','alvo');
