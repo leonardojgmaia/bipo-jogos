@@ -10,10 +10,10 @@
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100dvh;
     background:radial-gradient(900px 520px at 85% -10%,#5b2a86 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#274b73 0,transparent 55%),radial-gradient(600px 400px at 50% 110%,#6e3410 0,transparent 55%),var(--bg)}
   header{position:sticky;top:0;z-index:5;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);
-    padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-  header .logo{font-weight:900;font-size:1.1rem}
-  nav{display:flex;gap:6px;flex-wrap:wrap}
-  nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06)}
+    padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  header .logo{font-weight:900;font-size:1rem;white-space:nowrap}
+  nav{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.85rem;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);white-space:nowrap}
   button,input{font-size:1rem;padding:10px 16px;border-radius:999px;border:0}
   button{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-weight:800;cursor:pointer;
     box-shadow:0 4px 14px rgba(255,210,63,.35)}
@@ -73,6 +73,11 @@
   .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
+  #fs{font-size:.85rem;padding:6px 10px;white-space:nowrap;flex-shrink:0}
+  @media (max-width:560px){
+    header{flex-wrap:nowrap}
+    header .logo{font-size:.92rem}
+  }
 </style>
 </head>
 <body>
@@ -212,7 +217,7 @@
 </symbol>
 </defs></svg>
 <header>
-  <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Bipo Jogos</span>
+  <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Guilda de Jogos</span>
   <nav>
     <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
