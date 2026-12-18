@@ -81,7 +81,7 @@
       <article class="game-card"><div class="cover c2">🪐</div><span class="tag">Memória</span>
         <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p></article>
       <article class="game-card"><div class="cover c3">🎯</div><span class="tag">Precisão</span>
-        <h3>Acerte o Alvo</h3><p class="muted">A mira não para de se mexer: atire na hora certa e acerte o centro.</p></article>
+        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p></article>
       <article class="game-card"><div class="cover c4">⭐</div><span class="tag">Reflexo</span>
         <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p></article>
     </div>
@@ -113,7 +113,7 @@
 
   <section class="card">
     <h2>🎯 Acerte o Alvo</h2>
-    <p class="muted">A mira se move sozinha em volta do alvo. Toque em <strong>Atirar</strong> quando ela estiver bem no centro: quanto mais perto do meio, mais pontos. Você tem 10 flechas.</p>
+    <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row"><button id="archStart" type="button">Começar</button>
       <button id="archShoot" type="button" disabled>🏹 Atirar</button>
       <span class="score">Pontos: <span id="archPoints">0</span></span>
@@ -246,42 +246,55 @@ function startMem(){
 }
 $('memStart').onclick=startMem;startMem();
 
-/* Acerte o Alvo — tiro ao alvo com mira em movimento (bem diferente do Pega a Estrela) */
+/* Acerte o Alvo — tiro de precisão: você move a mira, o alvo se move (bem diferente do Pega a Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
-let archPts=0,arrows=10,archT=0,archAnim=null,shots=[];
-function drawArch(){
-  const cx=ac.width/2,cy=ac.height/2;
-  actx.fillStyle='#0b1024';actx.fillRect(0,0,ac.width,ac.height);
-  [[130,'#f8fafc'],[104,'#1e293b'],[78,'#38bdf8'],[52,'#ef4444'],[26,'#ffd23f']].forEach(([r,col])=>{
-    actx.beginPath();actx.arc(cx,cy,r,0,7);actx.fillStyle=col;actx.fill();
-  });
-  shots.forEach(s=>{actx.font='18px serif';actx.fillText('🏹',s.x-9,s.y+6)});
-  const mx=cx+Math.sin(archT*1.7)*105,my=cy+Math.sin(archT*2.6)*105;
-  actx.strokeStyle='#10162e';actx.lineWidth=3;
-  actx.beginPath();actx.arc(mx,my,16,0,7);actx.stroke();
-  actx.beginPath();actx.moveTo(mx-22,my);actx.lineTo(mx+22,my);
-  actx.moveTo(mx,my-22);actx.lineTo(mx,my+22);actx.stroke();
-  return {mx,my,cx,cy};
+let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
+let cross={x:160,y:160},archPlaying=false;
+function targetPos(){
+  const sp=1+(10-arrows)*0.18;
+  return {x:160+Math.sin(archT*1.3*sp)*85,y:160+Math.sin(archT*1.9*sp)*85};
 }
-function archLoop(){archT+=0.016;drawArch();archAnim=requestAnimationFrame(archLoop)}
+function drawArch(){
+  actx.fillStyle='#0b1024';actx.fillRect(0,0,ac.width,ac.height);
+  const t=targetPos();
+  [[78,'#f8fafc'],[62,'#1e293b'],[47,'#38bdf8'],[31,'#ef4444'],[16,'#ffd23f']].forEach(([r,col])=>{
+    actx.beginPath();actx.arc(t.x,t.y,r,0,7);actx.fillStyle=col;actx.fill();
+  });
+  shots.forEach(s=>{actx.font='16px serif';actx.fillText('🏹',s.x-8,s.y+5)});
+  actx.strokeStyle='#ffd23f';actx.lineWidth=3;
+  actx.beginPath();actx.arc(cross.x,cross.y,16,0,7);actx.stroke();
+  actx.beginPath();actx.moveTo(cross.x-22,cross.y);actx.lineTo(cross.x+22,cross.y);
+  actx.moveTo(cross.x,cross.y-22);actx.lineTo(cross.x,cross.y+22);actx.stroke();
+  return t;
+}
+function archLoop(){archT+=0.016;drawArch();if(archPlaying)archAnim=requestAnimationFrame(archLoop)}
+function moveCross(e){
+  const r=ac.getBoundingClientRect();
+  cross.x=(e.clientX-r.left)*ac.width/r.width;
+  cross.y=(e.clientY-r.top)*ac.height/r.height;
+  if(!archPlaying)drawArch();
+}
+ac.addEventListener('pointermove',moveCross);
+ac.addEventListener('pointerdown',moveCross);
 $('archStart').onclick=()=>{
-  archPts=0;arrows=10;shots=[];archT=Math.random()*10;
+  archPts=0;arrows=10;shots=[];centers=0;archT=Math.random()*10;archPlaying=true;
   $('archPoints').textContent=0;$('archArrows').textContent=arrows;$('archMsg').textContent='';
   $('archShoot').disabled=false;
   cancelAnimationFrame(archAnim);archLoop();
 };
 $('archShoot').onclick=()=>{
-  if(arrows<=0)return;
-  const {mx,my,cx,cy}=drawArch();
-  const d=Math.hypot(mx-cx,my-cy);
-  const pts=d<=26?50:d<=52?30:d<=78?20:d<=104?10:d<=130?5:0;
-  archPts+=pts;arrows--;shots.push({x:mx,y:my});
+  if(!archPlaying||arrows<=0)return;
+  const t=targetPos();
+  const d=Math.hypot(cross.x-t.x,cross.y-t.y);
+  const pts=d<=16?50:d<=31?30:d<=47?20:d<=62?10:d<=78?5:0;
+  if(pts===50)centers++;
+  archPts+=pts;arrows--;shots.push({x:cross.x,y:cross.y});
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
   $('archMsg').textContent=pts===50?'🎯 No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
-    cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
+    archPlaying=false;cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
     store.saveScore('acerte-o-alvo',archPts);
-    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
+    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos'+(centers>=3?' e acertou '+centers+' centros! 🏆':'.');
   }
 };
 drawArch();
