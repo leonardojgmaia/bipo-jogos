@@ -5,42 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hub de Jogos da Bipo</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#10162e;color:#fff;min-height:100dvh}
-  header{padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  h1{font-size:1.4rem;margin:0} button,input{font-size:1rem;padding:10px 14px;border-radius:999px;border:0}
-  button{background:#ffd23f;color:#222;font-weight:700;cursor:pointer} input{background:#fff;color:#222}
-  main{padding:0 16px 24px;max-width:900px;margin:auto}
-  .card{background:#1c2547;border-radius:20px;padding:16px;margin:14px 0}
-  .arena{position:relative;height:min(50dvh,440px);background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border-radius:20px;overflow:hidden;touch-action:manipulation}
-  .movel{position:absolute;background:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
-  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center} .score{font-weight:800}
+  :root{--bg:#0d1230;--card:#1a2150;--card2:#232c66;--ink:#fff;--muted:#b9c2ff;--gold:#ffd23f;--mint:#22e6a8;--pink:#ff5d8f;--radius:22px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100dvh;
+    background:radial-gradient(900px 500px at 85% -10%,#3b2a7a 0,transparent 60%),
+               radial-gradient(700px 420px at -10% 20%,#0e4d6e 0,transparent 55%),var(--bg)}
+  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(13,18,48,.75);
+    padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  header .logo{font-weight:900;font-size:1.1rem}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06)}
+  button,input{font-size:1rem;padding:10px 16px;border-radius:999px;border:0}
+  button{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 14px rgba(255,210,63,.35)}
+  button:active{transform:translateY(1px)}
+  input{background:#fff;color:#222}
+  main{padding:0 16px 32px;max-width:960px;margin:auto}
+  .hero{text-align:center;padding:34px 12px 8px}
+  .hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:.1em 0;line-height:1.05}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),#7cc7ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.1rem;margin:.4em 0 1em}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.09);
+    border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .game-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px}
+  .cover{height:96px;border-radius:14px;display:grid;place-items:center;font-size:3rem;margin-bottom:12px}
+  .c1{background:linear-gradient(135deg,#0e4d6e,#22e6a8)} .c2{background:linear-gradient(135deg,#3b2a7a,#7cc7ff)}
+  .c3{background:linear-gradient(135deg,#7a1f3d,#ff5d8f)} .c4{background:linear-gradient(135deg,#7a5a00,#ffd23f)}
+  .c5{background:linear-gradient(135deg,#274156,#5da9e9)} .c6{background:linear-gradient(135deg,#14532d,#4ade80)}
+  .c7{background:linear-gradient(135deg,#581c87,#c084fc)}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:#10162e;background:var(--mint);border-radius:999px;padding:3px 10px}
+  .tag.soon{background:var(--gold)}
+  .arena{position:relative;height:min(50dvh,440px);border-radius:18px;overflow:hidden;touch-action:manipulation;
+    background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border:1px solid rgba(255,255,255,.09)}
+  .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .score{font-weight:800;background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
   #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
-  #memGrid button{aspect-ratio:1;font-size:1.8rem;background:#2a376e;color:#fff;border-radius:16px}
-  #memGrid button.aberta{background:#ffd23f}
-  canvas{background:#0b1024;border-radius:16px;max-width:100%;height:auto}
+  #memGrid button{aspect-ratio:1;font-size:1.8rem;background:#2a376e;color:#fff;border-radius:16px;box-shadow:none}
+  #memGrid button.aberta{background:var(--gold)}
+  canvas{background:#0b1024;border-radius:16px;max-width:100%;height:auto;display:block;margin:auto}
   .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}
   .dpad button{padding:12px 0}
+  h2{margin-top:0} .muted{color:var(--muted)}
+  ul{line-height:1.7}
 </style>
 </head>
 <body>
 <header>
-  <h1>🎮 Hub de Jogos da Bipo</h1>
+  <span class="logo">🎮 Bipo Jogos</span>
+  <nav>
+    <a href="#biblioteca">Biblioteca</a><a href="#jogar">Jogar</a>
+    <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
+  </nav>
   <button id="fs" type="button">⛶ Tela cheia</button>
 </header>
 <main>
-  <section class="card">
-    <div class="row">
+  <section class="hero">
+    <h1>Quatro jogos, um placar.<br><span class="grad">Bora pontuar?</span></h1>
+    <p>Todo dia chega um jogo novo por aqui. Escolhe um, joga e tenta bater seu recorde!</p>
+    <div class="row" style="justify-content:center">
       <label>Jogador <input id="player" placeholder="Seu nome" autocomplete="name"></label>
       <button id="savePlayer" type="button">Salvar</button>
       <span id="hello"></span>
     </div>
-    <p>Um jogo novo por dia. Sua pontuação de cada jogo fica salva aqui no navegador — no futuro, isso vira sua conta no hub.</p>
-    <div id="scores"></div>
   </section>
 
+  <section class="card" id="biblioteca">
+    <h2>📚 Biblioteca</h2>
+    <div class="grid">
+      <article class="game-card"><div class="cover c1">🐍</div><span class="tag">Arcade</span>
+        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p></article>
+      <article class="game-card"><div class="cover c2">🪐</div><span class="tag">Memória</span>
+        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p></article>
+      <article class="game-card"><div class="cover c3">🎯</div><span class="tag">Precisão</span>
+        <h3>Acerte o Alvo</h3><p class="muted">A mira não para de se mexer: atire na hora certa e acerte o centro.</p></article>
+      <article class="game-card"><div class="cover c4">⭐</div><span class="tag">Reflexo</span>
+        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p></article>
+    </div>
+  </section>
+
+  <div id="jogar"></div>
   <section class="card">
     <h2>🐍 Cobrinha Neon</h2>
-    <p>Coma as maçãs sem bater na parede nem em você. Use as setinhas ou o teclado.</p>
+    <p class="muted">Use as setinhas ou o teclado.</p>
     <div class="row"><button id="snakeStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
@@ -54,7 +104,6 @@
 
   <section class="card">
     <h2>🪐 Memória Cósmica</h2>
-    <p>Vire as cartas e ache os pares em menos jogadas.</p>
     <div class="row"><button id="memStart" type="button">Embaralhar</button>
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -64,18 +113,19 @@
 
   <section class="card">
     <h2>🎯 Acerte o Alvo</h2>
-    <p>Acerte o alvo o máximo de vezes em 30 segundos. Cada acerto vale 10 pontos.</p>
-    <div class="row"><button id="targetStart" type="button">Começar</button>
-      <span class="score">Pontos: <span id="targetPoints">0</span></span>
-      <span class="score">Tempo: <span id="targetTime">30</span>s</span>
-      <span class="score">Recorde: <span id="targetBest">0</span></span></div>
-    <div class="arena"><button id="target" class="movel" type="button" aria-label="Alvo" style="font-size:52px" hidden>🎯</button></div>
-    <p id="targetMsg"></p>
+    <p class="muted">A mira se move sozinha em volta do alvo. Toque em <strong>Atirar</strong> quando ela estiver bem no centro: quanto mais perto do meio, mais pontos. Você tem 10 flechas.</p>
+    <div class="row"><button id="archStart" type="button">Começar</button>
+      <button id="archShoot" type="button" disabled>🏹 Atirar</button>
+      <span class="score">Pontos: <span id="archPoints">0</span></span>
+      <span class="score">Flechas: <span id="archArrows">10</span></span>
+      <span class="score">Recorde: <span id="archBest">0</span></span></div>
+    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Acerte o Alvo"></canvas>
+    <p id="archMsg"></p>
   </section>
 
   <section class="card">
-    <h2>⭐ Pega a Estrela <small>(18/12/2026)</small></h2>
-    <p>Toque na estrela o máximo de vezes em 30 segundos. Cada acerto vale 10 pontos.</p>
+    <h2>⭐ Pega a Estrela</h2>
+    <p class="muted">Cada estrela vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row"><button id="starStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
@@ -83,14 +133,23 @@
     <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" style="font-size:56px" hidden>⭐</button></div>
     <p id="starMsg"></p>
   </section>
-  <section class="card">
+
+  <section class="card" id="placar">
+    <h2>🏆 Placar</h2>
+    <div id="scores"></div>
+  </section>
+
+  <section class="card" id="em-breve">
     <h2>🔜 Próximos jogos</h2>
-    <p>Todo dia chega um jogo novo por aqui. Olha só o que vem aí:</p>
-    <ul>
-      <li>🧱 <strong>Blocos em Queda</strong> — encaixe as peças antes que a pilha chegue no topo</li>
-      <li>🗺️ <strong>Labirinto do Tesouro</strong> — ache o caminho e pegue o tesouro</li>
-      <li>⚡ <strong>Quiz Relâmpago</strong> — responda rápido e some pontos</li>
-    </ul>
+    <p class="muted">Olha só o que vem aí:</p>
+    <div class="grid">
+      <article class="game-card"><div class="cover c5">🧱</div><span class="tag soon">Em breve</span>
+        <h3>Blocos em Queda</h3><p class="muted">Encaixe as peças antes que a pilha chegue no topo.</p></article>
+      <article class="game-card"><div class="cover c6">🗺️</div><span class="tag soon">Em breve</span>
+        <h3>Labirinto do Tesouro</h3><p class="muted">Ache o caminho e pegue o tesouro.</p></article>
+      <article class="game-card"><div class="cover c7">⚡</div><span class="tag soon">Na fila</span>
+        <h3>Quiz Relâmpago</h3><p class="muted">Responda rápido e some pontos.</p></article>
+    </div>
     <p>Volta amanhã pra descobrir o próximo!</p>
   </section>
 </main>
@@ -112,11 +171,11 @@ function renderScores(){
   $('hello').textContent=store.player?('Oi, '+store.player+'!'):'';
   $('snakeBest').textContent=store.best('cobrinha-neon');
   $('memBest').textContent=store.best('memoria-cosmica');
-  $('targetBest').textContent=store.best('acerte-o-alvo');
+  $('archBest').textContent=store.best('acerte-o-alvo');
   $('starBest').textContent=store.best('pega-a-estrela');
   const rows=Object.entries(all).map(([n,g])=>'<li><strong>'+n+'</strong>: '+
     Object.entries(g).map(([k,s])=>k+' — '+s+' pts').join(', ')+'</li>').join('');
-  $('scores').innerHTML=rows?('<h3>Pontuações</h3><ul>'+rows+'</ul>'):'<p>Nenhuma pontuação ainda. Bora jogar!</p>';
+  $('scores').innerHTML=rows?('<ul>'+rows+'</ul>'):'<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';
 }
 $('player').value=store.player;
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
@@ -187,21 +246,58 @@ function startMem(){
 }
 $('memStart').onclick=startMem;startMem();
 
-/* Acerte o Alvo e Pega a Estrela */
-function clickGame(btnId,startId,ptsId,timeId,msgId,game){
-  let pts=0,time=30,timer=null;const btn=$(btnId);
-  const move=()=>{btn.style.left=(12+Math.random()*76)+'%';btn.style.top=(14+Math.random()*72)+'%'};
-  btn.onclick=()=>{if(!timer)return;pts+=10;$(ptsId).textContent=pts;move()};
-  $(startId).onclick=()=>{
-    pts=0;time=30;$(ptsId).textContent=0;$(timeId).textContent=time;$(msgId).textContent='';
-    btn.hidden=false;move();clearInterval(timer);
-    timer=setInterval(()=>{time--;$(timeId).textContent=time;
-      if(time<=0){clearInterval(timer);timer=null;btn.hidden=true;
-        store.saveScore(game,pts);$(msgId).textContent='Fim! Você fez '+pts+' pontos.'}},1000);
-  };
+/* Acerte o Alvo — tiro ao alvo com mira em movimento (bem diferente do Pega a Estrela) */
+const ac=$('archCanvas'),actx=ac.getContext('2d');
+let archPts=0,arrows=10,archT=0,archAnim=null,shots=[];
+function drawArch(){
+  const cx=ac.width/2,cy=ac.height/2;
+  actx.fillStyle='#0b1024';actx.fillRect(0,0,ac.width,ac.height);
+  [[130,'#f8fafc'],[104,'#1e293b'],[78,'#38bdf8'],[52,'#ef4444'],[26,'#ffd23f']].forEach(([r,col])=>{
+    actx.beginPath();actx.arc(cx,cy,r,0,7);actx.fillStyle=col;actx.fill();
+  });
+  shots.forEach(s=>{actx.font='18px serif';actx.fillText('🏹',s.x-9,s.y+6)});
+  const mx=cx+Math.sin(archT*1.7)*105,my=cy+Math.sin(archT*2.6)*105;
+  actx.strokeStyle='#10162e';actx.lineWidth=3;
+  actx.beginPath();actx.arc(mx,my,16,0,7);actx.stroke();
+  actx.beginPath();actx.moveTo(mx-22,my);actx.lineTo(mx+22,my);
+  actx.moveTo(mx,my-22);actx.lineTo(mx,my+22);actx.stroke();
+  return {mx,my,cx,cy};
 }
-clickGame('target','targetStart','targetPoints','targetTime','targetMsg','acerte-o-alvo');
-clickGame('star','starStart','starPoints','starTime','starMsg','pega-a-estrela');
+function archLoop(){archT+=0.016;drawArch();archAnim=requestAnimationFrame(archLoop)}
+$('archStart').onclick=()=>{
+  archPts=0;arrows=10;shots=[];archT=Math.random()*10;
+  $('archPoints').textContent=0;$('archArrows').textContent=arrows;$('archMsg').textContent='';
+  $('archShoot').disabled=false;
+  cancelAnimationFrame(archAnim);archLoop();
+};
+$('archShoot').onclick=()=>{
+  if(arrows<=0)return;
+  const {mx,my,cx,cy}=drawArch();
+  const d=Math.hypot(mx-cx,my-cy);
+  const pts=d<=26?50:d<=52?30:d<=78?20:d<=104?10:d<=130?5:0;
+  archPts+=pts;arrows--;shots.push({x:mx,y:my});
+  $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
+  $('archMsg').textContent=pts===50?'🎯 No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
+  if(arrows===0){
+    cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
+    store.saveScore('acerte-o-alvo',archPts);
+    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
+  }
+};
+drawArch();
+
+/* Pega a Estrela */
+let starPts=0,starTime=30,starTimer=null;const star=$('star');
+const moveStar=()=>{star.style.left=(12+Math.random()*76)+'%';star.style.top=(14+Math.random()*72)+'%'};
+star.onclick=()=>{if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()};
+$('starStart').onclick=()=>{
+  starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;$('starMsg').textContent='';
+  star.hidden=false;moveStar();clearInterval(starTimer);
+  starTimer=setInterval(()=>{starTime--;$('starTime').textContent=starTime;
+    if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
+      store.saveScore('pega-a-estrela',starPts);
+      $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.'}},1000);
+};
 renderScores();
 </script>
 </body>
