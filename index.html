@@ -55,7 +55,9 @@
   #star .ic{width:76px;height:76px;display:block;filter:drop-shadow(0 0 14px rgba(245,197,66,.8))}
   #star{min-width:88px;min-height:88px}
   .tabs .ic{width:1.4em;height:1.4em}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+  .tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0;padding:4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 16px;font-size:.98rem}
   .tabs button{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
   .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a}
   .panel{display:none}.panel.active{display:block}
@@ -252,7 +254,7 @@
     </div>
   </section>
 
-  <section class="card" id="jogar" style="padding-bottom:6px">
+  <section class="card" id="jogar" style="padding:10px 12px">
     <div class="tabs" role="tablist">
       <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
