@@ -134,6 +134,10 @@
   .stage,.arena,#star,.dpad button,#memGrid button{user-select:none;-webkit-user-select:none}
   #star{outline:none}
   #star:focus{outline:none}
+  .panel[data-panel]{position:relative}
+  .eye{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;cursor:pointer}
+  .eye .ic{width:26px;height:26px}
+  .desc.oculta{display:none}
 </style>
 </head>
 <body>
@@ -271,7 +275,9 @@
 <g><path d="M232 176L252 74" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="254" cy="62" r="17" fill="#37c8d9" opacity=".9"/><circle cx="254" cy="62" r="26" fill="#37c8d9" opacity=".25"/><path d="M254 48l4 10 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z" fill="#e8fbff"/></g>
 <g><rect x="36" y="118" width="62" height="44" rx="6" fill="#f3e5c3" transform="rotate(-8 67 140)"/><path d="M48 132h38M48 144h30" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round" transform="rotate(-8 67 140)"/><circle cx="86" cy="152" r="8" fill="#c0392b"/></g>
 </symbol>
-</defs></svg>
+</defs><symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#8f83b8" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#8f83b8"/><path d="M18 102L102 18" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/></symbol>
+</svg>
 <header>
   <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Guilda de Jogos</span>
   <nav>
@@ -300,8 +306,8 @@
     </div></div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2>
-    <p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <p class="muted desc">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
     <div class="row">
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
@@ -317,7 +323,8 @@
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <p class="muted desc">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p>
     <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -329,8 +336,8 @@
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2>
-    <p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <p class="muted desc">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row">
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
@@ -343,8 +350,8 @@
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2>
-    <p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <p class="muted desc">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row">
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
@@ -383,7 +390,7 @@
         <h3>Torres</h3><p class="muted">Encaixe as pedras da torre antes que ela chegue no topo.</p></article>
       <article class="game-card"><div class="cover c6"><svg class="ic" role="img" aria-label="Baú de tesouro na masmorra"><use href="#sc-masmorra"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Masmorra</h3><p class="muted">Ache o caminho da masmorra e pegue o tesouro.</p></article>
-      <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Mago da guilda com cajado mágico"><use href="#sc-mago"/></svg></div><span class="tag soon">Na fila</span>
+      <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Mago da guilda com cajado mágico"><use href="#sc-mago"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Mago</h3><p class="muted">Responda às perguntas do mago e some pontos.</p></article>
     </div>
     <p>Volte amanhã para descobrir a próxima missão!</p>
@@ -656,6 +663,16 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.open);
   document.querySelector('[data-panel="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelector('[data-tab="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+});
+document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
+  const btn=panel.querySelector('.eye'),desc=panel.querySelector('.desc');
+  if(!btn||!desc)return;
+  const key='bipo-desc-'+panel.dataset.panel;
+  const apply=show=>{desc.classList.toggle('oculta',!show);btn.setAttribute('aria-pressed',show);
+    btn.querySelector('use').setAttribute('href',show?'#i-eye':'#i-eyeoff')};
+  apply(localStorage.getItem(key)!=='0');
+  btn.addEventListener('click',()=>{const show=desc.classList.contains('oculta');
+    localStorage.setItem(key,show?'1':'0');apply(show)});
 });
 renderScores();
 </script>
