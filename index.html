@@ -64,12 +64,12 @@
   #endOverlay{position:absolute;inset:0;z-index:6;display:none;place-items:center;
     background:rgba(10,6,24,.62);border-radius:16px;padding:12px}
   #endOverlay.show{display:grid}
-  .end-card{width:min(100%,340px);max-height:100%;overflow:auto;text-align:center;padding:26px 22px;border-radius:22px;
+  .end-card{width:min(100%,340px);max-height:100%;overflow:auto;text-align:center;padding:20px 24px;border-radius:22px;
     background:linear-gradient(180deg,var(--card2),var(--card));
     border:2px solid rgba(245,197,66,.65);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 3px rgba(245,197,66,.12)}
-  .end-card h2{margin:.2em 0}
-  .end-score{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1.1}
-  .end-compare{font-size:1.05rem;margin:.6em 0 1.1em}
+  .end-card h2{margin:.15em 0;font-size:1.35rem}
+  .end-score{font-size:2rem;font-weight:900;color:var(--gold);line-height:1.1}
+  .end-compare{font-size:1rem;line-height:1.45;margin:.5em 0 1em}
   .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
@@ -354,13 +354,12 @@
 </main>
 <div id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
   <div class="end-card">
-    <svg style="width:84px;height:84px" aria-hidden="true"><use href="#i-trophy"/></svg>
+    <svg style="width:54px;height:54px" aria-hidden="true"><use href="#i-trophy"/></svg>
     <h2 id="endTitle">Fim da missão!</h2>
     <div class="end-score" id="endScore">0 pts</div>
     <p class="end-compare" id="endCompare"></p>
     <div class="end-actions">
       <button id="endRetry" type="button">Tentar novamente</button>
-      <button id="endClose" type="button" class="ghost">Fechar</button>
     </div>
   </div>
 </div>
@@ -412,8 +411,6 @@ function showEnd(title,points,result,retryFn,extra,stageKey){
   $('endRetry').focus();
 }
 function hideEnd(){$('endOverlay').classList.remove('show')}
-$('endClose').onclick=hideEnd;
-$('endOverlay').addEventListener('click',e=>{if(e.target.id==='endOverlay')hideEnd()});
 $('endRetry').onclick=()=>{hideEnd();if(endRetryFn)endRetryFn()};
 
 /* Draquinho */
@@ -432,7 +429,7 @@ function stepSnake(){
   if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){
     clearInterval(snakeTimer);snakeTimer=null;
     const r=store.saveScore('cobrinha-neon',snakePts);
-    $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';
+    $('snakeMsg').textContent='';
     showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
   }
   snake.unshift(head);
@@ -476,7 +473,7 @@ function startMem(){$('memOverlay').classList.add('hide');
           if(matched===icons.length){
             const pts=Math.max(10,200-moves*10);
             const r=store.saveScore('memoria-cosmica',pts);
-            $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
+            $('memMsg').textContent='';
             showEnd('Runas decifradas!',pts,r,()=>$('memStart').click(),'Você achou todos os pares em '+moves+' jogadas.','memoria');
           }
         }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';x.classList.remove('aberta')});open=[];lock=false},700)}
@@ -535,7 +532,7 @@ function archShoot(){
   if(arrows===0){
     archPlaying=false;archLoop();
     const r=store.saveScore('acerte-o-alvo',archPts);
-    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
+    $('archMsg').textContent='';
     showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'','alvo');
   }
 };
@@ -562,7 +559,7 @@ $('starStart').onclick=()=>{$('starOverlay').classList.add('hide');
   starTimer=setInterval(()=>{starTime--;$('starTime').textContent=starTime;
     if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
       const r=store.saveScore('pega-a-estrela',starPts);
-      $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.';
+      $('starMsg').textContent='';
       showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}},1000);
 };
 function openGame(key){
