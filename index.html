@@ -110,8 +110,11 @@
   .tabs-wrap.can-left::before{opacity:1}
   .panel,#jogar,#biblioteca,#placar,#em-breve{scroll-margin-top:118px}
   .end-trophy{width:64px;height:64px;flex:0 0 auto}
-  table.placar{width:100%;border-collapse:collapse;font-size:.98rem}
-  table.placar th,table.placar td{padding:9px 10px;text-align:left;
+  table.placar{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(.88rem,4vw,1rem)}
+  table.placar th:nth-child(1),table.placar td:nth-child(1){width:38%}
+  table.placar th:nth-child(2),table.placar td:nth-child(2){width:32%}
+  table.placar th:nth-child(3),table.placar td:nth-child(3){width:30%}
+  table.placar th,table.placar td{padding:9px 6px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     border-bottom:1px solid rgba(255,255,255,.12)}
   table.placar th{color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
   table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
@@ -268,7 +271,7 @@
     <h1>Guilda de Jogos<br><span class="grad">Diversas missões, um placar!</span></h1>
     <p>Todo dia uma nova missão chega à guilda. Escolha a sua, aventureiro, e tente bater seu recorde!</p>
     <div class="player-row">
-      <input id="player" placeholder="Nome do aventureiro" autocomplete="name" aria-label="Nome do aventureiro">
+      <input id="player" maxlength="10" placeholder="Nome do aventureiro" autocomplete="name" aria-label="Nome do aventureiro">
       <button id="savePlayer" type="button">Salvar</button>
     </div>
   </section>
@@ -415,7 +418,7 @@ function renderScores(){
     : '<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';
 }
 $('player').value=store.player;
-$('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
+$('savePlayer').onclick=()=>{store.player=$('player').value.trim().slice(0,10);renderScores()};
 $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 
 /* Painel de fim de partida: resultado x recorde + tentar novamente */
