@@ -192,19 +192,19 @@
   <section class="card" id="jogar" style="padding-bottom:6px">
     <h2 style="text-align:center;margin-bottom:0"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Área de jogo</h2>
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Dragãozinho</button>
+      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
-      <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arco</button>
+      <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</button>
       <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
     </div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Dragãozinho da Masmorra</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2>
     <p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
     <div class="row"><button id="snakeStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
-    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Dragãozinho da Masmorra"></canvas>
+    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Draquinho"></canvas>
     <div class="dpad">
       <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
       <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -213,7 +213,7 @@
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Memória das Runas</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2>
     <div class="row"><button id="memStart" type="button">Embaralhar</button>
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -222,19 +222,19 @@
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arco da Guilda</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2>
     <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row"><button id="archStart" type="button">Começar</button>
       <button id="archShoot" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-bow"/></svg> Atirar</button>
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
-    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arco da Guilda"></canvas>
+    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arqueira"></canvas>
     <p id="archMsg"></p>
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela da Guilda</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2>
     <p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row"><button id="starStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="starPoints">0</span></span>
@@ -248,13 +248,13 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="grid">
       <article class="game-card"><div class="cover c1"><svg class="ic" role="img" aria-label="Dragãozinho voando na masmorra"><use href="#sc-dragao"/></svg></div><span class="tag">Arcade</span>
-        <h3>Dragãozinho da Masmorra</h3><p class="muted">Guie o dragãozinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Cartas de runas da guilda"><use href="#sc-runas"/></svg></div><span class="tag">Memória</span>
-        <h3>Memória das Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Bipo mirando o arco no alvo"><use href="#sc-arco"/></svg></div><span class="tag">Precisão</span>
-        <h3>Arco da Guilda</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Arqueira</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
-        <h3>Estrela da Guilda</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
     </div>
   </section>
 
@@ -268,11 +268,11 @@
     <p class="muted">As próximas missões da guilda:</p>
     <div class="grid">
       <article class="game-card"><div class="cover c5"><svg class="ic" role="img" aria-label="Castelo da guilda à noite"><use href="#sc-guilda"/></svg></div><span class="tag soon">Em breve</span>
-        <h3>Torres em Queda</h3><p class="muted">Encaixe as pedras da torre antes que ela chegue no topo.</p></article>
+        <h3>Torres</h3><p class="muted">Encaixe as pedras da torre antes que ela chegue no topo.</p></article>
       <article class="game-card"><div class="cover c6"><svg class="ic" role="img" aria-label="Dragãozinho na masmorra do tesouro"><use href="#sc-dragao"/></svg></div><span class="tag soon">Em breve</span>
-        <h3>Masmorra do Tesouro</h3><p class="muted">Ache o caminho da masmorra e pegue o tesouro.</p></article>
+        <h3>Masmorra</h3><p class="muted">Ache o caminho da masmorra e pegue o tesouro.</p></article>
       <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Runas mágicas do mago"><use href="#sc-runas"/></svg></div><span class="tag soon">Na fila</span>
-        <h3>Quiz do Mago</h3><p class="muted">Responda às perguntas do mago e some pontos.</p></article>
+        <h3>Mago</h3><p class="muted">Responda às perguntas do mago e some pontos.</p></article>
     </div>
     <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
@@ -340,7 +340,7 @@ $('endClose').onclick=hideEnd;
 $('endOverlay').addEventListener('click',e=>{if(e.target.id==='endOverlay')hideEnd()});
 $('endRetry').onclick=()=>{hideEnd();if(endRetryFn)endRetryFn()};
 
-/* Dragãozinho da Masmorra */
+/* Draquinho */
 const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
 let snake,dir,food,snakePts=0,snakeTimer=null;
 function drawSnake(){
@@ -356,7 +356,7 @@ function stepSnake(){
     clearInterval(snakeTimer);snakeTimer=null;
     const r=store.saveScore('cobrinha-neon',snakePts);
     $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';
-    showEnd('Fim da missão do dragãozinho!',snakePts,r,()=>$('snakeStart').click());return;
+    showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click());return;
   }
   snake.unshift(head);
   if(head.x===food.x&&head.y===food.y){snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
@@ -377,7 +377,7 @@ addEventListener('keydown',e=>{
   if(m&&dir&&!(m[0]===-dir.x&&m[1]===-dir.y))dir={x:m[0],y:m[1]};
 });
 
-/* Memória das Runas */
+/* Runas */
 const icons=['sword','shield','potion','gem','key','crown','scroll','egg'];
 const svgIcon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 let open=[],matched=0,moves=0,lock=false;
@@ -409,7 +409,7 @@ function startMem(){
 }
 $('memStart').onclick=startMem;startMem();
 
-/* Arco da Guilda — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela da Guilda) */
+/* Arqueira — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
 let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
 let cross={x:160,y:160},archPlaying=false;
@@ -463,7 +463,7 @@ $('archShoot').onclick=()=>{
 };
 drawArch();
 
-/* Estrela da Guilda */
+/* Estrela */
 let starPts=0,starTime=30,starTimer=null;const star=$('star');
 const moveStar=()=>{star.style.left=(12+Math.random()*76)+'%';star.style.top=(14+Math.random()*72)+'%'};
 star.onclick=()=>{if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()};
