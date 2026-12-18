@@ -135,9 +135,11 @@
   #star{outline:none}
   #star:focus{outline:none}
   .panel[data-panel]{position:relative}
-  .eye{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;cursor:pointer}
+  .eye{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .eye:focus,.eye:active{outline:none;box-shadow:none;transform:none}
   .eye .ic{width:26px;height:26px}
   .desc.oculta{display:none}
+  .story{font-style:italic;color:#e8ddff;line-height:1.45;margin:6px 0}
 </style>
 </head>
 <body>
@@ -307,7 +309,7 @@
   </section>
   <section class="card panel active" data-panel="cobrinha">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
-    <p class="muted desc">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
+    <div class="desc oculta"><p class="story">O Draquinho nasceu no fundo da masmorra da guilda, com a cabecinha amarela, chifres gordinhos e asinhas roxas que ainda estão aprendendo a voar. Ele adora gemas brilhantes — e quanto mais come, maior fica! Guie o pequeno dragão pelas pedras da caverna, mas cuidado: as paredes e o próprio rabo são o fim da aventura.</p><p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
@@ -324,7 +326,7 @@
 
   <section class="card panel" data-panel="memoria">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
-    <p class="muted desc">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p>
+    <div class="desc oculta"><p class="story">Nas noites de lua cheia, as runas antigas da guilda se embaralham sozinhas sobre a mesa do salão. Espadas, escudos, poções e até um ovo de dragão se escondem atrás das cartas. Só quem tem memória de aventureiro consegue reunir todos os pares antes que a magia se dissipe.</p><p class="muted">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p></div>
     <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -337,7 +339,7 @@
 
   <section class="card panel" data-panel="alvo">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
-    <p class="muted desc">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
+    <div class="desc oculta"><p class="story">A Arqueira é a guardiã das muralhas da guilda: dizem que ela nunca errou um disparo em batalha. No treino, o escudo-alvo encantado não para de se mover e fica mais rápido a cada flecha. Acerte o centro para provar que você também merece um lugar na muralha.</p><p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
@@ -351,7 +353,7 @@
 
   <section class="card panel" data-panel="estrela">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
-    <p class="muted desc">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
+    <div class="desc oculta"><p class="story">Numa noite de festa, uma estrela mágica caiu no pátio da guilda e começou a fugir de todo mundo, rindo em faíscas douradas. Quem conseguir tocar nela mais vezes antes que ela volte pro céu ganha o desejo da noite — e muitos pontos no placar.</p><p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
@@ -670,7 +672,7 @@ document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
   const key='bipo-desc-'+panel.dataset.panel;
   const apply=show=>{desc.classList.toggle('oculta',!show);btn.setAttribute('aria-pressed',show);
     btn.querySelector('use').setAttribute('href',show?'#i-eye':'#i-eyeoff')};
-  apply(localStorage.getItem(key)!=='0');
+  apply(localStorage.getItem(key)==='1');
   btn.addEventListener('click',()=>{const show=desc.classList.contains('oculta');
     localStorage.setItem(key,show?'1':'0');apply(show)});
 });
