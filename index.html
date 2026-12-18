@@ -40,8 +40,8 @@
   .arena{position:relative;width:min(100%,560px);margin:auto;height:min(55dvh,440px);min-height:300px;border-radius:18px;overflow:hidden;touch-action:none;
     background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border:1px solid rgba(255,255,255,.09)}
   .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
-  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
-  .score{font-weight:800;background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .score{font-weight:800;font-size:.88rem;background:rgba(255,255,255,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
   #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,440px);margin:auto}
   #memGrid button{aspect-ratio:1;background:linear-gradient(160deg,#3a2766,#241743);color:#fff;border:2px solid rgba(245,197,66,.5);border-radius:16px;box-shadow:none;display:grid;place-items:center;padding:4px}
   #memGrid button.aberta{background:linear-gradient(160deg,#f3e5c3,#e2c98f)}
@@ -85,6 +85,7 @@
   .player-row input{padding:7px 12px;font-size:.95rem;width:min(56vw,220px)}
   .player-row button{padding:7px 14px;font-size:.95rem}
   #hello{font-size:.9rem;color:var(--muted)}
+  .panel .row button{padding:7px 14px;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -239,12 +240,10 @@
     <div class="player-row">
       <input id="player" placeholder="Nome do aventureiro" autocomplete="name" aria-label="Nome do aventureiro">
       <button id="savePlayer" type="button">Salvar</button>
-      <span id="hello"></span>
     </div>
   </section>
 
   <section class="card" id="jogar" style="padding-bottom:6px">
-    <h2 style="text-align:center;margin-bottom:0"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Área de jogo</h2>
     <div class="tabs" role="tablist">
       <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
@@ -361,7 +360,6 @@ const store={
 };
 function renderScores(){
   const all=store.scores();
-  $('hello').textContent=store.player?('Oi, '+store.player+'!'):'';
   $('snakeBest').textContent=store.best('cobrinha-neon');
   $('memBest').textContent=store.best('memoria-cosmica');
   $('archBest').textContent=store.best('acerte-o-alvo');
@@ -466,25 +464,26 @@ $('memStart').onclick=startMem;startMem();
 /* Arqueira — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
 let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
-let cross={x:160,y:160},archPlaying=false;
+let cross={x:160,y:160},archPlaying=false,hitFx=null;
 function targetPos(){
   const sp=1+(10-arrows)*0.18;
-  return {x:160+Math.sin(archT*1.3*sp)*85,y:160+Math.sin(archT*1.9*sp)*85};
+  return {x:160+Math.sin(archT*1.3*sp)*100,y:160+Math.sin(archT*1.9*sp)*100};
 }
 function drawArch(){
   actx.fillStyle='#1c1433';actx.fillRect(0,0,ac.width,ac.height);
   const t=targetPos();
-  [[78,'#f3e5c3'],[62,'#8a3324'],[47,'#f3e5c3'],[31,'#c0392b'],[16,'#f5c542']].forEach(([r,col])=>{
+  [[56,'#f3e5c3'],[44,'#8a3324'],[33,'#f3e5c3'],[22,'#c0392b'],[11,'#f5c542']].forEach(([r,col])=>{
     actx.beginPath();actx.arc(t.x,t.y,r,0,7);actx.fillStyle=col;actx.fill();
   });
-  shots.forEach(s=>{actx.strokeStyle='#10162e';actx.lineWidth=3;actx.beginPath();actx.moveTo(s.x-10,s.y+10);actx.lineTo(s.x,s.y);actx.stroke();actx.fillStyle='#10162e';actx.beginPath();actx.arc(s.x,s.y,3.5,0,7);actx.fill()});
+  shots.forEach(h=>{actx.fillStyle='rgba(10,6,24,.85)';actx.beginPath();actx.arc(t.x+h.dx,t.y+h.dy,4,0,7);actx.fill();actx.strokeStyle='rgba(10,6,24,.5)';actx.lineWidth=1.6;actx.beginPath();actx.moveTo(t.x+h.dx-7,t.y+h.dy-3);actx.lineTo(t.x+h.dx+7,t.y+h.dy+3);actx.moveTo(t.x+h.dx-3,t.y+h.dy+7);actx.lineTo(t.x+h.dx+3,t.y+h.dy-7);actx.stroke()});
+  if(hitFx){const age=(performance.now()-hitFx.at)/450;if(age<1){actx.strokeStyle='rgba(245,197,66,'+(1-age)+')';actx.lineWidth=4;actx.beginPath();actx.arc(hitFx.x,hitFx.y,8+age*34,0,7);actx.stroke()}else hitFx=null}
   actx.strokeStyle='#ffd23f';actx.lineWidth=3;
   actx.beginPath();actx.arc(cross.x,cross.y,16,0,7);actx.stroke();
   actx.beginPath();actx.moveTo(cross.x-22,cross.y);actx.lineTo(cross.x+22,cross.y);
   actx.moveTo(cross.x,cross.y-22);actx.lineTo(cross.x,cross.y+22);actx.stroke();
   return t;
 }
-function archLoop(){archT+=0.016;drawArch();if(archPlaying)archAnim=requestAnimationFrame(archLoop)}
+function archLoop(){archT+=0.016;drawArch();if(archPlaying||hitFx)archAnim=requestAnimationFrame(archLoop)}
 function moveCross(e){
   const r=ac.getBoundingClientRect();
   cross.x=(e.clientX-r.left)*ac.width/r.width;
@@ -503,13 +502,13 @@ $('archShoot').onclick=()=>{
   if(!archPlaying||arrows<=0)return;
   const t=targetPos();
   const d=Math.hypot(cross.x-t.x,cross.y-t.y);
-  const pts=d<=16?50:d<=31?30:d<=47?20:d<=62?10:d<=78?5:0;
+  const pts=d<=11?50:d<=22?30:d<=33?20:d<=44?10:d<=56?5:0;
   if(pts===50)centers++;
-  archPts+=pts;arrows--;shots.push({x:cross.x,y:cross.y});
+  archPts+=pts;arrows--;if(pts>0)shots.push({dx:cross.x-t.x,dy:cross.y-t.y});hitFx={x:cross.x,y:cross.y,at:performance.now()};
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
   $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
-    archPlaying=false;cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
+    archPlaying=false;$('archShoot').disabled=true;archLoop();
     const r=store.saveScore('acerte-o-alvo',archPts);
     $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
     showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'');
@@ -520,7 +519,7 @@ drawArch();
 /* Estrela */
 let starPts=0,starTime=30,starTimer=null;const star=$('star');
 const moveStar=()=>{star.style.left=(12+Math.random()*76)+'%';star.style.top=(14+Math.random()*72)+'%'};
-star.onclick=()=>{if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()};
+star.addEventListener('pointerdown',e=>{e.preventDefault();if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()});
 $('starStart').onclick=()=>{
   starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;$('starMsg').textContent='';
   star.hidden=false;moveStar();clearInterval(starTimer);
