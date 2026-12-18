@@ -21,7 +21,7 @@
   button:active{transform:translateY(1px)}
   input{background:#fff;color:#222}
   main{padding:0 16px 32px;max-width:960px;margin:auto}
-  .hero{text-align:center;padding:34px 12px 8px}
+  .hero{text-align:center;padding:18px 12px 2px}
   .hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:.1em 0;line-height:1.05}
   .hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),#7cc7ff);
     -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -49,7 +49,12 @@
   canvas{background:#0b1024;border-radius:16px;max-width:100%;height:auto;display:block;margin:auto}
   .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}
   .dpad button{padding:12px 0}
-  h2{margin-top:0} .muted{color:var(--muted)}
+  h2{margin-top:0}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+  .tabs button{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+  .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a}
+  .panel{display:none}.panel.active{display:block}
+  .play{margin-top:10px} .muted{color:var(--muted)}
   ul{line-height:1.7}
 </style>
 </head>
@@ -57,7 +62,7 @@
 <header>
   <span class="logo">🎮 Bipo Jogos</span>
   <nav>
-    <a href="#biblioteca">Biblioteca</a><a href="#jogar">Jogar</a>
+    <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
   </nav>
   <button id="fs" type="button">⛶ Tela cheia</button>
@@ -73,22 +78,16 @@
     </div>
   </section>
 
-  <section class="card" id="biblioteca">
-    <h2>📚 Biblioteca</h2>
-    <div class="grid">
-      <article class="game-card"><div class="cover c1">🐍</div><span class="tag">Arcade</span>
-        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p></article>
-      <article class="game-card"><div class="cover c2">🪐</div><span class="tag">Memória</span>
-        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p></article>
-      <article class="game-card"><div class="cover c3">🎯</div><span class="tag">Precisão</span>
-        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p></article>
-      <article class="game-card"><div class="cover c4">⭐</div><span class="tag">Reflexo</span>
-        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p></article>
+  <section class="card" id="jogar" style="padding-bottom:6px">
+    <h2 style="text-align:center;margin-bottom:0">🕹️ Área de jogo</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="cobrinha" class="active">🐍 Cobrinha</button>
+      <button type="button" data-tab="memoria">🪐 Memória</button>
+      <button type="button" data-tab="alvo">🎯 Alvo</button>
+      <button type="button" data-tab="estrela">⭐ Estrela</button>
     </div>
   </section>
-
-  <div id="jogar"></div>
-  <section class="card">
+  <section class="card panel active" data-panel="cobrinha">
     <h2>🐍 Cobrinha Neon</h2>
     <p class="muted">Use as setinhas ou o teclado.</p>
     <div class="row"><button id="snakeStart" type="button">Começar</button>
@@ -102,7 +101,7 @@
     <p id="snakeMsg"></p>
   </section>
 
-  <section class="card">
+  <section class="card panel" data-panel="memoria">
     <h2>🪐 Memória Cósmica</h2>
     <div class="row"><button id="memStart" type="button">Embaralhar</button>
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
@@ -111,7 +110,7 @@
     <p id="memMsg"></p>
   </section>
 
-  <section class="card">
+  <section class="card panel" data-panel="alvo">
     <h2>🎯 Acerte o Alvo</h2>
     <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row"><button id="archStart" type="button">Começar</button>
@@ -123,7 +122,7 @@
     <p id="archMsg"></p>
   </section>
 
-  <section class="card">
+  <section class="card panel" data-panel="estrela">
     <h2>⭐ Pega a Estrela</h2>
     <p class="muted">Cada estrela vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row"><button id="starStart" type="button">Começar</button>
@@ -132,6 +131,20 @@
       <span class="score">Recorde: <span id="starBest">0</span></span></div>
     <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" style="font-size:56px" hidden>⭐</button></div>
     <p id="starMsg"></p>
+  </section>
+
+  <section class="card" id="biblioteca">
+    <h2>📚 Biblioteca</h2>
+    <div class="grid">
+      <article class="game-card"><div class="cover c1">🐍</div><span class="tag">Arcade</span>
+        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p><button class="play" type="button" data-open="cobrinha">▶ Jogar</button></article>
+      <article class="game-card"><div class="cover c2">🪐</div><span class="tag">Memória</span>
+        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p><button class="play" type="button" data-open="memoria">▶ Jogar</button></article>
+      <article class="game-card"><div class="cover c3">🎯</div><span class="tag">Precisão</span>
+        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo">▶ Jogar</button></article>
+      <article class="game-card"><div class="cover c4">⭐</div><span class="tag">Reflexo</span>
+        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela">▶ Jogar</button></article>
+    </div>
   </section>
 
   <section class="card" id="placar">
@@ -311,6 +324,15 @@ $('starStart').onclick=()=>{
       store.saveScore('pega-a-estrela',starPts);
       $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.'}},1000);
 };
+function openGame(key){
+  document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openGame(b.dataset.tab));
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+  openGame(b.dataset.open);
+  document.getElementById('jogar').scrollIntoView({behavior:'smooth'});
+});
 renderScores();
 </script>
 </body>
