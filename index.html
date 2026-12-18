@@ -61,6 +61,18 @@
   .panel{display:none}.panel.active{display:block}
   .play{margin-top:10px} .muted{color:var(--muted)}
   ul{line-height:1.7}
+  #endOverlay{position:fixed;inset:0;z-index:50;display:none;place-items:center;
+    background:rgba(10,6,24,.72);backdrop-filter:blur(3px);padding:16px}
+  #endOverlay.show{display:grid}
+  .end-card{width:min(100%,400px);text-align:center;padding:26px 22px;border-radius:22px;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:2px solid rgba(245,197,66,.65);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 3px rgba(245,197,66,.12)}
+  .end-card h2{margin:.2em 0}
+  .end-score{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1.1}
+  .end-compare{font-size:1.05rem;margin:.6em 0 1.1em}
+  .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
+    border:1px solid rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
@@ -265,6 +277,18 @@
     <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
 </main>
+<div id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <svg style="width:84px;height:84px" aria-hidden="true"><use href="#i-trophy"/></svg>
+    <h2 id="endTitle">Fim da missão!</h2>
+    <div class="end-score" id="endScore">0 pts</div>
+    <p class="end-compare" id="endCompare"></p>
+    <div class="end-actions">
+      <button id="endRetry" type="button">Tentar novamente</button>
+      <button id="endClose" type="button" class="ghost">Fechar</button>
+    </div>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 const store={
@@ -274,8 +298,11 @@ const store={
   best(game){const a=this.scores(),p=this.player||'Visitante';return (a[p]&&a[p][game])||0},
   saveScore(game,points){
     const all=this.scores(),p=this.player||'Visitante';
-    all[p]=all[p]||{};all[p][game]=Math.max(all[p][game]||0,points);
+    all[p]=all[p]||{};
+    const prev=all[p][game]||0;
+    all[p][game]=Math.max(prev,points);
     localStorage.setItem('bipo-hub-scores',JSON.stringify(all));renderScores();
+    return {prev,best:all[p][game],isRecord:points>prev};
   }
 };
 function renderScores(){
@@ -306,8 +333,10 @@ function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.rand
 function stepSnake(){
   const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
   if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){
-    clearInterval(snakeTimer);snakeTimer=null;store.saveScore('cobrinha-neon',snakePts);
-    $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';return;
+    clearInterval(snakeTimer);snakeTimer=null;
+    const r=store.saveScore('cobrinha-neon',snakePts);
+    $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';
+    showEnd('Fim da missão do dragãozinho!',snakePts,r,()=>$('snakeStart').click());return;
   }
   snake.unshift(head);
   if(head.x===food.x&&head.y===food.y){snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
@@ -348,8 +377,9 @@ function startMem(){
           matched++;open=[];
           if(matched===icons.length){
             const pts=Math.max(10,200-moves*10);
-            store.saveScore('memoria-cosmica',pts);
+            const r=store.saveScore('memoria-cosmica',pts);
             $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
+            showEnd('Runas decifradas!',pts,r,startMem,'Você achou todos os pares em '+moves+' jogadas.');
           }
         }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';x.classList.remove('aberta')});open=[];lock=false},700)}
       }
@@ -406,8 +436,9 @@ $('archShoot').onclick=()=>{
   $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
     archPlaying=false;cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
-    store.saveScore('acerte-o-alvo',archPts);
-    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos'+(centers>=3?' e acertou '+centers+' centros!':'.');
+    const r=store.saveScore('acerte-o-alvo',archPts);
+    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
+    showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'');
   }
 };
 drawArch();
@@ -421,8 +452,9 @@ $('starStart').onclick=()=>{
   star.hidden=false;moveStar();clearInterval(starTimer);
   starTimer=setInterval(()=>{starTime--;$('starTime').textContent=starTime;
     if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
-      store.saveScore('pega-a-estrela',starPts);
-      $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.'}},1000);
+      const r=store.saveScore('pega-a-estrela',starPts);
+      $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.';
+      showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click())}},1000);
 };
 function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
