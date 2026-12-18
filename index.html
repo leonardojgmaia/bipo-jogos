@@ -583,7 +583,8 @@ function tabsHint(){tabsWrap.classList.toggle('at-end',tabsEl.scrollLeft+tabsEl.
 tabsEl.addEventListener('scroll',tabsHint,{passive:true});addEventListener('resize',tabsHint);tabsHint();
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.open);
-  document.getElementById('jogar').scrollIntoView({behavior:'smooth'});
+  document.querySelector('[data-panel="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelector('[data-tab="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 });
 renderScores();
 </script>
