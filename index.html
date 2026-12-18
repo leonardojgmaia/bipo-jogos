@@ -50,6 +50,11 @@
   .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}
   .dpad button{padding:12px 0}
   h2{margin-top:0}
+  .ic{width:1.25em;height:1.25em;vertical-align:-.25em}
+  .cover .ic{width:64px;height:64px}
+  #memGrid .ic{width:44px;height:44px}
+  #star .ic{width:64px;height:64px;display:block}
+  .tabs .ic{width:1.4em;height:1.4em}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
   .tabs button{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
   .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a}
@@ -59,13 +64,35 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pad" viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="26" rx="13" fill="#7cc7ff"/><path d="M20 27v12M14 33h12" stroke="#10162e" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="29" r="4" fill="#ff5d8f"/><circle cx="50" cy="37" r="4" fill="#ffd23f"/></symbol>
+<symbol id="i-snake" viewBox="0 0 64 64"><path d="M10 48c10-16 18 2 26-10 5-8 12-10 16-6" fill="none" stroke="#22e6a8" stroke-width="9" stroke-linecap="round"/><circle cx="52" cy="31" r="8" fill="#7CFC00"/><circle cx="55" cy="28" r="2" fill="#10162e"/><path d="M59 34l6 2-6 2" fill="none" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="#7cc7ff"/><path d="M20 26c6 5 16 6 24 1M22 40c6-4 14-4 20 0" stroke="#3b2a7a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="28" ry="8" fill="none" stroke="#ffd23f" stroke-width="5" transform="rotate(-14 32 36)"/></symbol>
+<symbol id="i-target" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#f8fafc"/><circle cx="32" cy="32" r="20" fill="#1e293b"/><circle cx="32" cy="32" r="14" fill="#38bdf8"/><circle cx="32" cy="32" r="8" fill="#ef4444"/><circle cx="32" cy="32" r="3.5" fill="#ffd23f"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 4l8.5 17.5L60 24l-14 13.5L49.5 57 32 47.5 14.5 57 18 37.5 4 24l19.5-2.5z" fill="#ffd23f" stroke="#e8a400" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="30" r="2.4" fill="#7a5a00"/><circle cx="37" cy="30" r="2.4" fill="#7a5a00"/><path d="M27 37c3 3 7 3 10 0" stroke="#7a5a00" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 64 64"><rect x="8" y="36" width="20" height="20" rx="4" fill="#5da9e9"/><rect x="30" y="36" width="20" height="20" rx="4" fill="#22e6a8"/><rect x="19" y="14" width="20" height="20" rx="4" fill="#ffd23f"/></symbol>
+<symbol id="i-map" viewBox="0 0 64 64"><path d="M8 14l14-5 20 6 14-5v40l-14 5-20-6-14 5z" fill="#4ade80"/><path d="M22 9v40M42 15v40" stroke="#14532d" stroke-width="3"/><path d="M16 42c8-12 16-4 24-16" stroke="#ef4444" stroke-width="4" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M40 20l8 8M48 20l-8 8" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 64 64"><path d="M36 3L12 38h16l-6 23 28-37H33z" fill="#c084fc" stroke="#581c87" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 64 64"><path d="M18 8h28v14c0 10-6 16-14 16S18 32 18 22z" fill="#ffd23f"/><path d="M18 13H8c0 10 5 15 12 16M46 13h10c0 10-5 15-12 16" fill="none" stroke="#e8a400" stroke-width="5"/><path d="M32 38v9M20 56h24M26 47h12l2 9H24z" fill="#e8a400"/></symbol>
+<symbol id="i-book" viewBox="0 0 64 64"><path d="M32 14C26 8 16 7 8 10v42c8-3 18-2 24 4 6-6 16-7 24-4V10c-8-3-18-2-24 4z" fill="#7cc7ff"/><path d="M32 14v42" stroke="#10162e" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ffd23f"/><path d="M32 16v18l13 8" stroke="#7a5a00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 64 64"><path d="M32 4c10 8 14 20 12 34l-12 8-12-8C18 24 22 12 32 4z" fill="#f8fafc"/><circle cx="32" cy="24" r="6" fill="#38bdf8"/><path d="M20 38c-6 2-9 8-9 14 6 0 11-3 14-8M44 38c6 2 9 8 9 14-6 0-11-3-14-8" fill="#ff5d8f"/><path d="M27 48c1 6 3 9 5 12 2-3 4-6 5-12z" fill="#ffd23f"/></symbol>
+<symbol id="i-moon" viewBox="0 0 64 64"><path d="M44 6a26 26 0 1 0 14 40A30 30 0 0 1 44 6z" fill="#ffd23f"/></symbol>
+<symbol id="i-comet" viewBox="0 0 64 64"><circle cx="44" cy="42" r="12" fill="#7cc7ff"/><path d="M36 34L8 10M42 30L22 6M32 42L6 30" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-alien" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="24" fill="#22e6a8"/><ellipse cx="23" cy="32" rx="6" ry="9" fill="#10162e" transform="rotate(-18 23 32)"/><ellipse cx="41" cy="32" rx="6" ry="9" fill="#10162e" transform="rotate(18 41 32)"/><path d="M26 48c4 3 8 3 12 0" stroke="#10162e" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-ufo" viewBox="0 0 64 64"><path d="M20 30a12 12 0 0 1 24 0z" fill="#7cc7ff"/><ellipse cx="32" cy="38" rx="28" ry="10" fill="#c084fc"/><circle cx="18" cy="38" r="3" fill="#ffd23f"/><circle cx="32" cy="41" r="3" fill="#ffd23f"/><circle cx="46" cy="38" r="3" fill="#ffd23f"/><path d="M24 48l-4 10M40 48l4 10" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-galaxy" viewBox="0 0 64 64"><path d="M32 32c14-2 22 4 20 12-2 9-16 12-28 8C10 47 4 38 10 29c7-10 24-12 36-4" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="#ffd23f"/></symbol>
+<symbol id="i-bow" viewBox="0 0 64 64"><path d="M18 6c14 12 14 40 0 52" fill="none" stroke="#e8a400" stroke-width="6" stroke-linecap="round"/><path d="M18 6v52" stroke="#f8fafc" stroke-width="3"/><path d="M16 32h34M42 24l10 8-10 8" fill="none" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-full" viewBox="0 0 64 64"><path d="M10 24V10h14M40 10h14v14M54 40v14H40M24 54H10V40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 64 64"><path d="M20 12l34 20-34 20z" fill="currentColor"/></symbol>
+</defs></svg>
 <header>
-  <span class="logo">🎮 Bipo Jogos</span>
+  <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Bipo Jogos</span>
   <nav>
     <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
   </nav>
-  <button id="fs" type="button">⛶ Tela cheia</button>
+  <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> Tela cheia</button>
 </header>
 <main>
   <section class="hero">
@@ -79,30 +106,30 @@
   </section>
 
   <section class="card" id="jogar" style="padding-bottom:6px">
-    <h2 style="text-align:center;margin-bottom:0">🕹️ Área de jogo</h2>
+    <h2 style="text-align:center;margin-bottom:0"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Área de jogo</h2>
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="cobrinha" class="active">🐍 Cobrinha</button>
-      <button type="button" data-tab="memoria">🪐 Memória</button>
-      <button type="button" data-tab="alvo">🎯 Alvo</button>
-      <button type="button" data-tab="estrela">⭐ Estrela</button>
+      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg> Cobrinha</button>
+      <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg> Memória</button>
+      <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Alvo</button>
+      <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Estrela</button>
     </div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2>🐍 Cobrinha Neon</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg> Cobrinha Neon</h2>
     <p class="muted">Use as setinhas ou o teclado.</p>
     <div class="row"><button id="snakeStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
     <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Cobrinha Neon"></canvas>
     <div class="dpad">
-      <span></span><button data-dir="0,-1" type="button">⬆️</button><span></span>
-      <button data-dir="-1,0" type="button">⬅️</button><button data-dir="0,1" type="button">⬇️</button><button data-dir="1,0" type="button">➡️</button>
+      <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
+      <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
     <p id="snakeMsg"></p>
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2>🪐 Memória Cósmica</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg> Memória Cósmica</h2>
     <div class="row"><button id="memStart" type="button">Embaralhar</button>
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -111,10 +138,10 @@
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2>🎯 Acerte o Alvo</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Acerte o Alvo</h2>
     <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row"><button id="archStart" type="button">Começar</button>
-      <button id="archShoot" type="button" disabled>🏹 Atirar</button>
+      <button id="archShoot" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-bow"/></svg> Atirar</button>
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
@@ -123,44 +150,44 @@
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2>⭐ Pega a Estrela</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Pega a Estrela</h2>
     <p class="muted">Cada estrela vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row"><button id="starStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
       <span class="score">Recorde: <span id="starBest">0</span></span></div>
-    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" style="font-size:56px" hidden>⭐</button></div>
+    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></div>
     <p id="starMsg"></p>
   </section>
 
   <section class="card" id="biblioteca">
-    <h2>📚 Biblioteca</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="grid">
-      <article class="game-card"><div class="cover c1">🐍</div><span class="tag">Arcade</span>
-        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p><button class="play" type="button" data-open="cobrinha">▶ Jogar</button></article>
-      <article class="game-card"><div class="cover c2">🪐</div><span class="tag">Memória</span>
-        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p><button class="play" type="button" data-open="memoria">▶ Jogar</button></article>
-      <article class="game-card"><div class="cover c3">🎯</div><span class="tag">Precisão</span>
-        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo">▶ Jogar</button></article>
-      <article class="game-card"><div class="cover c4">⭐</div><span class="tag">Reflexo</span>
-        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela">▶ Jogar</button></article>
+      <article class="game-card"><div class="cover c1"><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg></div><span class="tag">Arcade</span>
+        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c2"><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg></div><span class="tag">Memória</span>
+        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c3"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><span class="tag">Precisão</span>
+        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c4"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></div><span class="tag">Reflexo</span>
+        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
     </div>
   </section>
 
   <section class="card" id="placar">
-    <h2>🏆 Placar</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Placar</h2>
     <div id="scores"></div>
   </section>
 
   <section class="card" id="em-breve">
-    <h2>🔜 Próximos jogos</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Próximos jogos</h2>
     <p class="muted">Olha só o que vem aí:</p>
     <div class="grid">
-      <article class="game-card"><div class="cover c5">🧱</div><span class="tag soon">Em breve</span>
+      <article class="game-card"><div class="cover c5"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Blocos em Queda</h3><p class="muted">Encaixe as peças antes que a pilha chegue no topo.</p></article>
-      <article class="game-card"><div class="cover c6">🗺️</div><span class="tag soon">Em breve</span>
+      <article class="game-card"><div class="cover c6"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Labirinto do Tesouro</h3><p class="muted">Ache o caminho e pegue o tesouro.</p></article>
-      <article class="game-card"><div class="cover c7">⚡</div><span class="tag soon">Na fila</span>
+      <article class="game-card"><div class="cover c7"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></div><span class="tag soon">Na fila</span>
         <h3>Quiz Relâmpago</h3><p class="muted">Responda rápido e some pontos.</p></article>
     </div>
     <p>Volta amanhã pra descobrir o próximo!</p>
@@ -199,7 +226,7 @@ const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
 let snake,dir,food,snakePts=0,snakeTimer=null;
 function drawSnake(){
   ctx.fillStyle='#0b1024';ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.font=(C-2)+'px serif';ctx.fillText('🍎',food.x*C,food.y*C+C-3);
+  ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(food.x*C+C/2,food.y*C+C/2+2,C/2-2,0,7);ctx.fill();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
   snake.forEach((s,i)=>{ctx.fillStyle=i?'#22e6a8':'#7CFC00';ctx.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});
 }
 function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
@@ -230,7 +257,8 @@ addEventListener('keydown',e=>{
 });
 
 /* Memória Cósmica */
-const icons=['🪐','🚀','⭐','🌙','☄️','👽','🛸','🌌'];
+const icons=['planet','rocket','star','moon','comet','alien','ufo','galaxy'];
+const svgIcon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 let open=[],matched=0,moves=0,lock=false;
 function startMem(){
   const deck=[...icons,...icons].sort(()=>Math.random()-.5);
@@ -238,10 +266,10 @@ function startMem(){
   $('memMoves').textContent=0;$('memMsg').textContent='';
   $('memGrid').innerHTML='';
   deck.forEach(icon=>{
-    const b=document.createElement('button');b.type='button';b.textContent='❓';b.dataset.icon=icon;
+    const b=document.createElement('button');b.type='button';b.innerHTML='<span style="font-size:1.8rem;font-weight:900">?</span>';b.dataset.icon=icon;
     b.onclick=()=>{
       if(lock||b.classList.contains('aberta'))return;
-      b.textContent=icon;b.classList.add('aberta');open.push(b);
+      b.innerHTML=svgIcon(icon);b.classList.add('aberta');open.push(b);
       if(open.length===2){
         moves++;$('memMoves').textContent=moves;
         if(open[0].dataset.icon===open[1].dataset.icon){
@@ -251,7 +279,7 @@ function startMem(){
             store.saveScore('memoria-cosmica',pts);
             $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
           }
-        }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.textContent='❓';x.classList.remove('aberta')});open=[];lock=false},700)}
+        }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<span style="font-size:1.8rem;font-weight:900">?</span>';x.classList.remove('aberta')});open=[];lock=false},700)}
       }
     };
     $('memGrid').appendChild(b);
@@ -273,7 +301,7 @@ function drawArch(){
   [[78,'#f8fafc'],[62,'#1e293b'],[47,'#38bdf8'],[31,'#ef4444'],[16,'#ffd23f']].forEach(([r,col])=>{
     actx.beginPath();actx.arc(t.x,t.y,r,0,7);actx.fillStyle=col;actx.fill();
   });
-  shots.forEach(s=>{actx.font='16px serif';actx.fillText('🏹',s.x-8,s.y+5)});
+  shots.forEach(s=>{actx.strokeStyle='#10162e';actx.lineWidth=3;actx.beginPath();actx.moveTo(s.x-10,s.y+10);actx.lineTo(s.x,s.y);actx.stroke();actx.fillStyle='#10162e';actx.beginPath();actx.arc(s.x,s.y,3.5,0,7);actx.fill()});
   actx.strokeStyle='#ffd23f';actx.lineWidth=3;
   actx.beginPath();actx.arc(cross.x,cross.y,16,0,7);actx.stroke();
   actx.beginPath();actx.moveTo(cross.x-22,cross.y);actx.lineTo(cross.x+22,cross.y);
@@ -303,11 +331,11 @@ $('archShoot').onclick=()=>{
   if(pts===50)centers++;
   archPts+=pts;arrows--;shots.push({x:cross.x,y:cross.y});
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
-  $('archMsg').textContent=pts===50?'🎯 No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
+  $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
     archPlaying=false;cancelAnimationFrame(archAnim);$('archShoot').disabled=true;drawArch();
     store.saveScore('acerte-o-alvo',archPts);
-    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos'+(centers>=3?' e acertou '+centers+' centros! 🏆':'.');
+    $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos'+(centers>=3?' e acertou '+centers+' centros!':'.');
   }
 };
 drawArch();
