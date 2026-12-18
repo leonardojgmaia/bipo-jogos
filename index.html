@@ -97,6 +97,13 @@
   @keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
   #memGrid button.match{animation:matchpop .5s ease}
   @keyframes matchpop{40%{transform:scale(1.14);box-shadow:0 0 18px rgba(245,197,66,.9)}}
+  .tabs-wrap{position:relative}
+  .tabs-wrap::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:44px;
+    display:grid;place-items:center;font-size:1.7rem;font-weight:700;color:var(--gold);
+    background:linear-gradient(90deg,transparent,#241457 65%);pointer-events:none;
+    border-radius:0 14px 14px 0;transition:opacity .2s}
+  .tabs-wrap.at-end::after{opacity:0}
+  .panel,#jogar,#biblioteca,#placar,#em-breve{scroll-margin-top:118px}
 </style>
 </head>
 <body>
@@ -255,12 +262,12 @@
   </section>
 
   <section class="card" id="jogar" style="padding:10px 12px">
-    <div class="tabs" role="tablist">
+    <div class="tabs-wrap"><div class="tabs" role="tablist">
       <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
       <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</button>
       <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
-    </div>
+    </div></div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2>
@@ -566,7 +573,14 @@ function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openGame(b.dataset.tab));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  openGame(b.dataset.tab);
+  b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  document.querySelector('[data-panel="'+b.dataset.tab+'"]').scrollIntoView({behavior:'smooth',block:'start'});
+});
+const tabsEl=document.querySelector('.tabs'),tabsWrap=document.querySelector('.tabs-wrap');
+function tabsHint(){tabsWrap.classList.toggle('at-end',tabsEl.scrollLeft+tabsEl.clientWidth>=tabsEl.scrollWidth-6)}
+tabsEl.addEventListener('scroll',tabsHint,{passive:true});addEventListener('resize',tabsHint);tabsHint();
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.open);
   document.getElementById('jogar').scrollIntoView({behavior:'smooth'});
