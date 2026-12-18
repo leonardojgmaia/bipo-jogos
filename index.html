@@ -61,10 +61,10 @@
   .panel{display:none}.panel.active{display:block}
   .play{margin-top:10px} .muted{color:var(--muted)}
   ul{line-height:1.7}
-  #endOverlay{position:fixed;inset:0;z-index:50;display:none;place-items:center;
-    background:rgba(10,6,24,.72);backdrop-filter:blur(3px);padding:16px}
+  #endOverlay{position:absolute;inset:0;z-index:6;display:none;place-items:center;
+    background:rgba(10,6,24,.62);border-radius:16px;padding:12px}
   #endOverlay.show{display:grid}
-  .end-card{width:min(100%,400px);text-align:center;padding:26px 22px;border-radius:22px;
+  .end-card{width:min(100%,340px);max-height:100%;overflow:auto;text-align:center;padding:26px 22px;border-radius:22px;
     background:linear-gradient(180deg,var(--card2),var(--card));
     border:2px solid rgba(245,197,66,.65);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 3px rgba(245,197,66,.12)}
   .end-card h2{margin:.2em 0}
@@ -86,6 +86,17 @@
   .player-row button{padding:7px 14px;font-size:.95rem}
   #hello{font-size:.9rem;color:var(--muted)}
   .panel .row button{padding:7px 14px;font-size:.92rem}
+  .stage{position:relative;width:fit-content;max-width:100%;margin:auto}
+  .stage.wide{width:min(100%,560px)}
+  .start-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;
+    background:rgba(10,6,24,.45);border-radius:16px}
+  .start-overlay button{font-size:1.15rem;padding:14px 30px}
+  .start-overlay.hide{display:none}
+  .spark{position:absolute;z-index:4;pointer-events:none;width:10px;height:10px;border-radius:50%;
+    background:#ffd23f;box-shadow:0 0 12px 4px rgba(245,197,66,.85);animation:sparkfly .55s ease-out forwards}
+  @keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+  #memGrid button.match{animation:matchpop .5s ease}
+  @keyframes matchpop{40%{transform:scale(1.14);box-shadow:0 0 18px rgba(245,197,66,.9)}}
 </style>
 </head>
 <body>
@@ -254,10 +265,13 @@
   <section class="card panel active" data-panel="cobrinha">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2>
     <p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
-    <div class="row"><button id="snakeStart" type="button">Começar</button>
+    <div class="row">
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
-    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Draquinho"></canvas>
+    <div class="stage" data-stage="cobrinha">
+      <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Draquinho"></canvas>
+      <div class="start-overlay" id="snakeOverlay"><button id="snakeStart" type="button">Começar</button></div>
+    </div>
     <div class="dpad">
       <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
       <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -267,33 +281,41 @@
 
   <section class="card panel" data-panel="memoria">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2>
-    <div class="row"><button id="memStart" type="button">Embaralhar</button>
+    <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
-    <div id="memGrid"></div>
+    <div class="stage" data-stage="memoria">
+      <div id="memGrid"></div>
+      <div class="start-overlay" id="memOverlay"><button id="memStart" type="button">Começar</button></div>
+    </div>
     <p id="memMsg"></p>
   </section>
 
   <section class="card panel" data-panel="alvo">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2>
-    <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
-    <div class="row"><button id="archStart" type="button">Começar</button>
-      <button id="archShoot" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-bow"/></svg> Atirar</button>
+    <p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
+    <div class="row">
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
-    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arqueira"></canvas>
+    <div class="stage" data-stage="alvo">
+      <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arqueira"></canvas>
+      <div class="start-overlay" id="archOverlay"><button id="archStart" type="button">Começar</button></div>
+    </div>
     <p id="archMsg"></p>
   </section>
 
   <section class="card panel" data-panel="estrela">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2>
     <p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
-    <div class="row"><button id="starStart" type="button">Começar</button>
+    <div class="row">
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
       <span class="score">Recorde: <span id="starBest">0</span></span></div>
-    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
+    <div class="stage wide" data-stage="estrela">
+      <div class="arena" id="starArena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
+      <div class="start-overlay" id="starOverlay"><button id="starStart" type="button">Começar</button></div>
+    </div>
     <p id="starMsg"></p>
   </section>
 
@@ -374,7 +396,9 @@ $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():docume
 
 /* Painel de fim de partida: resultado x recorde + tentar novamente */
 let endRetryFn=null;
-function showEnd(title,points,result,retryFn,extra){
+function showEnd(title,points,result,retryFn,extra,stageKey){
+  const stage=document.querySelector('[data-stage="'+stageKey+'"]');
+  if(stage)stage.appendChild($('endOverlay'));
   $('endTitle').textContent=title;
   $('endScore').textContent=points+' pts';
   let msg;
@@ -394,11 +418,12 @@ $('endRetry').onclick=()=>{hideEnd();if(endRetryFn)endRetryFn()};
 
 /* Draquinho */
 const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
-let snake,dir,food,snakePts=0,snakeTimer=null;
+let snake,dir,food,snakePts=0,snakeTimer=null,gemFx=null;
 function drawSnake(){
   ctx.fillStyle='#1c1433';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.fillStyle='#37c8d9';ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+2);ctx.lineTo(food.x*C+C-3,food.y*C+C/2);ctx.lineTo(food.x*C+C/2,food.y*C+C-2);ctx.lineTo(food.x*C+3,food.y*C+C/2);ctx.closePath();ctx.fill();ctx.strokeStyle='#bdf3fa';ctx.lineWidth=1.6;ctx.stroke();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
   snake.forEach((s,i)=>{ctx.fillStyle=i?'#27ae70':'#f5c542';ctx.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});
+  if(gemFx){const age=(performance.now()-gemFx.at)/450;if(age<1){ctx.strokeStyle='rgba(245,197,66,'+(1-age)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(gemFx.x,gemFx.y,6+age*26,0,7);ctx.stroke()}else gemFx=null}
 }
 function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
   while(snake.some(s=>s.x===food.x&&s.y===food.y))}
@@ -408,17 +433,18 @@ function stepSnake(){
     clearInterval(snakeTimer);snakeTimer=null;
     const r=store.saveScore('cobrinha-neon',snakePts);
     $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';
-    showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click());return;
+    showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
   }
   snake.unshift(head);
-  if(head.x===food.x&&head.y===food.y){snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
+  if(head.x===food.x&&head.y===food.y){gemFx={x:food.x*C+C/2,y:food.y*C+C/2,at:performance.now()};snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
   else snake.pop();
   drawSnake();
 }
-$('snakeStart').onclick=()=>{
+$('snakeStart').onclick=()=>{$('snakeOverlay').classList.add('hide');
   snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};snakePts=0;
   $('snakePoints').textContent=0;$('snakeMsg').textContent='';newFood();drawSnake();
   clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,160);
+  (function fx(){if(gemFx)drawSnake();if(snakeTimer)requestAnimationFrame(fx)})();
 };
 document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{
   const [x,y]=b.dataset.dir.split(',').map(Number);
@@ -433,7 +459,7 @@ addEventListener('keydown',e=>{
 const icons=['sword','shield','potion','gem','key','crown','scroll','egg'];
 const svgIcon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 let open=[],matched=0,moves=0,lock=false;
-function startMem(){
+function startMem(){$('memOverlay').classList.add('hide');
   const deck=[...icons,...icons].sort(()=>Math.random()-.5);
   open=[];matched=0;moves=0;lock=false;
   $('memMoves').textContent=0;$('memMsg').textContent='';
@@ -446,12 +472,12 @@ function startMem(){
       if(open.length===2){
         moves++;$('memMoves').textContent=moves;
         if(open[0].dataset.icon===open[1].dataset.icon){
-          matched++;open=[];
+          matched++;open.forEach(x=>x.classList.add('match'));open=[];
           if(matched===icons.length){
             const pts=Math.max(10,200-moves*10);
             const r=store.saveScore('memoria-cosmica',pts);
             $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
-            showEnd('Runas decifradas!',pts,r,startMem,'Você achou todos os pares em '+moves+' jogadas.');
+            showEnd('Runas decifradas!',pts,r,()=>$('memStart').click(),'Você achou todos os pares em '+moves+' jogadas.','memoria');
           }
         }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';x.classList.remove('aberta')});open=[];lock=false},700)}
       }
@@ -459,7 +485,7 @@ function startMem(){
     $('memGrid').appendChild(b);
   });
 }
-$('memStart').onclick=startMem;startMem();
+$('memStart').onclick=startMem;startMem();$('memOverlay').classList.remove('hide');
 
 /* Arqueira — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
@@ -491,14 +517,13 @@ function moveCross(e){
   if(!archPlaying)drawArch();
 }
 ac.addEventListener('pointermove',moveCross);
-ac.addEventListener('pointerdown',moveCross);
-$('archStart').onclick=()=>{
+ac.addEventListener('pointerdown',e=>{moveCross(e);if(archPlaying)archShoot()});
+$('archStart').onclick=()=>{$('archOverlay').classList.add('hide');
   archPts=0;arrows=10;shots=[];centers=0;archT=Math.random()*10;archPlaying=true;
   $('archPoints').textContent=0;$('archArrows').textContent=arrows;$('archMsg').textContent='';
-  $('archShoot').disabled=false;
   cancelAnimationFrame(archAnim);archLoop();
 };
-$('archShoot').onclick=()=>{
+function archShoot(){
   if(!archPlaying||arrows<=0)return;
   const t=targetPos();
   const d=Math.hypot(cross.x-t.x,cross.y-t.y);
@@ -508,10 +533,10 @@ $('archShoot').onclick=()=>{
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
   $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
   if(arrows===0){
-    archPlaying=false;$('archShoot').disabled=true;archLoop();
+    archPlaying=false;archLoop();
     const r=store.saveScore('acerte-o-alvo',archPts);
     $('archMsg').textContent='Fim das flechas! Você fez '+archPts+' pontos.';
-    showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'');
+    showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'','alvo');
   }
 };
 drawArch();
@@ -519,15 +544,26 @@ drawArch();
 /* Estrela */
 let starPts=0,starTime=30,starTimer=null;const star=$('star');
 const moveStar=()=>{star.style.left=(12+Math.random()*76)+'%';star.style.top=(14+Math.random()*72)+'%'};
-star.addEventListener('pointerdown',e=>{e.preventDefault();if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()});
-$('starStart').onclick=()=>{
+star.addEventListener('pointerdown',e=>{e.preventDefault();if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;burst(star);moveStar()});
+function burst(el){
+  const arena=$('starArena'),r=el.getBoundingClientRect(),a=arena.getBoundingClientRect();
+  for(let i=0;i<10;i++){
+    const sp=document.createElement('span');sp.className='spark';
+    sp.style.left=(r.left-a.left+r.width/2-5)+'px';sp.style.top=(r.top-a.top+r.height/2-5)+'px';
+    const ang=i/10*Math.PI*2,dist=44+Math.random()*30;
+    sp.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    sp.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    arena.appendChild(sp);setTimeout(()=>sp.remove(),600);
+  }
+}
+$('starStart').onclick=()=>{$('starOverlay').classList.add('hide');
   starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;$('starMsg').textContent='';
   star.hidden=false;moveStar();clearInterval(starTimer);
   starTimer=setInterval(()=>{starTime--;$('starTime').textContent=starTime;
     if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
       const r=store.saveScore('pega-a-estrela',starPts);
       $('starMsg').textContent='Fim! Você fez '+starPts+' pontos.';
-      showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click())}},1000);
+      showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}},1000);
 };
 function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
