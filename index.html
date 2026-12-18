@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub de Jogos da Bipo</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#10162e;color:#fff;min-height:100dvh}
+  header{padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  h1{font-size:1.4rem;margin:0} button,input{font-size:1rem;padding:10px 14px;border-radius:999px;border:0}
+  button{background:#ffd23f;color:#222;font-weight:700;cursor:pointer} input{background:#fff;color:#222}
+  main{padding:0 16px 24px;max-width:900px;margin:auto}
+  .card{background:#1c2547;border-radius:20px;padding:16px;margin:14px 0}
+  #arena{position:relative;height:min(55dvh,480px);background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border-radius:20px;overflow:hidden;touch-action:manipulation}
+  #star{position:absolute;font-size:56px;background:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center} .score{font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 Hub de Jogos da Bipo</h1>
+  <button id="fs" type="button">⛶ Tela cheia</button>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <label>Jogador <input id="player" placeholder="Seu nome" autocomplete="name"></label>
+      <button id="savePlayer" type="button">Salvar</button>
+      <span id="hello"></span>
+    </div>
+    <p>Um jogo novo por dia. Sua pontuação de cada jogo fica salva aqui no navegador — no futuro, isso vira sua conta no hub.</p>
+    <div id="scores"></div>
+  </section>
+
+  <section class="card">
+    <h2>⭐ Pega a Estrela <small>(18/12/2026)</small></h2>
+    <p>Toque na estrela o máximo de vezes em 30 segundos. Cada acerto vale 10 pontos.</p>
+    <div class="row">
+      <button id="start" type="button">Começar</button>
+      <span class="score">Pontos: <span id="points">0</span></span>
+      <span class="score">Tempo: <span id="time">30</span>s</span>
+      <span class="score">Recorde: <span id="best">0</span></span>
+    </div>
+    <div id="arena" aria-label="Área do jogo Pega a Estrela">
+      <button id="star" type="button" aria-label="Estrela" hidden>⭐</button>
+    </div>
+    <p id="msg"></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const store={
+  get player(){return localStorage.getItem('bipo-hub-player')||''},
+  set player(v){localStorage.setItem('bipo-hub-player',v)},
+  scores(){try{return JSON.parse(localStorage.getItem('bipo-hub-scores')||'{}')}catch{return{}}},
+  saveScore(game,points){
+    const all=this.scores(); const p=this.player||'Visitante';
+    all[p]=all[p]||{}; all[p][game]=Math.max(all[p][game]||0,points);
+    localStorage.setItem('bipo-hub-scores',JSON.stringify(all)); renderScores();
+  }
+};
+function renderScores(){
+  const all=store.scores(); const p=store.player||'Visitante';
+  $('hello').textContent=store.player?('Oi, '+store.player+'!'):'';
+  $('best').textContent=(all[p]&&all[p]['pega-a-estrela'])||0;
+  const rows=Object.entries(all).map(([name,games])=>
+    '<li><strong>'+name+'</strong>: '+Object.entries(games).map(([g,s])=>g+' — '+s+' pts').join(', ')+'</li>').join('');
+  $('scores').innerHTML=rows?('<h3>Pontuações</h3><ul>'+rows+'</ul>'):'<p>Nenhuma pontuação ainda. Bora jogar!</p>';
+}
+$('player').value=store.player;
+$('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+
+let points=0,time=30,timer=null;
+function moveStar(){
+  const a=$('arena'),s=$('star');
+  s.style.left=(12+Math.random()*76)+'%';
+  s.style.top=(14+Math.random()*72)+'%';
+}
+$('star').onclick=()=>{if(!timer)return;points+=10;$('points').textContent=points;moveStar()};
+$('start').onclick=()=>{
+  points=0;time=30;$('points').textContent=0;$('time').textContent=time;$('msg').textContent='';
+  $('star').hidden=false;moveStar();clearInterval(timer);
+  timer=setInterval(()=>{
+    time--;$('time').textContent=time;
+    if(time<=0){clearInterval(timer);timer=null;$('star').hidden=true;
+      store.saveScore('pega-a-estrela',points);
+      $('msg').textContent='Fim! Você fez '+points+' pontos.';}
+  },1000);
+};
+renderScores();
+</script>
+</body>
+</html>
