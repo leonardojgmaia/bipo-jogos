@@ -63,9 +63,9 @@
   .panel{display:none}.panel.active{display:block}
   .play{margin-top:10px} .muted{color:var(--muted)}
   ul{line-height:1.7}
-  #endOverlay{position:absolute;inset:0;z-index:6;display:none;place-items:center;
+  .end-overlay{position:absolute;inset:0;z-index:6;display:none;place-items:center;
     background:rgba(10,6,24,.62);border-radius:16px;padding:0}
-  #endOverlay.show{display:grid}
+  .end-overlay.show{display:grid}
   .end-card{width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;text-align:center;background:linear-gradient(180deg,#2e1a5e,#1d1140);border:2px solid rgba(245,197,66,.7);border-radius:16px;padding:16px 22px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
   .end-card h2{margin:0;font-size:clamp(1.2rem,5.5vw,1.5rem)}
   .end-score{font-size:clamp(1.7rem,9vw,2.4rem);line-height:1;font-weight:900;color:var(--gold);line-height:1.1}
@@ -109,6 +109,13 @@
     border-radius:14px 0 0 14px;transition:opacity .2s;opacity:0}
   .tabs-wrap.can-left::before{opacity:1}
   .panel,#jogar,#biblioteca,#placar,#em-breve{scroll-margin-top:118px}
+  .end-trophy{width:64px;height:64px;flex:0 0 auto}
+  table.placar{width:100%;border-collapse:collapse;font-size:.98rem}
+  table.placar th,table.placar td{padding:9px 10px;text-align:left;
+    border-bottom:1px solid rgba(255,255,255,.12)}
+  table.placar th{color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+  table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
+  table.placar tr:last-child td{border-bottom:none}
 </style>
 </head>
 <body>
@@ -364,17 +371,17 @@
     <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
 </main>
-<div id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+<template id="endTemplate"><div class="end-overlay" role="dialog" aria-modal="true">
   <div class="end-card">
-    <svg style="width:clamp(40px,12vw,58px);height:auto" aria-hidden="true"><use href="#i-trophy"/></svg>
-    <h2 id="endTitle">Fim da missão!</h2>
-    <div class="end-score" id="endScore">0 pts</div>
-    <p class="end-compare" id="endCompare"></p>
+    <svg class="end-trophy" aria-hidden="true"><use href="#i-trophy"/></svg>
+    <h2 class="end-title">Fim da missão!</h2>
+    <div class="end-score">0 pts</div>
+    <p class="end-compare"></p>
     <div class="end-actions">
-      <button id="endRetry" type="button">Tentar novamente</button>
+      <button class="end-retry" type="button">Tentar novamente</button>
     </div>
   </div>
-</div>
+</div></template>
 <script>
 const $=id=>document.getElementById(id);
 const store={
@@ -397,33 +404,39 @@ function renderScores(){
   $('memBest').textContent=store.best('memoria-cosmica');
   $('archBest').textContent=store.best('acerte-o-alvo');
   $('starBest').textContent=store.best('pega-a-estrela');
-  const rows=Object.entries(all).map(([n,g])=>'<li><strong>'+n+'</strong>: '+
-    Object.entries(g).map(([k,s])=>k+' — '+s+' pts').join(', ')+'</li>').join('');
-  $('scores').innerHTML=rows?('<ul>'+rows+'</ul>'):'<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';
+  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela'};
+  const rows=[];
+  Object.entries(all).forEach(([n,g])=>Object.entries(g).forEach(([k,v])=>rows.push([n,names[k]||k,v])));
+  rows.sort((a,b)=>b[2]-a[2]);
+  $('scores').innerHTML=rows.length
+    ? '<table class="placar"><thead><tr><th>Aventureiro</th><th>Jogo</th><th>Recorde</th></tr></thead><tbody>'+
+      rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+' pts</td></tr>').join('')+
+      '</tbody></table>'
+    : '<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';
 }
 $('player').value=store.player;
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
 $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 
 /* Painel de fim de partida: resultado x recorde + tentar novamente */
-let endRetryFn=null;
 function showEnd(title,points,result,retryFn,extra,stageKey){
   const stage=document.querySelector('[data-stage="'+stageKey+'"]');
-  if(stage)stage.appendChild($('endOverlay'));
-  $('endTitle').textContent=title;
-  $('endScore').textContent=points+' pts';
+  let ov=stage.querySelector('.end-overlay');
+  if(!ov){
+    ov=$('endTemplate').content.firstElementChild.cloneNode(true);
+    stage.appendChild(ov);
+  }
+  ov.querySelector('.end-title').textContent=title;
+  ov.querySelector('.end-score').textContent=points+' pts';
   let msg;
   if(result.isRecord&&result.prev>0)msg='Novo recorde! Você superou os '+result.prev+' pts anteriores.';
   else if(result.isRecord)msg='Primeiro recorde registrado na guilda!';
   else if(points===result.best)msg='Você igualou seu recorde de '+result.best+' pts!';
   else msg='Seu recorde é '+result.best+' pts — faltaram '+(result.best-points)+' pts pra bater.';
-  $('endCompare').textContent=(extra?extra+' ':'')+msg;
-  endRetryFn=retryFn;
-  $('endOverlay').classList.add('show');
-  $('endRetry').focus();
+  ov.querySelector('.end-compare').textContent=(extra?extra+' ':'')+msg;
+  ov.querySelector('.end-retry').onclick=()=>{ov.classList.remove('show');retryFn()};
+  ov.classList.add('show');
 }
-function hideEnd(){$('endOverlay').classList.remove('show')}
-$('endRetry').onclick=()=>{hideEnd();if(endRetryFn)endRetryFn()};
 
 /* Draquinho */
 const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
