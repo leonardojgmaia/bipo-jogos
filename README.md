@@ -15,7 +15,7 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 | 2026-12-18 | Runas | Vire as cartas e ache os pares em menos jogadas |
 | 2026-12-18 | Arqueira | Tiro ao alvo: a mira se move sozinha, atire na hora certa com 10 flechas |
 | 2026-12-18 | Estrela | Toque na estrela o máximo de vezes em 30 segundos |
-| 2026-12-18 | Mangueira | Gire o jato de água com as setas e evite os três cachorros por 60 segundos |
+| 2026-12-18 | Mangueira | Mire e ajuste a força do jato com as setas e evite os três cachorros por 60 segundos |
 
 ## Publicação
 
