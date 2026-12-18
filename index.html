@@ -421,7 +421,6 @@
       <span></span><button data-hdir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
       <button data-hdir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-hdir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-hdir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
-    <p id="hoseMsg"></p>
   </section>
 
   <section class="card" id="biblioteca">
@@ -822,8 +821,7 @@ function hoseLoop(t,gen){
       a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;}
   }
   hoseCool=caught?1:0;
-  if(caught)$('hoseMsg').textContent='Um cachorro pegou a água! Você para de pontuar — muda a mira ou a força!';
-  else{hosePts+=dt*10;if($('hoseMsg').textContent)$('hoseMsg').textContent='';}
+  if(!caught)hosePts+=dt*10;
   $('hosePoints').textContent=Math.floor(hosePts);
   $('hoseTime').textContent=Math.max(0,Math.ceil(hoseT));
   drawHose(t);
@@ -836,7 +834,7 @@ function hoseLoop(t,gen){
 function startHose(){
   hoseOn=true;hosePts=0;hoseT=60;hoseCool=0;hoseAng=-0.9;hoseForce=0.65;
   hoseResetDogs();hoseLast=performance.now();
-  $('hosePoints').textContent=0;$('hoseTime').textContent=60;$('hoseMsg').textContent='';
+  $('hosePoints').textContent=0;$('hoseTime').textContent=60;
   $('hoseOverlay').style.display='none';
   const gen=++hoseGen;
   requestAnimationFrame(t=>hoseLoop(t,gen));
