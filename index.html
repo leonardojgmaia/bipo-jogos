@@ -78,11 +78,11 @@
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
   #fs,#somBtn{font-size:.85rem;padding:6px 10px;white-space:nowrap;flex-shrink:0}
+  .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
   @media (max-width:640px){
     header{flex-wrap:wrap;row-gap:6px}
     header .logo{order:1}
-    #somBtn{order:2;margin-left:auto}
-    #fs{order:3}
+    .top-actions{order:2}
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
     #fs .btn-txt,#somBtn .btn-txt{display:none}
@@ -336,8 +336,8 @@
     <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
   </nav>
-  <button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> <span class="btn-txt">Som</span></button>
-  <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> <span class="btn-txt">Tela cheia</span></button>
+  <div class="top-actions"><button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> <span class="btn-txt">Som</span></button>
+  <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> <span class="btn-txt">Tela cheia</span></button></div>
 </header>
 <main>
   <section class="hero">
@@ -397,7 +397,7 @@
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
     <div class="stage grande" data-stage="alvo">
-      <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arqueira"></canvas>
+      <canvas id="archCanvas" width="320" height="403" aria-label="Jogo Arqueira"></canvas>
       <div class="start-overlay" id="archOverlay"><button id="archStart" type="button">Começar</button></div>
     </div>
     <p id="archMsg"></p>
@@ -719,9 +719,9 @@ $('memStart').onclick=startMem;startMem();$('memOverlay').classList.remove('hide
 /* Arqueira — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
 let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
-let cross={x:160,y:160},archPlaying=false,hitFx=null,archPh=0,archSpeed=1,archGen=0;
+let cross={x:160,y:201},archPlaying=false,hitFx=null,archPh=0,archSpeed=1,archGen=0;
 function targetPos(){
-  return {x:160+Math.sin(archPh*1.3)*100,y:160+Math.sin(archPh*1.9)*100};
+  return {x:160+Math.sin(archPh*1.3)*100,y:201+Math.sin(archPh*1.9)*130};
 }
 function drawArch(){
   actx.fillStyle='#1c1433';actx.fillRect(0,0,ac.width,ac.height);
