@@ -320,6 +320,26 @@ $('player').value=store.player;
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
 $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 
+/* Painel de fim de partida: resultado x recorde + tentar novamente */
+let endRetryFn=null;
+function showEnd(title,points,result,retryFn,extra){
+  $('endTitle').textContent=title;
+  $('endScore').textContent=points+' pts';
+  let msg;
+  if(result.isRecord&&result.prev>0)msg='Novo recorde! Você superou os '+result.prev+' pts anteriores.';
+  else if(result.isRecord)msg='Primeiro recorde registrado na guilda!';
+  else if(points===result.best)msg='Você igualou seu recorde de '+result.best+' pts!';
+  else msg='Seu recorde é '+result.best+' pts — faltaram '+(result.best-points)+' pts pra bater.';
+  $('endCompare').textContent=(extra?extra+' ':'')+msg;
+  endRetryFn=retryFn;
+  $('endOverlay').classList.add('show');
+  $('endRetry').focus();
+}
+function hideEnd(){$('endOverlay').classList.remove('show')}
+$('endClose').onclick=hideEnd;
+$('endOverlay').addEventListener('click',e=>{if(e.target.id==='endOverlay')hideEnd()});
+$('endRetry').onclick=()=>{hideEnd();if(endRetryFn)endRetryFn()};
+
 /* Dragãozinho da Masmorra */
 const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
 let snake,dir,food,snakePts=0,snakeTimer=null;
