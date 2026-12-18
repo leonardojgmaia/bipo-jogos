@@ -11,9 +11,15 @@
   button{background:#ffd23f;color:#222;font-weight:700;cursor:pointer} input{background:#fff;color:#222}
   main{padding:0 16px 24px;max-width:900px;margin:auto}
   .card{background:#1c2547;border-radius:20px;padding:16px;margin:14px 0}
-  #arena{position:relative;height:min(55dvh,480px);background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border-radius:20px;overflow:hidden;touch-action:manipulation}
-  #star{position:absolute;font-size:56px;background:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
+  .arena{position:relative;height:min(50dvh,440px);background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border-radius:20px;overflow:hidden;touch-action:manipulation}
+  .movel{position:absolute;background:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
   .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center} .score{font-weight:800}
+  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
+  #memGrid button{aspect-ratio:1;font-size:1.8rem;background:#2a376e;color:#fff;border-radius:16px}
+  #memGrid button.aberta{background:#ffd23f}
+  canvas{background:#0b1024;border-radius:16px;max-width:100%;height:auto}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}
+  .dpad button{padding:12px 0}
 </style>
 </head>
 <body>
@@ -33,18 +39,49 @@
   </section>
 
   <section class="card">
+    <h2>🐍 Cobrinha Neon</h2>
+    <p>Coma as maçãs sem bater na parede nem em você. Use as setinhas ou o teclado.</p>
+    <div class="row"><button id="snakeStart" type="button">Começar</button>
+      <span class="score">Pontos: <span id="snakePoints">0</span></span>
+      <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
+    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Cobrinha Neon"></canvas>
+    <div class="dpad">
+      <span></span><button data-dir="0,-1" type="button">⬆️</button><span></span>
+      <button data-dir="-1,0" type="button">⬅️</button><button data-dir="0,1" type="button">⬇️</button><button data-dir="1,0" type="button">➡️</button>
+    </div>
+    <p id="snakeMsg"></p>
+  </section>
+
+  <section class="card">
+    <h2>🪐 Memória Cósmica</h2>
+    <p>Vire as cartas e ache os pares em menos jogadas.</p>
+    <div class="row"><button id="memStart" type="button">Embaralhar</button>
+      <span class="score">Jogadas: <span id="memMoves">0</span></span>
+      <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
+    <div id="memGrid"></div>
+    <p id="memMsg"></p>
+  </section>
+
+  <section class="card">
+    <h2>🎯 Acerte o Alvo</h2>
+    <p>Acerte o alvo o máximo de vezes em 30 segundos. Cada acerto vale 10 pontos.</p>
+    <div class="row"><button id="targetStart" type="button">Começar</button>
+      <span class="score">Pontos: <span id="targetPoints">0</span></span>
+      <span class="score">Tempo: <span id="targetTime">30</span>s</span>
+      <span class="score">Recorde: <span id="targetBest">0</span></span></div>
+    <div class="arena"><button id="target" class="movel" type="button" aria-label="Alvo" style="font-size:52px" hidden>🎯</button></div>
+    <p id="targetMsg"></p>
+  </section>
+
+  <section class="card">
     <h2>⭐ Pega a Estrela <small>(18/12/2026)</small></h2>
     <p>Toque na estrela o máximo de vezes em 30 segundos. Cada acerto vale 10 pontos.</p>
-    <div class="row">
-      <button id="start" type="button">Começar</button>
-      <span class="score">Pontos: <span id="points">0</span></span>
-      <span class="score">Tempo: <span id="time">30</span>s</span>
-      <span class="score">Recorde: <span id="best">0</span></span>
-    </div>
-    <div id="arena" aria-label="Área do jogo Pega a Estrela">
-      <button id="star" type="button" aria-label="Estrela" hidden>⭐</button>
-    </div>
-    <p id="msg"></p>
+    <div class="row"><button id="starStart" type="button">Começar</button>
+      <span class="score">Pontos: <span id="starPoints">0</span></span>
+      <span class="score">Tempo: <span id="starTime">30</span>s</span>
+      <span class="score">Recorde: <span id="starBest">0</span></span></div>
+    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" style="font-size:56px" hidden>⭐</button></div>
+    <p id="starMsg"></p>
   </section>
 </main>
 <script>
@@ -53,41 +90,108 @@ const store={
   get player(){return localStorage.getItem('bipo-hub-player')||''},
   set player(v){localStorage.setItem('bipo-hub-player',v)},
   scores(){try{return JSON.parse(localStorage.getItem('bipo-hub-scores')||'{}')}catch{return{}}},
+  best(game){const a=this.scores(),p=this.player||'Visitante';return (a[p]&&a[p][game])||0},
   saveScore(game,points){
-    const all=this.scores(); const p=this.player||'Visitante';
-    all[p]=all[p]||{}; all[p][game]=Math.max(all[p][game]||0,points);
-    localStorage.setItem('bipo-hub-scores',JSON.stringify(all)); renderScores();
+    const all=this.scores(),p=this.player||'Visitante';
+    all[p]=all[p]||{};all[p][game]=Math.max(all[p][game]||0,points);
+    localStorage.setItem('bipo-hub-scores',JSON.stringify(all));renderScores();
   }
 };
 function renderScores(){
-  const all=store.scores(); const p=store.player||'Visitante';
+  const all=store.scores();
   $('hello').textContent=store.player?('Oi, '+store.player+'!'):'';
-  $('best').textContent=(all[p]&&all[p]['pega-a-estrela'])||0;
-  const rows=Object.entries(all).map(([name,games])=>
-    '<li><strong>'+name+'</strong>: '+Object.entries(games).map(([g,s])=>g+' — '+s+' pts').join(', ')+'</li>').join('');
+  $('snakeBest').textContent=store.best('cobrinha-neon');
+  $('memBest').textContent=store.best('memoria-cosmica');
+  $('targetBest').textContent=store.best('acerte-o-alvo');
+  $('starBest').textContent=store.best('pega-a-estrela');
+  const rows=Object.entries(all).map(([n,g])=>'<li><strong>'+n+'</strong>: '+
+    Object.entries(g).map(([k,s])=>k+' — '+s+' pts').join(', ')+'</li>').join('');
   $('scores').innerHTML=rows?('<h3>Pontuações</h3><ul>'+rows+'</ul>'):'<p>Nenhuma pontuação ainda. Bora jogar!</p>';
 }
 $('player').value=store.player;
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
 $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 
-let points=0,time=30,timer=null;
-function moveStar(){
-  const a=$('arena'),s=$('star');
-  s.style.left=(12+Math.random()*76)+'%';
-  s.style.top=(14+Math.random()*72)+'%';
+/* Cobrinha Neon */
+const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
+let snake,dir,food,snakePts=0,snakeTimer=null;
+function drawSnake(){
+  ctx.fillStyle='#0b1024';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.font=(C-2)+'px serif';ctx.fillText('🍎',food.x*C,food.y*C+C-3);
+  snake.forEach((s,i)=>{ctx.fillStyle=i?'#22e6a8':'#7CFC00';ctx.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});
 }
-$('star').onclick=()=>{if(!timer)return;points+=10;$('points').textContent=points;moveStar()};
-$('start').onclick=()=>{
-  points=0;time=30;$('points').textContent=0;$('time').textContent=time;$('msg').textContent='';
-  $('star').hidden=false;moveStar();clearInterval(timer);
-  timer=setInterval(()=>{
-    time--;$('time').textContent=time;
-    if(time<=0){clearInterval(timer);timer=null;$('star').hidden=true;
-      store.saveScore('pega-a-estrela',points);
-      $('msg').textContent='Fim! Você fez '+points+' pontos.';}
-  },1000);
+function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
+  while(snake.some(s=>s.x===food.x&&s.y===food.y))}
+function stepSnake(){
+  const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){
+    clearInterval(snakeTimer);snakeTimer=null;store.saveScore('cobrinha-neon',snakePts);
+    $('snakeMsg').textContent='Fim! Você fez '+snakePts+' pontos.';return;
+  }
+  snake.unshift(head);
+  if(head.x===food.x&&head.y===food.y){snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
+  else snake.pop();
+  drawSnake();
+}
+$('snakeStart').onclick=()=>{
+  snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};snakePts=0;
+  $('snakePoints').textContent=0;$('snakeMsg').textContent='';newFood();drawSnake();
+  clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,160);
 };
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{
+  const [x,y]=b.dataset.dir.split(',').map(Number);
+  if(dir&&!(x===-dir.x&&y===-dir.y))dir={x,y};
+});
+addEventListener('keydown',e=>{
+  const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(m&&dir&&!(m[0]===-dir.x&&m[1]===-dir.y))dir={x:m[0],y:m[1]};
+});
+
+/* Memória Cósmica */
+const icons=['🪐','🚀','⭐','🌙','☄️','👽','🛸','🌌'];
+let open=[],matched=0,moves=0,lock=false;
+function startMem(){
+  const deck=[...icons,...icons].sort(()=>Math.random()-.5);
+  open=[];matched=0;moves=0;lock=false;
+  $('memMoves').textContent=0;$('memMsg').textContent='';
+  $('memGrid').innerHTML='';
+  deck.forEach(icon=>{
+    const b=document.createElement('button');b.type='button';b.textContent='❓';b.dataset.icon=icon;
+    b.onclick=()=>{
+      if(lock||b.classList.contains('aberta'))return;
+      b.textContent=icon;b.classList.add('aberta');open.push(b);
+      if(open.length===2){
+        moves++;$('memMoves').textContent=moves;
+        if(open[0].dataset.icon===open[1].dataset.icon){
+          matched++;open=[];
+          if(matched===icons.length){
+            const pts=Math.max(10,200-moves*10);
+            store.saveScore('memoria-cosmica',pts);
+            $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
+          }
+        }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.textContent='❓';x.classList.remove('aberta')});open=[];lock=false},700)}
+      }
+    };
+    $('memGrid').appendChild(b);
+  });
+}
+$('memStart').onclick=startMem;startMem();
+
+/* Acerte o Alvo e Pega a Estrela */
+function clickGame(btnId,startId,ptsId,timeId,msgId,game){
+  let pts=0,time=30,timer=null;const btn=$(btnId);
+  const move=()=>{btn.style.left=(12+Math.random()*76)+'%';btn.style.top=(14+Math.random()*72)+'%'};
+  btn.onclick=()=>{if(!timer)return;pts+=10;$(ptsId).textContent=pts;move()};
+  $(startId).onclick=()=>{
+    pts=0;time=30;$(ptsId).textContent=0;$(timeId).textContent=time;$(msgId).textContent='';
+    btn.hidden=false;move();clearInterval(timer);
+    timer=setInterval(()=>{time--;$(timeId).textContent=time;
+      if(time<=0){clearInterval(timer);timer=null;btn.hidden=true;
+        store.saveScore(game,pts);$(msgId).textContent='Fim! Você fez '+pts+' pontos.'}},1000);
+  };
+}
+clickGame('target','targetStart','targetPoints','targetTime','targetMsg','acerte-o-alvo');
+clickGame('star','starStart','starPoints','starTime','starMsg','pega-a-estrela');
 renderScores();
 </script>
 </body>
