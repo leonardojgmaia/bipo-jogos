@@ -9,7 +9,7 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100dvh;
     background:radial-gradient(900px 520px at 85% -10%,#5b2a86 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#274b73 0,transparent 55%),radial-gradient(600px 400px at 50% 110%,#6e3410 0,transparent 55%),var(--bg)}
-  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);
+  header{position:sticky;top:0;z-index:5;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);
     padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
   header .logo{font-weight:900;font-size:1.1rem}
   nav{display:flex;gap:6px;flex-wrap:wrap}
@@ -18,18 +18,18 @@
   button{background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-weight:800;cursor:pointer;
     box-shadow:0 4px 14px rgba(255,210,63,.35)}
   button:active{transform:translateY(1px)}
-  input{background:#fff;color:#222}
-  main{padding:0 16px 32px;max-width:960px;margin:auto}
+  input{background:#fff;color:#222;max-width:56vw}
+  main{padding:0 12px 32px;max-width:960px;margin:auto;overflow-x:hidden}
   .hero{text-align:center;padding:18px 12px 2px}
   .hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:.1em 0;line-height:1.05}
   .hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),#7cc7ff);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);font-size:1.1rem;margin:.4em 0 1em}
-  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid rgba(245,197,66,.5);outline:1px solid rgba(0,0,0,.4);
+  .card{max-width:100%;background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid rgba(245,197,66,.5);outline:1px solid rgba(0,0,0,.4);
     border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 3px rgba(245,197,66,.12)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
   .game-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px}
-  .cover{height:118px;border:2px solid rgba(245,197,66,.55);border-radius:14px;display:grid;place-items:center;font-size:3rem;margin-bottom:12px}
+  .cover{aspect-ratio:16/9;border:2px solid rgba(245,197,66,.55);border-radius:14px;overflow:hidden;margin-bottom:12px}
   .c1{background:linear-gradient(160deg,#123f2e,#1f8a5b 55%,#0b2a1e)} .c2{background:linear-gradient(160deg,#2a1d5e,#6d3bd1 55%,#1a103f)}
   .c3{background:linear-gradient(160deg,#5e1d2e,#b03a5b 55%,#3f1020)} .c4{background:linear-gradient(160deg,#4d3603,#c98f12 55%,#33230a)}
   .c5{background:linear-gradient(160deg,#274156,#4a7fb5 55%,#16283a)} .c6{background:linear-gradient(160deg,#14532d,#2f9e5f 55%,#0b3520)}
@@ -42,15 +42,15 @@
   .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
   .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
   .score{font-weight:800;background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
-  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,440px);margin:auto}
+  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,440px);margin:auto}
   #memGrid button{aspect-ratio:1;background:linear-gradient(160deg,#3a2766,#241743);color:#fff;border:2px solid rgba(245,197,66,.5);border-radius:16px;box-shadow:none;display:grid;place-items:center;padding:4px}
   #memGrid button.aberta{background:linear-gradient(160deg,#f3e5c3,#e2c98f)}
-  canvas{background:#120c26;border:2px solid rgba(245,197,66,.5);border-radius:16px;width:min(92vw,440px);height:auto;display:block;margin:auto;touch-action:none}
+  canvas{background:#120c26;border:2px solid rgba(245,197,66,.5);border-radius:16px;width:min(100%,440px);height:auto;display:block;margin:auto;touch-action:none}
   .dpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px}
   .dpad button{padding:12px 0}
   h2{margin-top:0}
   .ic{width:1.25em;height:1.25em;vertical-align:-.25em}
-  .cover .ic{width:92px;height:92px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  .cover .ic{width:100%;height:100%;display:block}
   #memGrid .ic{width:min(13vw,56px);height:min(13vw,56px)}
   #star .ic{width:76px;height:76px;display:block;filter:drop-shadow(0 0 14px rgba(245,197,66,.8))}
   #star{min-width:88px;min-height:88px}
@@ -99,6 +99,63 @@
 <symbol id="i-scroll" viewBox="0 0 120 120"><path d="M28 22h58a10 10 0 0 1 0 20H38v48h48a10 10 0 0 1 0 20H28z" fill="#f3e5c3" stroke="#c9a86a" stroke-width="4"/><path d="M42 56h44M42 70h34M42 84h40" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="88" r="10" fill="#c0392b"/><path d="M82 96l-4 14 8-6 8 6-4-14" fill="#ff7aa8"/></symbol>
 <symbol id="i-egg" viewBox="0 0 120 120"><path d="M60 10c22 20 32 42 32 62a32 30 0 1 1-64 0c0-20 10-42 32-62z" fill="#7ee8c7" stroke="#1f8a5b" stroke-width="4"/><path d="M38 58c8-8 14 4 22-2s14 2 22-4M40 82c8-6 14 4 20 0s12 2 20-2" stroke="#1f8a5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="40" r="5" fill="#bdf5e2"/><circle cx="74" cy="48" r="4" fill="#bdf5e2"/></symbol>
 <symbol id="i-bipo" viewBox="0 0 160 160"><path d="M38 150c-8-44-4-84 14-106 12-15 44-15 56 0 18 22 22 62 14 106-14-10-24-8-30 2-4-12-20-12-24 0-6-10-16-12-30-2z" fill="#2b3a8f"/><path d="M44 146c-6-40-2-76 12-96M116 146c6-40 2-76-12-96" stroke="#5da9e9" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="78" rx="34" ry="36" fill="#ffe3d3"/><path d="M44 72c-2-30 16-48 36-48s38 18 36 48c-8-20-14-26-20-34-4 10-12 16-24 18-10 2-20 6-28 16z" fill="#2b3a8f"/><path d="M80 24l-24-16c-6 12-2 24 8 30zM80 24l24-16c6 12 2 24-8 30z" fill="#5da9e9"/><circle cx="80" cy="26" r="7" fill="#f5c542"/><ellipse cx="66" cy="80" rx="6" ry="10" fill="#27306e"/><ellipse cx="94" cy="80" rx="6" ry="10" fill="#27306e"/><circle cx="68" cy="76" r="2.4" fill="#fff"/><circle cx="96" cy="76" r="2.4" fill="#fff"/><path d="M58 70c4-3 10-3 14 0M88 70c4-3 10-3 14 0" stroke="#27306e" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="94" rx="7" ry="4.4" fill="#ffb3c8"/><ellipse cx="104" cy="94" rx="7" ry="4.4" fill="#ffb3c8"/><path d="M74 96c4 4 8 4 12 0" stroke="#c25b7a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M58 150c2-18 10-28 22-28s20 10 22 28z" fill="#4a7fb5"/><path d="M80 122l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f5c542"/></symbol>
+<symbol id="sc-guilda" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
+<rect width="640" height="300" fill="#241743"/><circle cx="540" cy="58" r="34" fill="#f3e5c3"/><circle cx="526" cy="50" r="30" fill="#241743" opacity=".35"/>
+<g fill="#fff3c4"><circle cx="60" cy="40" r="2.6"/><circle cx="150" cy="70" r="2"/><circle cx="430" cy="36" r="2.4"/><circle cx="330" cy="58" r="1.8"/><circle cx="240" cy="30" r="2.2"/></g>
+<path d="M0 300V210l90-34 70 26 110-44 120 40 90-30 160 44v88z" fill="#17102b"/>
+<g><path d="M430 236v-96h26v-22h20v22h34v-22h20v22h26v96z" fill="#3d4a7a"/><path d="M430 140h126" stroke="#f5c542" stroke-width="5"/><path d="M493 118V76l44 13-44 13" fill="#ff7aa8"/><path d="M476 236v-40a17 17 0 0 1 34 0v40z" fill="#17102b"/><rect x="444" y="162" width="14" height="22" rx="7" fill="#ffe9a8"/><rect x="528" y="162" width="14" height="22" rx="7" fill="#ffe9a8"/></g>
+<g><path d="M96 300c-14-84-8-162 26-206 22-28 84-28 106 0 34 44 40 122 26 206-26-18-44-14-56 4-8-22-36-22-44 0-12-18-30-22-58-4z" fill="#2b3a8f"/><path d="M108 292c-10-76-4-144 22-184M244 292c10-76 4-144-22-184" stroke="#5da9e9" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="175" cy="158" rx="62" ry="66" fill="#ffe3d3"/><path d="M110 146c-4-56 30-90 65-90s69 34 65 90c-14-38-26-50-38-66-8 20-24 32-46 36-20 4-38 12-46 30z" fill="#2b3a8f"/>
+<path d="M175 56l-46-30c-12 24-4 46 16 58zM175 56l46-30c12 24 4 46-16 58z" fill="#5da9e9"/><circle cx="175" cy="58" r="13" fill="#f5c542"/>
+<ellipse cx="150" cy="162" rx="10" ry="18" fill="#27306e"/><ellipse cx="200" cy="162" rx="10" ry="18" fill="#27306e"/><circle cx="154" cy="154" r="4" fill="#fff"/><circle cx="204" cy="154" r="4" fill="#fff"/>
+<path d="M134 142c8-6 20-6 28 0M188 142c8-6 20-6 28 0" stroke="#27306e" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="130" cy="190" rx="13" ry="8" fill="#ffb3c8"/><ellipse cx="220" cy="190" rx="13" ry="8" fill="#ffb3c8"/>
+<path d="M164 194c7 7 15 7 22 0" stroke="#c25b7a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M132 300c4-36 20-56 43-56s39 20 43 56z" fill="#4a7fb5"/><path d="M175 244l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f5c542"/></g>
+<g><path d="M300 252c18-34 40-12 58-34 12-15 30-20 44-12" fill="none" stroke="#27ae70" stroke-width="18" stroke-linecap="round"/><path d="M352 208l-30-38c20-2 38 8 46 26z" fill="#9d5cff"/><circle cx="404" cy="204" r="17" fill="#27ae70"/><path d="M392 192l-7-14 16 7M410 190l3-15 10 13" fill="#f5c542"/><circle cx="409" cy="200" r="4" fill="#17102b"/></g>
+</symbol>
+<symbol id="sc-dragao" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#0e2a1e"/><path d="M0 180v-46l52-18 44 14 60-24 70 22 50-14 44 16v50z" fill="#071a12"/>
+<g stroke="#1f8a5b" stroke-width="3" opacity=".7"><path d="M20 0v70M300 0v84M160 0v44"/></g>
+<circle cx="52" cy="34" r="14" fill="#f5c542" opacity=".9"/><path d="M52 20v-12M44 8h16" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+<g><path d="M36 148c26-52 58-18 88-52 18-21 44-28 66-16" fill="none" stroke="#27ae70" stroke-width="26" stroke-linecap="round"/><path d="M36 148c26-52 58-18 88-52" fill="none" stroke="#7ee8c7" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 16"/>
+<path d="M118 82L66 26c34-4 64 12 78 42z" fill="#9d5cff" stroke="#581c87" stroke-width="4"/><path d="M146 66l-16-50c24 12 36 32 36 54z" fill="#c084fc" stroke="#581c87" stroke-width="4"/>
+<circle cx="196" cy="78" r="28" fill="#27ae70"/><path d="M178 58l-12-24 28 12M206 54l4-26 18 22" fill="#f5c542"/>
+<circle cx="206" cy="70" r="6" fill="#17102b"/><circle cx="208" cy="67" r="2.2" fill="#fff"/>
+<path d="M214 88c8 4 16 2 22-4" stroke="#0b3520" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M28 154l-18 18 30-4z" fill="#f5c542"/></g>
+<g><path d="M262 128l12 20-12 20-12-20z" fill="#37c8d9" stroke="#bdf3fa" stroke-width="3"/><path d="M238 146l9 14-9 14-9-14z" fill="#ff7aa8"/><circle cx="292" cy="160" r="8" fill="#f5c542"/><circle cx="276" cy="168" r="6" fill="#f5c542"/></g>
+</symbol>
+<symbol id="sc-runas" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#241743"/><circle cx="160" cy="86" r="66" fill="none" stroke="#7ee8c7" stroke-width="3" opacity=".65"/><circle cx="160" cy="86" r="52" fill="none" stroke="#f5c542" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>
+<g transform="rotate(-10 84 96)"><rect x="50" y="34" width="68" height="112" rx="10" fill="#3a2766" stroke="#f5c542" stroke-width="4"/><path d="M100 52L68 96M84 62l18 18M74 84l16 16" stroke="#dfe9ff" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="102" r="7" fill="#c0392b"/></g>
+<g transform="rotate(8 236 96)"><rect x="202" y="34" width="68" height="112" rx="10" fill="#3a2766" stroke="#f5c542" stroke-width="4"/><path d="M236 52l30 10v26c0 22-13 36-30 44-17-8-30-22-30-44V62z" fill="#4a7fb5" stroke="#f5c542" stroke-width="4"/><circle cx="236" cy="90" r="11" fill="#f5c542"/></g>
+<g><rect x="126" y="26" width="68" height="112" rx="10" fill="#f3e5c3" stroke="#f5c542" stroke-width="4"/><path d="M160 44v72M160 60l22-16M160 84l-22-16" stroke="#6d3bd1" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="160" cy="44" r="7" fill="#f5c542"/></g>
+<g fill="#fff3c4"><circle cx="36" cy="28" r="3"/><circle cx="288" cy="24" r="3"/><circle cx="160" cy="14" r="2.6"/></g>
+</symbol>
+<symbol id="sc-arco" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#2e1a3d"/><path d="M0 180v-34l70-16 80 14 90-18 80 16v38z" fill="#17102b"/>
+<circle cx="282" cy="34" r="20" fill="#f3e5c3"/>
+<g><circle cx="238" cy="88" r="52" fill="#f3e5c3"/><circle cx="238" cy="88" r="39" fill="#8a3324"/><circle cx="238" cy="88" r="26" fill="#f3e5c3"/><circle cx="238" cy="88" r="14" fill="#c0392b"/><circle cx="238" cy="88" r="5" fill="#f5c542"/><path d="M238 140v30M218 170h40" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/></g>
+<g><path d="M58 176c-8-52-4-98 16-126 14-18 50-18 64 0 20 28 24 74 16 126-16-12-28-10-34 2-6-14-24-14-30 0-6-12-18-14-32-2z" fill="#2b3a8f"/>
+<ellipse cx="106" cy="92" rx="36" ry="38" fill="#ffe3d3"/><path d="M68 84c-2-34 18-54 38-54s40 20 38 54c-8-22-16-28-22-38-4 12-14 18-28 20-12 2-22 6-26 18z" fill="#2b3a8f"/>
+<path d="M106 30l-26-18c-8 14-2 28 10 34zM106 30l26-18c8 14 2 28-10 34z" fill="#5da9e9"/><circle cx="106" cy="32" r="8" fill="#f5c542"/>
+<ellipse cx="92" cy="94" rx="6" ry="11" fill="#27306e"/><ellipse cx="120" cy="94" rx="6" ry="11" fill="#27306e"/><circle cx="94" cy="89" r="2.4" fill="#fff"/><circle cx="122" cy="89" r="2.4" fill="#fff"/>
+<ellipse cx="82" cy="110" rx="8" ry="5" fill="#ffb3c8"/><ellipse cx="130" cy="110" rx="8" ry="5" fill="#ffb3c8"/>
+<path d="M100 112c4 4 8 4 12 0" stroke="#c25b7a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<path d="M150 30c26 28 26 88 0 120" fill="none" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/><path d="M150 30v120" stroke="#f3e5c3" stroke-width="3"/>
+<path d="M146 90h84M212 78l20 12-20 12" fill="none" stroke="#f5c542" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="sc-estrela" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#1a103f"/><g fill="#fff3c4"><circle cx="34" cy="30" r="2.6"/><circle cx="96" cy="18" r="2"/><circle cx="286" cy="26" r="2.6"/><circle cx="240" cy="52" r="2"/><circle cx="52" cy="76" r="2"/></g>
+<circle cx="44" cy="120" r="18" fill="#f3e5c3"/><circle cx="36" cy="114" r="16" fill="#1a103f" opacity=".35"/>
+<path d="M0 180v-40l60-20 56 16 70-26 66 22 68-16v64z" fill="#120c26"/>
+<g><path d="M214 148v-62h18v-16h14v16h22v-16h14v16h18v62z" fill="#3d4a7a"/><path d="M257 70V40l32 10-32 10" fill="#ff7aa8"/><rect x="228" y="102" width="11" height="18" rx="5" fill="#ffe9a8"/><rect x="276" y="102" width="11" height="18" rx="5" fill="#ffe9a8"/></g>
+<g><circle cx="140" cy="76" r="52" fill="#f5c542" opacity=".22"/><path d="M140 18l16 36 39 5-29 27 8 38-34-20-34 20 8-38-29-27 39-5z" fill="#f5c542" stroke="#b97e0a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M140 18v56M124 54l16 20 16-20" stroke="#ffe9a8" stroke-width="4" fill="none"/>
+<circle cx="128" cy="76" r="4.4" fill="#7a4d00"/><circle cx="152" cy="76" r="4.4" fill="#7a4d00"/><path d="M130 90c6 6 14 6 20 0" stroke="#7a4d00" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="116" cy="88" rx="7" ry="4.4" fill="#ffb3c8"/><ellipse cx="164" cy="88" rx="7" ry="4.4" fill="#ffb3c8"/></g>
+</symbol>
 </defs></svg>
 <header>
   <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Bipo Jogos</span>
@@ -110,7 +167,7 @@
 </header>
 <main>
   <section class="hero">
-    <svg style="width:min(38vw,150px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))" role="img" aria-label="Bipo, a aventureira da guilda"><use href="#i-bipo"/></svg>
+    <svg style="width:min(100%,640px);height:auto;display:block;margin:auto;border:2px solid rgba(245,197,66,.55);border-radius:18px" role="img" aria-label="Bipo e o dragãozinho em frente ao castelo da guilda"><use href="#sc-guilda"/></svg>
     <h1>Guilda de Jogos da Bipo<br><span class="grad">Quatro missões, um placar!</span></h1>
     <p>Todo dia uma nova missão chega à guilda. Escolha a sua, aventureiro, e tente bater seu recorde!</p>
     <div class="row" style="justify-content:center">
@@ -178,13 +235,13 @@
   <section class="card" id="biblioteca">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="grid">
-      <article class="game-card"><div class="cover c1"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg></div><span class="tag">Arcade</span>
+      <article class="game-card"><div class="cover c1"><svg class="ic" role="img" aria-label="Dragãozinho voando na masmorra"><use href="#sc-dragao"/></svg></div><span class="tag">Arcade</span>
         <h3>Dragãozinho da Masmorra</h3><p class="muted">Guie o dragãozinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c2"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg></div><span class="tag">Memória</span>
+      <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Cartas de runas da guilda"><use href="#sc-runas"/></svg></div><span class="tag">Memória</span>
         <h3>Memória das Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c3"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg></div><span class="tag">Precisão</span>
+      <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Bipo mirando o arco no alvo"><use href="#sc-arco"/></svg></div><span class="tag">Precisão</span>
         <h3>Arco da Guilda</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c4"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></div><span class="tag">Reflexo</span>
+      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
         <h3>Estrela da Guilda</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
     </div>
   </section>
@@ -198,11 +255,11 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Próximos jogos</h2>
     <p class="muted">As próximas missões da guilda:</p>
     <div class="grid">
-      <article class="game-card"><div class="cover c5"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></div><span class="tag soon">Em breve</span>
+      <article class="game-card"><div class="cover c5"><svg class="ic" role="img" aria-label="Castelo da guilda à noite"><use href="#sc-guilda"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Torres em Queda</h3><p class="muted">Encaixe as pedras da torre antes que ela chegue no topo.</p></article>
-      <article class="game-card"><div class="cover c6"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div><span class="tag soon">Em breve</span>
+      <article class="game-card"><div class="cover c6"><svg class="ic" role="img" aria-label="Dragãozinho na masmorra do tesouro"><use href="#sc-dragao"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Masmorra do Tesouro</h3><p class="muted">Ache o caminho da masmorra e pegue o tesouro.</p></article>
-      <article class="game-card"><div class="cover c7"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></div><span class="tag soon">Na fila</span>
+      <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Runas mágicas do mago"><use href="#sc-runas"/></svg></div><span class="tag soon">Na fila</span>
         <h3>Quiz do Mago</h3><p class="muted">Responda às perguntas do mago e some pontos.</p></article>
     </div>
     <p>Volte amanhã para descobrir a próxima missão!</p>
