@@ -728,6 +728,111 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   document.querySelector('[data-panel="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelector('[data-tab="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 });
+// Mangueira: gire o jato e evite os cachorros
+const hcv=$('hoseCanvas'),hctx=hcv.getContext('2d');
+let hoseOn=false,hoseDir={x:1,y:0},hosePts=0,hoseT=60,hoseLast=0,hoseGen=0,hoseCool=0,dogs=[];
+function hoseResetDogs(){
+  dogs=[
+    {x:40,y:50,c:'#ffffff',ear:'#d9d9d9',sp:52},
+    {x:280,y:46,c:'#d99a4e',ear:'#a86a28',sp:58},
+    {x:160,y:292,c:'#c47f35',ear:'#8a5518',sp:64}];
+}
+function drawDog(d,t){
+  const wag=Math.sin(t/90+d.x)*0.5;
+  hctx.save();hctx.translate(d.x,d.y);
+  hctx.strokeStyle=d.c;hctx.lineWidth=5;hctx.lineCap='round';
+  hctx.beginPath();hctx.moveTo(-20,2);hctx.quadraticCurveTo(-32,-6+wag*8,-30,-16+wag*10);hctx.stroke();
+  hctx.fillStyle=d.c;
+  hctx.beginPath();hctx.ellipse(0,4,23,15,0,0,7);hctx.fill();
+  hctx.fillRect(-18,14,7,15);hctx.fillRect(10,14,7,15);
+  hctx.beginPath();hctx.arc(24,-8,14,0,7);hctx.fill();
+  hctx.beginPath();hctx.ellipse(36,-2,9,6.5,0,0,7);hctx.fill();
+  hctx.fillStyle=d.ear;
+  hctx.beginPath();hctx.moveTo(16,-20);hctx.quadraticCurveTo(8,-4,17,3);hctx.quadraticCurveTo(26,-6,25,-19);hctx.closePath();hctx.fill();
+  hctx.fillStyle='#26200a';
+  hctx.beginPath();hctx.arc(28,-11,2.4,0,7);hctx.fill();
+  hctx.beginPath();hctx.arc(44,-4,2.8,0,7);hctx.fill();
+  hctx.restore();
+}
+function drawHose(t){
+  hctx.fillStyle='#8fd0f2';hctx.fillRect(0,0,320,320);
+  hctx.fillStyle='#ffe066';hctx.beginPath();hctx.arc(292,34,20,0,7);hctx.fill();
+  hctx.fillStyle='#3f9e57';hctx.beginPath();hctx.ellipse(160,338,230,86,0,0,7);hctx.fill();
+  hctx.fillStyle='#2f7d44';hctx.beginPath();hctx.ellipse(160,356,230,70,0,0,7);hctx.fill();
+  const cx=160,cy=160,ex=cx+hoseDir.x*118,ey=cy+hoseDir.y*118;
+  // jato de agua (gotas animadas)
+  for(let i=0;i<26;i++){
+    const f=((t/420)+(i/26))%1;
+    const px=cx+hoseDir.x*118*f,py=cy+hoseDir.y*118*f+Math.sin(f*Math.PI)*-14+f*f*26;
+    const wob=Math.sin(t/70+i*2.1)*3*f;
+    hctx.fillStyle=i%3?'rgba(55,200,217,.9)':'rgba(189,243,250,.95)';
+    hctx.beginPath();hctx.arc(px-hoseDir.y*wob,py+hoseDir.x*wob,2.4+f*3.4,0,7);hctx.fill();
+  }
+  hctx.fillStyle='rgba(55,200,217,.55)';
+  hctx.beginPath();hctx.ellipse(ex,ey+24,20,7,0,0,7);hctx.fill();
+  // mangueira no chao + canhao no centro
+  hctx.strokeStyle='#e2543e';hctx.lineWidth=10;hctx.lineCap='round';
+  hctx.beginPath();hctx.moveTo(cx-6,cy+16);hctx.quadraticCurveTo(cx-52,cy+52,cx-104,cy+40);hctx.stroke();
+  const ang=Math.atan2(hoseDir.y,hoseDir.x);
+  hctx.save();hctx.translate(cx,cy);hctx.rotate(ang);
+  hctx.fillStyle='#c9a227';hctx.fillRect(-14,-12,36,24);
+  hctx.fillStyle='#8a6d1a';hctx.fillRect(20,-8,16,16);
+  hctx.restore();
+  hctx.fillStyle='#5b3ea8';hctx.beginPath();hctx.arc(cx,cy,13,0,7);hctx.fill();
+  hctx.fillStyle='#f5c542';hctx.beginPath();hctx.arc(cx,cy,6,0,7);hctx.fill();
+  dogs.forEach(d=>drawDog(d,t));
+  if(hoseCool>0){
+    hctx.fillStyle='rgba(55,200,217,.35)';
+    hctx.beginPath();hctx.arc(ex,ey+10,30+Math.sin(t/60)*5,0,7);hctx.fill();
+  }
+}
+function hoseLoop(t,gen){
+  if(!hoseOn||gen!==hoseGen)return;
+  const dt=Math.min(.05,(t-hoseLast)/1000||0);hoseLast=t;
+  hoseT-=dt;
+  const ex=160+hoseDir.x*118,ey=160+hoseDir.y*118+24;
+  const speedUp=1+(60-hoseT)/60*0.9;
+  if(hoseCool>0)hoseCool-=dt;else hosePts+=dt*10;
+  dogs.forEach(d=>{
+    const dx=ex-d.x,dy=ey-d.y,dist=Math.hypot(dx,dy)||1;
+    const wob=Math.sin(t/300+d.sp)*14;
+    d.x+=(dx/dist*d.sp*speedUp+(-dy/dist)*wob)*dt;
+    d.y+=(dy/dist*d.sp*speedUp+(dx/dist)*wob)*dt;
+    if(hoseCool<=0&&dist<34){
+      hoseCool=1.6;hosePts=Math.max(0,hosePts-50);
+      $('hoseMsg').textContent='Um cachorro pegou a água! -50 pts';
+      d.x=160+(d.x<160?-130:130);d.y=d.y<160?36:288;
+    }
+  });
+  $('hosePoints').textContent=Math.floor(hosePts);
+  $('hoseTime').textContent=Math.max(0,Math.ceil(hoseT));
+  drawHose(t);
+  if(hoseT<=0){hoseOn=false;
+    const pts=Math.floor(hosePts),r=store.saveScore('mangueira',pts);
+    showEnd('Fim da brincadeira!',pts,r,()=>startHose(),'Os cachorros estão molhados e felizes!','mangueira');
+    return}
+  requestAnimationFrame(tt=>hoseLoop(tt,gen));
+}
+function startHose(){
+  hoseOn=true;hosePts=0;hoseT=60;hoseCool=0;hoseDir={x:1,y:0};
+  hoseResetDogs();hoseLast=performance.now();
+  $('hosePoints').textContent=0;$('hoseTime').textContent=60;$('hoseMsg').textContent='';
+  $('hoseOverlay').style.display='none';
+  const gen=++hoseGen;
+  requestAnimationFrame(t=>hoseLoop(t,gen));
+}
+hoseResetDogs();drawHose(0);
+$('hoseStart').addEventListener('click',startHose);
+document.querySelectorAll('[data-hdir]').forEach(b=>b.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const [x,y]=b.dataset.hdir.split(',').map(Number);hoseDir={x,y};
+}));
+addEventListener('keydown',e=>{
+  if(!hoseOn)return;
+  const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(k&&document.querySelector('[data-panel="mangueira"]').classList.contains('active')){
+    hoseDir={x:k[0],y:k[1]};e.preventDefault();}
+});
 document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
   const btn=panel.querySelector('.eye'),desc=panel.querySelector('.desc');
   if(!btn||!desc)return;
