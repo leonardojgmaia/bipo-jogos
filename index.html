@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guilda de Jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#17102b;--card:#2a1d4d;--card2:#3a2766;--ink:#fff7e6;--muted:#d8c9ff;--gold:#f5c542;--mint:#7ee8c7;--pink:#ff7aa8;--radius:22px}
   *{box-sizing:border-box}
@@ -119,6 +122,10 @@
   table.placar th{color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
   table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
   table.placar tr:last-child td{border-bottom:none}
+  h1,h2,h3,header .logo{font-family:"Cinzel Decorative","Cinzel",Georgia,serif}
+  button,nav a,.tabs button,table.placar th,.tag{font-family:"Cinzel",Georgia,serif}
+  table.placar th{font-size:clamp(.66rem,3vw,.82rem);letter-spacing:.02em;
+    overflow:visible;text-overflow:clip}
 </style>
 </head>
 <body>
