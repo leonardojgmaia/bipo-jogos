@@ -85,6 +85,8 @@
     #fs{order:3}
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
+    #fs .btn-txt,#somBtn .btn-txt{display:none}
+    #fs,#somBtn{padding:6px 12px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
   .player-row input{padding:7px 12px;font-size:.95rem;width:min(56vw,220px)}
@@ -92,6 +94,11 @@
   #hello{font-size:.9rem;color:var(--muted)}
   .panel .row button{padding:7px 14px;font-size:.92rem}
   .stage{position:relative;width:min(100%,440px);margin:auto}
+  .stage.grande{aspect-ratio:440/554}
+  .stage.grande canvas,.stage.grande .arena{height:100%}
+  .stage.grande .arena{aspect-ratio:auto}
+  .stage.grande #memGrid{height:100%}
+  .stage.grande #memGrid button{aspect-ratio:auto}
   .start-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;
     background:rgba(10,6,24,.45);border-radius:16px}
   .start-overlay button{font-size:1.15rem;padding:14px 30px}
@@ -329,8 +336,8 @@
     <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
   </nav>
-  <button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> Som</button>
-  <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> Tela cheia</button>
+  <button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> <span class="btn-txt">Som</span></button>
+  <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> <span class="btn-txt">Tela cheia</span></button>
 </header>
 <main>
   <section class="hero">
@@ -375,11 +382,10 @@
     <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
-    <div class="stage" data-stage="memoria">
+    <div class="stage grande" data-stage="memoria">
       <div id="memGrid"></div>
       <div class="start-overlay" id="memOverlay"><button id="memStart" type="button">Começar</button></div>
     </div>
-    <div class="controls" aria-hidden="true"></div>
     <p id="memMsg"></p>
   </section>
 
@@ -390,11 +396,10 @@
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
-    <div class="stage" data-stage="alvo">
+    <div class="stage grande" data-stage="alvo">
       <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arqueira"></canvas>
       <div class="start-overlay" id="archOverlay"><button id="archStart" type="button">Começar</button></div>
     </div>
-    <div class="controls" aria-hidden="true"></div>
     <p id="archMsg"></p>
   </section>
 
@@ -405,11 +410,10 @@
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
       <span class="score">Recorde: <span id="starBest">0</span></span></div>
-    <div class="stage" data-stage="estrela">
+    <div class="stage grande" data-stage="estrela">
       <div class="arena" id="starArena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
       <div class="start-overlay" id="starOverlay"><button id="starStart" type="button">Começar</button></div>
     </div>
-    <div class="controls" aria-hidden="true"></div>
     <p id="starMsg"></p>
   </section>
 
