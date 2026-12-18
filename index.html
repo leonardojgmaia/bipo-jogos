@@ -408,7 +408,7 @@
 
   <section class="card panel" data-panel="mangueira">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mangueira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
-    <div class="desc oculta"><p class="story">Num dia de calor na guilda, o canhão de água do jardim disparou sozinho e não para de jorrar! Os três cachorros da guilda — um branquinho e dois caramelos — acharam a maior diversão tentar pegar a água. Sua missão é girar a mangueira e manter o jato longe deles o máximo que conseguir.</p><p class="muted">Esquerda e direita miram o jato; cima aumenta a força da água e baixo diminui. Você ganha pontos enquanto nenhum cachorro pega a água; se um pegar, perde 50 pontos. Você tem 60 segundos!</p></div>
+    <div class="desc oculta"><p class="story">Num dia de calor na guilda, o canhão de água do jardim disparou sozinho e não para de jorrar! Os três cachorros da guilda — um branquinho e dois caramelos — acharam a maior diversão tentar pegar a água. Sua missão é girar a mangueira e manter o jato longe deles o máximo que conseguir.</p><p class="muted">Esquerda e direita miram o jato; cima aumenta a força da água e baixo diminui. Você ganha pontos enquanto nenhum cachorro pega a água; se um pegar, você só para de pontuar até fugir dele. Você tem 60 segundos!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="hosePoints">0</span></span>
       <span class="score">Tempo: <span id="hoseTime">60</span>s</span>
@@ -732,21 +732,21 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 const hcv=$('hoseCanvas'),hctx=hcv.getContext('2d');
 let hoseOn=false,hoseAng=-0.75,hoseForce=0.65,hosePts=0,hoseT=60,hoseLast=0,hoseGen=0,hoseCool=0,dogs=[];
 const HOSE_X=92,HOSE_Y=262;
-function hoseJetLen(){return 70+hoseForce*130}
+function hoseJetLen(){return 55+hoseForce*185}
 function hoseTarget(){
   const L=hoseJetLen();
   return {x:HOSE_X+Math.cos(hoseAng)*L,y:HOSE_Y+Math.sin(hoseAng)*L+30};
 }
 function hoseResetDogs(){
   dogs=[
-    {x:42,y:52,c:'#ffffff',ear:'#d9d9d9',sp:50},
-    {x:278,y:48,c:'#d99a4e',ear:'#a86a28',sp:56},
-    {x:160,y:40,c:'#c47f35',ear:'#8a5518',sp:62}];
+    {x:42,y:52,c:'#ffffff',ear:'#d9d9d9',sp:50,sep:52+Math.random()*26,flip:1},
+    {x:278,y:48,c:'#d99a4e',ear:'#a86a28',sp:56,sep:52+Math.random()*26,flip:-1},
+    {x:160,y:40,c:'#c47f35',ear:'#8a5518',sp:62,sep:52+Math.random()*26,flip:1}];
 }
 function drawDog(d,t){
   const wag=Math.sin(t/90+d.x)*0.5;
   hctx.fillStyle='rgba(0,0,0,.18)';hctx.beginPath();hctx.ellipse(d.x,d.y+30,26,7,0,0,7);hctx.fill();
-  hctx.save();hctx.translate(d.x,d.y);
+  hctx.save();hctx.translate(d.x,d.y);hctx.scale(d.flip||1,1);
   hctx.strokeStyle=d.c;hctx.lineWidth=5;hctx.lineCap='round';
   hctx.beginPath();hctx.moveTo(-20,2);hctx.quadraticCurveTo(-32,-6+wag*8,-30,-16+wag*10);hctx.stroke();
   hctx.fillStyle=d.c;
@@ -806,17 +806,24 @@ function hoseLoop(t,gen){
   hoseT-=dt;
   const tg=hoseTarget();
   const speedUp=1+(60-hoseT)/60*0.9;
-  if(hoseCool>0)hoseCool-=dt;else hosePts+=dt*10;
+  let caught=false;
   dogs.forEach(d=>{
     const dx=tg.x-d.x,dy=tg.y-d.y,dist=Math.hypot(dx,dy)||1;
+    if(Math.abs(dx)>4)d.flip=dx<0?-1:1;
     const wob=Math.sin(t/300+d.sp)*14;
     d.x+=(dx/dist*d.sp*speedUp+(-dy/dist)*wob)*dt;
     d.y+=(dy/dist*d.sp*speedUp+(dx/dist)*wob)*dt;
-    if(hoseCool<=0&&dist<34){
-      hoseCool=1.6;hosePts=Math.max(0,hosePts-50);
-      $('hoseMsg').textContent='Um cachorro pegou a água! -50 pts — muda a mira ou a força!';
-    }
+    if(dist<34)caught=true;
   });
+  for(let i=0;i<dogs.length;i++)for(let j=i+1;j<dogs.length;j++){
+    const a=dogs[i],b=dogs[j],dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||1;
+    const want=Math.max(a.sep,b.sep);
+    if(dist<want){const push=(want-dist)/dist*dt*2.2;
+      a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;}
+  }
+  hoseCool=caught?1:0;
+  if(caught)$('hoseMsg').textContent='Um cachorro pegou a água! Você para de pontuar — muda a mira ou a força!';
+  else{hosePts+=dt*10;if($('hoseMsg').textContent)$('hoseMsg').textContent='';}
   $('hosePoints').textContent=Math.floor(hosePts);
   $('hoseTime').textContent=Math.max(0,Math.ceil(hoseT));
   drawHose(t);
@@ -835,8 +842,8 @@ function startHose(){
   requestAnimationFrame(t=>hoseLoop(t,gen));
 }
 function hoseControl(x,y){
-  if(y<0)hoseForce=Math.min(1,hoseForce+0.12);
-  else if(y>0)hoseForce=Math.max(0.15,hoseForce-0.12);
+  if(y<0)hoseForce=Math.min(1.25,hoseForce+0.2);
+  else if(y>0)hoseForce=Math.max(0.1,hoseForce-0.2);
   else if(x<0)hoseAng=Math.max(-2.85,hoseAng-0.32);
   else if(x>0)hoseAng=Math.min(-0.3,hoseAng+0.32);
   if(!hoseOn)drawHose(performance.now());
