@@ -11,10 +11,10 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 
 | Data | Jogo | Como jogar |
 | --- | --- | --- |
-| 2026-12-18 | Cobrinha Neon | Coma as maçãs sem bater na parede nem em você |
-| 2026-12-18 | Memória Cósmica | Vire as cartas e ache os pares em menos jogadas |
-| 2026-12-18 | Acerte o Alvo | Tiro ao alvo: a mira se move sozinha, atire na hora certa com 10 flechas |
-| 2026-12-18 | Pega a Estrela | Toque na estrela o máximo de vezes em 30 segundos |
+| 2026-12-18 | Dragãozinho da Masmorra | Coma as maçãs sem bater na parede nem em você |
+| 2026-12-18 | Memória das Runas | Vire as cartas e ache os pares em menos jogadas |
+| 2026-12-18 | Arco da Guilda | Tiro ao alvo: a mira se move sozinha, atire na hora certa com 10 flechas |
+| 2026-12-18 | Estrela da Guilda | Toque na estrela o máximo de vezes em 30 segundos |
 
 ## Publicação
 

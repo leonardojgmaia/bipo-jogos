@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hub de Jogos da Bipo</title>
+<title>Guilda de Jogos da Bipo</title>
 <style>
-  :root{--bg:#0d1230;--card:#1a2150;--card2:#232c66;--ink:#fff;--muted:#b9c2ff;--gold:#ffd23f;--mint:#22e6a8;--pink:#ff5d8f;--radius:22px}
+  :root{--bg:#17102b;--card:#2a1d4d;--card2:#3a2766;--ink:#fff7e6;--muted:#d8c9ff;--gold:#f5c542;--mint:#7ee8c7;--pink:#ff7aa8;--radius:22px}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100dvh;
-    background:radial-gradient(900px 500px at 85% -10%,#3b2a7a 0,transparent 60%),
-               radial-gradient(700px 420px at -10% 20%,#0e4d6e 0,transparent 55%),var(--bg)}
-  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(13,18,48,.75);
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100dvh;
+    background:radial-gradient(900px 520px at 85% -10%,#5b2a86 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#274b73 0,transparent 55%),radial-gradient(600px 400px at 50% 110%,#6e3410 0,transparent 55%),var(--bg)}
+  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);
     padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
   header .logo{font-weight:900;font-size:1.1rem}
   nav{display:flex;gap:6px;flex-wrap:wrap}
@@ -26,34 +25,35 @@
   .hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),#7cc7ff);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);font-size:1.1rem;margin:.4em 0 1em}
-  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.09);
-    border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid rgba(245,197,66,.5);outline:1px solid rgba(0,0,0,.4);
+    border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 3px rgba(245,197,66,.12)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
   .game-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px}
-  .cover{height:96px;border-radius:14px;display:grid;place-items:center;font-size:3rem;margin-bottom:12px}
-  .c1{background:linear-gradient(135deg,#0e4d6e,#22e6a8)} .c2{background:linear-gradient(135deg,#3b2a7a,#7cc7ff)}
-  .c3{background:linear-gradient(135deg,#7a1f3d,#ff5d8f)} .c4{background:linear-gradient(135deg,#7a5a00,#ffd23f)}
-  .c5{background:linear-gradient(135deg,#274156,#5da9e9)} .c6{background:linear-gradient(135deg,#14532d,#4ade80)}
-  .c7{background:linear-gradient(135deg,#581c87,#c084fc)}
+  .cover{height:118px;border:2px solid rgba(245,197,66,.55);border-radius:14px;display:grid;place-items:center;font-size:3rem;margin-bottom:12px}
+  .c1{background:linear-gradient(160deg,#123f2e,#1f8a5b 55%,#0b2a1e)} .c2{background:linear-gradient(160deg,#2a1d5e,#6d3bd1 55%,#1a103f)}
+  .c3{background:linear-gradient(160deg,#5e1d2e,#b03a5b 55%,#3f1020)} .c4{background:linear-gradient(160deg,#4d3603,#c98f12 55%,#33230a)}
+  .c5{background:linear-gradient(160deg,#274156,#4a7fb5 55%,#16283a)} .c6{background:linear-gradient(160deg,#14532d,#2f9e5f 55%,#0b3520)}
+  .c7{background:linear-gradient(160deg,#581c87,#9d5cff 55%,#37105e)}
   .tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
     color:#10162e;background:var(--mint);border-radius:999px;padding:3px 10px}
   .tag.soon{background:var(--gold)}
-  .arena{position:relative;height:min(50dvh,440px);border-radius:18px;overflow:hidden;touch-action:manipulation;
+  .arena{position:relative;width:min(100%,560px);margin:auto;height:min(55dvh,440px);min-height:300px;border-radius:18px;overflow:hidden;touch-action:none;
     background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border:1px solid rgba(255,255,255,.09)}
   .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
   .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
   .score{font-weight:800;background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
-  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
-  #memGrid button{aspect-ratio:1;font-size:1.8rem;background:#2a376e;color:#fff;border-radius:16px;box-shadow:none}
-  #memGrid button.aberta{background:var(--gold)}
-  canvas{background:#0b1024;border-radius:16px;max-width:100%;height:auto;display:block;margin:auto}
-  .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}
+  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,440px);margin:auto}
+  #memGrid button{aspect-ratio:1;background:linear-gradient(160deg,#3a2766,#241743);color:#fff;border:2px solid rgba(245,197,66,.5);border-radius:16px;box-shadow:none;display:grid;place-items:center;padding:4px}
+  #memGrid button.aberta{background:linear-gradient(160deg,#f3e5c3,#e2c98f)}
+  canvas{background:#120c26;border:2px solid rgba(245,197,66,.5);border-radius:16px;width:min(92vw,440px);height:auto;display:block;margin:auto;touch-action:none}
+  .dpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px}
   .dpad button{padding:12px 0}
   h2{margin-top:0}
   .ic{width:1.25em;height:1.25em;vertical-align:-.25em}
-  .cover .ic{width:64px;height:64px}
-  #memGrid .ic{width:44px;height:44px}
-  #star .ic{width:64px;height:64px;display:block}
+  .cover .ic{width:92px;height:92px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  #memGrid .ic{width:min(13vw,56px);height:min(13vw,56px)}
+  #star .ic{width:76px;height:76px;display:block;filter:drop-shadow(0 0 14px rgba(245,197,66,.8))}
+  #star{min-width:88px;min-height:88px}
   .tabs .ic{width:1.4em;height:1.4em}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
   .tabs button{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
@@ -85,6 +85,20 @@
 <symbol id="i-bow" viewBox="0 0 64 64"><path d="M18 6c14 12 14 40 0 52" fill="none" stroke="#e8a400" stroke-width="6" stroke-linecap="round"/><path d="M18 6v52" stroke="#f8fafc" stroke-width="3"/><path d="M16 32h34M42 24l10 8-10 8" fill="none" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-full" viewBox="0 0 64 64"><path d="M10 24V10h14M40 10h14v14M54 40v14H40M24 54H10V40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 64 64"><path d="M20 12l34 20-34 20z" fill="currentColor"/></symbol>
+<symbol id="i-dragon" viewBox="0 0 120 120"><path d="M18 92c14-26 30-8 44-26 9-12 24-16 34-8" fill="none" stroke="#1f8a5b" stroke-width="15" stroke-linecap="round"/><path d="M18 92c14-26 30-8 44-26" fill="none" stroke="#7ee8c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M62 52L38 22c16-2 30 6 36 20z" fill="#9d5cff" stroke="#581c87" stroke-width="3"/><path d="M74 44l-8-26c12 6 18 16 18 28z" fill="#c084fc" stroke="#581c87" stroke-width="3"/><circle cx="98" cy="56" r="15" fill="#27ae70"/><path d="M88 44l-6-12 14 6M102 42l2-13 9 11" fill="#f5c542"/><circle cx="103" cy="52" r="3.4" fill="#17102b"/><circle cx="104.4" cy="50.6" r="1.2" fill="#fff"/><path d="M108 62c4 2 8 1 11-2" stroke="#0b3520" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 96l-9 10 15-2z" fill="#f5c542"/></symbol>
+<symbol id="i-rune" viewBox="0 0 120 120"><rect x="26" y="14" width="68" height="92" rx="10" fill="#3a2766" stroke="#f5c542" stroke-width="4"/><rect x="36" y="24" width="48" height="72" rx="7" fill="#241743"/><path d="M60 34v52M60 46l16-12M60 62L44 50" stroke="#7ee8c7" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="5" fill="#f5c542"/><path d="M40 92h40" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-bow2" viewBox="0 0 120 120"><circle cx="78" cy="60" r="34" fill="#f3e5c3"/><circle cx="78" cy="60" r="25" fill="#8a3324"/><circle cx="78" cy="60" r="16" fill="#f3e5c3"/><circle cx="78" cy="60" r="8" fill="#c0392b"/><path d="M26 14c20 22 20 70 0 92" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M26 14v92" stroke="#f3e5c3" stroke-width="3"/><path d="M24 60h52M64 50l14 10-14 10" fill="none" stroke="#f5c542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-crystal" viewBox="0 0 120 120"><path d="M60 8l13 30 32 4-24 22 7 32-28-17-28 17 7-32L15 42l32-4z" fill="#f5c542" stroke="#b97e0a" stroke-width="4" stroke-linejoin="round"/><path d="M60 8v46M47 38l13 16 13-16M39 64l21-10 21 10" stroke="#ffe9a8" stroke-width="4" fill="none"/><circle cx="51" cy="56" r="3.4" fill="#7a4d00"/><circle cx="69" cy="56" r="3.4" fill="#7a4d00"/><path d="M52 66c5 5 11 5 16 0" stroke="#7a4d00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM100 84l2.4 6.4L109 93l-6.6 2.6L100 102l-2.4-6.4L91 93l6.6-2.6z" fill="#fff3c4"/></symbol>
+<symbol id="i-castle" viewBox="0 0 120 120"><path d="M22 108V48h14V34h12v14h24V34h12v14h14v60z" fill="#8d99c9"/><path d="M22 48h76M36 34h12M72 34h12" stroke="#5b6aa8" stroke-width="5"/><path d="M60 34V12l22 7-22 7" fill="#ff7aa8"/><path d="M48 108V84a12 12 0 0 1 24 0v24z" fill="#3a2766"/><rect x="30" y="60" width="10" height="16" rx="5" fill="#ffe9a8"/><rect x="80" y="60" width="10" height="16" rx="5" fill="#ffe9a8"/><circle cx="60" cy="58" r="7" fill="#f5c542"/></symbol>
+<symbol id="i-sword" viewBox="0 0 120 120"><path d="M88 8l24 24-58 58-14-14z" fill="#dfe9ff" stroke="#8d99c9" stroke-width="4"/><path d="M88 8L40 62" stroke="#aebfe8" stroke-width="4"/><path d="M30 66l24 24" stroke="#f5c542" stroke-width="10" stroke-linecap="round"/><path d="M42 78L22 98" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/><circle cx="16" cy="104" r="8" fill="#c0392b"/></symbol>
+<symbol id="i-shield" viewBox="0 0 120 120"><path d="M60 8l42 14v34c0 28-18 46-42 56C36 102 18 84 18 56V22z" fill="#4a7fb5" stroke="#f5c542" stroke-width="5"/><path d="M60 8v104M18 40h84" stroke="#f5c542" stroke-width="5"/><circle cx="60" cy="58" r="13" fill="#f5c542"/><path d="M60 49l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#8a5a00"/></symbol>
+<symbol id="i-potion" viewBox="0 0 120 120"><rect x="48" y="10" width="24" height="16" rx="4" fill="#c98f5a"/><path d="M52 26h16v16c16 8 24 20 24 34a32 32 0 1 1-64 0c0-14 8-26 24-34z" fill="#bfe9ff" opacity=".85"/><path d="M32 78c10-8 18 4 28-2s18 2 28-4a32 32 0 1 1-56 6z" fill="#ff5d8f"/><circle cx="48" cy="88" r="5" fill="#ffd1e0"/><circle cx="70" cy="96" r="4" fill="#ffd1e0"/><circle cx="62" cy="80" r="3" fill="#fff"/></symbol>
+<symbol id="i-gem" viewBox="0 0 120 120"><path d="M36 16h48l22 30-46 58L14 46z" fill="#37c8d9" stroke="#1a7f8c" stroke-width="4" stroke-linejoin="round"/><path d="M14 46h92M36 16l24 30 24-30M60 46v58" stroke="#bdf3fa" stroke-width="4" fill="none"/></symbol>
+<symbol id="i-key" viewBox="0 0 120 120"><circle cx="38" cy="38" r="24" fill="none" stroke="#f5c542" stroke-width="11"/><path d="M56 56l42 42M84 84l14-14M70 70l12-12" stroke="#f5c542" stroke-width="11" stroke-linecap="round"/></symbol>
+<symbol id="i-crown" viewBox="0 0 120 120"><path d="M14 88L8 34l30 24L60 22l22 36 30-24-6 54z" fill="#f5c542" stroke="#b97e0a" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="88" width="92" height="14" rx="5" fill="#c98f12"/><circle cx="60" cy="72" r="8" fill="#c0392b"/><circle cx="34" cy="78" r="6" fill="#37c8d9"/><circle cx="86" cy="78" r="6" fill="#9d5cff"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 120 120"><path d="M28 22h58a10 10 0 0 1 0 20H38v48h48a10 10 0 0 1 0 20H28z" fill="#f3e5c3" stroke="#c9a86a" stroke-width="4"/><path d="M42 56h44M42 70h34M42 84h40" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="88" r="10" fill="#c0392b"/><path d="M82 96l-4 14 8-6 8 6-4-14" fill="#ff7aa8"/></symbol>
+<symbol id="i-egg" viewBox="0 0 120 120"><path d="M60 10c22 20 32 42 32 62a32 30 0 1 1-64 0c0-20 10-42 32-62z" fill="#7ee8c7" stroke="#1f8a5b" stroke-width="4"/><path d="M38 58c8-8 14 4 22-2s14 2 22-4M40 82c8-6 14 4 20 0s12 2 20-2" stroke="#1f8a5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="40" r="5" fill="#bdf5e2"/><circle cx="74" cy="48" r="4" fill="#bdf5e2"/></symbol>
+<symbol id="i-bipo" viewBox="0 0 160 160"><path d="M38 150c-8-44-4-84 14-106 12-15 44-15 56 0 18 22 22 62 14 106-14-10-24-8-30 2-4-12-20-12-24 0-6-10-16-12-30-2z" fill="#2b3a8f"/><path d="M44 146c-6-40-2-76 12-96M116 146c6-40 2-76-12-96" stroke="#5da9e9" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="78" rx="34" ry="36" fill="#ffe3d3"/><path d="M44 72c-2-30 16-48 36-48s38 18 36 48c-8-20-14-26-20-34-4 10-12 16-24 18-10 2-20 6-28 16z" fill="#2b3a8f"/><path d="M80 24l-24-16c-6 12-2 24 8 30zM80 24l24-16c6 12 2 24-8 30z" fill="#5da9e9"/><circle cx="80" cy="26" r="7" fill="#f5c542"/><ellipse cx="66" cy="80" rx="6" ry="10" fill="#27306e"/><ellipse cx="94" cy="80" rx="6" ry="10" fill="#27306e"/><circle cx="68" cy="76" r="2.4" fill="#fff"/><circle cx="96" cy="76" r="2.4" fill="#fff"/><path d="M58 70c4-3 10-3 14 0M88 70c4-3 10-3 14 0" stroke="#27306e" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="94" rx="7" ry="4.4" fill="#ffb3c8"/><ellipse cx="104" cy="94" rx="7" ry="4.4" fill="#ffb3c8"/><path d="M74 96c4 4 8 4 12 0" stroke="#c25b7a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M58 150c2-18 10-28 22-28s20 10 22 28z" fill="#4a7fb5"/><path d="M80 122l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f5c542"/></symbol>
 </defs></svg>
 <header>
   <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Bipo Jogos</span>
@@ -96,10 +110,11 @@
 </header>
 <main>
   <section class="hero">
-    <h1>Quatro jogos, um placar.<br><span class="grad">Bora pontuar?</span></h1>
-    <p>Todo dia chega um jogo novo por aqui. Escolhe um, joga e tenta bater seu recorde!</p>
+    <svg style="width:min(38vw,150px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))" role="img" aria-label="Bipo, a aventureira da guilda"><use href="#i-bipo"/></svg>
+    <h1>Guilda de Jogos da Bipo<br><span class="grad">Quatro missões, um placar!</span></h1>
+    <p>Todo dia uma nova missão chega à guilda. Escolha a sua, aventureiro, e tente bater seu recorde!</p>
     <div class="row" style="justify-content:center">
-      <label>Jogador <input id="player" placeholder="Seu nome" autocomplete="name"></label>
+      <label>Aventureiro <input id="player" placeholder="Seu nome" autocomplete="name"></label>
       <button id="savePlayer" type="button">Salvar</button>
       <span id="hello"></span>
     </div>
@@ -108,19 +123,19 @@
   <section class="card" id="jogar" style="padding-bottom:6px">
     <h2 style="text-align:center;margin-bottom:0"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg> Área de jogo</h2>
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg> Cobrinha</button>
-      <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg> Memória</button>
-      <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Alvo</button>
-      <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Estrela</button>
+      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Dragãozinho</button>
+      <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
+      <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arco</button>
+      <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
     </div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg> Cobrinha Neon</h2>
-    <p class="muted">Use as setinhas ou o teclado.</p>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Dragãozinho da Masmorra</h2>
+    <p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p>
     <div class="row"><button id="snakeStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
       <span class="score">Recorde: <span id="snakeBest">0</span></span></div>
-    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Cobrinha Neon"></canvas>
+    <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Dragãozinho da Masmorra"></canvas>
     <div class="dpad">
       <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
       <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -129,7 +144,7 @@
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg> Memória Cósmica</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Memória das Runas</h2>
     <div class="row"><button id="memStart" type="button">Embaralhar</button>
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
       <span class="score">Recorde: <span id="memBest">0</span> pts</span></div>
@@ -138,39 +153,39 @@
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Acerte o Alvo</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arco da Guilda</h2>
     <p class="muted">Arraste o dedo (ou o mouse) pra mover a mira e acompanhe o alvo, que se mexe sem parar e acelera a cada flecha. Toque em <strong>Atirar</strong> pra soltar a flecha: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p>
     <div class="row"><button id="archStart" type="button">Começar</button>
       <button id="archShoot" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-bow"/></svg> Atirar</button>
       <span class="score">Pontos: <span id="archPoints">0</span></span>
       <span class="score">Flechas: <span id="archArrows">10</span></span>
       <span class="score">Recorde: <span id="archBest">0</span></span></div>
-    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Acerte o Alvo"></canvas>
+    <canvas id="archCanvas" width="320" height="320" aria-label="Jogo Arco da Guilda"></canvas>
     <p id="archMsg"></p>
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Pega a Estrela</h2>
-    <p class="muted">Cada estrela vale 10 pontos — e ela foge a cada toque!</p>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela da Guilda</h2>
+    <p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p>
     <div class="row"><button id="starStart" type="button">Começar</button>
       <span class="score">Pontos: <span id="starPoints">0</span></span>
       <span class="score">Tempo: <span id="starTime">30</span>s</span>
       <span class="score">Recorde: <span id="starBest">0</span></span></div>
-    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+    <div class="arena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
     <p id="starMsg"></p>
   </section>
 
   <section class="card" id="biblioteca">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="grid">
-      <article class="game-card"><div class="cover c1"><svg class="ic" aria-hidden="true"><use href="#i-snake"/></svg></div><span class="tag">Arcade</span>
-        <h3>Cobrinha Neon</h3><p class="muted">Coma as maçãs sem bater na parede nem em você.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c2"><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg></div><span class="tag">Memória</span>
-        <h3>Memória Cósmica</h3><p class="muted">Vire as cartas e ache os pares em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c3"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><span class="tag">Precisão</span>
-        <h3>Acerte o Alvo</h3><p class="muted">Mova a mira, acompanhe o alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c4"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></div><span class="tag">Reflexo</span>
-        <h3>Pega a Estrela</h3><p class="muted">Toque na estrela o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c1"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg></div><span class="tag">Arcade</span>
+        <h3>Dragãozinho da Masmorra</h3><p class="muted">Guie o dragãozinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c2"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg></div><span class="tag">Memória</span>
+        <h3>Memória das Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c3"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg></div><span class="tag">Precisão</span>
+        <h3>Arco da Guilda</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c4"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></div><span class="tag">Reflexo</span>
+        <h3>Estrela da Guilda</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
     </div>
   </section>
 
@@ -181,16 +196,16 @@
 
   <section class="card" id="em-breve">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Próximos jogos</h2>
-    <p class="muted">Olha só o que vem aí:</p>
+    <p class="muted">As próximas missões da guilda:</p>
     <div class="grid">
       <article class="game-card"><div class="cover c5"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></div><span class="tag soon">Em breve</span>
-        <h3>Blocos em Queda</h3><p class="muted">Encaixe as peças antes que a pilha chegue no topo.</p></article>
+        <h3>Torres em Queda</h3><p class="muted">Encaixe as pedras da torre antes que ela chegue no topo.</p></article>
       <article class="game-card"><div class="cover c6"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div><span class="tag soon">Em breve</span>
-        <h3>Labirinto do Tesouro</h3><p class="muted">Ache o caminho e pegue o tesouro.</p></article>
+        <h3>Masmorra do Tesouro</h3><p class="muted">Ache o caminho da masmorra e pegue o tesouro.</p></article>
       <article class="game-card"><div class="cover c7"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></div><span class="tag soon">Na fila</span>
-        <h3>Quiz Relâmpago</h3><p class="muted">Responda rápido e some pontos.</p></article>
+        <h3>Quiz do Mago</h3><p class="muted">Responda às perguntas do mago e some pontos.</p></article>
     </div>
-    <p>Volta amanhã pra descobrir o próximo!</p>
+    <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
 </main>
 <script>
@@ -221,13 +236,13 @@ $('player').value=store.player;
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim();renderScores()};
 $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 
-/* Cobrinha Neon */
+/* Dragãozinho da Masmorra */
 const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
 let snake,dir,food,snakePts=0,snakeTimer=null;
 function drawSnake(){
-  ctx.fillStyle='#0b1024';ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(food.x*C+C/2,food.y*C+C/2+2,C/2-2,0,7);ctx.fill();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
-  snake.forEach((s,i)=>{ctx.fillStyle=i?'#22e6a8':'#7CFC00';ctx.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});
+  ctx.fillStyle='#1c1433';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#37c8d9';ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+2);ctx.lineTo(food.x*C+C-3,food.y*C+C/2);ctx.lineTo(food.x*C+C/2,food.y*C+C-2);ctx.lineTo(food.x*C+3,food.y*C+C/2);ctx.closePath();ctx.fill();ctx.strokeStyle='#bdf3fa';ctx.lineWidth=1.6;ctx.stroke();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
+  snake.forEach((s,i)=>{ctx.fillStyle=i?'#27ae70':'#f5c542';ctx.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});
 }
 function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
   while(snake.some(s=>s.x===food.x&&s.y===food.y))}
@@ -256,8 +271,8 @@ addEventListener('keydown',e=>{
   if(m&&dir&&!(m[0]===-dir.x&&m[1]===-dir.y))dir={x:m[0],y:m[1]};
 });
 
-/* Memória Cósmica */
-const icons=['planet','rocket','star','moon','comet','alien','ufo','galaxy'];
+/* Memória das Runas */
+const icons=['sword','shield','potion','gem','key','crown','scroll','egg'];
 const svgIcon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 let open=[],matched=0,moves=0,lock=false;
 function startMem(){
@@ -266,7 +281,7 @@ function startMem(){
   $('memMoves').textContent=0;$('memMsg').textContent='';
   $('memGrid').innerHTML='';
   deck.forEach(icon=>{
-    const b=document.createElement('button');b.type='button';b.innerHTML='<span style="font-size:1.8rem;font-weight:900">?</span>';b.dataset.icon=icon;
+    const b=document.createElement('button');b.type='button';b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';b.dataset.icon=icon;
     b.onclick=()=>{
       if(lock||b.classList.contains('aberta'))return;
       b.innerHTML=svgIcon(icon);b.classList.add('aberta');open.push(b);
@@ -279,7 +294,7 @@ function startMem(){
             store.saveScore('memoria-cosmica',pts);
             $('memMsg').textContent='Você achou todos os pares em '+moves+' jogadas e fez '+pts+' pontos!';
           }
-        }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<span style="font-size:1.8rem;font-weight:900">?</span>';x.classList.remove('aberta')});open=[];lock=false},700)}
+        }else{lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';x.classList.remove('aberta')});open=[];lock=false},700)}
       }
     };
     $('memGrid').appendChild(b);
@@ -287,7 +302,7 @@ function startMem(){
 }
 $('memStart').onclick=startMem;startMem();
 
-/* Acerte o Alvo — tiro de precisão: você move a mira, o alvo se move (bem diferente do Pega a Estrela) */
+/* Arco da Guilda — tiro de precisão: você move a mira, o alvo se move (bem diferente do Estrela da Guilda) */
 const ac=$('archCanvas'),actx=ac.getContext('2d');
 let archPts=0,arrows=10,archT=0,archAnim=null,shots=[],centers=0;
 let cross={x:160,y:160},archPlaying=false;
@@ -296,9 +311,9 @@ function targetPos(){
   return {x:160+Math.sin(archT*1.3*sp)*85,y:160+Math.sin(archT*1.9*sp)*85};
 }
 function drawArch(){
-  actx.fillStyle='#0b1024';actx.fillRect(0,0,ac.width,ac.height);
+  actx.fillStyle='#1c1433';actx.fillRect(0,0,ac.width,ac.height);
   const t=targetPos();
-  [[78,'#f8fafc'],[62,'#1e293b'],[47,'#38bdf8'],[31,'#ef4444'],[16,'#ffd23f']].forEach(([r,col])=>{
+  [[78,'#f3e5c3'],[62,'#8a3324'],[47,'#f3e5c3'],[31,'#c0392b'],[16,'#f5c542']].forEach(([r,col])=>{
     actx.beginPath();actx.arc(t.x,t.y,r,0,7);actx.fillStyle=col;actx.fill();
   });
   shots.forEach(s=>{actx.strokeStyle='#10162e';actx.lineWidth=3;actx.beginPath();actx.moveTo(s.x-10,s.y+10);actx.lineTo(s.x,s.y);actx.stroke();actx.fillStyle='#10162e';actx.beginPath();actx.arc(s.x,s.y,3.5,0,7);actx.fill()});
@@ -340,7 +355,7 @@ $('archShoot').onclick=()=>{
 };
 drawArch();
 
-/* Pega a Estrela */
+/* Estrela da Guilda */
 let starPts=0,starTime=30,starTimer=null;const star=$('star');
 const moveStar=()=>{star.style.left=(12+Math.random()*76)+'%';star.style.top=(14+Math.random()*72)+'%'};
 star.onclick=()=>{if(!starTimer)return;starPts+=10;$('starPoints').textContent=starPts;moveStar()};
