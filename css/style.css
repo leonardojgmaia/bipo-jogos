@@ -2,8 +2,12 @@
   *{box-sizing:border-box}
   html,body,button,a,input,textarea,select{touch-action:manipulation}
   body.pseudo-fs{overflow:hidden}
-  body.pseudo-fs header,body.pseudo-fs nav,body.pseudo-fs .hero,body.pseudo-fs footer{display:none!important}
-  body.pseudo-fs .panel.active{position:fixed;inset:0;z-index:90;overflow:auto;margin:0;border-radius:0}
+  body.pseudo-fs nav,body.pseudo-fs .hero,body.pseudo-fs footer,body.pseudo-fs .top-actions{display:none!important}
+  body.pseudo-fs header{position:fixed;top:0;left:0;right:0;z-index:95}
+  body.pseudo-fs .panel.active{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:90;overflow:auto;margin:0;border-radius:0}
+  .fs-btn{background:rgba(255,217,77,.16);border:1px solid rgba(245,197,66,.55);color:inherit;border-radius:999px;width:38px;height:38px;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+  .fs-btn .ic{width:20px;height:20px}
+  body.dia .fs-btn{background:rgba(255,246,221,.85);border-color:rgba(138,90,0,.5)}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100dvh;
     background:radial-gradient(900px 520px at 85% -10%,#5b2a86 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#274b73 0,transparent 55%),radial-gradient(600px 400px at 50% 110%,#6e3410 0,transparent 55%),var(--bg)}
   header{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);

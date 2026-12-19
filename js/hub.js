@@ -1,11 +1,15 @@
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim().slice(0,10);renderScores()};
-$('fs').onclick=()=>{
-  if(document.fullscreenElement){document.exitFullscreen();return}
-  if(document.body.classList.contains('pseudo-fs')){document.body.classList.remove('pseudo-fs');return}
+function alternarTelaCheia(){
+  const sair=()=>{document.body.classList.remove('pseudo-fs');
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+  if(document.body.classList.contains('pseudo-fs')||document.fullscreenElement){sair();return}
+  document.body.classList.add('pseudo-fs');
   const el=document.documentElement;
-  if(el.requestFullscreen){el.requestFullscreen().catch(()=>document.body.classList.add('pseudo-fs'))}
-  else document.body.classList.add('pseudo-fs'); /* iPhone: tela cheia simulada */
-};
+  if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+}
+document.querySelectorAll('.fs-btn').forEach(b=>b.addEventListener('click',alternarTelaCheia));
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement)document.body.classList.remove('pseudo-fs')});
 /* iPhone: sem zoom no toque duplo nem no gesto de pinca */
 addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
