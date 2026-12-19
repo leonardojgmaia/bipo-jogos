@@ -54,4 +54,12 @@ $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx
 atualizarBotaoSom();
 [['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
+/* iPhone: destrava o audio no primeiro toque */
+function destravarAudio(){som.init();if(!som.ctx)return;
+  if(som.ctx.state==='suspended')som.ctx.resume();
+  try{const b=som.ctx.createBuffer(1,1,22050),src=som.ctx.createBufferSource();
+    src.buffer=b;src.connect(som.ctx.destination);src.start(0)}catch(e){}}
+addEventListener('pointerdown',destravarAudio,{passive:true});
+addEventListener('touchend',destravarAudio,{passive:true});
+addEventListener('click',destravarAudio,{passive:true});
 
