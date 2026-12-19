@@ -5,7 +5,7 @@ module.exports=async(req,res)=>{
   if(!configOk(res))return;
   if(req.method==='GET'){
     const r=await sb('scores?select=player,game,points');
-    if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+    if(!r.ok)return res.status(502).json({erro:'banco indisponivel',status:r.status});
     return res.status(200).json(await r.json());
   }
   if(req.method!=='POST')return res.status(405).json({erro:'metodo'});
