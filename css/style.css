@@ -61,6 +61,8 @@
   #magoBox{background:linear-gradient(180deg,#2e1a5e,#1d1140);border-radius:16px;display:flex;flex-direction:column;gap:12px;padding:18px;height:100%;justify-content:center}
   #magoTexto{font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;text-align:center;margin:0;line-height:1.35}
   #magoOpcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  [data-stage="dado"]{background:linear-gradient(180deg,#2e1a5e,#1d1140);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:18px}
+  body.dia [data-stage="dado"]{background:linear-gradient(180deg,#fff6dd,#ffedb8)}
   #dadoBox{display:flex;gap:14px;justify-content:center;align-items:center;padding:26px 10px 8px}
   .dado-dado{position:relative;background:none;border:none;padding:0;width:29%;max-width:118px;cursor:pointer}
   .dado-dado svg{width:100%;height:auto;display:block}
