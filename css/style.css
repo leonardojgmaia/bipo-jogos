@@ -206,8 +206,8 @@
   #contatoStatus:empty{display:none}
 
   /* Tema dia */
-  body.dia{--bg:#a8d8f0;--card:#fff6dd;--card2:#ffedb8;--ink:#3a2a08;--muted:#7a5c14;
-    background:radial-gradient(900px 520px at 85% -10%,#ffe9a8 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#bfe8ff 0,transparent 55%),linear-gradient(180deg,#8fd0f5,#d8f2ff 60%,#eafbe7)}
+  body.dia{--bg:#b7e3a8;--card:#fff6dd;--card2:#ffedb8;--ink:#3a2a08;--muted:#7a5c14;
+    background:radial-gradient(900px 520px at 85% -10%,#fff3c4 0,transparent 55%),radial-gradient(760px 460px at -10% 25%,#d9f2c0 0,transparent 55%),linear-gradient(180deg,#b7e3a8,#d9f2c0 55%,#eef7dc)}
   body.dia header{background:rgba(255,246,221,.88)}
   body.dia nav a{background:rgba(58,42,8,.08)}
   body.dia canvas{background:#bfe6fa}
@@ -219,3 +219,9 @@
   body.dia #ceuGuilda stop:nth-child(2){stop-color:#a8ddff}
   body.dia #ceuGuilda stop:nth-child(3){stop-color:#e8f7ff}
   body.dia .endpanel,body.dia .pausepanel{background:rgba(255,246,221,.95);color:#3a2a08}
+
+  .so-dia{display:none}
+  body.dia .so-dia{display:block}
+  body.dia .so-noite{display:none}
+  body.dia .colina1{fill:#4e9e57}
+  body.dia .colina2{fill:#2f7d44}
