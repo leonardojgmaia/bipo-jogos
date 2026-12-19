@@ -191,7 +191,6 @@
 <symbol id="i-galaxy" viewBox="0 0 64 64"><path d="M32 32c14-2 22 4 20 12-2 9-16 12-28 8C10 47 4 38 10 29c7-10 24-12 36-4" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="#ffd23f"/></symbol>
 <symbol id="i-bow" viewBox="0 0 64 64"><path d="M18 6c14 12 14 40 0 52" fill="none" stroke="#e8a400" stroke-width="6" stroke-linecap="round"/><path d="M18 6v52" stroke="#f8fafc" stroke-width="3"/><path d="M16 32h34M42 24l10 8-10 8" fill="none" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-full" viewBox="0 0 64 64"><path d="M10 24V10h14M40 10h14v14M54 40v14H40M24 54H10V40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-play" viewBox="0 0 64 64"><path d="M20 12l34 20-34 20z" fill="currentColor"/></symbol>
 <symbol id="i-dragon" viewBox="0 0 120 120"><path d="M18 92c14-26 30-8 44-26 9-12 24-16 34-8" fill="none" stroke="#1f8a5b" stroke-width="15" stroke-linecap="round"/><path d="M18 92c14-26 30-8 44-26" fill="none" stroke="#7ee8c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M62 52L38 22c16-2 30 6 36 20z" fill="#9d5cff" stroke="#581c87" stroke-width="3"/><path d="M74 44l-8-26c12 6 18 16 18 28z" fill="#c084fc" stroke="#581c87" stroke-width="3"/><circle cx="98" cy="56" r="15" fill="#f5c542"/><path d="M93 45Q88 40 89 34Q95 35 98 42Z" fill="#e08a1e"/><path d="M104 44Q105 37 109 34Q111 40 108 46Z" fill="#e08a1e"/><circle cx="103" cy="52" r="3.4" fill="#17102b"/><circle cx="104.4" cy="50.6" r="1.2" fill="#fff"/><path d="M108 62c4 2 8 1 11-2" stroke="#0b3520" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 96l-9 10 15-2z" fill="#f5c542"/></symbol>
 <symbol id="i-rune" viewBox="0 0 120 120"><rect x="26" y="14" width="68" height="92" rx="10" fill="#3a2766" stroke="#f5c542" stroke-width="4"/><rect x="36" y="24" width="48" height="72" rx="7" fill="#241743"/><path d="M60 34v52M60 46l16-12M60 62L44 50" stroke="#7ee8c7" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="5" fill="#f5c542"/><path d="M40 92h40" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/></symbol>
 <symbol id="i-bow2" viewBox="0 0 120 120"><circle cx="78" cy="60" r="34" fill="#f3e5c3"/><circle cx="78" cy="60" r="25" fill="#8a3324"/><circle cx="78" cy="60" r="16" fill="#f3e5c3"/><circle cx="78" cy="60" r="8" fill="#c0392b"/><path d="M26 14c20 22 20 70 0 92" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M26 14v92" stroke="#f3e5c3" stroke-width="3"/><path d="M24 60h52M64 50l14 10-14 10" fill="none" stroke="#f5c542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -306,6 +305,7 @@
 <g><rect x="36" y="118" width="62" height="44" rx="6" fill="#f3e5c3" transform="rotate(-8 67 140)"/><path d="M48 132h38M48 144h30" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round" transform="rotate(-8 67 140)"/><circle cx="86" cy="152" r="8" fill="#c0392b"/></g>
 </symbol>
 </defs><symbol id="i-pause" viewBox="0 0 120 120"><rect x="30" y="22" width="20" height="76" rx="6" fill="#f5c542"/><rect x="70" y="22" width="20" height="76" rx="6" fill="#f5c542"/></symbol>
+<symbol id="i-seta" viewBox="0 0 64 64"><path d="M20 12l34 20-34 20z" fill="currentColor"/></symbol>
 <symbol id="i-play" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="#f5c542"/></symbol>
 <symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#8f83b8" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#8f83b8"/><path d="M18 102L102 18" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/></symbol>
@@ -404,7 +404,7 @@
     </div></div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="pause-btn" type="button" data-pause="cobrinha" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="pause-btn" type="button" data-pause="cobrinha" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">O Draquinho nasceu no fundo da masmorra da guilda, com a cabecinha amarela, chifres gordinhos e asinhas roxas que ainda estão aprendendo a voar. Ele adora gemas brilhantes — e quanto mais come, maior fica! Guie o pequeno dragão pelas pedras da caverna, mas cuidado: as paredes e o próprio rabo são o fim da aventura.</p><p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
@@ -414,13 +414,13 @@
       <div class="start-overlay" id="snakeOverlay"><button id="snakeStart" type="button">Começar</button></div>
     </div>
     <div class="dpad">
-      <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
-      <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><span></span>
+      <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-seta"/></svg></button>
     </div>
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="pause-btn" type="button" data-pause="memoria" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="pause-btn" type="button" data-pause="memoria" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">Nas noites de lua cheia, as runas antigas da guilda se embaralham sozinhas sobre a mesa do salão. Espadas, escudos, poções e até um ovo de dragão se escondem atrás das cartas. Só quem tem memória de aventureiro consegue reunir todos os pares antes que a magia se dissipe.</p><p class="muted">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p></div>
     <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
@@ -432,7 +432,7 @@
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="pause-btn" type="button" data-pause="alvo" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="pause-btn" type="button" data-pause="alvo" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">A Arqueira é a guardiã das muralhas da guilda: dizem que ela nunca errou um disparo em batalha. No treino, o escudo-alvo encantado não para de se mover e fica mais rápido a cada flecha. Acerte o centro para provar que você também merece um lugar na muralha.</p><p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="archPoints">0</span></span>
@@ -445,7 +445,7 @@
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="pause-btn" type="button" data-pause="estrela" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="pause-btn" type="button" data-pause="estrela" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">Numa noite de festa, uma estrela mágica caiu no pátio da guilda e começou a fugir de todo mundo, rindo em faíscas douradas. Quem conseguir tocar nela mais vezes antes que ela volte pro céu ganha o desejo da noite — e muitos pontos no placar.</p><p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="starPoints">0</span></span>
@@ -458,7 +458,7 @@
   </section>
 
   <section class="card panel" data-panel="mangueira">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</h2> <button class="pause-btn" type="button" data-pause="mangueira" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mangueira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</h2> <button class="pause-btn" type="button" data-pause="mangueira" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mangueira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">Num dia de calor na guilda, o canhão de água do jardim disparou sozinho e não para de jorrar! Os três cachorros da guilda — um branquinho e dois caramelos — acharam a maior diversão tentar pegar a água. Sua missão é girar a mangueira e manter o jato longe deles o máximo que conseguir.</p><p class="muted">Esquerda e direita miram o jato; cima aumenta a força da água e baixo diminui. Você ganha pontos enquanto nenhum cachorro pega a água; se um pegar, você só para de pontuar até fugir dele. Você tem 60 segundos!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="hosePoints">0</span></span>
@@ -469,13 +469,13 @@
       <div class="start-overlay" id="hoseOverlay"><button id="hoseStart" type="button">Começar</button></div>
     </div>
     <div class="dpad">
-      <span></span><button data-hdir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
-      <button data-hdir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-hdir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-hdir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <span></span><button data-hdir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><span></span>
+      <button data-hdir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><button data-hdir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><button data-hdir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-seta"/></svg></button>
     </div>
   </section>
 
   <section class="card panel" data-panel="torres">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</h2> <button class="pause-btn" type="button" data-pause="torres" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Torres" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</h2> <button class="pause-btn" type="button" data-pause="torres" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Torres" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">A guilda precisa de uma torre nova antes da próxima lua cheia, e a grua mágica do pátio não para de balançar as pedras encantadas. Cada pedra que sobra da beirada despenca no fosso — só as bem encaixadas ficam. Quanto mais alta a torre, mais rápido a grua balança!</p><p class="muted">A pedra balança na corda: <strong>toque</strong> para soltá-la sobre a torre. Cada andar vale 10 pontos e o encaixe perfeito vale 30. Se a pedra cair inteira, a obra acaba!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="towerPoints">0</span></span>
@@ -491,17 +491,17 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="grid">
       <article class="game-card"><div class="cover c1"><svg class="ic" role="img" aria-label="Dragãozinho voando na masmorra"><use href="#sc-dragao"/></svg></div><span class="tag">Arcade</span>
-        <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Cartas de runas da guilda"><use href="#sc-runas"/></svg></div><span class="tag">Memória</span>
-        <h3>Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Bipo mirando o arco no alvo"><use href="#sc-arco"/></svg></div><span class="tag">Precisão</span>
-        <h3>Arqueira</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Arqueira</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Mangueira jorrando água e cachorros tentando pegar"><use href="#sc-mangueira"/></svg></div><span class="tag">Desvio</span>
-        <h3>Mangueira</h3><p class="muted">Gire o jato de água e não deixe os três cachorros pegarem!</p><button class="play" type="button" data-open="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Mangueira</h3><p class="muted">Gire o jato de água e não deixe os três cachorros pegarem!</p><button class="play" type="button" data-open="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
-        <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c5"><svg class="ic" role="img" aria-label="Torre de pedras sendo montada"><use href="#sc-torres"/></svg></div><span class="tag">Construção</span>
-        <h3>Torres</h3><p class="muted">Solte as pedras na hora certa e levante a torre mais alta da guilda.</p><button class="play" type="button" data-open="torres"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Jogar</button></article>
+        <h3>Torres</h3><p class="muted">Solte as pedras na hora certa e levante a torre mais alta da guilda.</p><button class="play" type="button" data-open="torres"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
     </div>
   </section>
 
@@ -676,6 +676,7 @@ function showEnd(title,points,result,retryFn,extra,stageKey){
   ov.querySelector('.end-compare').textContent=(extra?extra+' ':'')+msg;
   ov.querySelector('.end-retry').onclick=()=>{ov.classList.remove('show');retryFn()};
   ov.classList.add('show');
+  if(typeof iconePausa==='function')iconePausa(stageKey,true);
 }
 
 /* Draquinho */
@@ -1209,8 +1210,17 @@ document.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.pause;
   const stage=document.querySelector('[data-stage="'+key+'"]');
   const ov=stage.querySelector('.pause-overlay.show');
-  if(ov){ov.querySelector('.pause-continuar').click()}
-  else pausarJogo(key);
+  if(ov){ov.querySelector('.pause-continuar').click();return}
+  if(stage.querySelector('.start-overlay:not(.hide)')||stage.querySelector('.end-overlay.show')){
+    const fim=stage.querySelector('.end-overlay.show .end-retry');
+    if(fim)fim.click();else $(pausaDefs[key].start).click();
+    iconePausa(key,false);return;
+  }
+  pausarJogo(key);
+});
+/* comecar pelo botao grande tambem vira pause; fim de partida volta pra play */
+Object.entries(pausaDefs).forEach(([key,def])=>{
+  $(def.start).addEventListener('click',()=>iconePausa(key,false));
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
