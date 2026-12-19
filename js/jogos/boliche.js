@@ -14,7 +14,7 @@ function drawBol(t){
   for(let i=0;i<5;i++){c.beginPath();c.moveTo(105+i*27.5,30);c.lineTo(70+i*45,403);c.stroke()}
   c.fillStyle=dia?'#3a2a6e':'#241743';c.fillRect(0,0,320,30);
   bolPinos.forEach(p=>{if(!p.dePe&&p.queda>1)return;
-    c.save();c.translate(p.x,p.y);if(!p.dePe)c.rotate((p.dir||1)*p.queda*1.5);
+    c.save();c.translate(p.x,p.y);if(!p.dePe){c.translate((p.deslizeX||0)*p.queda,(p.deslizeY||0)*p.queda);c.rotate((p.dir||1)*p.queda*(p.giro||1.5))}
     c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,15,10,3.5,0,0,7);c.fill();
     c.fillStyle='#fff6dd';c.strokeStyle='#c9a86a';c.lineWidth=1.5;
     c.beginPath();c.moveTo(-8,15);c.quadraticCurveTo(-11,2,-5,-4);c.quadraticCurveTo(-3,-8,-3,-12);
@@ -38,7 +38,7 @@ function drawBol(t){
 function bolLoop(t,gen){
   if(gen!==bolGen||!bolOn||bolPaused)return;
   const dt=Math.min(.05,(t-bolLast)/1000||0);bolLast=t;
-  if(bolFase==='mira'){bolMira+=bolDir*dt*1.6;if(bolMira>1){bolMira=1;bolDir=-1}if(bolMira<-1){bolMira=-1;bolDir=1}}
+  if(bolFase==='mira'){bolMira+=bolDir*dt*(1.6+bolJogada*.35);if(bolMira>1){bolMira=1;bolDir=-1}if(bolMira<-1){bolMira=-1;bolDir=1}}
   if(bolFase==='rolando'){
     bolaY-=dt*330;bolaX+=bolaVX*dt;
     bolPinos.forEach(p=>{if(p.dePe&&Math.hypot(p.x-bolaX,p.y-bolaY)<26)bolDerrubar(p,bolaVX>=0?1:-1)});
@@ -49,11 +49,11 @@ function bolLoop(t,gen){
   requestAnimationFrame(tt=>bolLoop(tt,gen));
 }
 function bolDerrubar(p,dir){
-  if(!p.dePe)return;p.dePe=false;p.queda=0;p.dir=dir;som.fx('pedra');
+  if(!p.dePe)return;p.dePe=false;p.queda=0;p.dir=dir*(Math.random()<.25?-1:1);p.giro=1.1+Math.random()*1.6;p.deslizeX=(Math.random()-.5)*56;p.deslizeY=(Math.random()-.3)*30;som.fx('pedra');
   setTimeout(()=>{if(!bolOn)return;
-    bolPinos.forEach(q=>{if(q.dePe&&q.y<=p.y+4&&Math.hypot(q.x-p.x,q.y-p.y)<54&&Math.random()<.85)
+    bolPinos.forEach(q=>{if(q.dePe&&q.y<=p.y+4&&Math.hypot(q.x-p.x,q.y-p.y)<46&&Math.random()<.55)
       bolDerrubar(q,q.x>=p.x?1:-1)});
-  },170);
+  },120+Math.random()*160);
 }
 function bolPontuar(){
   const caidos=bolPinos.filter(p=>!p.dePe).length;
