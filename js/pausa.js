@@ -26,6 +26,10 @@ const pausaDefs={
   mago:{start:'magoStart',tema:'mago',rodando:()=>magoOn&&!magoPaused,
     pausar:()=>{magoPaused=true},
     continuar:()=>{magoPaused=false}},
+  forja:{start:'forjaStart',tema:'forja',rodando:()=>forjaOn&&!forjaPaused,
+    pausar:()=>{forjaPaused=true},
+    continuar:()=>{forjaPaused=false;forjaLast=performance.now();
+      const gen=forjaGen;requestAnimationFrame(t=>forjaLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();
