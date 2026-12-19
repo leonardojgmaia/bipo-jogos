@@ -218,7 +218,7 @@
   body.dia #ceuGuilda stop:nth-child(1){stop-color:#7cc7ff}
   body.dia #ceuGuilda stop:nth-child(2){stop-color:#a8ddff}
   body.dia #ceuGuilda stop:nth-child(3){stop-color:#e8f7ff}
-  body.dia .endpanel,body.dia .pausepanel{background:rgba(255,246,221,.95);color:#3a2a08}
+  
 
   .so-dia{display:none}
   body.dia .so-dia{display:block}
@@ -236,3 +236,9 @@
   body.dia .tabs-wrap::after,body.dia .car-next{background:linear-gradient(90deg,transparent,rgba(255,246,221,.85) 65%)}
   body.dia .tabs-wrap::before,body.dia .car-prev{background:linear-gradient(270deg,transparent,rgba(255,246,221,.85) 65%)}
   body.dia .car-prev,body.dia .car-next,body.dia .tabs-prev,body.dia .tabs-next{color:#8a5a00}
+
+  body.dia .end-card{background:linear-gradient(180deg,#fff6dd,#ffedb8);color:#3a2a08;box-shadow:0 18px 50px rgba(122,92,20,.35)}
+  body.dia .end-score{color:#8a5a00}
+  body.dia .pause-card{background:rgba(255,246,221,.96);color:#3a2a08;box-shadow:0 18px 50px rgba(122,92,20,.35)}
+  body.dia .end-actions .ghost,body.dia .pause-card .ghost{background:rgba(58,42,8,.1);color:#3a2a08}
+  body.dia .pause-overlay{background:rgba(217,242,192,.55)}
