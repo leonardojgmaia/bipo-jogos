@@ -44,7 +44,8 @@ function renderScores(){
   $('starBest').textContent=store.best('pega-a-estrela');
   $('hoseBest').textContent=store.best('mangueira');
   $('towerBest').textContent=store.best('torres');
-  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres'};
+  $('dunBest').textContent=store.best('masmorra');
+  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
   const tbl=(head,rows)=>'<table class="placar"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+

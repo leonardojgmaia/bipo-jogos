@@ -16,6 +16,9 @@ const pausaDefs={
     pausar:()=>{hosePaused=true},
     continuar:()=>{hosePaused=false;hoseLast=performance.now();
       const gen=hoseGen;requestAnimationFrame(t=>hoseLoop(t,gen))}},
+  masmorra:{start:'dunStart',tema:'masmorra',rodando:()=>dunOn&&!dunPaused,
+    pausar:()=>{dunPaused=true},
+    continuar:()=>{dunPaused=false}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

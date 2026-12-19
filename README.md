@@ -17,6 +17,7 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 | 2026-12-18 | Estrela | Toque na estrela o máximo de vezes em 30 segundos |
 | 2026-12-18 | Mangueira | Mire e ajuste a força do jato com as setas e evite os três cachorros por 60 segundos |
 | 2026-12-19 | Torres | Toque para soltar a pedra que balança na corda e empilhe a torre mais alta |
+| 2026-12-19 | Masmorra | Labirinto: pegue as gemas e a chave, fuja do fantasma e escape pela porta |
 
 ## Publicação
 
@@ -28,7 +29,7 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 
 - `index.html` — página única da Guilda (HTML + desenhos SVG)
 - `css/style.css` — todo o visual, num arquivo só
-- `js/jogos/` — um JavaScript por jogo (`draquinho.js`, `runas.js`, `arqueira.js`, `estrela.js`, `mangueira.js`, `torres.js`, ...)
+- `js/jogos/` — um JavaScript por jogo (`draquinho.js`, `runas.js`, `arqueira.js`, `estrela.js`, `mangueira.js`, `torres.js`, `masmorra.js`, ...)
 - `js/placar.js` — placar local + global (Supabase)
 - `js/som.js` — música de fundo e efeitos (WebAudio)
 - `js/fim-de-partida.js` — tela de conclusão de cada partida

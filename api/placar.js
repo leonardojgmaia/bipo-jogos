@@ -1,6 +1,6 @@
 const {origemOk,limite,sb,configOk}=require('./_lib');
 const TETOS={'cobrinha-neon':10000,'memoria-cosmica':200,'acerte-o-alvo':500,
-  'pega-a-estrela':1500,'mangueira':600,'torres':10000};
+  'pega-a-estrela':1500,'mangueira':600,'torres':10000,'masmorra':2000};
 module.exports=async(req,res)=>{
   if(!configOk(res))return;
   if(req.method==='GET'){

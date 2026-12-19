@@ -33,6 +33,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     alvo:{ritmo:260,mel:[440,0,523,0,659,0,523,0,440,0,392,0,440,0,0,0],baixo:[110,0,165,0,110,0,165,0]},
     estrela:{ritmo:170,mel:[784,988,1175,988,784,659,784,988,1175,1319,1175,988,784,0,659,0],baixo:[196,0,247,0,196,0,247,0]},
     mangueira:{ritmo:230,mel:[523,587,659,587,784,659,587,523,440,523,587,523,440,0,392,0],baixo:[131,0,196,0,147,0,196,0]},
+    masmorra:{ritmo:340,mel:[262,0,311,0,349,0,311,0,262,0,233,0,262,0,0,0],baixo:[65,0,0,0,78,0,0,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
@@ -47,6 +48,6 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 
