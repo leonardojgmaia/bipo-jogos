@@ -34,7 +34,7 @@ function drawDog(d,t){
 function drawHose(t){
   // quintal todo gramado em perspectiva: cerca no fundo, faixas de grama
   const grad=hctx.createLinearGradient(0,0,0,320);
-  grad.addColorStop(0,'#57b96b');grad.addColorStop(1,'#2f7d44');
+  if(window.temaDia){grad.addColorStop(0,'#57b96b');grad.addColorStop(1,'#2f7d44')}else{grad.addColorStop(0,'#1e4d33');grad.addColorStop(1,'#123524')}
   hctx.fillStyle=grad;hctx.fillRect(0,0,320,320);
   hctx.fillStyle='rgba(255,255,255,.07)';
   [38,74,118,172,238].forEach((y,i)=>{if(i%2===0)hctx.fillRect(0,y,320,[30,36,44,56,72][i])});

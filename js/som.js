@@ -37,8 +37,8 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
     const tick=()=>{if(!this.tema)return;const t=this.ctx.currentTime+0.03,i=this.passo%16;
-      if(!this.muted){this.nota(this.tema.mel[i],t,this.tema.ritmo/1000*0.95,'triangle',0.07);
-        if(i%2===0)this.nota(this.tema.baixo[(i/2)%8],t,this.tema.ritmo/1000*1.8,'sine',0.09)}
+      if(!this.muted){this.nota(this.tema.mel[i]*(window.temaDia?1.335:1),t,this.tema.ritmo/1000*0.95,window.temaDia?'sine':'triangle',0.07);
+        if(i%2===0)this.nota(this.tema.baixo[(i/2)%8]*(window.temaDia?1.335:1),t,this.tema.ritmo/1000*1.8,'sine',0.09)}
       this.passo++;this.bgmTimer=setTimeout(tick,this.tema.ritmo)};
     tick()},
   pararTema(){if(this.bgmTimer)clearTimeout(this.bgmTimer);this.bgmTimer=null;this.tema=null},

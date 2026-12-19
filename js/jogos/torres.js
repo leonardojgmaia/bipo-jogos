@@ -28,7 +28,7 @@ function desenhaPedra(x,y,w,c,topo){
 }
 function drawTower(t){
   const grad=tctx.createLinearGradient(0,0,0,TH);
-  grad.addColorStop(0,'#141b38');grad.addColorStop(.65,'#2a376e');grad.addColorStop(1,'#3a2766');
+  if(window.temaDia){grad.addColorStop(0,'#7cc7ff');grad.addColorStop(.65,'#a8ddff');grad.addColorStop(1,'#e8f7ff')}else{grad.addColorStop(0,'#141b38');grad.addColorStop(.65,'#2a376e');grad.addColorStop(1,'#3a2766')}
   tctx.fillStyle=grad;tctx.fillRect(0,0,TW,TH);
   tctx.fillStyle='#fff3c4';
   towerEstrelas.forEach(e=>{const y=((e.y+towerCam*.35)%TH+TH)%TH;tctx.globalAlpha=.55+.45*Math.sin(t/700+e.x);tctx.beginPath();tctx.arc(e.x,y,e.r,0,7);tctx.fill()});

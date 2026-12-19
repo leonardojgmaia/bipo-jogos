@@ -69,7 +69,7 @@
   .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
-  #fs,#somBtn,#infoBtn{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;box-sizing:border-box}
+  #fs,#somBtn,#infoBtn,#temaBtn{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;box-sizing:border-box}
   .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
   @media (max-width:640px){
     header{flex-wrap:wrap;row-gap:6px}
@@ -77,12 +77,12 @@
     .top-actions{order:2}
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
-    #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt{display:none}
-    #fs,#somBtn,#infoBtn{min-width:40px;width:40px;height:32px;padding:0}
+    #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#temaBtn .btn-txt{display:none}
+    #fs,#somBtn,#infoBtn,#temaBtn{min-width:40px;width:40px;height:32px;padding:0}
     .top-actions{gap:4px}
     header .logo{font-size:.88rem;gap:6px}
     header .logo-img{width:26px;height:26px}
-    #fs,#somBtn,#infoBtn{padding:6px 12px}
+    #fs,#somBtn,#infoBtn,#temaBtn{padding:6px 12px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
   .player-row input{padding:7px 12px;font-size:.95rem;width:min(56vw,220px)}
@@ -204,3 +204,18 @@
   .contato-form button{justify-self:start}
   #contatoStatus{margin:0}
   #contatoStatus:empty{display:none}
+
+  /* Tema dia */
+  body.dia{--bg:#a8d8f0;--card:#fff6dd;--card2:#ffedb8;--ink:#3a2a08;--muted:#7a5c14;
+    background:radial-gradient(900px 520px at 85% -10%,#ffe9a8 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#bfe8ff 0,transparent 55%),linear-gradient(180deg,#8fd0f5,#d8f2ff 60%,#eafbe7)}
+  body.dia header{background:rgba(255,246,221,.88)}
+  body.dia nav a{background:rgba(58,42,8,.08)}
+  body.dia canvas{background:#bfe6fa}
+  body.dia .game-card{background:rgba(255,255,255,.55);border-color:rgba(58,42,8,.15)}
+  body.dia .arena{background:radial-gradient(circle at 50% 40%,#ffe9a8,#8fd0f5)}
+  body.dia #memGrid button{background:linear-gradient(160deg,#ffe9a8,#f5c542)}
+  body.dia .score{background:rgba(58,42,8,.1)}
+  body.dia #ceuGuilda stop:nth-child(1){stop-color:#7cc7ff}
+  body.dia #ceuGuilda stop:nth-child(2){stop-color:#a8ddff}
+  body.dia #ceuGuilda stop:nth-child(3){stop-color:#e8f7ff}
+  body.dia .endpanel,body.dia .pausepanel{background:rgba(255,246,221,.95);color:#3a2a08}

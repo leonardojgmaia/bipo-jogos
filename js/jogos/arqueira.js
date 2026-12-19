@@ -6,7 +6,7 @@ function targetPos(){
   return {x:160+Math.sin(archPh*1.3)*100,y:201+Math.sin(archPh*1.9)*130};
 }
 function drawArch(){
-  actx.fillStyle='#1c1433';actx.fillRect(0,0,ac.width,ac.height);
+  actx.fillStyle=window.temaDia?'#a8d8f0':'#1c1433';actx.fillRect(0,0,ac.width,ac.height);
   const t=targetPos();
   [[56,'#f3e5c3'],[44,'#8a3324'],[33,'#f3e5c3'],[22,'#c0392b'],[11,'#f5c542']].forEach(([r,col])=>{
     actx.beginPath();actx.arc(t.x,t.y,r,0,7);actx.fillStyle=col;actx.fill();
