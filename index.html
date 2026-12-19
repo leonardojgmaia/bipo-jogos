@@ -110,6 +110,16 @@
     background:rgba(10,6,24,.45);border-radius:16px}
   .start-overlay button{font-size:1.15rem;padding:14px 30px}
   .start-overlay.hide{display:none}
+  .pause-overlay{position:absolute;inset:0;z-index:5;display:none;place-items:center;
+    background:rgba(10,6,24,.62);border-radius:16px}
+  .pause-overlay.show{display:grid}
+  .pause-card{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+    background:linear-gradient(180deg,#2e1a5e,#1d1140);border:2px solid rgba(245,197,66,.7);
+    border-radius:16px;padding:22px 30px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .pause-card h2{margin:0;font-size:1.35rem}
+  .pause-card button{font-size:1.05rem;padding:12px 28px;min-width:190px}
+  .pause-card .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
+    border:1px solid rgba(255,255,255,.25)}
   .spark{position:absolute;z-index:4;pointer-events:none;width:10px;height:10px;border-radius:50%;
     background:#ffd23f;box-shadow:0 0 12px 4px rgba(245,197,66,.85);animation:sparkfly .55s ease-out forwards}
   @keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -841,12 +851,13 @@ function burst(el){
 $('starStart').onclick=()=>{$('starOverlay').classList.add('hide');
   starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;$('starMsg').textContent='';
   star.hidden=false;moveStar();clearInterval(starTimer);
-  starTimer=setInterval(()=>{starTime--;$('starTime').textContent=starTime;
-    if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
-      const r=store.saveScore('pega-a-estrela',starPts);
-      $('starMsg').textContent='';
-      showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}},1000);
+  starTimer=setInterval(starTick,1000);
 };
+function starTick(){starTime--;$('starTime').textContent=starTime;
+  if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
+    const r=store.saveScore('pega-a-estrela',starPts);
+    $('starMsg').textContent='';
+    showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}}
 function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
@@ -866,7 +877,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 });
 // Mangueira: mire com esquerda/direita, forca com cima/baixo, evite os cachorros
 const hcv=$('hoseCanvas'),hctx=hcv.getContext('2d');
-let hoseOn=false,hoseAng=-0.75,hoseForce=0.65,hosePts=0,hoseT=60,hoseLast=0,hoseGen=0,hoseCool=0,dogs=[],hoseBark=0;
+let hoseOn=false,hosePaused=false,hoseAng=-0.75,hoseForce=0.65,hosePts=0,hoseT=60,hoseLast=0,hoseGen=0,hoseCool=0,dogs=[],hoseBark=0;
 const HOSE_X=92,HOSE_Y=262;
 function hoseJetLen(){return 55+hoseForce*185}
 function hoseTarget(){
@@ -937,7 +948,7 @@ function drawHose(t){
   }
 }
 function hoseLoop(t,gen){
-  if(!hoseOn||gen!==hoseGen)return;
+  if(!hoseOn||hosePaused||gen!==hoseGen)return;
   const dt=Math.min(.05,(t-hoseLast)/1000||0);hoseLast=t;
   hoseT-=dt;
   const tg=hoseTarget();
@@ -970,10 +981,10 @@ function hoseLoop(t,gen){
   requestAnimationFrame(tt=>hoseLoop(tt,gen));
 }
 function startHose(){
-  hoseOn=true;hosePts=0;hoseT=60;hoseCool=0;hoseAng=-0.9;hoseForce=0.65;
+  hoseOn=true;hosePaused=false;hosePts=0;hoseT=60;hoseCool=0;hoseAng=-0.9;hoseForce=0.65;
   hoseResetDogs();hoseLast=performance.now();
   $('hosePoints').textContent=0;$('hoseTime').textContent=60;
-  $('hoseOverlay').style.display='none';
+  $('hoseOverlay').classList.add('hide');
   const gen=++hoseGen;
   requestAnimationFrame(t=>hoseLoop(t,gen));
 }
@@ -1001,7 +1012,7 @@ addEventListener('keydown',e=>{
 const tcv=$('towerCanvas'),tctx=tcv.getContext('2d');
 const TW=320,TH=403,TBH=26;
 const towerCores=[['#8d99c9','#5b6aa8'],['#4a7fb5','#2c4f78'],['#b03a5b','#7c2440'],['#c98f12','#8a5f08'],['#27ae70','#176b45'],['#9d5cff','#6335b8']];
-let tower=[],towerPts=0,towerOn=false,towerGen=0,towerLast=0,towerCam=0,towerCamAlvo=0;
+let tower=[],towerPts=0,towerOn=false,towerPaused=false,towerGen=0,towerLast=0,towerCam=0,towerCamAlvo=0;
 let pedra=null,pedraDir=1,pedraVel=95,caindo=[],poeira=[],towerFx=null,towerEstrelas=[];
 for(let i=0;i<46;i++)towerEstrelas.push({x:Math.random()*TW,y:Math.random()*TH,r:Math.random()*1.6+.6});
 function towerBase(){return[{x:85,w:150,c:0},{x:92,w:136,c:1}]}
@@ -1069,7 +1080,7 @@ function drawTower(t){
     else towerFx=null}
 }
 function towerLoop(t,gen){
-  if(!towerOn||gen!==towerGen)return;
+  if(!towerOn||towerPaused||gen!==towerGen)return;
   const dt=Math.min(.05,(t-towerLast)/1000||0);towerLast=t;
   if(pedra){
     pedra.x+=pedraDir*pedraVel*dt;
@@ -1120,7 +1131,7 @@ function soltaPedra(){
   novaPedra();
 }
 function startTower(){
-  tower=towerBase();towerPts=0;towerOn=true;towerCam=0;towerCamAlvo=0;
+  tower=towerBase();towerPts=0;towerOn=true;towerPaused=false;towerCam=0;towerCamAlvo=0;
   caindo=[];poeira=[];towerFx=null;
   $('towerPoints').textContent=0;$('towerFloors').textContent=0;$('towerMsg').textContent='';
   $('towerOverlay').classList.add('hide');
@@ -1134,6 +1145,66 @@ tcv.addEventListener('pointerdown',e=>{e.preventDefault();soltaPedra()});
 addEventListener('keydown',e=>{
   if((e.key===' '||e.key==='Enter')&&towerOn&&document.querySelector('[data-panel="torres"]').classList.contains('active')){
     e.preventDefault();soltaPedra();}
+});
+
+/* Pausa ao sair do jogo: trocar de aba congela a partida e mostra Continuar/Recomecar */
+const pausaDefs={
+  cobrinha:{start:'snakeStart',tema:'cobrinha',rodando:()=>!!snakeTimer,
+    pausar:()=>{clearInterval(snakeTimer);snakeTimer=null},
+    continuar:()=>{snakeTimer=setInterval(stepSnake,160);
+      (function fx(){drawSnake();if(snakeTimer)requestAnimationFrame(fx)})()}},
+  memoria:{start:'memStart',tema:'memoria',rodando:()=>matched<icons.length,
+    pausar:()=>{},continuar:()=>{}},
+  alvo:{start:'archStart',tema:'alvo',rodando:()=>archPlaying,
+    pausar:()=>{archGen++;cancelAnimationFrame(archAnim)},
+    continuar:()=>{archLoop(++archGen)}},
+  estrela:{start:'starStart',tema:'estrela',rodando:()=>!!starTimer,
+    pausar:()=>{clearInterval(starTimer);starTimer=null},
+    continuar:()=>{starTimer=setInterval(starTick,1000)}},
+  mangueira:{start:'hoseStart',tema:'mangueira',rodando:()=>hoseOn&&!hosePaused,
+    pausar:()=>{hosePaused=true},
+    continuar:()=>{hosePaused=false;hoseLast=performance.now();
+      const gen=hoseGen;requestAnimationFrame(t=>hoseLoop(t,gen))}},
+  torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
+    pausar:()=>{towerPaused=true},
+    continuar:()=>{towerPaused=false;towerLast=performance.now();
+      const gen=towerGen;requestAnimationFrame(t=>towerLoop(t,gen))}}
+};
+function overlayPausa(key){
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  let ov=stage.querySelector('.pause-overlay');
+  if(!ov){
+    ov=document.createElement('div');ov.className='pause-overlay';
+    ov.innerHTML='<div class="pause-card"><h2>Pausado</h2>'+
+      '<button type="button" class="pause-continuar">Continuar</button>'+
+      '<button type="button" class="ghost pause-recomecar">Recomeçar</button></div>';
+    stage.appendChild(ov);
+    ov.querySelector('.pause-continuar').onclick=()=>{
+      ov.classList.remove('show');pausaDefs[key].continuar();som.tocarTema(pausaDefs[key].tema)};
+    ov.querySelector('.pause-recomecar').onclick=()=>{
+      ov.classList.remove('show');$(pausaDefs[key].start).click()};
+  }
+  return ov;
+}
+function pausarJogo(key){
+  const def=pausaDefs[key];if(!def||!def.rodando())return;
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  if(stage.querySelector('.end-overlay.show'))return;
+  if(stage.querySelector('.start-overlay:not(.hide)'))return;
+  def.pausar();som.pararTema();
+  overlayPausa(key).classList.add('show');
+}
+const openGameBase=openGame;
+openGame=function(key){
+  const atual=document.querySelector('.panel.active');
+  if(atual&&atual.dataset.panel!==key)pausarJogo(atual.dataset.panel);
+  openGameBase(key);
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    const atual=document.querySelector('.panel.active');
+    if(atual)pausarJogo(atual.dataset.panel);
+  }
 });
 
 document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
