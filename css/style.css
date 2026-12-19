@@ -12,7 +12,7 @@
   body.pseudo-fs .panel.active{display:flex;flex-direction:column}
   body.pseudo-fs .stage{width:min(100%,calc(100dvh - 330px));min-width:min(100%,300px);margin:0 auto}
   body.pseudo-fs .dpad{margin:6px auto 0}
-  .fs-btn{position:absolute;top:12px;right:90px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none;color:#f5c542}
+  .fs-btn{position:absolute;top:20px;right:90px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none;color:#f5c542}
   .fs-btn:focus,.fs-btn:active{outline:none;box-shadow:none;transform:none}
   .fs-btn .ic{width:26px;height:26px}
   body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100dvh;
@@ -191,10 +191,10 @@
   #star{outline:none}
   #star:focus{outline:none}
   .panel[data-panel]{position:relative}
-  .eye{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .eye{position:absolute;top:20px;right:14px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
   .eye:focus,.eye:active{outline:none;box-shadow:none;transform:none}
   .eye .ic{width:26px;height:26px}
-  .pause-btn{position:absolute;top:12px;right:52px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .pause-btn{position:absolute;top:20px;right:52px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
   .pause-btn:focus,.pause-btn:active{outline:none;box-shadow:none;transform:none}
   .pause-btn .ic{width:26px;height:26px}
   .desc.oculta{display:none}
