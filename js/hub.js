@@ -19,3 +19,10 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   document.querySelector('[data-panel="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelector('[data-tab="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 });
+
+document.querySelectorAll('.car-wrap').forEach(w=>{
+  const car=w.querySelector('.carrossel');
+  const passo=()=>Math.max(200,car.clientWidth*0.86);
+  w.querySelector('.car-prev').addEventListener('click',()=>car.scrollBy({left:-passo(),behavior:'smooth'}));
+  w.querySelector('.car-next').addEventListener('click',()=>car.scrollBy({left:passo(),behavior:'smooth'}));
+});
