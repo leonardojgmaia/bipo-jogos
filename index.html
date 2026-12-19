@@ -249,6 +249,10 @@
 <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></symbol><symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a"/></symbol><symbol id="i-info" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="20" r="5" fill="currentColor"/><path d="M32 30v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
 <symbol id="i-som" viewBox="0 0 64 64"><path d="M8 26h10l16-14v40L18 38H8Z" fill="currentColor"/><path d="M42 22q8 10 0 20M48 16q12 16 0 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="i-mudo" viewBox="0 0 64 64"><path d="M8 26h10l16-14v40L18 38H8Z" fill="currentColor"/><path d="M42 24l14 16M56 24L42 40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-flecha" viewBox="0 0 120 120"><path d="M18 102L88 32" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M88 14l18 4-4 18-14-8z" fill="#8d99c9"/><path d="M18 102l-4-24 14 10zM18 102l24 4-10-14z" fill="#e2543e"/></symbol>
+<symbol id="i-coracao" viewBox="0 0 120 120"><path d="M60 104C28 78 16 58 16 40a24 24 0 0 1 44-12 24 24 0 0 1 44 12c0 18-12 38-44 64z" fill="#e2543e" stroke="#a83a28" stroke-width="4"/><ellipse cx="42" cy="42" rx="10" ry="7" fill="#ff9a9a" transform="rotate(-24 42 42)"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 120 120"><circle cx="60" cy="64" r="42" fill="#f3e5c3" stroke="#b8860b" stroke-width="6"/><path d="M60 40v24l17 12" fill="none" stroke="#3a2a08" stroke-width="7" stroke-linecap="round"/><rect x="50" y="8" width="20" height="12" rx="4" fill="#b8860b"/></symbol>
+<symbol id="i-regua" viewBox="0 0 120 120"><g transform="rotate(-18 60 60)"><rect x="10" y="44" width="100" height="32" rx="5" fill="#f5c542" stroke="#b8860b" stroke-width="4"/><path d="M28 44v14M46 44v18M64 44v14M82 44v18M98 44v12" stroke="#3a2a08" stroke-width="4"/></g></symbol>
 <symbol id="i-mago" viewBox="0 0 120 120"><path d="M60 6l26 62H34z" fill="#5b3a8f" stroke="#3a2766" stroke-width="4"/><ellipse cx="60" cy="78" rx="46" ry="12" fill="#3a2766"/><rect x="40" y="60" width="40" height="9" fill="#f5c542"/><path d="M60 26l3.5 8 8.5 1-6 6 1.5 8.5L60 45l-7.5 4.5L54 41l-6-6 8.5-1z" fill="#ffe066"/></symbol>
 <symbol id="i-barco" viewBox="0 0 120 120"><path d="M14 88h92l-14 22H30z" fill="#8a5a2b"/><rect x="57" y="14" width="6" height="74" fill="#6e451f"/><path d="M66 18l34 52H66z" fill="#f3e5c3"/><path d="M54 28L26 70h28z" fill="#e2c98f"/><path d="M63 14l22 6-22 7z" fill="#e2543e"/></symbol>
 <symbol id="i-masmorra" viewBox="0 0 120 120"><path d="M22 112V52a38 38 0 0 1 76 0v60z" fill="#8d99c9" stroke="#3a2766" stroke-width="5"/><path d="M38 112V60a22 22 0 0 1 44 0v52z" fill="#6e451f" stroke="#4a3319" stroke-width="4"/><path d="M60 40v72M38 76h44" stroke="#4a3319" stroke-width="4"/><circle cx="74" cy="84" r="5" fill="#f5c542"/></symbol>
@@ -545,7 +549,7 @@
     <div class="desc oculta"><p class="story">A Arqueira é a guardiã das muralhas da guilda: dizem que ela nunca errou um disparo em batalha. No treino, o escudo-alvo encantado não para de se mover e fica mais rápido a cada flecha. Acerte o centro para provar que você também merece um lugar na muralha.</p><p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p></div>
     <div class="row">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="archPoints">0</span></span>
-      <span class="score" aria-label="Flechas"><span id="archArrows">10</span></span>
+      <span class="score" aria-label="Flechas"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg> <span id="archArrows">10</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="archBest">0</span></span></div>
     <div class="stage grande" data-stage="alvo">
       <canvas id="archCanvas" width="320" height="403" aria-label="Jogo Arqueira"></canvas>
@@ -558,7 +562,7 @@
     <div class="desc oculta"><p class="story">Numa noite de festa, uma estrela mágica caiu no pátio da guilda e começou a fugir de todo mundo, rindo em faíscas douradas. Quem conseguir tocar nela mais vezes antes que ela volte pro céu ganha o desejo da noite — e muitos pontos no placar.</p><p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p></div>
     <div class="row">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="starPoints">0</span></span>
-      <span class="score" aria-label="Tempo"><span id="starTime">30</span>s</span>
+      <span class="score" aria-label="Tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg> <span id="starTime">30</span>s</span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="starBest">0</span></span></div>
     <div class="stage grande" data-stage="estrela">
       <div class="arena" id="starArena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
@@ -571,7 +575,7 @@
     <div class="desc oculta"><p class="story">Num dia de calor na guilda, o canhão de água do jardim disparou sozinho e não para de jorrar! Os três cachorros da guilda — um branquinho e dois caramelos — acharam a maior diversão tentar pegar a água. Sua missão é girar a mangueira e manter o jato longe deles o máximo que conseguir.</p><p class="muted">Esquerda e direita miram o jato; cima aumenta a força da água e baixo diminui. Você ganha pontos enquanto nenhum cachorro pega a água; se um pegar, você só para de pontuar até fugir dele. Você tem 60 segundos!</p></div>
     <div class="row">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="hosePoints">0</span></span>
-      <span class="score" aria-label="Tempo"><span id="hoseTime">60</span>s</span>
+      <span class="score" aria-label="Tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg> <span id="hoseTime">60</span>s</span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="hoseBest">0</span></span></div>
     <div class="stage" data-stage="mangueira">
       <canvas id="hoseCanvas" width="320" height="320" aria-label="Jogo Mangueira"></canvas>
@@ -601,8 +605,8 @@
     <div class="desc oculta"><p class="story">Debaixo da guilda existe uma masmorra de pedra e musgo onde o tesouro antigo ficou trancado — e um fantasminha ciumento guarda os corredores! Pegue as gemas, ache a chave roxa e fuja pela porta antes que o tempo acabe. Cuidado: a cada três passos seus, o fantasma anda um passo atrás de você — e se ele te pegar, você perde uma vida mas continua de onde estava.</p><p class="muted">Use as <strong>setinhas</strong>, deslize o dedo ou o teclado para andar no labirinto. Gema vale 50, a chave vale 100 e sair pela porta rende bônus pelo tempo que sobrar. Você tem 3 vidas e 90 segundos!</p></div>
     <div class="row row4">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="dunPoints">0</span></span>
-      <span class="score" aria-label="Vidas"><span id="dunLives">3</span></span>
-      <span class="score" aria-label="Tempo"><span id="dunTime">90</span>s</span>
+      <span class="score" aria-label="Vidas"><svg class="ic" aria-hidden="true"><use href="#i-coracao"/></svg> <span id="dunLives">3</span></span>
+      <span class="score" aria-label="Tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg> <span id="dunTime">90</span>s</span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="dunBest">0</span></span></div>
     <div class="stage" data-stage="masmorra">
       <canvas id="dungeonCanvas" width="320" height="320" aria-label="Jogo Masmorra"></canvas>
@@ -619,8 +623,8 @@
     <div class="desc oculta"><p class="story">O barquinho da guilda desce o rio levando moedas de ouro para o tesouro — mas o rio está cheio de pedras! Quanto mais longe você navega, mais rápido a correnteza fica. Desvie das pedras, pegue as moedas e não deixe o casco quebrar.</p><p class="muted">Segure as <strong>setinhas</strong> de esquerda e direita, arraste o dedo ou use o teclado para navegar. Moeda vale 10 e cada metro navegado vale 1 ponto; bater na pedra tira 1 vida. Você tem 3 vidas!</p></div>
     <div class="row row4">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="boatPoints">0</span></span>
-      <span class="score" aria-label="Vidas"><span id="boatLives">3</span></span>
-      <span class="score" aria-label="Distância"><span id="boatDist">0m</span></span>
+      <span class="score" aria-label="Vidas"><svg class="ic" aria-hidden="true"><use href="#i-coracao"/></svg> <span id="boatLives">3</span></span>
+      <span class="score" aria-label="Distância"><svg class="ic" aria-hidden="true"><use href="#i-regua"/></svg> <span id="boatDist">0m</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="boatBest">0</span></span></div>
     <div class="stage" data-stage="barco">
       <canvas id="boatCanvas" width="320" height="320" aria-label="Jogo Barco"></canvas>
@@ -637,8 +641,8 @@
     <div class="desc oculta"><p class="story">O Mago da guilda adora testar os aventureiros com perguntas sobre dragões, tesouros e castelos. São 10 perguntas sorteadas do grimório dele — e quanto mais rápido você responder, mais magia você ganha. Errou? Ele mostra a resposta certa e segue o teste!</p><p class="muted">Toque na resposta certa. Cada acerto vale <strong>100 pontos + bônus pelo tempo</strong> que sobrar. Você tem 15 segundos por pergunta!</p></div>
     <div class="row row4">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="magoPoints">0</span></span>
-      <span class="score" aria-label="Pergunta"><span id="magoQ">1/10</span></span>
-      <span class="score" aria-label="Tempo"><span id="magoTime">15s</span></span>
+      <span class="score" aria-label="Pergunta"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> <span id="magoQ">1/10</span></span>
+      <span class="score" aria-label="Tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg> <span id="magoTime">15s</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="magoBest">0</span></span></div>
     <div class="stage grande" data-stage="mago">
       <div id="magoBox"><p id="magoTexto">Prepare-se, aventureiro!</p><div id="magoOpcoes"></div></div>
