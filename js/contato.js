@@ -1,4 +1,4 @@
-  // Formulário de contato: envia e-mail para o criador via FormSubmit (grátis, sem servidor)
+  // Formulário de contato: registra a mensagem no banco (Supabase, tabela mensagens)
   const contatoForm=document.getElementById('contatoForm');
   if(contatoForm)contatoForm.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -10,14 +10,15 @@
     status.textContent='Enviando...';
     const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),15000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/leonardojgmaia@gmail.com',{
-        method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({name:nome,_subject:'Guilda de Jogos: '+assunto,message:mensagem})
+      const r=await fetch(SB_URL+'/rest/v1/mensagens',{
+        method:'POST',signal:ctrl.signal,
+        headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({nome,assunto,mensagem})
       });
-      if(!r.ok)throw new Error('falha');
-      status.textContent='Mensagem enviada! Obrigado pelo contato.';
+      if(!r.ok)throw new Error('falha '+r.status);
+      status.textContent='Mensagem registrada! Obrigado pelo contato.';
       contatoForm.reset();
     }catch(err){
-      status.innerHTML='Não consegui enviar agora. Você pode escrever direto para <a href="mailto:leonardojgmaia@gmail.com">leonardojgmaia@gmail.com</a>.';
+      status.innerHTML='Não consegui registrar agora. Você pode escrever direto para <a href="mailto:leonardojgmaia@gmail.com">leonardojgmaia@gmail.com</a>.';
     }
   });
