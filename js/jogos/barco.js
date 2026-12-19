@@ -123,7 +123,7 @@ function startBoat(){
   requestAnimationFrame(t=>boatLoop(t,gen));
 }
 /* limpa recorde quebrado da versao com pontos decimais */
-try{const all=store.scores();Object.values(all).forEach(g=>{if(g.barco>5000)delete g.barco});
+try{const all=store.scores();Object.values(all).forEach(g=>{if(g.barco>5000||!Number.isInteger(g.barco))delete g.barco});
 localStorage.setItem('bipo-hub-scores',JSON.stringify(all))}catch(e){}
 drawBoat(0);
 $('boatStart').addEventListener('click',startBoat);
