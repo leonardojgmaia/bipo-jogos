@@ -21,8 +21,8 @@ function dadoRender(){
   $('dadoPoints').textContent=dadoPts;
   $('dadoRound').textContent=dadoRodada+'/'+DADO_RODADAS;
   $('dadoRolls').textContent=dadoRolos;
-  $('dadoBtn').disabled=!dadoOn||dadoPaused||dadoRolando||dadoRolos<=0;
-  $('dadoBtn').textContent=dadoRolos>0?'Rolar ('+dadoRolos+')':'Sem rolagens';
+  $('dadoBtn').disabled=dadoPaused||dadoRolando||(dadoOn&&dadoRolos<=0);
+  $('dadoBtn').textContent=!dadoOn?'Começar':(dadoRolos>0?'Rolar ('+dadoRolos+')':'Sem rolagens');
 }
 function dadoMao(){
   const s=[...dados].sort((a,b)=>a-b),soma=dados.reduce((a,b)=>a+b,0);
@@ -53,7 +53,8 @@ function dadoPontuar(){
   },1400);
 }
 function rolar(){
-  if(!dadoOn||dadoPaused||dadoRolando||dadoRolos<=0)return;
+  if(!dadoOn){startDado();return}
+  if(dadoPaused||dadoRolando||dadoRolos<=0)return;
   dadoRolando=true;dadoRolos--;som.fx('virar');
   let voltas=0;
   const iv=setInterval(()=>{
@@ -69,11 +70,11 @@ function rolar(){
 function startDado(){
   dadoPts=0;dadoRodada=1;dadoRolos=3;dadoOn=true;dadoPaused=false;dadoRolando=false;
   dados=[1,1,1];dadosTravados=[false,false,false];
-  $('dadoOverlay').classList.add('hide');$('dadoOverlay').style.display='none';
+  
   dadoMsg('Rodada 1: role os dados!');
   dadoRender();
 }
 dadoRender();
 $('dadoStart').addEventListener('click',startDado);
-$('dadoOverlay').addEventListener('pointerdown',e=>{e.preventDefault();startDado()});
+
 $('dadoBtn').addEventListener('click',rolar);

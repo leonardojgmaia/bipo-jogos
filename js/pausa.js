@@ -82,7 +82,7 @@ document.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{
   const stage=document.querySelector('[data-stage="'+key+'"]');
   const ov=stage.querySelector('.pause-overlay.show');
   if(ov){ov.querySelector('.pause-continuar').click();return}
-  if(stage.querySelector('.start-overlay:not(.hide)')||stage.querySelector('.end-overlay.show')){
+  if(stage.querySelector('.start-overlay:not(.hide)')||stage.querySelector('.end-overlay.show')||!pausaDefs[key].rodando()){
     const fim=stage.querySelector('.end-overlay.show .end-retry');
     if(fim)fim.click();else $(pausaDefs[key].start).click();
     iconePausa(key,false);return;
