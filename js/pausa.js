@@ -19,6 +19,10 @@ const pausaDefs={
   masmorra:{start:'dunStart',tema:'masmorra',rodando:()=>dunOn&&!dunPaused,
     pausar:()=>{dunPaused=true},
     continuar:()=>{dunPaused=false}},
+  barco:{start:'boatStart',tema:'barco',rodando:()=>boatOn&&!boatPaused,
+    pausar:()=>{boatPaused=true},
+    continuar:()=>{boatPaused=false;boatLast=performance.now();
+      const gen=boatGen;requestAnimationFrame(t=>boatLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();
