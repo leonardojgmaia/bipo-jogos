@@ -36,6 +36,7 @@
     background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border:1px solid rgba(255,255,255,.09)}
   .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
   .row{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:10px 0}
+  .row4 .score{font-size:clamp(.66rem,3vw,.85rem);padding:5px 2px}
   .score{flex:1 1 0;min-width:0;text-align:center;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 4px;font-weight:700;font-size:clamp(.78rem,3.6vw,.92rem);white-space:nowrap}
   #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:auto}
   #memGrid button{aspect-ratio:1;background:linear-gradient(160deg,#3a2766,#241743);color:#fff;border:2px solid rgba(245,197,66,.5);border-radius:16px;box-shadow:none;display:grid;place-items:center;padding:4px}

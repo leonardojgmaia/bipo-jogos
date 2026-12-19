@@ -145,18 +145,18 @@ function dunMove(dx,dy){
     dunFim('Você escapou da masmorra!','Pegou o tesouro e saiu com '+dunTempo+'s de sobra. Bônus de tempo incluído!');
     return;
   }
-  dunPassos++;if(dunPassos>6&&dunPassos%2===0)fantasmaAnda();
+  dunPassos++;if(dunPassos>9&&dunPassos%3===0)fantasmaAnda();
   if(ghost.x===hero.x&&ghost.y===hero.y){
     dunVidas--;som.fx('queda');
     dunFx={x:hero.x*MS+MS/2,y:hero.y*MS+MS/2,at:performance.now(),txt:'Ai! -1 vida'};
-    hero={x:0,y:0};ghost={x:10,y:10};
+    ghost={x:10,y:10};dunPassos=0;
     if(dunVidas<=0){dunHud();dunFim('O fantasma te pegou!','A masmorra venceu desta vez. Tente de novo, aventureiro!');return}
   }
   dunHud();drawDungeon();
 }
 function startDungeon(){
   geraLabirinto();
-  hero={x:0,y:0};ghost={x:10,y:10};porta={x:10,y:0};
+  ghost={x:10,y:10};dunPassos=0;porta={x:10,y:0};
   gems=[];chave=null;temChave=false;
   for(let i=0;i<5;i++)gems.push(celulaLivre(4));
   chave=celulaLivre(6);
