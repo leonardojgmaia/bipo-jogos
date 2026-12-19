@@ -106,7 +106,7 @@ pesCv.addEventListener('pointerdown',e=>{
     boiaX=Math.max(115,Math.min(300,x));boiaY=Math.max(195,Math.min(365,y));
     peixeSombra.forEach(p=>{if(Math.hypot(p.x-boiaX,p.y-boiaY)<110)p.assustado=1.1});
     pesFase='espera';som.fx('virar');
-    pesMsg='Esperando o peixe...';pesMsgT=performance.now()+1000;
+    pesMsg='Esperando...';pesMsgT=performance.now()+1000;
   }else if(pesFase==='mordida'){
     pesFase='fisgando';pesProgresso=0;pesForca=0;pesForcaDir=1;som.fx('clique');
   }else if(pesFase==='fisgando'){
