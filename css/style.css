@@ -225,3 +225,14 @@
   body.dia .so-noite{display:none}
   body.dia .colina1{fill:#4e9e57}
   body.dia .colina2{fill:#2f7d44}
+
+  body.dia .contato-form input,body.dia .contato-form textarea{background:#fffdf4;color:#3a2a08;border-color:rgba(122,92,20,.55)}
+  body.dia .contato-form input::placeholder,body.dia .contato-form textarea::placeholder{color:#a08c5a}
+  body.dia .contato-linha a{color:#9a6a00}
+
+  body.dia table.placar th,body.dia #scores h3{color:#8a5a00}
+  body.dia table.placar td:last-child,body.dia table.placar th:last-child{color:#8a5a00}
+  body.dia table.placar th,body.dia table.placar td{border-bottom-color:rgba(122,92,20,.25)}
+  body.dia .tabs-wrap::after,body.dia .car-next{background:linear-gradient(90deg,transparent,rgba(255,246,221,.85) 65%)}
+  body.dia .tabs-wrap::before,body.dia .car-prev{background:linear-gradient(270deg,transparent,rgba(255,246,221,.85) 65%)}
+  body.dia .car-prev,body.dia .car-next,body.dia .tabs-prev,body.dia .tabs-next{color:#8a5a00}
