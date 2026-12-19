@@ -3,7 +3,7 @@ const cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=16,C=cv.width/N;
 let snake,dir,food,snakePts=0,snakeTimer=null,gemFx=null;
 function drawSnake(){
   ctx.fillStyle=window.temaDia?'#a8d8f0':'#1c1433';ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.fillStyle='#37c8d9';ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+2);ctx.lineTo(food.x*C+C-3,food.y*C+C/2);ctx.lineTo(food.x*C+C/2,food.y*C+C-2);ctx.lineTo(food.x*C+3,food.y*C+C/2);ctx.closePath();ctx.fill();ctx.strokeStyle='#bdf3fa';ctx.lineWidth=1.6;ctx.stroke();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
+  ctx.fillStyle=window.temaDia?'#e53935':'#37c8d9';ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+2);ctx.lineTo(food.x*C+C-3,food.y*C+C/2);ctx.lineTo(food.x*C+C/2,food.y*C+C-2);ctx.lineTo(food.x*C+3,food.y*C+C/2);ctx.closePath();ctx.fill();ctx.strokeStyle=window.temaDia?'#ffd0d0':'#bdf3fa';ctx.lineWidth=1.6;ctx.stroke();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(food.x*C+C/2,food.y*C+4);ctx.lineTo(food.x*C+C/2+2,food.y*C);ctx.stroke();ctx.fillStyle='#22e6a8';ctx.beginPath();ctx.ellipse(food.x*C+C/2+5,food.y*C+3,4,2.5,-.6,0,7);ctx.fill();
   // asinhas roxas no pescoço, batendo, sem alargar muito o desenho
   if(snake.length>1){
     const n=snake[1],cx=n.x*C+C/2,cy=n.y*C+C/2;
