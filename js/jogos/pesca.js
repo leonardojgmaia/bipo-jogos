@@ -3,7 +3,7 @@ const pesCv=$('pesCanvas'),pesCx=pesCv.getContext('2d');
 let pesPts=0,pesPeixes=0,pesOn=false,pesPaused=false,pesGen=0,pesLast=0,pesFase='pronto',pesMsg='',pesMsgT=0;
 let boiaX=200,boiaY=260,peixeSombra=[],pesForca=0,pesForcaDir=1,pesProgresso=0,pesPeixeAlvo=null;
 function pesHud(){$('pesPoints').textContent=pesPts;$('pesCount').textContent=pesPeixes+'/10'}
-function pesNovoPeixe(){peixeSombra=[];for(let i=0;i<4;i++)peixeSombra.push({x:40+Math.random()*240,y:215+Math.random()*120,v:(Math.random()<.5?-1:1)*(16+Math.random()*18),s:.7+Math.random()*.8,assustado:0})}
+function pesNovoPeixe(){peixeSombra=[];for(let i=0;i<4;i++)peixeSombra.push({x:40+Math.random()*240,y:215+Math.random()*120,v:(Math.random()<.5?-1:1)*(16+Math.random()*18),vy:(Math.random()-.5)*22,s:.7+Math.random()*.8,assustado:0})}
 function drawPes(t){
   const dia=window.temaDia,c=pesCx;
   c.fillStyle=dia?'#7cc7ff':'#241743';c.fillRect(0,0,320,403);
@@ -53,10 +53,18 @@ function pesLoop(t,gen){
   if(gen!==pesGen||!pesOn||pesPaused)return;
   const dt=Math.min(.05,(t-pesLast)/1000||0);pesLast=t;
   peixeSombra.forEach(p=>{
-    if(p.assustado>0){p.assustado-=dt;p.x+=(p.x<boiaX?-1:1)*90*dt}
-    else if(pesFase==='espera'&&Math.random()<.004){p.v*=-1}
-    else p.x+=p.v*dt;
+    if(p.assustado>0){p.assustado-=dt;p.x+=(p.x<boiaX?-1:1)*90*dt;p.y+=(p.y<boiaY?-1:1)*40*dt}
+    else if(pesFase==='espera'){
+      const dx=boiaX-p.x,dy=boiaY-p.y,d=Math.hypot(dx,dy)||1;
+      const atrai=p===peixeSombra[0]?26:10;
+      p.x+=dx/d*atrai*dt;p.y+=dy/d*atrai*dt;
+      p.v=dx>=0?Math.abs(p.v):-Math.abs(p.v);
+    }else{
+      if(Math.random()<.01){p.v*=-1;p.vy=(Math.random()-.5)*26}
+      p.x+=p.v*dt;p.y+=p.vy*dt;
+    }
     if(p.x<26){p.x=26;p.v=Math.abs(p.v)}if(p.x>298){p.x=298;p.v=-Math.abs(p.v)}
+    if(p.y<195)p.y=195;if(p.y>380)p.y=380;
   });
   if(pesFase==='espera'){
     const perto=peixeSombra.find(p=>p.assustado<=0&&Math.hypot(p.x-boiaX,p.y-boiaY)<34);
@@ -94,8 +102,8 @@ pesCv.addEventListener('pointerdown',e=>{
   if(!pesOn||pesPaused)return;
   const r=pesCv.getBoundingClientRect();
   const x=(e.clientX-r.left)/r.width*320,y=(e.clientY-r.top)/r.height*403;
-  if(pesFase==='pronto'){
-    boiaX=Math.max(120,Math.min(300,x));boiaY=Math.max(200,Math.min(350,y));
+  if(pesFase==='pronto'||pesFase==='espera'){
+    boiaX=Math.max(115,Math.min(300,x));boiaY=Math.max(195,Math.min(365,y));
     peixeSombra.forEach(p=>{if(Math.hypot(p.x-boiaX,p.y-boiaY)<110)p.assustado=1.1});
     pesFase='espera';som.fx('virar');
     pesMsg='Esperando o peixe...';pesMsgT=performance.now()+1000;
