@@ -75,4 +75,5 @@ function startDado(){
 }
 dadoRender();
 $('dadoStart').addEventListener('click',startDado);
+$('dadoOverlay').addEventListener('pointerdown',e=>{e.preventDefault();startDado()});
 $('dadoBtn').addEventListener('click',rolar);
