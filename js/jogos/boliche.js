@@ -2,7 +2,7 @@
 const bolCv=$('bolCanvas'),bolCx=bolCv.getContext('2d');
 let bolPts=0,bolJogada=1,bolOn=false,bolPaused=false,bolGen=0,bolLast=0,bolFase='mira',bolMira=0,bolDir=1;
 let bolaX=160,bolaY=350,bolaVX=0,bolPinos=[],bolMsg='',bolMsgT=0;
-function bolResetPinos(){bolPinos=[];const rows=[[160,52],[138,76],[182,76],[116,100],[160,100],[204,100],[94,124],[138,124],[182,124],[226,124]];
+function bolResetPinos(){bolPinos=[];const rows=[[160,54],[141,76],[179,76],[122,98],[160,98],[198,98],[103,120],[141,120],[179,120],[217,120]];
   rows.forEach(p=>bolPinos.push({x:p[0],y:p[1],dePe:true,queda:0}))}
 function bolHud(){$('bolPoints').textContent=bolPts;$('bolRound').textContent=bolJogada+'/5'}
 function drawBol(t){
