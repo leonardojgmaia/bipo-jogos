@@ -8,9 +8,10 @@
     const mensagem=document.getElementById('contatoMensagem').value.trim();
     if(!nome||!assunto||!mensagem)return;
     status.textContent='Enviando...';
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),15000);
     try{
       const r=await fetch('https://formsubmit.co/ajax/leonardojgmaia@gmail.com',{
-        method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({name:nome,_subject:'Guilda de Jogos: '+assunto,message:mensagem})
       });
       if(!r.ok)throw new Error('falha');
