@@ -44,6 +44,8 @@ function renderScores(){
   rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
   rec('hoseBest','mangueira');rec('towerBest','torres');
   rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');
+  document.querySelectorAll('[data-recorde]').forEach(el=>{
+    el.textContent=Math.max(store.best(el.dataset.recorde),meu[el.dataset.recorde]||0)});
   const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
@@ -52,7 +54,7 @@ function renderScores(){
   const geral=players.map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)])
     .sort((a,b)=>b[1]-a[1]).slice(0,10).map(r=>[esc(r[0]),r[1]+' pts']);
   let html='<div class="placar-item"><h3>Placar geral</h3>'+tbl(['Aventureiro','Total'],geral)+'</div>';
-  Object.keys(names).forEach(k=>{
+  Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b])).forEach(k=>{
     const rows=players.filter(([,g])=>g[k]!=null).map(([n,g])=>[n,g[k]])
       .sort((a,b)=>b[1]-a[1]).slice(0,10).map(r=>[esc(r[0]),r[1]+' pts']);
     if(rows.length)html+='<div class="placar-item"><h3>'+names[k]+'</h3>'+tbl(['Aventureiro','Recorde'],rows)+'</div>';
