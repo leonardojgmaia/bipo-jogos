@@ -30,20 +30,25 @@ function drawTower(t){
   const grad=tctx.createLinearGradient(0,0,0,TH);
   if(window.temaDia){grad.addColorStop(0,'#7cc7ff');grad.addColorStop(.65,'#a8ddff');grad.addColorStop(1,'#e8f7ff')}else{grad.addColorStop(0,'#141b38');grad.addColorStop(.65,'#2a376e');grad.addColorStop(1,'#3a2766')}
   tctx.fillStyle=grad;tctx.fillRect(0,0,TW,TH);
-  tctx.fillStyle='#fff3c4';
-  towerEstrelas.forEach(e=>{const y=((e.y+towerCam*.35)%TH+TH)%TH;tctx.globalAlpha=.55+.45*Math.sin(t/700+e.x);tctx.beginPath();tctx.arc(e.x,y,e.r,0,7);tctx.fill()});
-  tctx.globalAlpha=1;
-  tctx.fillStyle='#f3e5c3';tctx.beginPath();tctx.arc(282,52,21,0,7);tctx.fill();
-  tctx.fillStyle='#2a376e';tctx.beginPath();tctx.arc(274,46,18,0,7);tctx.fill();
+  if(window.temaDia){
+    tctx.fillStyle='rgba(255,224,102,.45)';tctx.beginPath();tctx.arc(282,52,30,0,7);tctx.fill();
+    tctx.fillStyle='#ffe066';tctx.beginPath();tctx.arc(282,52,21,0,7);tctx.fill();
+  }else{
+    tctx.fillStyle='#fff3c4';
+    towerEstrelas.forEach(e=>{const y=((e.y+towerCam*.35)%TH+TH)%TH;tctx.globalAlpha=.55+.45*Math.sin(t/700+e.x);tctx.beginPath();tctx.arc(e.x,y,e.r,0,7);tctx.fill()});
+    tctx.globalAlpha=1;
+    tctx.fillStyle='#f3e5c3';tctx.beginPath();tctx.arc(282,52,21,0,7);tctx.fill();
+    tctx.fillStyle='#2a376e';tctx.beginPath();tctx.arc(274,46,18,0,7);tctx.fill();
+  }
   /* castelos distantes */
-  tctx.fillStyle='rgba(18,12,38,.55)';
+  tctx.fillStyle=window.temaDia?'rgba(120,130,140,.55)':'rgba(18,12,38,.55)';
   [[-8,150,44],[268,168,52]].forEach(([x,h,w])=>{
     const gy=TH-34+towerCam*.55;
     tctx.fillRect(x,gy-h,w,h);tctx.fillRect(x+4,gy-h-16,12,16);tctx.fillRect(x+w-16,gy-h-16,12,16);
   });
   /* chao */
   const gy=TH-34+towerCam;
-  if(gy<TH+40){tctx.fillStyle='#1c4d33';tctx.fillRect(0,gy,TW,TH-gy+40);
+  if(gy<TH+40){tctx.fillStyle=window.temaDia?'#3f9e57':'#1c4d33';tctx.fillRect(0,gy,TW,TH-gy+40);
     tctx.fillStyle='#2f7d44';tctx.fillRect(0,gy,TW,8);
     tctx.fillStyle='#8a6a3a';tctx.fillRect(60,gy,200,10)}
   tower.forEach((b,i)=>desenhaPedra(b.x,TH-34-(i+1)*TBH+towerCam,b.w,b.c,i===tower.length-1&&!pedra));
