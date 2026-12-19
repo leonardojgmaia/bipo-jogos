@@ -95,6 +95,12 @@
   #hello{font-size:.9rem;color:var(--muted)}
   .panel .row button{padding:7px 14px;font-size:.92rem}
   .stage{position:relative;width:min(100%,440px);margin:auto}
+  @media (min-width:641px){
+    main{max-width:1100px}
+    .stage{width:min(100%,620px)}
+    .dpad{max-width:620px;margin-left:auto;margin-right:auto}
+    body{font-size:1.08rem}
+  }
   .stage.grande{aspect-ratio:440/554}
   .stage.grande canvas,.stage.grande .arena{height:100%}
   .stage.grande .arena{aspect-ratio:auto}

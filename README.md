@@ -21,5 +21,5 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 ## Publicação
 
 - Repositório: https://github.com/leonardojgmaia/bipo-jogos
-- Versão executável no GitHub Pages: https://leonardojgmaia.github.io/bipo-jogos/ (Settings → Pages → Deploy from a branch → `main` / `/ (root)`)
+- Versão executável na Vercel: https://guildadejogos.vercel.app/ (deploy automático a cada commit na `main`)
 - Hub no Muse: https://muse.ai/s/hub-de-jogos-du6xtxgocx0wrl/PfwIZRlLEZZVsa5EKTTRJKwbmtj3J84mJ7IX80OlUPw
