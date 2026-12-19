@@ -1,7 +1,7 @@
 /* Barco — desvie das pedras do rio e pegue as moedas */
 const bcv=$('boatCanvas'),bctx=bcv.getContext('2d');
 let barcoX=160,barcoDir=0,pedras=[],moedas=[],ondas=[];
-let boatPts=0,boatVidas=3,boatDist=0,boatOn=false,boatPaused=false,boatGen=0,boatLast=0,boatFx=null,boatSpawn=0,boatInv=0;
+let boatPts=0,boatMoedas=0,boatVidas=3,boatDist=0,boatOn=false,boatPaused=false,boatGen=0,boatLast=0,boatFx=null,boatSpawn=0,boatInv=0;
 function drawBoat(t){
   const dia=window.temaDia;
   const g=bctx.createLinearGradient(0,0,0,320);
@@ -80,7 +80,7 @@ function boatLoop(t,gen){
   const dt=Math.min(0.05,(t-boatLast)/1000||0.016);boatLast=t;
   const vel=120+boatDist*1.1;
   barcoX=Math.max(52,Math.min(268,barcoX+barcoDir*230*dt));
-  boatDist+=dt*6;boatPts+=dt*6;
+  boatDist+=dt*6;boatPts=Math.floor(boatDist)*2+boatMoedas*30;
   if(boatInv>0)boatInv-=dt;
   boatSpawn-=dt;
   if(boatSpawn<=0){
@@ -94,7 +94,7 @@ function boatLoop(t,gen){
   moedas=moedas.filter(m=>{
     if(m.y>340)return false;
     if(Math.abs(m.x-barcoX)<34&&Math.abs(m.y-278)<36){
-      boatPts+=30;som.fx('gema');
+      boatMoedas++;boatPts=Math.floor(boatDist)*2+boatMoedas*30;som.fx('gema');
       boatFx={x:m.x,y:m.y,at:performance.now(),txt:'+30'};
       return false;
     }
@@ -111,18 +111,20 @@ function boatLoop(t,gen){
     boatFx={x:barcoX,y:262,at:performance.now(),txt:'Ai! -1 vida'};
     if(boatVidas<=0){boatHud();boatFim();return}
   }
-  boatPts=Math.floor(boatPts);
   boatHud();drawBoat(t);
   requestAnimationFrame(tt=>boatLoop(tt,gen));
 }
 function startBoat(){
   barcoX=160;barcoDir=0;pedras=[];moedas=[];ondas=[];
-  boatPts=0;boatVidas=3;boatDist=0;boatOn=true;boatPaused=false;boatFx=null;boatSpawn=0.4;boatInv=0;
+  boatPts=0;boatMoedas=0;boatVidas=3;boatDist=0;boatOn=true;boatPaused=false;boatFx=null;boatSpawn=0.4;boatInv=0;
   $('boatOverlay').classList.add('hide');
   boatHud();boatLast=performance.now();
   const gen=++boatGen;
   requestAnimationFrame(t=>boatLoop(t,gen));
 }
+/* limpa recorde quebrado da versao com pontos decimais */
+try{const all=store.scores();Object.values(all).forEach(g=>{if(g.barco>5000)delete g.barco});
+localStorage.setItem('bipo-hub-scores',JSON.stringify(all))}catch(e){}
 drawBoat(0);
 $('boatStart').addEventListener('click',startBoat);
 document.querySelectorAll('[data-bdir]').forEach(b=>{
