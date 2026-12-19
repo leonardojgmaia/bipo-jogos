@@ -92,7 +92,7 @@ function pipaHud(){
 function pipaFim(){
   pipaOn=false;
   const r=store.saveScore('pipa',pipaPts);
-  showEnd('Voo encerrado!',pipaPts,r,()=>$('pipaStart').click(),
+  showEnd('A pipa pousou!',pipaPts,r,()=>$('pipaStart').click(),
     'A pipa da guilda pousou depois de um belo voo.','pipa');
   drawKite(performance.now());
 }
