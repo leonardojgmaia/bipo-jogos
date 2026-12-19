@@ -69,7 +69,7 @@
   .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
-  #fs,#somBtn{font-size:.85rem;padding:6px 10px;white-space:nowrap;flex-shrink:0}
+  #fs,#somBtn,#infoBtn{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;box-sizing:border-box}
   .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
   @media (max-width:640px){
     header{flex-wrap:wrap;row-gap:6px}
@@ -78,7 +78,7 @@
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
     #fs .btn-txt,#somBtn .btn-txt{display:none}
-    #fs,#somBtn{padding:6px 12px}
+    #fs,#somBtn,#infoBtn{padding:6px 12px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
   .player-row input{padding:7px 12px;font-size:.95rem;width:min(56vw,220px)}
@@ -191,9 +191,6 @@
   .car-wrap::before{background:linear-gradient(90deg,rgba(23,16,43,.35),transparent)}
   .car-wrap::after{background:linear-gradient(270deg,rgba(23,16,43,.35),transparent)}
 
-  #infoBtn{display:inline-flex;align-items:center;font-size:.85rem;padding:6px 10px;white-space:nowrap;flex-shrink:0;
-    background:linear-gradient(180deg,#ffd23f,#f5a623);color:#3a2400;border:none;border-radius:10px;
-    box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none}
   #sobre{scroll-margin-top:118px}
   .contato-linha a{color:var(--gold);font-weight:700}
   .contato-form{display:grid;gap:12px;margin-top:10px}
@@ -201,3 +198,5 @@
   .contato-form input,.contato-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;
     border:2px solid rgba(245,197,66,.45);background:#17102b;color:#fff;font:inherit}
   .contato-form button{justify-self:start}
+  #contatoStatus{margin:0}
+  #contatoStatus:empty{display:none}
