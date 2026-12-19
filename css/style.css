@@ -77,7 +77,11 @@
     .top-actions{order:2}
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
-    #fs .btn-txt,#somBtn .btn-txt{display:none}
+    #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt{display:none}
+    #fs,#somBtn,#infoBtn{min-width:40px;width:40px;height:32px;padding:0}
+    .top-actions{gap:4px}
+    header .logo{font-size:.88rem;gap:6px}
+    header .logo-img{width:26px;height:26px}
     #fs,#somBtn,#infoBtn{padding:6px 12px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
