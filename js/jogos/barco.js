@@ -80,7 +80,7 @@ function boatLoop(t,gen){
   const dt=Math.min(0.05,(t-boatLast)/1000||0.016);boatLast=t;
   const vel=120+boatDist*1.1;
   barcoX=Math.max(52,Math.min(268,barcoX+barcoDir*230*dt));
-  boatDist+=dt*6;boatPts=Math.floor(boatDist)*2+boatMoedas*30;
+  boatDist+=dt*6;boatPts=Math.floor(boatDist)+boatMoedas*10;
   if(boatInv>0)boatInv-=dt;
   boatSpawn-=dt;
   if(boatSpawn<=0){
@@ -94,8 +94,8 @@ function boatLoop(t,gen){
   moedas=moedas.filter(m=>{
     if(m.y>340)return false;
     if(Math.abs(m.x-barcoX)<34&&Math.abs(m.y-278)<36){
-      boatMoedas++;boatPts=Math.floor(boatDist)*2+boatMoedas*30;som.fx('gema');
-      boatFx={x:m.x,y:m.y,at:performance.now(),txt:'+30'};
+      boatMoedas++;boatPts=Math.floor(boatDist)+boatMoedas*10;som.fx('gema');
+      boatFx={x:m.x,y:m.y,at:performance.now(),txt:'+10'};
       return false;
     }
     return true;
