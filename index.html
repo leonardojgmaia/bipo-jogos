@@ -163,6 +163,9 @@
   .eye{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
   .eye:focus,.eye:active{outline:none;box-shadow:none;transform:none}
   .eye .ic{width:26px;height:26px}
+  .pause-btn{position:absolute;top:12px;right:52px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .pause-btn:focus,.pause-btn:active{outline:none;box-shadow:none;transform:none}
+  .pause-btn .ic{width:26px;height:26px}
   .desc.oculta{display:none}
   .story{font-style:italic;color:#e8ddff;line-height:1.45;margin:6px 0}
 </style>
@@ -302,7 +305,9 @@
 <g><path d="M232 176L252 74" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="254" cy="62" r="17" fill="#37c8d9" opacity=".9"/><circle cx="254" cy="62" r="26" fill="#37c8d9" opacity=".25"/><path d="M254 48l4 10 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z" fill="#e8fbff"/></g>
 <g><rect x="36" y="118" width="62" height="44" rx="6" fill="#f3e5c3" transform="rotate(-8 67 140)"/><path d="M48 132h38M48 144h30" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round" transform="rotate(-8 67 140)"/><circle cx="86" cy="152" r="8" fill="#c0392b"/></g>
 </symbol>
-</defs><symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
+</defs><symbol id="i-pause" viewBox="0 0 120 120"><rect x="30" y="22" width="20" height="76" rx="6" fill="#f5c542"/><rect x="70" y="22" width="20" height="76" rx="6" fill="#f5c542"/></symbol>
+<symbol id="i-play" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="#f5c542"/></symbol>
+<symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#8f83b8" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#8f83b8"/><path d="M18 102L102 18" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/></symbol>
 <symbol id="sc-mangueira" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
 <rect width="320" height="180" fill="#8fd0f2"/><circle cx="282" cy="32" r="20" fill="#ffe066"/>
@@ -399,7 +404,7 @@
     </div></div>
   </section>
   <section class="card panel active" data-panel="cobrinha">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="pause-btn" type="button" data-pause="cobrinha" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">O Draquinho nasceu no fundo da masmorra da guilda, com a cabecinha amarela, chifres gordinhos e asinhas roxas que ainda estão aprendendo a voar. Ele adora gemas brilhantes — e quanto mais come, maior fica! Guie o pequeno dragão pelas pedras da caverna, mas cuidado: as paredes e o próprio rabo são o fim da aventura.</p><p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="snakePoints">0</span></span>
@@ -412,11 +417,10 @@
       <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><span></span>
       <button data-dir="-1,0" type="button"><svg class="ic" style="transform:rotate(-180deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="0,1" type="button"><svg class="ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-play"/></svg></button><button data-dir="1,0" type="button"><svg class="ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
-    <p id="snakeMsg"></p>
   </section>
 
   <section class="card panel" data-panel="memoria">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="pause-btn" type="button" data-pause="memoria" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">Nas noites de lua cheia, as runas antigas da guilda se embaralham sozinhas sobre a mesa do salão. Espadas, escudos, poções e até um ovo de dragão se escondem atrás das cartas. Só quem tem memória de aventureiro consegue reunir todos os pares antes que a magia se dissipe.</p><p class="muted">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p></div>
     <div class="row">
       <span class="score">Jogadas: <span id="memMoves">0</span></span>
@@ -425,11 +429,10 @@
       <div id="memGrid"></div>
       <div class="start-overlay" id="memOverlay"><button id="memStart" type="button">Começar</button></div>
     </div>
-    <p id="memMsg"></p>
   </section>
 
   <section class="card panel" data-panel="alvo">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</h2> <button class="pause-btn" type="button" data-pause="alvo" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Arqueira" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">A Arqueira é a guardiã das muralhas da guilda: dizem que ela nunca errou um disparo em batalha. No treino, o escudo-alvo encantado não para de se mover e fica mais rápido a cada flecha. Acerte o centro para provar que você também merece um lugar na muralha.</p><p class="muted">O alvo se mexe sem parar e acelera a cada flecha. <strong>Toque ou clique</strong> onde quer atirar: centro vale 50, anéis valem 30/20/10/5. Você tem 10 flechas, sem relógio.</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="archPoints">0</span></span>
@@ -439,11 +442,10 @@
       <canvas id="archCanvas" width="320" height="403" aria-label="Jogo Arqueira"></canvas>
       <div class="start-overlay" id="archOverlay"><button id="archStart" type="button">Começar</button></div>
     </div>
-    <p id="archMsg"></p>
   </section>
 
   <section class="card panel" data-panel="estrela">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</h2> <button class="pause-btn" type="button" data-pause="estrela" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Estrela" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">Numa noite de festa, uma estrela mágica caiu no pátio da guilda e começou a fugir de todo mundo, rindo em faíscas douradas. Quem conseguir tocar nela mais vezes antes que ela volte pro céu ganha o desejo da noite — e muitos pontos no placar.</p><p class="muted">Cada toque na estrela mágica vale 10 pontos — e ela foge a cada toque!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="starPoints">0</span></span>
@@ -453,11 +455,10 @@
       <div class="arena" id="starArena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
       <div class="start-overlay" id="starOverlay"><button id="starStart" type="button">Começar</button></div>
     </div>
-    <p id="starMsg"></p>
   </section>
 
   <section class="card panel" data-panel="mangueira">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mangueira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</h2> <button class="pause-btn" type="button" data-pause="mangueira" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mangueira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">Num dia de calor na guilda, o canhão de água do jardim disparou sozinho e não para de jorrar! Os três cachorros da guilda — um branquinho e dois caramelos — acharam a maior diversão tentar pegar a água. Sua missão é girar a mangueira e manter o jato longe deles o máximo que conseguir.</p><p class="muted">Esquerda e direita miram o jato; cima aumenta a força da água e baixo diminui. Você ganha pontos enquanto nenhum cachorro pega a água; se um pegar, você só para de pontuar até fugir dele. Você tem 60 segundos!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="hosePoints">0</span></span>
@@ -474,7 +475,7 @@
   </section>
 
   <section class="card panel" data-panel="torres">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</h2> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Torres" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</h2> <button class="pause-btn" type="button" data-pause="torres" aria-label="Pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Torres" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">A guilda precisa de uma torre nova antes da próxima lua cheia, e a grua mágica do pátio não para de balançar as pedras encantadas. Cada pedra que sobra da beirada despenca no fosso — só as bem encaixadas ficam. Quanto mais alta a torre, mais rápido a grua balança!</p><p class="muted">A pedra balança na corda: <strong>toque</strong> para soltá-la sobre a torre. Cada andar vale 10 pontos e o encaixe perfeito vale 30. Se a pedra cair inteira, a obra acaba!</p></div>
     <div class="row">
       <span class="score">Pontos: <span id="towerPoints">0</span></span>
@@ -484,7 +485,6 @@
       <canvas id="towerCanvas" width="320" height="403" aria-label="Jogo Torres"></canvas>
       <div class="start-overlay" id="towerOverlay"><button id="towerStart" type="button">Começar</button></div>
     </div>
-    <p id="towerMsg"></p>
   </section>
 
   <section class="card" id="biblioteca">
@@ -721,7 +721,7 @@ function stepSnake(){
   if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){
     clearInterval(snakeTimer);snakeTimer=null;
     const r=store.saveScore('cobrinha-neon',snakePts);
-    $('snakeMsg').textContent='';
+    
     showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
   }
   snake.unshift(head);
@@ -731,7 +731,7 @@ function stepSnake(){
 }
 $('snakeStart').onclick=()=>{$('snakeOverlay').classList.add('hide');
   snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};snakePts=0;
-  $('snakePoints').textContent=0;$('snakeMsg').textContent='';newFood();drawSnake();
+  $('snakePoints').textContent=0;newFood();drawSnake();
   clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,160);
   (function fx(){drawSnake();if(snakeTimer)requestAnimationFrame(fx)})();
 };
@@ -751,7 +751,7 @@ let open=[],matched=0,moves=0,lock=false;
 function startMem(){$('memOverlay').classList.add('hide');
   const deck=[...icons,...icons].sort(()=>Math.random()-.5);
   open=[];matched=0;moves=0;lock=false;
-  $('memMoves').textContent=0;$('memMsg').textContent='';
+  $('memMoves').textContent=0;
   $('memGrid').innerHTML='';
   deck.forEach(icon=>{
     const b=document.createElement('button');b.type='button';b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';b.dataset.icon=icon;
@@ -765,7 +765,7 @@ function startMem(){$('memOverlay').classList.add('hide');
           if(matched===icons.length){
             const pts=Math.max(10,200-moves*10);
             const r=store.saveScore('memoria-cosmica',pts);
-            $('memMsg').textContent='';
+            
             showEnd('Runas decifradas!',pts,r,()=>$('memStart').click(),'Você achou todos os pares em '+moves+' jogadas.','memoria');
           }
         }else{som.fx('erro');lock=true;setTimeout(()=>{open.forEach(x=>{x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg>';x.classList.remove('aberta')});open=[];lock=false},700)}
@@ -812,7 +812,7 @@ ac.addEventListener('pointermove',moveCross);
 ac.addEventListener('pointerdown',e=>{moveCross(e);if(archPlaying)archShoot()});
 $('archStart').onclick=()=>{$('archOverlay').classList.add('hide');
   archPts=0;arrows=10;shots=[];centers=0;archSpeed=1;archPh=Math.random()*10;archPlaying=true;
-  $('archPoints').textContent=0;$('archArrows').textContent=arrows;$('archMsg').textContent='';
+  $('archPoints').textContent=0;$('archArrows').textContent=arrows;
   cancelAnimationFrame(archAnim);archLoop(++archGen);
 };
 function archShoot(){
@@ -823,11 +823,11 @@ function archShoot(){
   if(pts===50)centers++;
   som.fx('flecha');if(pts>0)setTimeout(()=>som.fx('alvo'),90);archPts+=pts;arrows--;archSpeed=1+(10-arrows)*0.12;if(pts>0)shots.push({dx:cross.x-t.x,dy:cross.y-t.y});hitFx={x:cross.x,y:cross.y,at:performance.now()};
   $('archPoints').textContent=archPts;$('archArrows').textContent=arrows;
-  $('archMsg').textContent=pts===50?'No centro! +50':pts?('+'+pts+' pontos!'):'Errou o alvo!';
+  
   if(arrows===0){
     archPlaying=false;archLoop(archGen);
     const r=store.saveScore('acerte-o-alvo',archPts);
-    $('archMsg').textContent='';
+    
     showEnd('Fim das flechas!',archPts,r,()=>$('archStart').click(),centers?'Centros acertados: '+centers+'.':'','alvo');
   }
 };
@@ -849,14 +849,14 @@ function burst(el){
   }
 }
 $('starStart').onclick=()=>{$('starOverlay').classList.add('hide');
-  starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;$('starMsg').textContent='';
+  starPts=0;starTime=30;$('starPoints').textContent=0;$('starTime').textContent=starTime;
   star.hidden=false;moveStar();clearInterval(starTimer);
   starTimer=setInterval(starTick,1000);
 };
 function starTick(){starTime--;$('starTime').textContent=starTime;
   if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
     const r=store.saveScore('pega-a-estrela',starPts);
-    $('starMsg').textContent='';
+    
     showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}}
 function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
@@ -1098,7 +1098,7 @@ function towerLoop(t,gen){
 function towerFim(){
   towerOn=false;pedra=null;
   const r=store.saveScore('torres',towerPts);
-  $('towerMsg').textContent='';
+  
   showEnd('A torre ficou pronta!',towerPts,r,()=>$('towerStart').click(),
     'Sua torre chegou a '+(tower.length-2)+' andares.','torres');
   drawTower(performance.now());
@@ -1133,7 +1133,7 @@ function soltaPedra(){
 function startTower(){
   tower=towerBase();towerPts=0;towerOn=true;towerPaused=false;towerCam=0;towerCamAlvo=0;
   caindo=[];poeira=[];towerFx=null;
-  $('towerPoints').textContent=0;$('towerFloors').textContent=0;$('towerMsg').textContent='';
+  $('towerPoints').textContent=0;$('towerFloors').textContent=0;
   $('towerOverlay').classList.add('hide');
   novaPedra();towerLast=performance.now();
   const gen=++towerGen;
@@ -1180,18 +1180,23 @@ function overlayPausa(key){
       '<button type="button" class="ghost pause-recomecar">Recomeçar</button></div>';
     stage.appendChild(ov);
     ov.querySelector('.pause-continuar').onclick=()=>{
-      ov.classList.remove('show');pausaDefs[key].continuar();som.tocarTema(pausaDefs[key].tema)};
+      ov.classList.remove('show');iconePausa(key,false);
+      pausaDefs[key].continuar();som.tocarTema(pausaDefs[key].tema)};
     ov.querySelector('.pause-recomecar').onclick=()=>{
-      ov.classList.remove('show');$(pausaDefs[key].start).click()};
+      ov.classList.remove('show');iconePausa(key,false);$(pausaDefs[key].start).click()};
   }
   return ov;
+}
+function iconePausa(key,pausado){
+  const b=document.querySelector('[data-pause="'+key+'"] use');
+  if(b)b.setAttribute('href',pausado?'#i-play':'#i-pause');
 }
 function pausarJogo(key){
   const def=pausaDefs[key];if(!def||!def.rodando())return;
   const stage=document.querySelector('[data-stage="'+key+'"]');
   if(stage.querySelector('.end-overlay.show'))return;
   if(stage.querySelector('.start-overlay:not(.hide)'))return;
-  def.pausar();som.pararTema();
+  def.pausar();som.pararTema();iconePausa(key,true);
   overlayPausa(key).classList.add('show');
 }
 const openGameBase=openGame;
@@ -1200,6 +1205,13 @@ openGame=function(key){
   if(atual&&atual.dataset.panel!==key)pausarJogo(atual.dataset.panel);
   openGameBase(key);
 };
+document.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.pause;
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  const ov=stage.querySelector('.pause-overlay.show');
+  if(ov){ov.querySelector('.pause-continuar').click()}
+  else pausarJogo(key);
+});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
     const atual=document.querySelector('.panel.active');
