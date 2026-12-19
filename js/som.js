@@ -38,6 +38,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     mago:{ritmo:360,mel:[523,0,622,0,784,0,622,0,523,0,466,0,523,0,0,0],baixo:[87,0,0,0,104,0,0,0]},
     forja:{ritmo:280,mel:[330,0,330,0,392,0,330,0,294,0,330,0,262,0,0,0],baixo:[73,0,73,0,98,0,73,0]},
     pipa:{ritmo:320,mel:[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,0],baixo:[131,0,196,0,147,0,196,0]},
+    boliche:{ritmo:280,mel:[392,0,440,0,523,0,440,0,392,0,330,0,392,0,0,0],baixo:[98,0,98,0,110,0,87,0]},
     dado:{ritmo:300,mel:[440,0,523,0,659,0,523,0,440,0,392,0,440,0,0,0],baixo:[110,0,110,0,131,0,98,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
@@ -53,7 +54,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 /* iPhone: destrava o audio no primeiro toque */
 function destravarAudio(){som.init();if(!som.ctx)return;

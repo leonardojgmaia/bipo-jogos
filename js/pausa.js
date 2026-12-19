@@ -37,6 +37,10 @@ const pausaDefs={
   dado:{start:'dadoStart',tema:'dado',rodando:()=>dadoOn&&!dadoPaused,
     pausar:()=>{dadoPaused=true;dadoRender()},
     continuar:()=>{dadoPaused=false;dadoRender()}},
+  boliche:{start:'bolStart',tema:'boliche',rodando:()=>bolOn&&!bolPaused,
+    pausar:()=>{bolPaused=true},
+    continuar:()=>{bolPaused=false;bolLast=performance.now();
+      const gen=bolGen;requestAnimationFrame(t=>bolLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();
