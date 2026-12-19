@@ -24,7 +24,7 @@ function drawBol(t){
     c.restore()});
   if(bolFase==='mira'&&bolOn){
     c.strokeStyle='#ffd94d';c.lineWidth=3;c.setLineDash([8,8]);
-    c.beginPath();c.moveTo(bolaX,340);c.lineTo(bolaX+bolMira*90,60);c.stroke();c.setLineDash([]);
+    c.beginPath();c.moveTo(bolaX,340);c.lineTo(bolaX+bolMira*150,60);c.stroke();c.setLineDash([]);
   }
   c.fillStyle='#3a2a6e';c.beginPath();c.arc(bolaX,bolaY,17,0,7);c.fill();
   c.fillStyle='#7b2ff7';c.beginPath();c.arc(bolaX-5,bolaY-5,6,0,7);c.fill();
@@ -78,5 +78,5 @@ bolResetPinos();drawBol(0);
 $('bolStart').addEventListener('click',startBoliche);
 bolCv.addEventListener('pointerdown',()=>{
   if(!bolOn||bolPaused||bolFase!=='mira')return;
-  bolFase='rolando';bolaVX=bolMira*85;som.fx('virar');
+  bolFase='rolando';bolaVX=bolMira*145;som.fx('virar');
 });
