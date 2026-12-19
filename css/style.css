@@ -78,11 +78,11 @@
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
     #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#temaBtn .btn-txt{display:none}
-    #fs,#somBtn,#infoBtn,#temaBtn{min-width:40px;width:40px;height:32px;padding:0}
-    .top-actions{gap:4px}
-    header .logo{font-size:.88rem;gap:6px}
-    header .logo-img{width:26px;height:26px}
-    #fs,#somBtn,#infoBtn,#temaBtn{padding:6px 12px}
+    #fs,#somBtn,#infoBtn,#temaBtn{min-width:34px;width:34px;height:30px;padding:0}
+    .top-actions{gap:3px;flex-wrap:nowrap}
+    header{padding:8px}
+    header .logo{font-size:.8rem;gap:5px;flex-shrink:0}
+    header .logo-img{width:22px;height:22px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
   .player-row input{padding:7px 12px;font-size:.95rem;width:min(56vw,220px)}
