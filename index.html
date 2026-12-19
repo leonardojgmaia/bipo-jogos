@@ -210,6 +210,7 @@
 <path d="M62 4Q70 12 78 6" stroke="#c25b7a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 </symbol>
 <symbol id="i-hose" viewBox="0 0 120 120"><path d="M14 104Q44 92 52 66" stroke="#e2543e" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="rotate(-38 62 58)"><rect x="42" y="46" width="42" height="24" rx="8" fill="#c9a227"/><rect x="78" y="50" width="22" height="16" rx="5" fill="#8a6d1a"/></g><path d="M92 34Q104 20 114 26M88 46Q102 38 112 44" stroke="#37c8d9" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="20" r="5" fill="currentColor"/><path d="M32 30v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
 <symbol id="i-som" viewBox="0 0 64 64"><path d="M8 26h10l16-14v40L18 38H8Z" fill="currentColor"/><path d="M42 22q8 10 0 20M48 16q12 16 0 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="i-mudo" viewBox="0 0 64 64"><path d="M8 26h10l16-14v40L18 38H8Z" fill="currentColor"/><path d="M42 24l14 16M56 24L42 40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="i-torre" viewBox="0 0 120 120"><path d="M38 112V34h10v-9h10v9h10v-9h10v9h4v78z" fill="#8d99c9" stroke="#3a2766" stroke-width="4"/><path d="M38 52h44M38 74h44M50 34v18M70 52v22M54 74v38" stroke="#5b6aa8" stroke-width="4"/><path d="M60 25V6l20 6-20 7" fill="#ff7aa8"/><rect x="53" y="58" width="14" height="20" rx="7" fill="#ffe9a8"/><path d="M50 112V96a10 10 0 0 1 20 0v16z" fill="#3a2766"/><path d="M14 112h92" stroke="#f5c542" stroke-width="6" stroke-linecap="round"/></symbol>
@@ -240,7 +241,7 @@
     <a href="#jogar">Jogar</a><a href="#biblioteca">Biblioteca</a>
     <a href="#placar">Placar</a><a href="#em-breve">Em breve</a>
   </nav>
-  <div class="top-actions"><button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> <span class="btn-txt">Som</span></button>
+  <div class="top-actions"><a id="infoBtn" href="#sobre" aria-label="Sobre o criador"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></a><button id="somBtn" type="button" aria-label="Ligar ou desligar o som"><svg class="ic" aria-hidden="true"><use id="somUse" href="#i-som"/></svg> <span class="btn-txt">Som</span></button>
   <button id="fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg> <span class="btn-txt">Tela cheia</span></button></div>
 </header>
 <main>
@@ -384,6 +385,21 @@
     </div><button class="car-btn car-next" type="button" aria-label="Próximo">›</button></div>
     <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
+
+  <section class="card" id="sobre">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Sobre o criador</h2>
+    <p>A <strong>Guilda de Jogos</strong> foi criada por <strong>Leonardo Maia</strong>, desenvolvedor de software apaixonado por jogos, RPG e tecnologia. Todo dia uma missão nova entra para a guilda!</p>
+    <p class="contato-linha">Telefone: <a href="tel:+5521987880507">(21) 98788-0507</a></p>
+    <p class="contato-linha">E-mail: <a href="mailto:leonardojgmaia@gmail.com">leonardojgmaia@gmail.com</a></p>
+    <h3>Fale com o criador</h3>
+    <form id="contatoForm" class="contato-form">
+      <label>Seu nome<input id="contatoNome" type="text" required maxlength="60" placeholder="Seu nome"></label>
+      <label>Assunto<input id="contatoAssunto" type="text" required maxlength="100" placeholder="Assunto da mensagem"></label>
+      <label>Mensagem<textarea id="contatoMensagem" required maxlength="2000" rows="4" placeholder="Escreva sua mensagem"></textarea></label>
+      <button type="submit">Enviar mensagem</button>
+      <p id="contatoStatus" class="muted" role="status"></p>
+    </form>
+  </section>
 </main>
 <template id="endTemplate"><div class="end-overlay" role="dialog" aria-modal="true">
   <div class="end-card">
@@ -407,6 +423,7 @@
 <script src="js/jogos/torres.js"></script>
 <script src="js/hub.js"></script>
 <script src="js/pausa.js"></script>
+<script src="js/contato.js"></script>
 <script src="js/inicio.js"></script>
 </body>
 </html>
