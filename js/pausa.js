@@ -23,6 +23,9 @@ const pausaDefs={
     pausar:()=>{boatPaused=true},
     continuar:()=>{boatPaused=false;boatLast=performance.now();
       const gen=boatGen;requestAnimationFrame(t=>boatLoop(t,gen))}},
+  mago:{start:'magoStart',tema:'mago',rodando:()=>magoOn&&!magoPaused,
+    pausar:()=>{magoPaused=true},
+    continuar:()=>{magoPaused=false}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

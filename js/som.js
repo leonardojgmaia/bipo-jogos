@@ -35,6 +35,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     mangueira:{ritmo:230,mel:[523,587,659,587,784,659,587,523,440,523,587,523,440,0,392,0],baixo:[131,0,196,0,147,0,196,0]},
     masmorra:{ritmo:340,mel:[262,0,311,0,349,0,311,0,262,0,233,0,262,0,0,0],baixo:[65,0,0,0,78,0,0,0]},
     barco:{ritmo:240,mel:[392,0,494,0,587,0,494,0,440,0,494,0,392,0,0,0],baixo:[98,0,147,0,98,0,147,0]},
+    mago:{ritmo:360,mel:[523,0,622,0,784,0,622,0,523,0,466,0,523,0,0,0],baixo:[87,0,0,0,104,0,0,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
@@ -49,6 +50,6 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 

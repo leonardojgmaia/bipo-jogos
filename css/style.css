@@ -40,6 +40,12 @@
   .score{flex:1 1 0;min-width:0;text-align:center;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 4px;font-weight:700;font-size:clamp(.78rem,3.6vw,.92rem);white-space:nowrap}
   #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:auto}
   #memGrid button{aspect-ratio:1;background:linear-gradient(160deg,#3a2766,#241743);color:#fff;border:2px solid rgba(245,197,66,.5);border-radius:16px;box-shadow:none;display:grid;place-items:center;padding:4px}
+  #magoBox{display:flex;flex-direction:column;gap:12px;padding:18px;height:100%;justify-content:center}
+  #magoTexto{font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;text-align:center;margin:0;line-height:1.35}
+  #magoOpcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mago-op{padding:16px 8px;font-size:clamp(.95rem,4vw,1.1rem);border-radius:14px}
+  .mago-op.certa{background:linear-gradient(180deg,#7ee8c7,#2f9e5f)!important;color:#0b3520!important}
+  .mago-op.errada{background:linear-gradient(180deg,#ff9a9a,#e2543e)!important;color:#fff!important}
   #memGrid button.aberta{background:linear-gradient(160deg,#f3e5c3,#e2c98f)}
   canvas{background:#120c26;border:2px solid rgba(245,197,66,.5);border-radius:16px;width:100%;height:auto;box-sizing:border-box;display:block;margin:auto;touch-action:none}
   .dpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px}
