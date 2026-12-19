@@ -505,10 +505,10 @@
 
   <section class="card" id="jogar" style="padding:10px 12px">
     <div class="tabs-wrap"><div class="tabs" role="tablist">
-      <button type="button" data-tab="mago"><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago <span class="tag-dia">Novo</span></button>
+      <button type="button" data-tab="mago" class="active"><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago <span class="tag-dia">Novo</span></button>
       <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</button>
       <button type="button" data-tab="barco"><svg class="ic" aria-hidden="true"><use href="#i-barco"/></svg> Barco</button>
-      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
+      <button type="button" data-tab="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
       <button type="button" data-tab="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</button>
       <button type="button" data-tab="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg> Masmorra</button>
@@ -516,7 +516,7 @@
       <button type="button" data-tab="torres"><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</button>
     </div></div>
   </section>
-  <section class="card panel active" data-panel="cobrinha">
+  <section class="card panel" data-panel="cobrinha">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</h2> <button class="pause-btn" type="button" data-pause="cobrinha" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Draquinho" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">O Draquinho nasceu no fundo da masmorra da guilda, com a cabecinha amarela, chifres gordinhos e asinhas roxas que ainda estão aprendendo a voar. Ele adora gemas brilhantes — e quanto mais come, maior fica! Guie o pequeno dragão pelas pedras da caverna, mas cuidado: as paredes e o próprio rabo são o fim da aventura.</p><p class="muted">Use as setinhas ou o teclado. Cada gema vale 10 pontos.</p></div>
     <div class="row">
@@ -636,7 +636,7 @@
     </div>
   </section>
 
-  <section class="card panel" data-panel="mago">
+  <section class="card panel active" data-panel="mago">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago</h2> <button class="pause-btn" type="button" data-pause="mago" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Mago" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">O Mago da guilda adora testar os aventureiros com perguntas sobre dragões, tesouros e castelos. São 10 perguntas sorteadas do grimório dele — e quanto mais rápido você responder, mais magia você ganha. Errou? Ele mostra a resposta certa e segue o teste!</p><p class="muted">Toque na resposta certa. Cada acerto vale <strong>100 pontos + bônus pelo tempo</strong> que sobrar. Você tem 15 segundos por pergunta!</p></div>
     <div class="row row4">
