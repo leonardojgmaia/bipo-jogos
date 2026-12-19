@@ -183,3 +183,10 @@
   .car-prev{left:0;background:linear-gradient(270deg,transparent,#241457 65%);border-radius:14px 0 0 14px}
   .car-next{right:0;background:linear-gradient(90deg,transparent,#241457 65%);border-radius:0 14px 14px 0}
   .car-btn:active{transform:none}
+
+  .tabs-wrap::after{background:linear-gradient(90deg,transparent,rgba(36,20,87,.35) 65%);border-radius:0}
+  .tabs-wrap::before{background:linear-gradient(270deg,transparent,rgba(36,20,87,.35) 65%);border-radius:0}
+  .car-prev{background:linear-gradient(270deg,transparent,rgba(36,20,87,.35) 65%);border-radius:0}
+  .car-next{background:linear-gradient(90deg,transparent,rgba(36,20,87,.35) 65%);border-radius:0}
+  .car-wrap::before{background:linear-gradient(90deg,rgba(23,16,43,.35),transparent)}
+  .car-wrap::after{background:linear-gradient(270deg,rgba(23,16,43,.35),transparent)}
