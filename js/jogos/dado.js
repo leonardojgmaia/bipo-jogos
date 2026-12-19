@@ -53,13 +53,13 @@ function dadoPontuar(){
 }
 function rolar(){
   if(dadoPaused||dadoRolando||dadoRolos<=0)return;
-  dadoRolando=true;dadoRolos--;som.fx('virar');$('dadoBox').classList.add('rolando');
+  dadoRolando=true;dadoRolos--;som.fx('virar');
   let voltas=0;
   const iv=setInterval(()=>{
     dados=dados.map((v,i)=>dadosTravados[i]?v:1+Math.floor(Math.random()*6));
     dadoRender();
     if(++voltas>=8){
-      clearInterval(iv);dadoRolando=false;$('dadoBox').classList.remove('rolando');som.fx('pedra');
+      clearInterval(iv);dadoRolando=false;som.fx('pedra');
       if(dadoRolos<=0)dadoPontuar();
       else{dadoMsg('Toque num dado para travar, ou role de novo.');dadoRender()}
     }

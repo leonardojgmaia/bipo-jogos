@@ -9,9 +9,9 @@ function drawBol(t){
   const dia=window.temaDia,c=bolCx;
   c.fillStyle=dia?'#8a5a2b':'#4a2c14';c.fillRect(0,0,320,403);
   c.fillStyle=dia?'#d9a45c':'#9a6a34';
-  c.beginPath();c.moveTo(70,403);c.lineTo(105,30);c.lineTo(215,30);c.lineTo(250,403);c.closePath();c.fill();
+  c.beginPath();c.moveTo(48,403);c.lineTo(74,30);c.lineTo(246,30);c.lineTo(272,403);c.closePath();c.fill();
   c.strokeStyle='rgba(90,50,10,.35)';c.lineWidth=3;
-  for(let i=0;i<5;i++){c.beginPath();c.moveTo(105+i*27.5,30);c.lineTo(70+i*45,403);c.stroke()}
+  for(let i=0;i<5;i++){c.beginPath();c.moveTo(74+i*43,30);c.lineTo(48+i*56,403);c.stroke()}
   c.fillStyle=dia?'#3a2a6e':'#241743';c.fillRect(0,0,320,30);
   bolPinos.forEach(p=>{if(!p.dePe&&p.queda>1)return;
     c.save();c.translate(p.x,p.y);if(!p.dePe){c.translate((p.deslizeX||0)*p.queda,(p.deslizeY||0)*p.queda);c.rotate((p.dir||1)*p.queda*(p.giro||1.5))}

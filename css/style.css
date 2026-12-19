@@ -63,10 +63,6 @@
   #magoOpcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   [data-stage="dado"]{background:linear-gradient(180deg,#2e1a5e,#1d1140);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:18px}
   body.dia [data-stage="dado"]{background:linear-gradient(180deg,#fff6dd,#ffedb8)}
-  @keyframes dadoRola{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.07)}50%{transform:rotate(7deg) scale(.94)}75%{transform:rotate(-5deg) scale(1.05)}100%{transform:rotate(0) scale(1)}}
-  #dadoBox.rolando .dado-dado{animation:dadoRola .18s ease-in-out infinite}
-  #dadoBox.rolando .dado-dado:nth-child(2){animation-delay:.06s}
-  #dadoBox.rolando .dado-dado:nth-child(3){animation-delay:.12s}
   #dadoBox{display:flex;gap:14px;justify-content:center;align-items:center;padding:26px 10px 8px}
   .dado-dado{position:relative;background:none;border:none;padding:0;width:29%;max-width:118px;cursor:pointer}
   .dado-dado svg{width:100%;height:auto;display:block}
