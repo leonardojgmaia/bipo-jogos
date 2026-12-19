@@ -38,15 +38,12 @@ function renderScores(){
   [local,placarGlobal||{}].forEach(src=>Object.entries(src).forEach(([n,g])=>{
     all[n]=all[n]||{};Object.entries(g).forEach(([k,v])=>all[n][k]=Math.max(all[n][k]||0,v));
   }));
-  $('snakeBest').textContent=store.best('cobrinha-neon');
-  $('memBest').textContent=store.best('memoria-cosmica');
-  $('archBest').textContent=store.best('acerte-o-alvo');
-  $('starBest').textContent=store.best('pega-a-estrela');
-  $('hoseBest').textContent=store.best('mangueira');
-  $('towerBest').textContent=store.best('torres');
-  $('dunBest').textContent=store.best('masmorra');
-  $('boatBest').textContent=store.best('barco');
-  $('magoBest').textContent=store.best('mago');
+  const meu=all[store.player||'Visitante']||{};
+  const rec=(id,game)=>{const el=$(id);if(el)el.textContent=Math.max(store.best(game),meu[game]||0)};
+  rec('snakeBest','cobrinha-neon');rec('memBest','memoria-cosmica');
+  rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
+  rec('hoseBest','mangueira');rec('towerBest','torres');
+  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');
   const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}

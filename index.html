@@ -505,14 +505,14 @@
 
   <section class="card" id="jogar" style="padding:10px 12px">
     <div class="tabs-wrap"><div class="tabs" role="tablist">
-      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
-      <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
+      <button type="button" data-tab="mago"><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago <span class="tag-dia">Jogo do dia</span></button>
       <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</button>
-      <button type="button" data-tab="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</button>
-      <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
-      <button type="button" data-tab="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg> Masmorra</button>
       <button type="button" data-tab="barco"><svg class="ic" aria-hidden="true"><use href="#i-barco"/></svg> Barco</button>
-      <button type="button" data-tab="mago"><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago</button>
+      <button type="button" data-tab="cobrinha" class="active"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
+      <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
+      <button type="button" data-tab="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</button>
+      <button type="button" data-tab="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg> Masmorra</button>
+      <button type="button" data-tab="memoria"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</button>
       <button type="button" data-tab="torres"><svg class="ic" aria-hidden="true"><use href="#i-torre"/></svg> Torres</button>
     </div></div>
   </section>
@@ -536,7 +536,7 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> Runas</h2> <button class="pause-btn" type="button" data-pause="memoria" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Runas" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
     <div class="desc oculta"><p class="story">Nas noites de lua cheia, as runas antigas da guilda se embaralham sozinhas sobre a mesa do salão. Espadas, escudos, poções e até um ovo de dragão se escondem atrás das cartas. Só quem tem memória de aventureiro consegue reunir todos os pares antes que a magia se dissipe.</p><p class="muted">Vire as cartas e ache os pares de itens da guilda. Quanto menos jogadas, mais pontos!</p></div>
     <div class="row">
-      <span class="score" aria-label="Jogadas"><span id="memMoves">0</span></span>
+      <span class="score" aria-label="Jogadas"><svg class="ic" aria-hidden="true"><use href="#i-rune"/></svg> <span id="memMoves">0</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="memBest">0</span></span></div>
     <div class="stage grande" data-stage="memoria">
       <div id="memGrid"></div>
@@ -592,7 +592,7 @@
     <div class="desc oculta"><p class="story">A guilda precisa de uma torre nova antes da próxima lua cheia, e a grua mágica do pátio não para de balançar as pedras encantadas. Cada pedra que sobra da beirada despenca no fosso — só as bem encaixadas ficam. Quanto mais alta a torre, mais rápido a grua balança!</p><p class="muted">A pedra balança na corda: <strong>toque</strong> para soltá-la sobre a torre. Cada andar vale 10 pontos e o encaixe perfeito vale 30. Se a pedra cair inteira, a obra acaba!</p></div>
     <div class="row">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="towerPoints">0</span></span>
-      <span class="score" aria-label="Andares"><span id="towerFloors">0</span></span>
+      <span class="score" aria-label="Altura"><svg class="ic" aria-hidden="true"><use href="#i-regua"/></svg> <span id="towerFloors">0</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="towerBest">0</span></span></div>
     <div class="stage grande" data-stage="torres">
       <canvas id="towerCanvas" width="320" height="403" aria-label="Jogo Torres"></canvas>
@@ -653,22 +653,22 @@
   <section class="card" id="biblioteca">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="car-wrap"><button class="car-btn car-prev" type="button" aria-label="Anterior">‹</button><div class="carrossel">
-      <article class="game-card"><div class="cover c1"><svg class="ic" role="img" aria-label="Dragãozinho voando na masmorra"><use href="#sc-dragao"/></svg></div><span class="tag">Arcade</span>
-        <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Cartas de runas da guilda"><use href="#sc-runas"/></svg></div><span class="tag">Memória</span>
-        <h3>Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Mago da guilda com cajado mágico"><use href="#sc-mago"/></svg></div><span class="tag tag-dia-card">Jogo do dia</span>
+        <h3>Mago</h3><p class="muted">Responda às perguntas do mago e some pontos de magia.</p><button class="play" type="button" data-open="mago"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Bipo mirando o arco no alvo"><use href="#sc-arco"/></svg></div><span class="tag">Precisão</span>
         <h3>Arqueira</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Mangueira jorrando água e cachorros tentando pegar"><use href="#sc-mangueira"/></svg></div><span class="tag">Desvio</span>
-        <h3>Mangueira</h3><p class="muted">Gire o jato de água e não deixe os três cachorros pegarem!</p><button class="play" type="button" data-open="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
-        <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c6"><svg class="ic" role="img" aria-label="Baú de tesouro na masmorra"><use href="#sc-masmorra"/></svg></div><span class="tag">Labirinto</span>
-        <h3>Masmorra</h3><p class="muted">Pegue as gemas e a chave, fuja do fantasma e escape pela porta.</p><button class="play" type="button" data-open="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Barquinho da guilda navegando entre pedras"><use href="#sc-barco"/></svg></div><span class="tag">Desvio</span>
         <h3>Barco</h3><p class="muted">Desvie das pedras do rio e pegue as moedas de ouro.</p><button class="play" type="button" data-open="barco"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
-      <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Mago da guilda com cajado mágico"><use href="#sc-mago"/></svg></div><span class="tag">Quiz</span>
-        <h3>Mago</h3><p class="muted">Responda às perguntas do mago e some pontos de magia.</p><button class="play" type="button" data-open="mago"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c1"><svg class="ic" role="img" aria-label="Dragãozinho voando na masmorra"><use href="#sc-dragao"/></svg></div><span class="tag">Arcade</span>
+        <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
+        <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Mangueira jorrando água e cachorros tentando pegar"><use href="#sc-mangueira"/></svg></div><span class="tag">Desvio</span>
+        <h3>Mangueira</h3><p class="muted">Gire o jato de água e não deixe os três cachorros pegarem!</p><button class="play" type="button" data-open="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c6"><svg class="ic" role="img" aria-label="Baú de tesouro na masmorra"><use href="#sc-masmorra"/></svg></div><span class="tag">Labirinto</span>
+        <h3>Masmorra</h3><p class="muted">Pegue as gemas e a chave, fuja do fantasma e escape pela porta.</p><button class="play" type="button" data-open="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Cartas de runas da guilda"><use href="#sc-runas"/></svg></div><span class="tag">Memória</span>
+        <h3>Runas</h3><p class="muted">Vire as cartas de runas e ache os pares de itens em menos jogadas.</p><button class="play" type="button" data-open="memoria"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c5"><svg class="ic" role="img" aria-label="Torre de pedras sendo montada"><use href="#sc-torres"/></svg></div><span class="tag">Construção</span>
         <h3>Torres</h3><p class="muted">Solte as pedras na hora certa e levante a torre mais alta da guilda.</p><button class="play" type="button" data-open="torres"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
     </div><button class="car-btn car-next" type="button" aria-label="Próximo">›</button></div>
