@@ -14,14 +14,12 @@ const store={
     return {prev,best:all[p][game],isRecord:points>prev};
   }
 };
-/* Placar global (Supabase): todos veem o mesmo placar */
-const SB_URL='https://aclivxisvrnjhvbhofrz.supabase.co';
-const SB_KEY='sb_publishable_hW3LCUdKkMlmVG-2QM9mLQ_HUOgfcOv';
+/* Placar global: passa pelo porteiro /api/placar (a chave secreta fica na Vercel) */
 let placarGlobal=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function carregarPlacarGlobal(){
   try{
-    const r=await fetch(SB_URL+'/rest/v1/scores?select=player,game,points',{headers:{apikey:SB_KEY}});
+    const r=await fetch('/api/placar');
     if(!r.ok)return;
     const rows=await r.json(),all={};
     rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points)});
@@ -30,9 +28,8 @@ async function carregarPlacarGlobal(){
 }
 async function enviarPlacar(player,game,points){
   try{
-    await fetch(SB_URL+'/rest/v1/scores?on_conflict=player,game',{method:'POST',
-      headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
-      body:JSON.stringify({player,game,points,updated_at:new Date().toISOString()})});
+    await fetch('/api/placar',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({player,game,points})});
     carregarPlacarGlobal();
   }catch(e){}
 }

@@ -1,4 +1,4 @@
-  // Formulário de contato: registra a mensagem no banco (Supabase, tabela mensagens)
+  // Formulário de contato: registra a mensagem pelo porteiro /api/contato
   const contatoForm=document.getElementById('contatoForm');
   if(contatoForm)contatoForm.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -10,9 +10,9 @@
     status.textContent='Enviando...';
     const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),15000);
     try{
-      const r=await fetch(SB_URL+'/rest/v1/mensagens',{
+      const r=await fetch('/api/contato',{
         method:'POST',signal:ctrl.signal,
-        headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+        headers:{'Content-Type':'application/json'},
         body:JSON.stringify({nome,assunto,mensagem})
       });
       if(!r.ok)throw new Error('falha '+r.status);
