@@ -50,6 +50,16 @@
   #magoBox{background:linear-gradient(180deg,#2e1a5e,#1d1140);border-radius:16px;display:flex;flex-direction:column;gap:12px;padding:18px;height:100%;justify-content:center}
   #magoTexto{font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;text-align:center;margin:0;line-height:1.35}
   #magoOpcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #dadoBox{display:flex;gap:14px;justify-content:center;align-items:center;padding:26px 10px 8px}
+  .dado-dado{position:relative;background:none;border:none;padding:0;width:29%;max-width:118px;cursor:pointer}
+  .dado-dado svg{width:100%;height:auto;display:block}
+  .dado-dado.travado{outline:4px solid #ffd94d;border-radius:20px}
+  .dado-cadeado{position:absolute;right:-6px;top:-10px;background:#ffd94d;border-radius:999px;padding:3px;line-height:0}
+  .dado-cadeado .ic{width:18px;height:18px}
+  #dadoMsg{text-align:center;font-weight:900;font-size:1.05rem;min-height:1.5em;margin:10px 8px}
+  #dadoBtn{display:block;margin:6px auto 22px;padding:14px 34px;font-size:1.1rem}
+  #dadoBtn:disabled{opacity:.5}
+  body.dia #dadoMsg{color:#3a2a08}
   .mago-op{padding:16px 8px;font-size:clamp(.95rem,4vw,1.1rem);border-radius:14px}
   .mago-op.certa{background:linear-gradient(180deg,#7ee8c7,#2f9e5f)!important;color:#0b3520!important}
   .mago-op.errada{background:linear-gradient(180deg,#ff9a9a,#e2543e)!important;color:#fff!important}

@@ -17,6 +17,7 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 | 2026-12-18 | Estrela | Toque na estrela o máximo de vezes em 30 segundos |
 | 2026-12-18 | Mangueira | Mire e ajuste a força do jato com as setas e evite os três cachorros por 60 segundos |
 | 2026-12-19 | Torres | Toque para soltar a pedra que balança na corda e empilhe a torre mais alta |
+| 2026-12-19 | Dado | Role 3 dados, trave e monte par, sequencia ou trinca |
 | 2026-12-19 | Pipa | Voe com a pipa, colete estrelas e desvie das nuvens |
 | 2026-12-19 | Forja | Martele a espada no ritmo: perfeito 50, bom 25, perto 10 |
 | 2026-12-19 | Mago | Quiz da guilda: 10 perguntas, acerto vale 100 + bônus de tempo |

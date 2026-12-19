@@ -34,6 +34,9 @@ const pausaDefs={
     pausar:()=>{pipaPaused=true},
     continuar:()=>{pipaPaused=false;pipaLast=performance.now();
       const gen=pipaGen;requestAnimationFrame(t=>pipaLoop(t,gen))}},
+  dado:{start:'dadoStart',tema:'dado',rodando:()=>dadoOn&&!dadoPaused,
+    pausar:()=>{dadoPaused=true;dadoRender()},
+    continuar:()=>{dadoPaused=false;dadoRender()}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();
