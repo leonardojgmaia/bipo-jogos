@@ -14,9 +14,15 @@ function drawBol(t){
   for(let i=0;i<5;i++){c.beginPath();c.moveTo(105+i*27.5,30);c.lineTo(70+i*45,403);c.stroke()}
   c.fillStyle=dia?'#3a2a6e':'#241743';c.fillRect(0,0,320,30);
   bolPinos.forEach(p=>{if(!p.dePe&&p.queda>1)return;
-    c.save();c.translate(p.x,p.y);if(!p.dePe)c.rotate(p.queda*1.4);
-    c.fillStyle='#fff6dd';c.beginPath();c.ellipse(0,0,9,15,0,0,7);c.fill();
-    c.fillStyle='#e2543e';c.fillRect(-7,-6,14,4);c.restore()});
+    c.save();c.translate(p.x,p.y);if(!p.dePe)c.rotate((p.dir||1)*p.queda*1.5);
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,15,10,3.5,0,0,7);c.fill();
+    c.fillStyle='#fff6dd';c.strokeStyle='#c9a86a';c.lineWidth=1.5;
+    c.beginPath();c.moveTo(-8,15);c.quadraticCurveTo(-11,2,-5,-4);c.quadraticCurveTo(-3,-8,-3,-12);
+    c.quadraticCurveTo(-3,-17,0,-17);c.quadraticCurveTo(3,-17,3,-12);c.quadraticCurveTo(3,-8,5,-4);
+    c.quadraticCurveTo(11,2,8,15);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#e2543e';c.fillRect(-4.5,-9,9,3);c.fillRect(-5,-4.5,10,3);
+    c.fillStyle='rgba(255,255,255,.65)';c.beginPath();c.ellipse(-3.5,5,2.5,7,-.2,0,7);c.fill();
+    c.restore()});
   if(bolFase==='mira'&&bolOn){
     c.strokeStyle='#ffd94d';c.lineWidth=3;c.setLineDash([8,8]);
     c.beginPath();c.moveTo(bolaX,340);c.lineTo(bolaX+bolMira*90,60);c.stroke();c.setLineDash([]);
@@ -35,13 +41,19 @@ function bolLoop(t,gen){
   if(bolFase==='mira'){bolMira+=bolDir*dt*1.6;if(bolMira>1){bolMira=1;bolDir=-1}if(bolMira<-1){bolMira=-1;bolDir=1}}
   if(bolFase==='rolando'){
     bolaY-=dt*330;bolaX+=bolaVX*dt;
-    bolPinos.forEach(p=>{if(p.dePe&&Math.hypot(p.x-bolaX,p.y-bolaY)<26){p.dePe=false;p.queda=0;som.fx('pedra');
-      bolPinos.forEach(q=>{if(q.dePe&&Math.hypot(q.x-p.x,q.y-p.y)<52&&Math.random()<.75){q.dePe=false;q.queda=0}})}});
-    if(bolaY<36){bolFase='fim';bolPontuar()}
+    bolPinos.forEach(p=>{if(p.dePe&&Math.hypot(p.x-bolaX,p.y-bolaY)<26)bolDerrubar(p,bolaVX>=0?1:-1)});
+    if(bolaY<36&&bolFase==='rolando'){bolFase='fim';setTimeout(()=>{if(bolOn)bolPontuar()},900)}
   }
   bolPinos.forEach(p=>{if(!p.dePe&&p.queda<1)p.queda=Math.min(1,p.queda+dt*3)});
   drawBol(t);
   requestAnimationFrame(tt=>bolLoop(tt,gen));
+}
+function bolDerrubar(p,dir){
+  if(!p.dePe)return;p.dePe=false;p.queda=0;p.dir=dir;som.fx('pedra');
+  setTimeout(()=>{if(!bolOn)return;
+    bolPinos.forEach(q=>{if(q.dePe&&q.y<=p.y+4&&Math.hypot(q.x-p.x,q.y-p.y)<54&&Math.random()<.85)
+      bolDerrubar(q,q.x>=p.x?1:-1)});
+  },170);
 }
 function bolPontuar(){
   const caidos=bolPinos.filter(p=>!p.dePe).length;
