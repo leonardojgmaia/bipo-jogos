@@ -4,7 +4,8 @@
     background:radial-gradient(900px 520px at 85% -10%,#5b2a86 0,transparent 60%),radial-gradient(760px 460px at -10% 25%,#274b73 0,transparent 55%),radial-gradient(600px 400px at 50% 110%,#6e3410 0,transparent 55%),var(--bg)}
   header{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);
     padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
-  header .logo{font-weight:900;font-size:1rem;white-space:nowrap}
+  header .logo{font-weight:900;font-size:1rem;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+  header .logo-img{width:30px;height:30px;border-radius:8px;display:block}
   nav{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.85rem;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);white-space:nowrap}
   button,input{font-size:1rem;padding:10px 16px;border-radius:999px;border:0}
