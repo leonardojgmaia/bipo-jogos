@@ -47,18 +47,18 @@ function drawForge(t){
   });
   /* barra do ritmo */
   fctx.fillStyle=dia?'rgba(255,246,221,.9)':'rgba(23,16,43,.85)';
-  fctx.beginPath();fctx.roundRect(24,44,272,34,17);fctx.fill();
-  fctx.fillStyle='#f59e42';fctx.fillRect(24+272*0.36,44,272*0.28,34);
-  fctx.fillStyle='#2f9e5f';fctx.fillRect(24+272*0.455,44,272*0.09,34);
+  fctx.beginPath();fctx.roundRect(24,336,272,34,17);fctx.fill();
+  fctx.fillStyle='#f59e42';fctx.fillRect(24+272*0.36,336,272*0.28,34);
+  fctx.fillStyle='#2f9e5f';fctx.fillRect(24+272*0.455,336,272*0.09,34);
   const mx=24+forjaPos*272;
   fctx.fillStyle='#e2543e';
-  fctx.beginPath();fctx.moveTo(mx,36);fctx.lineTo(mx+11,52);fctx.lineTo(mx-11,52);fctx.closePath();fctx.fill();
-  fctx.fillRect(mx-3,52,6,30);
+  fctx.beginPath();fctx.moveTo(mx,328);fctx.lineTo(mx+11,344);fctx.lineTo(mx-11,344);fctx.closePath();fctx.fill();
+  fctx.fillRect(mx-3,344,6,30);
   /* progresso da lamina */
   fctx.fillStyle=dia?'rgba(255,246,221,.9)':'rgba(23,16,43,.85)';
-  fctx.beginPath();fctx.roundRect(24,96,272,16,8);fctx.fill();
+  fctx.beginPath();fctx.roundRect(24,380,272,16,8);fctx.fill();
   fctx.fillStyle='#ffd94d';
-  if(prog>0){fctx.beginPath();fctx.roundRect(24,96,272*prog,16,8);fctx.fill()}
+  if(prog>0){fctx.beginPath();fctx.roundRect(24,380,272*prog,16,8);fctx.fill()}
   if(forjaFx){
     const age=(performance.now()-forjaFx.at)/550;
     if(age<1){
