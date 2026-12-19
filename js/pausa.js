@@ -1,0 +1,80 @@
+/* Pausa ao sair do jogo: trocar de aba congela a partida e mostra Continuar/Recomecar */
+const pausaDefs={
+  cobrinha:{start:'snakeStart',tema:'cobrinha',rodando:()=>!!snakeTimer,
+    pausar:()=>{clearInterval(snakeTimer);snakeTimer=null},
+    continuar:()=>{snakeTimer=setInterval(stepSnake,160);
+      (function fx(){drawSnake();if(snakeTimer)requestAnimationFrame(fx)})()}},
+  memoria:{start:'memStart',tema:'memoria',rodando:()=>matched<icons.length,
+    pausar:()=>{},continuar:()=>{}},
+  alvo:{start:'archStart',tema:'alvo',rodando:()=>archPlaying,
+    pausar:()=>{archGen++;cancelAnimationFrame(archAnim)},
+    continuar:()=>{archLoop(++archGen)}},
+  estrela:{start:'starStart',tema:'estrela',rodando:()=>!!starTimer,
+    pausar:()=>{clearInterval(starTimer);starTimer=null},
+    continuar:()=>{starTimer=setInterval(starTick,1000)}},
+  mangueira:{start:'hoseStart',tema:'mangueira',rodando:()=>hoseOn&&!hosePaused,
+    pausar:()=>{hosePaused=true},
+    continuar:()=>{hosePaused=false;hoseLast=performance.now();
+      const gen=hoseGen;requestAnimationFrame(t=>hoseLoop(t,gen))}},
+  torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
+    pausar:()=>{towerPaused=true},
+    continuar:()=>{towerPaused=false;towerLast=performance.now();
+      const gen=towerGen;requestAnimationFrame(t=>towerLoop(t,gen))}}
+};
+function overlayPausa(key){
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  let ov=stage.querySelector('.pause-overlay');
+  if(!ov){
+    ov=document.createElement('div');ov.className='pause-overlay';
+    ov.innerHTML='<div class="pause-card"><h2>Pausado</h2>'+
+      '<button type="button" class="pause-continuar">Continuar</button>'+
+      '<button type="button" class="ghost pause-recomecar">Recomeçar</button></div>';
+    stage.appendChild(ov);
+    ov.querySelector('.pause-continuar').onclick=()=>{
+      ov.classList.remove('show');iconePausa(key,false);
+      pausaDefs[key].continuar();som.tocarTema(pausaDefs[key].tema)};
+    ov.querySelector('.pause-recomecar').onclick=()=>{
+      ov.classList.remove('show');iconePausa(key,false);$(pausaDefs[key].start).click()};
+  }
+  return ov;
+}
+function iconePausa(key,pausado){
+  const b=document.querySelector('[data-pause="'+key+'"] use');
+  if(b)b.setAttribute('href',pausado?'#i-play':'#i-pause');
+}
+function pausarJogo(key){
+  const def=pausaDefs[key];if(!def||!def.rodando())return;
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  if(stage.querySelector('.end-overlay.show'))return;
+  if(stage.querySelector('.start-overlay:not(.hide)'))return;
+  def.pausar();som.pararTema();iconePausa(key,true);
+  overlayPausa(key).classList.add('show');
+}
+const openGameBase=openGame;
+openGame=function(key){
+  const atual=document.querySelector('.panel.active');
+  if(atual&&atual.dataset.panel!==key)pausarJogo(atual.dataset.panel);
+  openGameBase(key);
+};
+document.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.pause;
+  const stage=document.querySelector('[data-stage="'+key+'"]');
+  const ov=stage.querySelector('.pause-overlay.show');
+  if(ov){ov.querySelector('.pause-continuar').click();return}
+  if(stage.querySelector('.start-overlay:not(.hide)')||stage.querySelector('.end-overlay.show')){
+    const fim=stage.querySelector('.end-overlay.show .end-retry');
+    if(fim)fim.click();else $(pausaDefs[key].start).click();
+    iconePausa(key,false);return;
+  }
+  pausarJogo(key);
+});
+/* comecar pelo botao grande tambem vira pause; fim de partida volta pra play */
+Object.entries(pausaDefs).forEach(([key,def])=>{
+  $(def.start).addEventListener('click',()=>iconePausa(key,false));
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    const atual=document.querySelector('.panel.active');
+    if(atual)pausarJogo(atual.dataset.panel);
+  }
+});

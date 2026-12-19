@@ -23,3 +23,15 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 - Repositório: https://github.com/leonardojgmaia/bipo-jogos
 - Versão executável na Vercel: https://guildadejogos.vercel.app/ (deploy automático a cada commit na `main`)
 - Hub no Muse: https://muse.ai/s/hub-de-jogos-du6xtxgocx0wrl/PfwIZRlLEZZVsa5EKTTRJKwbmtj3J84mJ7IX80OlUPw
+
+## Estrutura de arquivos
+
+- `index.html` — página única da Guilda (HTML + desenhos SVG)
+- `css/style.css` — todo o visual, num arquivo só
+- `js/jogos/` — um JavaScript por jogo (`draquinho.js`, `runas.js`, `arqueira.js`, `estrela.js`, `mangueira.js`, `torres.js`, ...)
+- `js/placar.js` — placar local + global (Supabase)
+- `js/som.js` — música de fundo e efeitos (WebAudio)
+- `js/fim-de-partida.js` — tela de conclusão de cada partida
+- `js/hub.js` — abas, navegação e tela cheia
+- `js/pausa.js` — pausa ao trocar de jogo, botão play/pause
+- `js/inicio.js` — olho de informações e carregamento inicial do placar
