@@ -27,7 +27,7 @@ function drawPes(t){
   const mergulho=pesFase==='mordida'?7:Math.sin(t/280)*2.5;
   c.fillStyle='#e2543e';c.beginPath();c.arc(boiaX,boiaY+mergulho,9,Math.PI,0);c.fill();
   c.fillStyle='#fff6dd';c.beginPath();c.arc(boiaX,boiaY+mergulho,9,0,Math.PI);c.fill();
-  if(pesFase==='pronto'&&pesOn){
+  if(pesFase==='pronto'&&pesOn&&performance.now()>=pesMsgT){
     c.fillStyle='#ffd94d';c.font='bold 20px Georgia';c.textAlign='center';
     c.fillText('Toque para jogar a isca',160,120);
   }
