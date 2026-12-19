@@ -168,3 +168,18 @@
   .car-prev{left:-8px}.car-next{right:-8px}
   .placar-item{min-width:0}
   @media (min-width:641px){.carrossel>*{flex-basis:46%}}
+
+  .car-btn{transition:opacity .25s}
+  .car-wrap:not(.can-left) .car-prev{opacity:0;pointer-events:none}
+  .car-wrap.at-end .car-next{opacity:0;pointer-events:none}
+  .car-wrap::before,.car-wrap::after{content:"";position:absolute;top:0;bottom:10px;width:44px;z-index:4;pointer-events:none;transition:opacity .25s}
+  .car-wrap::before{left:0;background:linear-gradient(90deg,rgba(23,16,43,.92),transparent);opacity:0}
+  .car-wrap.can-left::before{opacity:1}
+  .car-wrap::after{right:0;background:linear-gradient(270deg,rgba(23,16,43,.92),transparent)}
+  .car-wrap.at-end::after{opacity:0}
+
+  .car-btn{top:0;bottom:10px;width:44px;height:auto;border-radius:0;background:none;box-shadow:none;border:none;
+    font-size:1.7rem;font-weight:700;color:var(--gold)}
+  .car-prev{left:0;background:linear-gradient(270deg,transparent,#241457 65%);border-radius:14px 0 0 14px}
+  .car-next{right:0;background:linear-gradient(90deg,transparent,#241457 65%);border-radius:0 14px 14px 0}
+  .car-btn:active{transform:none}

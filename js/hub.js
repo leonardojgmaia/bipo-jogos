@@ -25,4 +25,7 @@ document.querySelectorAll('.car-wrap').forEach(w=>{
   const passo=()=>Math.max(200,car.clientWidth*0.86);
   w.querySelector('.car-prev').addEventListener('click',()=>car.scrollBy({left:-passo(),behavior:'smooth'}));
   w.querySelector('.car-next').addEventListener('click',()=>car.scrollBy({left:passo(),behavior:'smooth'}));
+  const hint=()=>{w.classList.toggle('at-end',car.scrollLeft+car.clientWidth>=car.scrollWidth-6);w.classList.toggle('can-left',car.scrollLeft>6)};
+  car.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);
+  new MutationObserver(hint).observe(car,{childList:true});hint();
 });
