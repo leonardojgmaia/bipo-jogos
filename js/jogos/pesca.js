@@ -45,8 +45,7 @@ function drawPes(t){
     c.fillStyle='#fff';c.fillRect(55+pesForca*210-3,128,6,26);
   }
   if(pesMsg&&performance.now()<pesMsgT){
-    c.fillStyle='rgba(29,17,64,.88)';c.beginPath();c.roundRect(55,120,210,46,14);c.fill();
-    c.fillStyle='#ffd94d';c.font='bold 21px Georgia';c.textAlign='center';c.fillText(pesMsg,160,150);
+    c.fillStyle='#ffd94d';c.font='bold 20px Georgia';c.textAlign='center';c.fillText(pesMsg,160,120);
   }
 }
 function pesLoop(t,gen){
