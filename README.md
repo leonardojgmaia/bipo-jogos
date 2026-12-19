@@ -35,3 +35,5 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 - `js/hub.js` — abas, navegação e tela cheia
 - `js/pausa.js` — pausa ao trocar de jogo, botão play/pause
 - `js/inicio.js` — olho de informações e carregamento inicial do placar
+
+<!-- porteiro: placar e contato via /api na Vercel -->
