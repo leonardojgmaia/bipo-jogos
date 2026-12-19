@@ -52,6 +52,8 @@
   .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
   .row{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:10px 0}
   .row4 .score{font-size:clamp(.66rem,3vw,.85rem);padding:5px 2px}
+  .bib-lider{color:#f5c542;font-weight:bold}
+  body.dia .bib-lider{color:#8a5a00}
   .bib-recorde{font-weight:900;margin:6px 0 10px;font-size:1.02rem}
   .tag-dia{background:#e2543e;color:#fff;border-radius:999px;padding:2px 8px;font-size:.68rem;font-weight:900;vertical-align:.15em}
   .tag-dia-card{background:linear-gradient(180deg,#ff9a5a,#e2543e)!important;color:#fff!important}

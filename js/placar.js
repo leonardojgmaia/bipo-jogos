@@ -48,7 +48,7 @@ function renderScores(){
     let lider='',maior=0;
     Object.entries(all).forEach(([n,g])=>{const v=g[el.dataset.recorde]||0;
       if(v>maior){maior=v;lider=n}});
-    el.textContent=maior?(lider+' · '+maior):'0'});
+    el.innerHTML=maior?('<span class="bib-lider">'+esc(lider)+'</span> · '+maior+' pts'):'0'});
   const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
