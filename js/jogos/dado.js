@@ -69,7 +69,7 @@ function rolar(){
 function startDado(){
   dadoPts=0;dadoRodada=1;dadoRolos=3;dadoOn=true;dadoPaused=false;dadoRolando=false;
   dados=[1,1,1];dadosTravados=[false,false,false];
-  $('dadoOverlay').classList.add('hide');
+  $('dadoOverlay').classList.add('hide');$('dadoOverlay').style.display='none';
   dadoMsg('Rodada 1: role os dados!');
   dadoRender();
 }
