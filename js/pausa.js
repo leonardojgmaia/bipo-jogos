@@ -41,6 +41,10 @@ const pausaDefs={
     pausar:()=>{bolPaused=true},
     continuar:()=>{bolPaused=false;bolLast=performance.now();
       const gen=bolGen;requestAnimationFrame(t=>bolLoop(t,gen))}},
+  pesca:{start:'pesStart',tema:'pesca',rodando:()=>pesOn&&!pesPaused,
+    pausar:()=>{pesPaused=true},
+    continuar:()=>{pesPaused=false;pesLast=performance.now();
+      const gen=pesGen;requestAnimationFrame(t=>pesLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

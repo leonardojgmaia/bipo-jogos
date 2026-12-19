@@ -43,10 +43,10 @@ function renderScores(){
   rec('snakeBest','cobrinha-neon');rec('memBest','memoria-cosmica');
   rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
   rec('hoseBest','mangueira');rec('towerBest','torres');
-  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');
+  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');rec('pesBest','pesca');
   document.querySelectorAll('[data-recorde]').forEach(el=>{
     el.textContent=Math.max(store.best(el.dataset.recorde),meu[el.dataset.recorde]||0)});
-  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche'};
+  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
   const tbl=(head,rows)=>'<table class="placar"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+
