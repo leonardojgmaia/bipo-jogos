@@ -24,6 +24,13 @@ function drawPes(t){
   c.fillStyle='#8a5a2b';c.fillRect(0,330,96,14);c.fillRect(10,344,12,40);c.fillRect(70,344,12,40);
   c.strokeStyle='#5a3a14';c.lineWidth=5;c.beginPath();c.moveTo(58,332);c.quadraticCurveTo(110,220,boiaX,boiaY-46);c.stroke();
   c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.6;c.beginPath();c.moveTo(boiaX,boiaY-46);c.lineTo(boiaX,boiaY);c.stroke();
+  if(pesFase!=='pronto'){
+    c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.5;
+    const onda=(t/600)%1;
+    c.beginPath();c.ellipse(boiaX,boiaY+9,14+onda*22,4+onda*7,0,0,7);c.stroke();
+    c.strokeStyle='rgba(255,255,255,.4)';
+    c.beginPath();c.ellipse(boiaX,boiaY+9,26+onda*22,8+onda*7,0,0,7);c.stroke();
+  }
   const mergulho=pesFase==='mordida'?7:Math.sin(t/280)*2.5;
   c.fillStyle='#e2543e';c.beginPath();c.arc(boiaX,boiaY+mergulho,9,Math.PI,0);c.fill();
   c.fillStyle='#fff6dd';c.beginPath();c.arc(boiaX,boiaY+mergulho,9,0,Math.PI);c.fill();
