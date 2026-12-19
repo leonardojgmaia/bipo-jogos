@@ -1,5 +1,20 @@
 $('savePlayer').onclick=()=>{store.player=$('player').value.trim().slice(0,10);renderScores()};
-$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+$('fs').onclick=()=>{
+  if(document.fullscreenElement){document.exitFullscreen();return}
+  if(document.body.classList.contains('pseudo-fs')){document.body.classList.remove('pseudo-fs');return}
+  const el=document.documentElement;
+  if(el.requestFullscreen){el.requestFullscreen().catch(()=>document.body.classList.add('pseudo-fs'))}
+  else document.body.classList.add('pseudo-fs'); /* iPhone: tela cheia simulada */
+};
+/* iPhone: sem zoom no toque duplo nem no gesto de pinca */
+addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+let ultimoToque=0;
+addEventListener('touchend',e=>{
+  const agora=Date.now();
+  if(agora-ultimoToque<350&&e.cancelable)e.preventDefault();
+  ultimoToque=agora;
+},{passive:false});
 
 
 function openGame(key){
