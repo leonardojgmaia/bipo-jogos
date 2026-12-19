@@ -30,6 +30,10 @@ const pausaDefs={
     pausar:()=>{forjaPaused=true},
     continuar:()=>{forjaPaused=false;forjaLast=performance.now();
       const gen=forjaGen;requestAnimationFrame(t=>forjaLoop(t,gen))}},
+  pipa:{start:'pipaStart',tema:'pipa',rodando:()=>pipaOn&&!pipaPaused,
+    pausar:()=>{pipaPaused=true},
+    continuar:()=>{pipaPaused=false;pipaLast=performance.now();
+      const gen=pipaGen;requestAnimationFrame(t=>pipaLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

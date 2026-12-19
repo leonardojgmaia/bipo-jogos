@@ -255,6 +255,7 @@
 <symbol id="i-regua" viewBox="0 0 120 120"><g transform="rotate(-18 60 60)"><rect x="10" y="44" width="100" height="32" rx="5" fill="#f5c542" stroke="#b8860b" stroke-width="4"/><path d="M28 44v14M46 44v18M64 44v14M82 44v18M98 44v12" stroke="#3a2a08" stroke-width="4"/></g></symbol>
 <symbol id="i-martelo" viewBox="0 0 120 120"><g transform="rotate(28 60 60)"><rect x="54" y="34" width="12" height="72" rx="5" fill="#8a5a2b"/><rect x="24" y="8" width="72" height="34" rx="7" fill="#8d99c9" stroke="#5b6aa8" stroke-width="4"/></g></symbol>
 <symbol id="i-forja" viewBox="0 0 120 120"><path d="M14 44h92l-16 18H66v22h18v14H36V84h18V62H30z" fill="#8d99c9" stroke="#5b6aa8" stroke-width="4"/><path d="M60 8q12 14 0 26-12-12 0-26z" fill="#f59e42"/></symbol>
+<symbol id="i-pipa" viewBox="0 0 120 120"><path d="M60 6l34 38-34 34-34-34z" fill="#e2543e"/><path d="M60 6l34 38H60z" fill="#f5c542"/><path d="M60 78l-34-34h34z" fill="#37c8d9"/><path d="M60 78q12 16-4 28" fill="none" stroke="#8a5a2b" stroke-width="5"/></symbol>
 <symbol id="i-mago" viewBox="0 0 120 120"><path d="M60 6l26 62H34z" fill="#5b3a8f" stroke="#3a2766" stroke-width="4"/><ellipse cx="60" cy="78" rx="46" ry="12" fill="#3a2766"/><rect x="40" y="60" width="40" height="9" fill="#f5c542"/><path d="M60 26l3.5 8 8.5 1-6 6 1.5 8.5L60 45l-7.5 4.5L54 41l-6-6 8.5-1z" fill="#ffe066"/></symbol>
 <symbol id="i-barco" viewBox="0 0 120 120"><path d="M14 88h92l-14 22H30z" fill="#8a5a2b"/><rect x="57" y="14" width="6" height="74" fill="#6e451f"/><path d="M66 18l34 52H66z" fill="#f3e5c3"/><path d="M54 28L26 70h28z" fill="#e2c98f"/><path d="M63 14l22 6-22 7z" fill="#e2543e"/></symbol>
 <symbol id="i-masmorra" viewBox="0 0 120 120"><path d="M22 112V52a38 38 0 0 1 76 0v60z" fill="#8d99c9" stroke="#3a2766" stroke-width="5"/><path d="M38 112V60a22 22 0 0 1 44 0v52z" fill="#6e451f" stroke="#4a3319" stroke-width="4"/><path d="M60 40v72M38 76h44" stroke="#4a3319" stroke-width="4"/><circle cx="74" cy="84" r="5" fill="#f5c542"/></symbol>
@@ -500,6 +501,24 @@
 <circle cx="112" cy="142" r="30" fill="#5b3a8f"/><circle cx="102" cy="132" r="6" fill="#241743"/><circle cx="120" cy="128" r="6" fill="#241743"/><circle cx="112" cy="146" r="6" fill="#241743"/>
 <ellipse cx="96" cy="124" rx="12" ry="7" fill="#d8c9ff" transform="rotate(-24 96 124)"/>
 </symbol>
+<symbol id="sc-pesca" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#241743"/>
+<g fill="#fff3c4"><circle cx="40" cy="26" r="2"/><circle cx="286" cy="30" r="2"/></g>
+<circle cx="278" cy="36" r="17" fill="#fff3c4"/><circle cx="287" cy="31" r="14" fill="#241743"/>
+<rect y="104" width="320" height="76" fill="#1d4e6e"/>
+<path d="M0 118q40-12 80 0t80 0 80 0 80 0" fill="none" stroke="#37c8d9" stroke-width="5"/>
+<path d="M52 104l96-52" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+<path d="M148 52v58" stroke="#fff3c4" stroke-width="3"/><circle cx="148" cy="114" r="7" fill="#e2543e"/>
+<path d="M196 140q26-20 52 0-26 20-52 0z" fill="#f59e42"/><path d="M248 140l22-14v28z" fill="#e2543e"/><circle cx="212" cy="136" r="4" fill="#241743"/>
+</symbol>
+<symbol id="sc-pesca-dia" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<rect width="320" height="180" fill="#8fd0f2"/><circle cx="278" cy="36" r="19" fill="#ffe066"/>
+<rect y="104" width="320" height="76" fill="#37a8d9"/>
+<path d="M0 118q40-12 80 0t80 0 80 0 80 0" fill="none" stroke="#bdf3fa" stroke-width="5"/>
+<path d="M52 104l96-52" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+<path d="M148 52v58" stroke="#3a2a08" stroke-width="3"/><circle cx="148" cy="114" r="7" fill="#e2543e"/>
+<path d="M196 140q26-20 52 0-26 20-52 0z" fill="#f59e42"/><path d="M248 140l22-14v28z" fill="#e2543e"/><circle cx="212" cy="136" r="4" fill="#241743"/>
+</symbol>
 
 </svg>
 <header>
@@ -524,11 +543,12 @@
 
   <section class="card" id="jogar" style="padding:10px 12px">
     <div class="tabs-wrap"><div class="tabs" role="tablist">
-      <button type="button" data-tab="forja" class="active"><svg class="ic" aria-hidden="true"><use href="#i-forja"/></svg> Forja <span class="tag-dia">Novo</span></button>
+      <button type="button" data-tab="pipa" class="active"><svg class="ic" aria-hidden="true"><use href="#i-pipa"/></svg> Pipa <span class="tag-dia">Novo</span></button>
       <button type="button" data-tab="alvo"><svg class="ic" aria-hidden="true"><use href="#i-bow2"/></svg> Arqueira</button>
       <button type="button" data-tab="barco"><svg class="ic" aria-hidden="true"><use href="#i-barco"/></svg> Barco</button>
       <button type="button" data-tab="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-dragon"/></svg> Draquinho</button>
       <button type="button" data-tab="estrela"><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg> Estrela</button>
+      <button type="button" data-tab="forja"><svg class="ic" aria-hidden="true"><use href="#i-forja"/></svg> Forja</button>
       <button type="button" data-tab="mago"><svg class="ic" aria-hidden="true"><use href="#i-mago"/></svg> Mago</button>
       <button type="button" data-tab="mangueira"><svg class="ic" aria-hidden="true"><use href="#i-hose"/></svg> Mangueira</button>
       <button type="button" data-tab="masmorra"><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg> Masmorra</button>
@@ -670,7 +690,7 @@
     </div>
   </section>
 
-  <section class="card panel active" data-panel="forja">
+  <section class="card panel" data-panel="forja">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-forja"/></svg> Forja</h2> <button class="pause-btn" type="button" data-pause="forja" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Forja" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
     <div class="desc oculta"><p class="story">O ferreiro da guilda está forjando a espada do próximo herói e precisa de um ajudante com ritmo! A lâmina está em brasa sobre a bigorna: martele na hora certa, quando o marcador passar pelo meio da barra. Cada martelada acelera o ritmo — a espada perfeita nasce de mãos precisas.</p><p class="muted"><strong>Toque</strong> para martelar quando o marcador estiver no verde: perfeito vale 50, bom vale 25 e perto vale 10. São 10 marteladas para terminar a espada!</p></div>
     <div class="row">
@@ -683,11 +703,24 @@
     </div>
   </section>
 
+  <section class="card panel active" data-panel="pipa">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-pipa"/></svg> Pipa</h2> <button class="pause-btn" type="button" data-pause="pipa" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Pipa" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
+    <div class="desc oculta"><p class="story">No festival da guilda, as pipas coloridas enchem o céu e as estrelas cadentes descem para brincar! Guie a pipa da guilda pelo vento, colete as estrelas e desvie das nuvens pesadas que querem derrubar o voo.</p><p class="muted"><strong>Arraste o dedo</strong> (ou use as setas) para guiar a pipa. Estrela vale 20 pontos, nuvem tira 15. Cuidado com as rajadas de vento! Você tem 60 segundos de voo.</p></div>
+    <div class="row">
+      <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="pipaPoints">0</span></span>
+      <span class="score" aria-label="Tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg> <span id="pipaTime">60s</span></span>
+      <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="pipaBest">0</span></span></div>
+    <div class="stage grande" data-stage="pipa">
+      <canvas id="kiteCanvas" width="320" height="403" aria-label="Jogo Pipa"></canvas>
+      <div class="start-overlay" id="pipaOverlay"><button id="pipaStart" type="button">Começar</button></div>
+    </div>
+  </section>
+
   <section class="card" id="biblioteca">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Biblioteca</h2>
     <div class="car-wrap"><button class="car-btn car-prev" type="button" aria-label="Anterior">‹</button><div class="carrossel">
-      <article class="game-card"><div class="cover c9"><svg class="ic" role="img" aria-label="Forja da guilda com bigorna e espada em brasa"><use href="#sc-forja"/></svg></div><span class="tag tag-dia-card">Novo</span>
-        <h3>Forja</h3><p class="muted">Martele a espada no ritmo certo e forje a lâmina perfeita.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="forja">0</span></p><button class="play" type="button" data-open="forja"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Pipa colorida voando sobre a guilda"><use href="#sc-pipa"/></svg></div><span class="tag tag-dia-card">Novo</span>
+        <h3>Pipa</h3><p class="muted">Voe com a pipa da guilda, colete estrelas e desvie das nuvens.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="pipa">0</span></p><button class="play" type="button" data-open="pipa"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Bipo mirando o arco no alvo"><use href="#sc-arco"/></svg></div><span class="tag">Precisão</span>
         <h3>Arqueira</h3><p class="muted">Mova a mira, acompanhe o escudo-alvo que não para e acerte o centro.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="acerte-o-alvo">0</span></p><button class="play" type="button" data-open="alvo"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Barquinho da guilda navegando entre pedras"><use href="#sc-barco"/></svg></div><span class="tag">Desvio</span>
@@ -696,6 +729,8 @@
         <h3>Draquinho</h3><p class="muted">Guie o Draquinho, coma as gemas e não bata nas paredes da masmorra.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="cobrinha-neon">0</span></p><button class="play" type="button" data-open="cobrinha"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Estrela mágica sobre o castelo"><use href="#sc-estrela"/></svg></div><span class="tag">Reflexo</span>
         <h3>Estrela</h3><p class="muted">Toque na estrela mágica o máximo de vezes em 30 segundos.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="pega-a-estrela">0</span></p><button class="play" type="button" data-open="estrela"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
+      <article class="game-card"><div class="cover c9"><svg class="ic" role="img" aria-label="Forja da guilda com bigorna e espada em brasa"><use href="#sc-forja"/></svg></div><span class="tag">Ritmo</span>
+        <h3>Forja</h3><p class="muted">Martele a espada no ritmo certo e forje a lâmina perfeita.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="forja">0</span></p><button class="play" type="button" data-open="forja"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c7"><svg class="ic" role="img" aria-label="Mago da guilda com cajado mágico"><use href="#sc-mago"/></svg></div><span class="tag">Quiz</span>
         <h3>Mago</h3><p class="muted">Responda às perguntas do mago e some pontos de magia.</p><p class="bib-recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-recorde="mago">0</span></p><button class="play" type="button" data-open="mago"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Jogar</button></article>
       <article class="game-card"><div class="cover c8"><svg class="ic" role="img" aria-label="Mangueira jorrando água e cachorros tentando pegar"><use href="#sc-mangueira"/></svg></div><span class="tag">Desvio</span>
@@ -718,12 +753,12 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Próximos jogos</h2>
     <p class="muted">As próximas missões da guilda:</p>
     <div class="car-wrap"><button class="car-btn car-prev" type="button" aria-label="Anterior">‹</button><div class="carrossel">
-      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Pipa colorida voando sobre a guilda"><use href="#sc-pipa"/></svg></div><span class="tag soon">Em breve</span>
-        <h3>Pipa</h3><p class="muted">Empine a pipa da guilda e colete estrelas no céu.</p></article>
       <article class="game-card"><div class="cover c2"><svg class="ic" role="img" aria-label="Dados de RPG da guilda"><use href="#sc-dado"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Dado</h3><p class="muted">Role os dados da guilda e vença o desafio.</p></article>
       <article class="game-card"><div class="cover c3"><svg class="ic" role="img" aria-label="Pista de boliche da guilda"><use href="#sc-boliche"/></svg></div><span class="tag soon">Em breve</span>
         <h3>Boliche</h3><p class="muted">Role a bola e derrube todos os pinos da guilda.</p></article>
+      <article class="game-card"><div class="cover c4"><svg class="ic" role="img" aria-label="Pesca no lago da guilda"><use href="#sc-pesca"/></svg></div><span class="tag soon">Em breve</span>
+        <h3>Pesca</h3><p class="muted">Pesque no lago da guilda na hora certa.</p></article>
     </div><button class="car-btn car-next" type="button" aria-label="Próximo">›</button></div>
     <p>Volte amanhã para descobrir a próxima missão!</p>
   </section>
@@ -767,6 +802,7 @@
 <script src="js/jogos/barco.js"></script>
 <script src="js/jogos/mago.js"></script>
 <script src="js/jogos/forja.js"></script>
+<script src="js/jogos/pipa.js"></script>
 <script src="js/hub.js"></script>
 <script src="js/pausa.js"></script>
 <script src="js/contato.js"></script>
