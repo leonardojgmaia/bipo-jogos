@@ -2,7 +2,9 @@
   *{box-sizing:border-box}
   html,body,button,a,input,textarea,select{touch-action:manipulation}
   body.pseudo-fs{overflow:hidden}
-  body.pseudo-fs nav,body.pseudo-fs .hero,body.pseudo-fs footer,body.pseudo-fs .top-actions{display:none!important}
+  body.pseudo-fs nav,body.pseudo-fs .hero,body.pseudo-fs footer,body.pseudo-fs #infoBtn,body.pseudo-fs #biblioteca,body.pseudo-fs #placar,body.pseudo-fs #em-breve,body.pseudo-fs #sobre,body.pseudo-fs .panel:not(.active){display:none!important}
+  body.pseudo-fs #jogar{padding:0!important;background:none;border:0;box-shadow:none}
+  body.pseudo-fs #jogar>.tabs-wrap,body.pseudo-fs #jogar>h2{display:none!important}
   body.pseudo-fs header{position:fixed;top:0;left:0;right:0;z-index:95}
   body.pseudo-fs .panel.active{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:90;overflow:auto;margin:0;border-radius:0}
   .fs-btn{position:absolute;top:12px;right:90px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none;color:inherit}
