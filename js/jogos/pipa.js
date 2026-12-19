@@ -1,6 +1,6 @@
 /* Pipa — voe com a pipa da guilda e colete estrelas */
 const kcv=$('kiteCanvas'),kctx=kcv.getContext('2d');
-let pipaPts=0,pipaTempo=60,pipaX=160,pipaAlvo=160,pipaOn=false,pipaPaused=false,pipaGen=0,pipaLast=0;
+let pipaPts=0,pipaTempo=60,pipaX=160,pipaAlvo=160,pipaY=150,pipaAlvoY=150,pipaOn=false,pipaPaused=false,pipaGen=0,pipaLast=0;
 let pipaStars=[],pipaClouds=[],pipaFx=[],pipaSpawn=0,pipaVento=0,pipaVentoT=0;
 const pipaKeys={};
 function drawKite(t){
@@ -34,7 +34,7 @@ function drawKite(t){
   kctx.beginPath();kctx.moveTo(0,403);kctx.quadraticCurveTo(110,366,210,392);
   kctx.quadraticCurveTo(270,406,320,390);kctx.lineTo(320,403);kctx.closePath();kctx.fill();
   /* linha da pipa */
-  const ky=150+Math.sin((t||0)/420)*14;
+  const ky=pipaY+Math.sin((t||0)/420)*8;
   kctx.strokeStyle=dia?'rgba(58,42,8,.65)':'rgba(255,243,196,.7)';
   kctx.lineWidth=2;kctx.beginPath();
   kctx.moveTo(160,403);kctx.quadraticCurveTo(160+(pipaX-160)*0.4,300,pipaX,ky+34);kctx.stroke();
@@ -106,9 +106,16 @@ function pipaLoop(t,gen){
   if(pipaVentoT<=0){pipaVentoT=4+Math.random()*4;pipaVento=[-1,0,0,1][Math.floor(Math.random()*4)]}
   if(pipaKeys.left)pipaAlvo-=230*dt;
   if(pipaKeys.right)pipaAlvo+=230*dt;
+  if(pipaKeys.up)pipaAlvoY-=200*dt;
+  if(pipaKeys.down)pipaAlvoY+=200*dt;
   pipaAlvo=Math.max(36,Math.min(284,pipaAlvo));
-  pipaX+=(pipaAlvo-pipaX)*Math.min(1,dt*7)+pipaVento*46*dt;
+  pipaAlvoY=Math.max(70,Math.min(300,pipaAlvoY));
+  /* vento empurra de verdade, e o alvo vai junto */
+  pipaAlvo+=pipaVento*95*dt;
+  pipaAlvo=Math.max(36,Math.min(284,pipaAlvo));
+  pipaX+=(pipaAlvo-pipaX)*Math.min(1,dt*7)+pipaVento*70*dt;
   pipaX=Math.max(30,Math.min(290,pipaX));
+  pipaY+=(pipaAlvoY-pipaY)*Math.min(1,dt*7);
   /* surgimento */
   pipaSpawn-=dt;
   if(pipaSpawn<=0){
@@ -116,7 +123,7 @@ function pipaLoop(t,gen){
     if(Math.random()<0.72)pipaStars.push({x:36+Math.random()*248,y:-24,vy:78+Math.random()*40,giro:Math.random()*3});
     else pipaClouds.push({x:40+Math.random()*240,y:-30,vy:56+Math.random()*30});
   }
-  const ky=150+Math.sin(t/420)*14;
+  const ky=pipaY+Math.sin(t/420)*8;
   pipaStars.forEach(st=>{
     st.y+=st.vy*dt;
     if(!st.pega&&Math.abs(st.x-pipaX)<40&&Math.abs(st.y-ky)<46){
@@ -137,7 +144,7 @@ function pipaLoop(t,gen){
   requestAnimationFrame(tt=>pipaLoop(tt,gen));
 }
 function startPipa(){
-  pipaPts=0;pipaTempo=60;pipaX=160;pipaAlvo=160;pipaOn=true;pipaPaused=false;
+  pipaPts=0;pipaTempo=60;pipaX=160;pipaAlvo=160;pipaY=150;pipaAlvoY=150;pipaOn=true;pipaPaused=false;
   pipaStars=[];pipaClouds=[];pipaFx=[];pipaSpawn=0.3;pipaVento=0;pipaVentoT=5;
   $('pipaOverlay').classList.add('hide');
   pipaHud();pipaLast=performance.now();
@@ -149,14 +156,19 @@ $('pipaStart').addEventListener('click',startPipa);
 function pipaMove(e){
   const r=kcv.getBoundingClientRect();
   pipaAlvo=(e.clientX-r.left)/r.width*320;
+  pipaAlvoY=(e.clientY-r.top)/r.height*403;
 }
 kcv.addEventListener('pointerdown',e=>{e.preventDefault();pipaMove(e)});
 kcv.addEventListener('pointermove',e=>{if(e.buttons)pipaMove(e)});
 addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='a')pipaKeys.left=true;
   if(e.key==='ArrowRight'||e.key==='d')pipaKeys.right=true;
+  if(e.key==='ArrowUp'||e.key==='w')pipaKeys.up=true;
+  if(e.key==='ArrowDown'||e.key==='s')pipaKeys.down=true;
 });
 addEventListener('keyup',e=>{
   if(e.key==='ArrowLeft'||e.key==='a')pipaKeys.left=false;
   if(e.key==='ArrowRight'||e.key==='d')pipaKeys.right=false;
+  if(e.key==='ArrowUp'||e.key==='w')pipaKeys.up=false;
+  if(e.key==='ArrowDown'||e.key==='s')pipaKeys.down=false;
 });
