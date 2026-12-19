@@ -10,7 +10,7 @@
   body.pseudo-fs header{position:fixed;top:0;left:0;right:0;z-index:95}
   body.pseudo-fs .panel.active{position:fixed;left:0;right:0;bottom:0;top:112px;z-index:90;overflow:auto;margin:0;border-radius:0}
   body.pseudo-fs .panel.active{display:flex;flex-direction:column}
-  body.pseudo-fs .stage{width:min(100%,calc(100dvh - 330px));min-width:min(100%,300px);margin:auto}
+  body.pseudo-fs .stage{width:min(100%,calc(100dvh - 330px));min-width:min(100%,300px);margin:0 auto}
   body.pseudo-fs .dpad{margin:6px auto 0}
   .fs-btn{position:absolute;top:12px;right:90px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none;color:#f5c542}
   .fs-btn:focus,.fs-btn:active{outline:none;box-shadow:none;transform:none}
