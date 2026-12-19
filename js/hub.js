@@ -16,7 +16,7 @@ addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let ultimoToque=0;
 addEventListener('touchend',e=>{
   const agora=Date.now();
-  if(agora-ultimoToque<350&&e.cancelable)e.preventDefault();
+  if(agora-ultimoToque<350&&e.cancelable&&!e.target.closest('button,a,input,textarea,select'))e.preventDefault();
   ultimoToque=agora;
 },{passive:false});
 
