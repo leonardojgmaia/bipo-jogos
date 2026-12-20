@@ -116,6 +116,7 @@ button{padding:10px 16px}
 <input id="rankData" type="date" aria-label="Filtrar ranking por data">
 <select id="rankOrdem" aria-label="Ordenar ranking">
 <option value="pontos">Mais pontos</option>
+<option value="pontos-asc">Menos pontos</option>
 <option value="recentes">Mais recentes</option>
 <option value="antigas">Mais antigos</option>
 <option value="jogador">Jogador (A–Z)</option>
@@ -189,7 +190,7 @@ button{padding:10px 16px}
 </div>
 <p><small id="usrTotal"></small></p>
 <div class="rolagem"><table>
-<thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
+<thead><tr><th>Nome</th><th>E-mail</th><th>Status</th><th>Perfil</th><th>Ações</th></tr></thead>
 <tbody id="usrCorpo"></tbody>
 </table></div>
 <dialog id="modalUsr">
@@ -254,6 +255,7 @@ function renderRanking(){
     :ordem==='antigas'?String(a.updated_at).localeCompare(String(b.updated_at))
     :ordem==='jogador'?a.player.localeCompare(b.player)||b.points-a.points
     :ordem==='jogador-desc'?b.player.localeCompare(a.player)||b.points-a.points
+    :ordem==='pontos-asc'?a.points-b.points
     :b.points-a.points);
   $('rankTotal').textContent=lista.length+' registro(s)';
   $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
@@ -307,9 +309,10 @@ function renderUsuarios(){
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('usrTotal').textContent=lista.length+' usuário(s)';
   $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+esc(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
+    +'<td data-rotulo="Status">'+(u.ativo?'Ativo':'Suspenso')+'</td>'
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
-    +'</select></td><td data-rotulo="Status">'+(u.ativo?'Ativo':'Suspenso')+'</td>'
+    +'</select></td>'
     +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Suspender':'Ativar')+'</button> '
     +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'">Remover</button></td></tr>').join('')
     ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
