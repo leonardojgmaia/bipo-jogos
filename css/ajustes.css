@@ -16,3 +16,4 @@
   .game-card h3{margin:6px 0 2px}
   .game-card .muted{margin:2px 0 8px}
   .game-card .tag{align-self:flex-start;width:auto}
+  .game-card .tags{display:flex;gap:6px;align-self:flex-start}
