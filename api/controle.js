@@ -48,7 +48,7 @@ module.exports=async(req,res)=>{
   if(req.method==='POST'&&!corpo.acao){
     if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
     if(!EMAIL||!HASH||!SECRET)
-      return res.status(503).json({erro:'controle nao configurado',configurado:false});
+      return res.status(401).json({erro:'e-mail ou senha incorretos'});
     const {email,senha}=corpo;
     if(typeof email!=='string'||typeof senha!=='string')
       return res.status(400).json({erro:'campos'});

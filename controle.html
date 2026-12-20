@@ -116,17 +116,6 @@ body:not(.logado) .abas-wrap{display:none}
 <p class="erro" id="loginErro" role="alert"></p>
 <button type="submit" aria-label="Entrar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="btn-txt">Entrar</span></button>
 </form>
-<div id="setupBox" class="oculto">
-<h2>Primeira configuração</h2>
-<p>As variáveis do administrador ainda não estão na Vercel. Gere o hash da sua senha aqui (ela não sai do seu navegador) e cadastre em <strong>Vercel → projeto guildadejogos → Settings → Environment Variables</strong>:</p>
-<label for="setupSenha">Senha que você quer usar</label>
-<input id="setupSenha" type="password" autocomplete="new-password">
-<p><button type="button" id="gerarHash">Gerar hash e chave</button></p>
-<p><strong>CONTROLE_EMAIL</strong> — seu e-mail de acesso</p>
-<p><strong>CONTROLE_SENHA_HASH</strong></p><code id="hashSaida">—</code>
-<p><strong>CONTROLE_SECRET</strong> (chave que assina a sessão)</p><code id="secretSaida">—</code>
-<small>Depois de salvar as três variáveis, faça um redeploy na Vercel e volte aqui para entrar. A senha em si nunca fica guardada: só o hash criptografado.</small>
-</div>
 </section>
 
 <section id="painel" class="oculto">
@@ -472,19 +461,8 @@ $('loginForm').addEventListener('submit',async e=>{
     token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');$('nomeUsuario').textContent=d.nome||'';
     mostrarPainel();await carregar();
   }catch(err){
-    if(err.dados&&err.dados.configurado===false)$('setupBox').classList.remove('oculto');
     $('loginErro').textContent=err.message;
   }
-});
-$('gerarHash').addEventListener('click',async()=>{
-  const senha=$('setupSenha').value;
-  if(senha.length<8){alert('Use uma senha com pelo menos 8 caracteres.');return}
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  const chave=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},chave,256);
-  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
-  $('hashSaida').textContent='pbkdf2$210000$'+b64(salt)+'$'+b64(bits);
-  $('secretSaida').textContent=b64(crypto.getRandomValues(new Uint8Array(32)));
 });
 function aba(qual){
   [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios']]
