@@ -17,7 +17,7 @@ input,select{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12
 button{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;font-weight:800;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-family:Cinzel,Georgia,serif}
 button.ghost{background:rgba(255,255,255,.1);color:#fff7e6;border:1px solid rgba(255,255,255,.3)}
 .erro{color:#ff9a9a;min-height:1.4em}
-.abas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.abas button{background:rgba(255,255,255,.12);color:#fff7e6;border:1px solid rgba(245,197,66,.4);padding:10px 18px}body.dia .abas button{background:rgba(122,92,20,.14);color:#6b5518;border-color:rgba(122,92,20,.3)}.abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a}
+.abas{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.abas button{color:#d8c9ff;background:rgba(255,255,255,.06);border:0;box-shadow:none;font-weight:700;font-size:.85rem;padding:5px 9px;border-radius:999px;white-space:nowrap;flex:1}body.dia .abas button{color:#8a6d1f;background:rgba(122,92,20,.1)}.abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a}
 
 .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
@@ -33,9 +33,7 @@ dialog::backdrop{background:rgba(10,6,24,.7)}
 main{padding:14px 10px 32px}
 h1{font-size:1.35rem}h2{font-size:1.1rem}
 .card{padding:14px 12px;border-radius:16px}
-.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grafico{margin:10px 0 22px}.barra-linha{display:grid;grid-template-columns:minmax(90px,34%) 1fr 44px;gap:8px;align-items:center;margin:6px 0}.barra{height:20px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#f5c542);border-radius:999px}.pizza{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.legenda{list-style:none;padding:0;margin:0}.legenda li{margin:5px 0}.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
-.abas button{padding:10px 4px;font-size:.82rem}
 .filtros{grid-template-columns:1fr}
 .rolagem{overflow:visible}
 table,thead,tbody{display:block;width:100%}tr,td{display:block;width:auto;box-sizing:border-box}
@@ -51,15 +49,15 @@ td[data-rotulo="Perfil"] select{width:100%;padding:9px 6px;font-size:.92rem}
 td select{margin:4px 0}
 button{padding:10px 16px}
 }
-header.topo{display:flex;align-items:center;gap:8px;background:#2a1d4d;border:2px solid rgba(245,197,66,.5);border-radius:16px;padding:8px 12px}
-header.topo img{width:34px;height:34px}
-header.topo h1{margin:0;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+header.topo{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+header.topo img{width:30px;height:30px;border-radius:8px}
+header.topo h1{margin:0;font-size:1rem;font-weight:900;white-space:nowrap}
 .topo-acoes{display:flex;align-items:center;gap:8px;margin-left:auto}
-.topo-acoes button{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.topo-acoes button{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
 .topo-acoes svg{width:20px;height:20px}
 #nomeUsuario{font-size:.95rem;white-space:nowrap}
-body.dia header.topo{background:#fdf3d0;border-color:rgba(122,92,20,.35)}
-@media(min-width:641px){.topo-acoes button{width:auto;border-radius:999px;padding:0 16px}header.topo h1{font-size:1.25rem}}
+body.dia header.topo{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-acoes button{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
 .so-desktop{display:none}
 @media(min-width:641px){.so-desktop{display:inline}}
 body.dia{background:linear-gradient(180deg,#b7e3a8,#eef7dc);color:#3a2a08}
@@ -74,7 +72,6 @@ body.dia tr{background:rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
-<main>
 <header class="topo">
 <img src="favicon.svg" alt="">
 <h1>Controle da Guilda</h1>
@@ -83,8 +80,16 @@ body.dia tr{background:rgba(255,255,255,.55)}
 <button class="ghost" id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span class="so-desktop" id="temaTexto">Dia</span></button>
 <button class="ghost" id="sair" type="button" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="so-desktop">Sair</span></button>
 </div>
+<div class="abas" role="tablist">
+<button type="button" id="abaDashboard" aria-selected="true">Dashboard</button>
+<button type="button" id="abaMensagens" aria-selected="false">Mensagens</button>
+<button type="button" id="abaRanking" aria-selected="false">Ranking</button>
+<button type="button" id="abaJogos" aria-selected="false">Jogos</button>
+<button type="button" id="abaJogadores" aria-selected="false">Jogadores</button>
+<button type="button" id="abaUsuarios" aria-selected="false">Usuários</button>
+</div>
 </header>
-
+<main>
 <section id="loginCard" class="card">
 <h2>Entrar</h2>
 <form id="loginForm">
@@ -109,14 +114,6 @@ body.dia tr{background:rgba(255,255,255,.55)}
 </section>
 
 <section id="painel" class="oculto">
-<div class="abas" role="tablist">
-<button type="button" id="abaDashboard" aria-selected="true">Dashboard</button>
-<button type="button" id="abaMensagens" aria-selected="false">Mensagens</button>
-<button type="button" id="abaRanking" aria-selected="false">Ranking</button>
-<button type="button" id="abaJogos" aria-selected="false">Jogos</button>
-<button type="button" id="abaJogadores" aria-selected="false">Jogadores</button>
-<button type="button" id="abaUsuarios" aria-selected="false">Usuários</button>
-</div>
 
 <div id="vistaDashboard" class="card">
 <h2>Dashboard</h2>
@@ -395,7 +392,13 @@ function renderJogadores(){
 }
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
 ['jogadoresBusca','jogadoresOrdem'].forEach(id=>$(id).addEventListener('input',renderJogadores));
+function atualizarNome(){
+  try{const payload=JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
+    const eu=usuarios.find(u=>u.email===payload.email);
+    if(eu){$('nomeUsuario').textContent=eu.nome;sessionStorage.setItem('guilda-controle-nome',eu.nome)}}catch(e){}
+}
 function renderUsuarios(){
+  atualizarNome();
   const q=$('usrBusca').value.trim().toLowerCase(),perfil=$('usrPerfil').value,status=$('usrStatus').value,ordem=$('usrOrdem').value;
   const lista=usuarios.filter(u=>(!q||(u.nome+' '+u.email).toLowerCase().includes(q))
     &&(!perfil||u.perfil===perfil)
