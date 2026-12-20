@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Guilda de Jogos — Administração</title>
+<link rel="icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Georgia,serif;background:#17102b;color:#fff7e6;min-height:100dvh}
+main{max-width:1000px;margin:auto;padding:20px 14px 40px}
+h1,h2{font-family:Cinzel,Georgia,serif}
+.card{background:linear-gradient(180deg,#3a2766,#2a1d4d);border:2px solid rgba(245,197,66,.5);border-radius:20px;padding:20px;margin:16px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+input,select{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid rgba(245,197,66,.5);background:#1d1140;color:#fff7e6;font-size:1rem}
+button{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;font-weight:800;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-family:Cinzel,Georgia,serif}
+button.ghost{background:rgba(255,255,255,.1);color:#fff7e6;border:1px solid rgba(255,255,255,.3)}
+.erro{color:#ff9a9a;min-height:1.4em}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.abas button[aria-selected="true"]{outline:3px solid #fff3c4}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top}
+th{color:#f5c542;font-family:Cinzel,Georgia,serif}
+.rolagem{overflow-x:auto}
+.oculto{display:none}
+code{word-break:break-all;background:#1d1140;padding:10px;border-radius:10px;display:block;margin:8px 0}
+small{color:#d8c9ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Administração da Guilda</h1>
+
+<section id="loginCard" class="card">
+<h2>Entrar</h2>
+<form id="loginForm">
+<label for="email">E-mail</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="senha">Senha</label>
+<input id="senha" type="password" autocomplete="current-password" required>
+<p class="erro" id="loginErro" role="alert"></p>
+<button type="submit">Entrar</button>
+</form>
+<div id="setupBox" class="oculto">
+<h2>Primeira configuração</h2>
+<p>As variáveis do administrador ainda não estão na Vercel. Gere o hash da sua senha aqui (ela não sai do seu navegador) e cadastre em <strong>Vercel → projeto guildadejogos → Settings → Environment Variables</strong>:</p>
+<label for="setupSenha">Senha que você quer usar</label>
+<input id="setupSenha" type="password" autocomplete="new-password">
+<p><button type="button" id="gerarHash">Gerar hash e chave</button></p>
+<p><strong>CONTROLE_EMAIL</strong> — seu e-mail de acesso</p>
+<p><strong>CONTROLE_SENHA_HASH</strong></p><code id="hashSaida">—</code>
+<p><strong>CONTROLE_SECRET</strong> (chave que assina a sessão)</p><code id="secretSaida">—</code>
+<small>Depois de salvar as três variáveis, faça um redeploy na Vercel e volte aqui para entrar. A senha em si nunca fica guardada: só o hash criptografado.</small>
+</div>
+</section>
+
+<section id="painel" class="oculto">
+<p>Perfil: <strong>Administrador</strong> · <button class="ghost" id="sair" type="button">Sair</button></p>
+<div class="abas" role="tablist">
+<button type="button" id="abaMensagens" aria-selected="true">Mensagens</button>
+<button type="button" id="abaRanking" aria-selected="false">Ranking</button>
+<button type="button" id="abaUsuarios" aria-selected="false">Usuários</button>
+</div>
+
+<div id="vistaMensagens" class="card">
+<h2>Mensagens</h2>
+<div class="filtros">
+<input id="msgBusca" type="search" placeholder="Pesquisar nome, assunto ou texto" aria-label="Pesquisar mensagens">
+<input id="msgData" type="date" aria-label="Filtrar por data">
+<select id="msgOrdem" aria-label="Ordenar mensagens">
+<option value="recentes">Mais recentes</option>
+<option value="antigas">Mais antigas</option>
+<option value="nome">Nome (A–Z)</option>
+</select>
+</div>
+<p><small id="msgTotal"></small></p>
+<div class="rolagem"><table>
+<thead><tr><th>Data</th><th>Nome</th><th>Assunto</th><th>Mensagem</th></tr></thead>
+<tbody id="msgCorpo"></tbody>
+</table></div>
+</div>
+
+<div id="vistaRanking" class="card oculto">
+<h2>Ranking</h2>
+<div class="filtros">
+<input id="rankBusca" type="search" placeholder="Pesquisar jogador" aria-label="Pesquisar jogador">
+<select id="rankJogo" aria-label="Filtrar por jogo"><option value="">Todos os jogos</option></select>
+<select id="rankOrdem" aria-label="Ordenar ranking">
+<option value="pontos">Mais pontos</option>
+<option value="recentes">Atualizado por último</option>
+<option value="jogador">Jogador (A–Z)</option>
+</select>
+</div>
+<p><small id="rankTotal"></small></p>
+<div class="rolagem"><table>
+<thead><tr><th>Jogador</th><th>Jogo</th><th>Recorde</th><th>Atualizado</th></tr></thead>
+<tbody id="rankCorpo"></tbody>
+</table></div>
+</div>
+<div id="vistaUsuarios" class="card oculto">
+<h2>Usuários</h2>
+<div class="filtros">
+<input id="usrBusca" type="search" placeholder="Pesquisar nome ou e-mail" aria-label="Pesquisar usuários">
+<select id="usrPerfil" aria-label="Filtrar por perfil">
+<option value="">Todos os perfis</option><option>Administrador</option><option>Jogador</option>
+</select>
+<select id="usrStatus" aria-label="Filtrar por status">
+<option value="">Todos os status</option><option value="ativo">Ativos</option><option value="suspenso">Suspensos</option>
+</select>
+</div>
+<p><small id="usrTotal"></small></p>
+<div class="rolagem"><table>
+<thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
+<tbody id="usrCorpo"></tbody>
+</table></div>
+<h2>Adicionar usuário</h2>
+<form id="usrForm">
+<div class="filtros">
+<input id="usrNome" placeholder="Nome" maxlength="60" required aria-label="Nome do usuário">
+<input id="usrEmail" type="email" placeholder="E-mail" required aria-label="E-mail do usuário">
+<input id="usrSenha" type="password" placeholder="Senha (8+ caracteres)" minlength="8" required aria-label="Senha do usuário">
+<select id="usrNovoPerfil" aria-label="Perfil do novo usuário"><option>Jogador</option><option>Administrador</option></select>
+</div>
+<p class="erro" id="usrErro" role="alert"></p>
+<button type="submit">Adicionar</button>
+</form>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=sessionStorage.getItem('guilda-controle-token')||'';
+let mensagens=[],ranking=[],usuarios=[];
+const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa'};
+const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
+async function api(caminho,opcoes={}){
+  const r=await fetch(caminho,{...opcoes,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opcoes.headers||{})}});
+  const dados=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
+  return dados;
+}
+function mostrarPainel(){
+  $('loginCard').classList.add('oculto');
+  $('painel').classList.remove('oculto');
+}
+async function carregar(){
+  const [m,r,u]=await Promise.all([api('/api/controle?tipo=mensagens'),api('/api/controle?tipo=ranking'),
+    api('/api/controle?tipo=usuarios').catch(()=>({usuarios:[]}))]);
+  mensagens=m.mensagens||[];ranking=r.ranking||[];usuarios=u.usuarios||[];
+  const jogos=[...new Set(ranking.map(x=>x.game))].sort((a,b)=>(NOMES[a]||a).localeCompare(NOMES[b]||b));
+  $('rankJogo').innerHTML='<option value="">Todos os jogos</option>'+jogos.map(j=>'<option value="'+esc(j)+'">'+esc(NOMES[j]||j)+'</option>').join('');
+  renderMensagens();renderRanking();renderUsuarios();
+}
+function renderMensagens(){
+  const q=$('msgBusca').value.trim().toLowerCase(),data=$('msgData').value,ordem=$('msgOrdem').value;
+  let lista=mensagens.filter(m=>(!q||(m.nome+' '+m.assunto+' '+m.mensagem).toLowerCase().includes(q))
+    &&(!data||String(m.criado_em||'').slice(0,10)===data));
+  lista.sort((a,b)=>ordem==='antigas'?String(a.criado_em).localeCompare(String(b.criado_em))
+    :ordem==='nome'?a.nome.localeCompare(b.nome)
+    :String(b.criado_em).localeCompare(String(a.criado_em)));
+  $('msgTotal').textContent=lista.length+' mensagem(ns)';
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td>'+esc(fmtData(m.criado_em))+'</td><td>'+esc(m.nome)+'</td><td>'+esc(m.assunto)+'</td><td>'+esc(m.mensagem)+'</td></tr>').join('')
+    ||'<tr><td colspan="4">Nenhuma mensagem encontrada.</td></tr>';
+}
+function renderRanking(){
+  const q=$('rankBusca').value.trim().toLowerCase(),jogo=$('rankJogo').value,ordem=$('rankOrdem').value;
+  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo));
+  lista.sort((a,b)=>ordem==='recentes'?String(b.updated_at).localeCompare(String(a.updated_at))
+    :ordem==='jogador'?a.player.localeCompare(b.player)||b.points-a.points
+    :b.points-a.points);
+  $('rankTotal').textContent=lista.length+' registro(s)';
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td>'+esc(x.player)+'</td><td>'+esc(NOMES[x.game]||x.game)+'</td><td>'+esc(x.points)+' pts</td><td>'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+    ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
+}
+function renderUsuarios(){
+  const q=$('usrBusca').value.trim().toLowerCase(),perfil=$('usrPerfil').value,status=$('usrStatus').value;
+  const lista=usuarios.filter(u=>(!q||(u.nome+' '+u.email).toLowerCase().includes(q))
+    &&(!perfil||u.perfil===perfil)
+    &&(!status||(status==='ativo')===!!u.ativo));
+  $('usrTotal').textContent=lista.length+' usuário(s)';
+  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td>'+esc(u.nome)+'</td><td>'+esc(u.email)+'</td>'
+    +'<td><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
+    +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
+    +'</select></td><td>'+(u.ativo?'Ativo':'Suspenso')+'</td>'
+    +'<td><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Suspender':'Ativar')+'</button> '
+    +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'">Remover</button></td></tr>').join('')
+    ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
+  document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
+    if(b.dataset.acao==='remover'&&!confirm('Remover este usuário?'))return;
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.acao,id:Number(b.dataset.id)})});
+    await carregar();
+  }));
+  document.querySelectorAll('[data-perfil]').forEach(sel=>sel.addEventListener('change',async()=>{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'trocar_perfil',id:Number(sel.dataset.perfil),perfil:sel.value})});
+    await carregar();
+  }));
+}
+$('usrForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('usrErro').textContent='';
+  try{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'criar_usuario',
+      nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value})});
+    e.target.reset();await carregar();
+  }catch(err){$('usrErro').textContent=err.message}
+});
+['usrBusca','usrPerfil','usrStatus'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginErro').textContent='';
+  try{
+    const d=await api('/api/controle',{method:'POST',body:JSON.stringify({email:$('email').value,senha:$('senha').value})});
+    token=d.token;sessionStorage.setItem('guilda-controle-token',token);
+    mostrarPainel();await carregar();
+  }catch(err){
+    if(err.dados&&err.dados.configurado===false)$('setupBox').classList.remove('oculto');
+    $('loginErro').textContent=err.message;
+  }
+});
+$('gerarHash').addEventListener('click',async()=>{
+  const senha=$('setupSenha').value;
+  if(senha.length<8){alert('Use uma senha com pelo menos 8 caracteres.');return}
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const chave=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},chave,256);
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+  $('hashSaida').textContent='pbkdf2$210000$'+b64(salt)+'$'+b64(bits);
+  $('secretSaida').textContent=b64(crypto.getRandomValues(new Uint8Array(32)));
+});
+function aba(qual){
+  [['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaUsuarios','vistaUsuarios','usuarios']]
+  .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
+}
+$('abaMensagens').addEventListener('click',()=>aba('mensagens'));
+$('abaRanking').addEventListener('click',()=>aba('ranking'));
+$('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
+['msgBusca','msgData','msgOrdem'].forEach(id=>$(id).addEventListener('input',renderMensagens));
+['rankBusca','rankJogo','rankOrdem'].forEach(id=>$(id).addEventListener('input',renderRanking));
+$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()});
+if(token){mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+</script>
+</body>
+</html>

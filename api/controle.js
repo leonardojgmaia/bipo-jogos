@@ -1,0 +1,124 @@
+// Controle da Guilda: login e-mail+senha, perfis Administrador e Jogador.
+// Administrador principal: CONTROLE_EMAIL + hash PBKDF2 em CONTROLE_SENHA_HASH
+// (Vercel); sessões assinadas com CONTROLE_SECRET (Vercel). Usuários criados
+// no painel ficam na tabela usuarios do Supabase, senha só como hash.
+const crypto=require('crypto');
+const {origemOk,limite,sb,configOk}=require('./_lib');
+const EMAIL=(process.env.CONTROLE_EMAIL||'').trim().toLowerCase();
+const HASH=process.env.CONTROLE_SENHA_HASH||'';
+const SECRET=process.env.CONTROLE_SECRET||'';
+const PERFIS=['Administrador','Jogador'];
+function b64u(b){return Buffer.from(b).toString('base64url')}
+function assinar(payload){
+  const corpo=b64u(JSON.stringify(payload));
+  return corpo+'.'+crypto.createHmac('sha256',SECRET).update(corpo).digest('base64url');
+}
+function verificarToken(tok){
+  if(!tok||!SECRET)return null;
+  const [corpo,sig]=tok.split('.');
+  if(!corpo||!sig)return null;
+  const esperado=crypto.createHmac('sha256',SECRET).update(corpo).digest('base64url');
+  if(sig.length!==esperado.length||!crypto.timingSafeEqual(Buffer.from(sig),Buffer.from(esperado)))return null;
+  try{const p=JSON.parse(Buffer.from(corpo,'base64url').toString());
+    if(p.exp<Date.now()||p.perfil!=='Administrador')return null;return p}catch{return null}
+}
+function senhaConfere(senha,hash){
+  const partes=String(hash||'').split('$');
+  if(partes.length!==4||partes[0]!=='pbkdf2')return false;
+  const iter=parseInt(partes[1],10),salt=Buffer.from(partes[2],'base64'),esperado=Buffer.from(partes[3],'base64');
+  const calc=crypto.pbkdf2Sync(senha,salt,iter,esperado.length,'sha256');
+  return calc.length===esperado.length&&crypto.timingSafeEqual(calc,esperado);
+}
+function gerarHash(senha){
+  const salt=crypto.randomBytes(16);
+  const calc=crypto.pbkdf2Sync(senha,salt,210000,32,'sha256');
+  return 'pbkdf2$210000$'+salt.toString('base64')+'$'+calc.toString('base64');
+}
+async function buscarUsuario(email){
+  const r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo&email=eq.'+encodeURIComponent(email)+'&limit=1');
+  if(!r.ok)return null;
+  const rows=await r.json();
+  return rows[0]||null;
+}
+module.exports=async(req,res)=>{
+  if(!configOk(res))return;
+  if(!origemOk(req))return res.status(403).json({erro:'origem'});
+  const corpo=req.body||{};
+  // Login (sem token)
+  if(req.method==='POST'&&!corpo.acao){
+    if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
+    if(!EMAIL||!HASH||!SECRET)
+      return res.status(503).json({erro:'controle nao configurado',configurado:false});
+    const {email,senha}=corpo;
+    if(typeof email!=='string'||typeof senha!=='string')
+      return res.status(400).json({erro:'campos'});
+    const em=email.trim().toLowerCase();
+    if(em===EMAIL&&senhaConfere(senha,HASH)){
+      const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
+      return res.status(200).json({ok:true,token,perfil:'Administrador'});
+    }
+    const u=await buscarUsuario(em);
+    if(u&&u.ativo&&u.perfil==='Administrador'&&senhaConfere(senha,u.senha_hash)){
+      const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
+      return res.status(200).json({ok:true,token,perfil:'Administrador'});
+    }
+    return res.status(401).json({erro:'e-mail ou senha incorretos, ou usuario suspenso/sem acesso'});
+  }
+  const sessao=verificarToken((req.headers.authorization||'').replace(/^Bearer /,''));
+  if(!sessao)return res.status(401).json({erro:'sessao invalida ou expirada'});
+  if(req.method==='GET'){
+    const tipo=(req.query&&req.query.tipo)||'';
+    if(tipo==='mensagens'){
+      const r=await sb('mensagens?select=id,nome,assunto,mensagem,criado_em&order=criado_em.desc&limit=500');
+      if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+      return res.status(200).json({mensagens:await r.json()});
+    }
+    if(tipo==='ranking'){
+      const r=await sb('scores?select=player,game,points,updated_at&order=points.desc&limit=1000');
+      if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+      return res.status(200).json({ranking:await r.json()});
+    }
+    if(tipo==='usuarios'){
+      const r=await sb('usuarios?select=id,nome,email,perfil,ativo,criado_em&order=criado_em.desc&limit=500');
+      if(!r.ok)return res.status(502).json({erro:'tabela usuarios indisponivel: rode o supabase-usuarios.sql'});
+      return res.status(200).json({usuarios:await r.json()});
+    }
+    return res.status(400).json({erro:'tipo invalido'});
+  }
+  if(req.method==='POST'){
+    const {acao,id,nome,email,senha,perfil}=corpo;
+    if(acao==='criar_usuario'){
+      if(typeof nome!=='string'||!nome.trim()||nome.length>60||
+         typeof email!=='string'||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||
+         typeof senha!=='string'||senha.length<8||!PERFIS.includes(perfil))
+        return res.status(400).json({erro:'campos invalidos (senha com 8+ caracteres)'});
+      const r=await sb('usuarios',{method:'POST',headers:{Prefer:'return=minimal'},
+        body:JSON.stringify({nome:nome.trim(),email:email.trim().toLowerCase(),
+          senha_hash:gerarHash(senha),perfil,ativo:true})});
+      if(r.status===409)return res.status(409).json({erro:'e-mail ja cadastrado'});
+      if(!r.ok)return res.status(502).json({erro:'nao consegui criar (tabela usuarios existe?)'});
+      return res.status(201).json({ok:true});
+    }
+    if(!Number.isInteger(id))return res.status(400).json({erro:'id invalido'});
+    if(acao==='suspender'||acao==='ativar'){
+      const r=await sb('usuarios?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},
+        body:JSON.stringify({ativo:acao==='ativar'})});
+      if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+      return res.status(200).json({ok:true});
+    }
+    if(acao==='trocar_perfil'){
+      if(!PERFIS.includes(perfil))return res.status(400).json({erro:'perfil invalido'});
+      const r=await sb('usuarios?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},
+        body:JSON.stringify({perfil})});
+      if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+      return res.status(200).json({ok:true});
+    }
+    if(acao==='remover'){
+      const r=await sb('usuarios?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+      if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
+      return res.status(200).json({ok:true});
+    }
+    return res.status(400).json({erro:'acao invalida'});
+  }
+  return res.status(405).json({erro:'metodo'});
+};
