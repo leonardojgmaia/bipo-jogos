@@ -27,6 +27,8 @@ th{color:#f5c542;font-family:Cinzel,Georgia,serif}
 .oculto{display:none}
 code{word-break:break-all;background:#1d1140;padding:10px;border-radius:10px;display:block;margin:8px 0}
 small{color:#d8c9ff}
+dialog{background:linear-gradient(180deg,#3a2766,#2a1d4d);color:#fff7e6;border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:20px;width:min(92vw,480px)}
+dialog::backdrop{background:rgba(10,6,24,.7)}
 @media (max-width:640px){
 main{padding:14px 10px 32px}
 h1{font-size:1.35rem}h2{font-size:1.1rem}
@@ -37,8 +39,10 @@ h1{font-size:1.35rem}h2{font-size:1.1rem}
 .rolagem{overflow:visible}
 table,thead,tbody,tr,td{display:block;width:100%}
 thead{display:none}
-tr{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.35);border-radius:14px;padding:10px 12px;margin:10px 0}
-td{border:0;padding:4px 0;word-break:break-word}
+tr{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.35);border-radius:14px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+td{border:0;padding:0;word-break:break-word;min-width:0}
+td::before{content:attr(data-rotulo);display:block;color:#f5c542;font-family:Cinzel,Georgia,serif;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+td[data-rotulo="Mensagem"],td[data-rotulo="E-mail"],td[data-rotulo="Ações"]{grid-column:1/-1}
 td select{margin:4px 0}
 button{padding:10px 16px}
 }
@@ -102,6 +106,7 @@ button{padding:10px 16px}
 <div class="filtros">
 <input id="rankBusca" type="search" placeholder="Pesquisar jogador" aria-label="Pesquisar jogador">
 <select id="rankJogo" aria-label="Filtrar por jogo"><option value="">Todos os jogos</option></select>
+<input id="rankData" type="date" aria-label="Filtrar ranking por data">
 <select id="rankOrdem" aria-label="Ordenar ranking">
 <option value="pontos">Mais pontos</option>
 <option value="recentes">Atualizado por último</option>
@@ -130,6 +135,8 @@ button{padding:10px 16px}
 <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
 <tbody id="usrCorpo"></tbody>
 </table></div>
+<p><button type="button" id="abrirModalUsr" aria-label="Adicionar usuário">+ Adicionar usuário</button></p>
+<dialog id="modalUsr">
 <h2>Adicionar usuário</h2>
 <form id="usrForm">
 <div class="filtros">
@@ -139,8 +146,9 @@ button{padding:10px 16px}
 <select id="usrNovoPerfil" aria-label="Perfil do novo usuário"><option>Jogador</option><option>Administrador</option></select>
 </div>
 <p class="erro" id="usrErro" role="alert"></p>
-<button type="submit">Adicionar</button>
+<button type="submit">Adicionar</button> <button type="button" class="ghost" id="fecharModalUsr">Cancelar</button>
 </form>
+</dialog>
 </div>
 </section>
 </main>
@@ -178,17 +186,17 @@ function renderMensagens(){
     :ordem==='nome'?a.nome.localeCompare(b.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('msgTotal').textContent=lista.length+' mensagem(ns)';
-  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td>'+esc(fmtData(m.criado_em))+'</td><td>'+esc(m.nome)+'</td><td>'+esc(m.assunto)+'</td><td>'+esc(m.mensagem)+'</td></tr>').join('')
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhuma mensagem encontrada.</td></tr>';
 }
 function renderRanking(){
-  const q=$('rankBusca').value.trim().toLowerCase(),jogo=$('rankJogo').value,ordem=$('rankOrdem').value;
-  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo));
+  const q=$('rankBusca').value.trim().toLowerCase(),jogo=$('rankJogo').value,ordem=$('rankOrdem').value,data=$('rankData').value;
+  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo)&&(!data||String(x.updated_at||'').slice(0,10)===data));
   lista.sort((a,b)=>ordem==='recentes'?String(b.updated_at).localeCompare(String(a.updated_at))
     :ordem==='jogador'?a.player.localeCompare(b.player)||b.points-a.points
     :b.points-a.points);
   $('rankTotal').textContent=lista.length+' registro(s)';
-  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td>'+esc(x.player)+'</td><td>'+esc(NOMES[x.game]||x.game)+'</td><td>'+esc(x.points)+' pts</td><td>'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 function renderUsuarios(){
@@ -197,11 +205,11 @@ function renderUsuarios(){
     &&(!perfil||u.perfil===perfil)
     &&(!status||(status==='ativo')===!!u.ativo));
   $('usrTotal').textContent=lista.length+' usuário(s)';
-  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td>'+esc(u.nome)+'</td><td>'+esc(u.email)+'</td>'
-    +'<td><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
+  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+esc(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
+    +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
-    +'</select></td><td>'+(u.ativo?'Ativo':'Suspenso')+'</td>'
-    +'<td><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Suspender':'Ativar')+'</button> '
+    +'</select></td><td data-rotulo="Status">'+(u.ativo?'Ativo':'Suspenso')+'</td>'
+    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Suspender':'Ativar')+'</button> '
     +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'">Remover</button></td></tr>').join('')
     ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
   document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
@@ -219,10 +227,12 @@ $('usrForm').addEventListener('submit',async e=>{
   try{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'criar_usuario',
       nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value})});
-    e.target.reset();await carregar();
+    e.target.reset();$('modalUsr').close();await carregar();
   }catch(err){$('usrErro').textContent=err.message}
 });
 ['usrBusca','usrPerfil','usrStatus'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
+$('abrirModalUsr').addEventListener('click',()=>$('modalUsr').showModal());
+$('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
@@ -252,7 +262,7 @@ $('abaMensagens').addEventListener('click',()=>aba('mensagens'));
 $('abaRanking').addEventListener('click',()=>aba('ranking'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['msgBusca','msgData','msgOrdem'].forEach(id=>$(id).addEventListener('input',renderMensagens));
-['rankBusca','rankJogo','rankOrdem'].forEach(id=>$(id).addEventListener('input',renderRanking));
+['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()});
 if(token){mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
 </script>
