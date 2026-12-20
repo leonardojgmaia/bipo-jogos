@@ -45,6 +45,10 @@ const pausaDefs={
     pausar:()=>{pesPaused=true},
     continuar:()=>{pesPaused=false;pesLast=performance.now();
       const gen=pesGen;requestAnimationFrame(t=>pesLoop(t,gen))}},
+  tirolesa:{start:'tirStart',tema:'tirolesa',rodando:()=>tirOn&&!tirPaused,
+    pausar:()=>{tirPaused=true;tirSegurando=false},
+    continuar:()=>{tirPaused=false;tirLast=performance.now();
+      const gen=tirGen;requestAnimationFrame(t=>tirLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

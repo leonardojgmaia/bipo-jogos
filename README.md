@@ -23,6 +23,9 @@ Projetos de jogos da Bipo, um jogo novo por dia. O hub do GitHub e o hub publica
 | 2026-12-19 | Mago | Quiz da guilda: 10 perguntas, acerto vale 100 + bônus de tempo |
 | 2026-12-19 | Barco | Desvie das pedras do rio e pegue as moedas |
 | 2026-12-19 | Masmorra | Labirinto: pegue as gemas e a chave, fuja do fantasma e escape pela porta |
+| 2026-12-19 | Boliche | Mire a bola que balança e derrube os pinos em 5 jogadas |
+| 2026-12-19 | Pesca | Espere o ! na boia, fisgue e acerte o verde 3 vezes |
+| 2026-12-20 | Tirolesa | Segure para frear e subir, solte para acelerar: pegue as gemas e desvie dos morcegos em 3 descidas |
 
 ## Publicação
 
