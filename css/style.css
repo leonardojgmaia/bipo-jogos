@@ -313,3 +313,7 @@
   .player-row{flex-wrap:nowrap}
   .player-row button{flex:none}
   @media(max-width:640px){nav a{font-size:.72rem;padding:5px 6px;gap:4px}nav a .ic{width:13px;height:13px}}
+
+  .game-card h3{margin:6px 0 2px}
+  .game-card .muted{margin:2px 0 8px}
+  .game-card .tag{align-self:flex-start;width:auto}
