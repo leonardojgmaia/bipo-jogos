@@ -13,3 +13,4 @@ alter table public.usuarios enable row level security;
 -- Sem acesso público: só o porteiro (service_role) lê e escreve.
 revoke all on public.usuarios from anon, authenticated;
 grant select, insert, update, delete on public.usuarios to service_role;
+grant select on public.mensagens to service_role;

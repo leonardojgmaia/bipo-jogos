@@ -27,6 +27,21 @@ th{color:#f5c542;font-family:Cinzel,Georgia,serif}
 .oculto{display:none}
 code{word-break:break-all;background:#1d1140;padding:10px;border-radius:10px;display:block;margin:8px 0}
 small{color:#d8c9ff}
+@media (max-width:640px){
+main{padding:14px 10px 32px}
+h1{font-size:1.35rem}h2{font-size:1.1rem}
+.card{padding:14px 12px;border-radius:16px}
+.abas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.abas button{padding:10px 4px;font-size:.82rem}
+.filtros{grid-template-columns:1fr}
+.rolagem{overflow:visible}
+table,thead,tbody,tr,td{display:block;width:100%}
+thead{display:none}
+tr{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.35);border-radius:14px;padding:10px 12px;margin:10px 0}
+td{border:0;padding:4px 0;word-break:break-word}
+td select{margin:4px 0}
+button{padding:10px 16px}
+}
 </style>
 </head>
 <body>
@@ -147,12 +162,13 @@ function mostrarPainel(){
   $('painel').classList.remove('oculto');
 }
 async function carregar(){
-  const [m,r,u]=await Promise.all([api('/api/controle?tipo=mensagens'),api('/api/controle?tipo=ranking'),
-    api('/api/controle?tipo=usuarios').catch(()=>({usuarios:[]}))]);
+  const seguro=async(tipo,chave)=>{try{return await api('/api/controle?tipo='+tipo)}
+    catch(e){const el=$(chave+'Total');if(el)el.textContent='Erro ao carregar: '+e.message;return{}}};
+  const [m,r,u]=await Promise.all([seguro('mensagens','msg'),seguro('ranking','rank'),seguro('usuarios','usr')]);
   mensagens=m.mensagens||[];ranking=r.ranking||[];usuarios=u.usuarios||[];
   const jogos=[...new Set(ranking.map(x=>x.game))].sort((a,b)=>(NOMES[a]||a).localeCompare(NOMES[b]||b));
   $('rankJogo').innerHTML='<option value="">Todos os jogos</option>'+jogos.map(j=>'<option value="'+esc(j)+'">'+esc(NOMES[j]||j)+'</option>').join('');
-  renderMensagens();renderRanking();renderUsuarios();
+  if(m.mensagens)renderMensagens();if(r.ranking)renderRanking();if(u.usuarios)renderUsuarios();
 }
 function renderMensagens(){
   const q=$('msgBusca').value.trim().toLowerCase(),data=$('msgData').value,ordem=$('msgOrdem').value;
