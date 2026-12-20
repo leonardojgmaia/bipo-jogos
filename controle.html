@@ -73,6 +73,17 @@ body:not(.logado) .abas,body:not(.logado) #sair,body:not(.logado) #nomeUsuario{d
 main{padding-top:8px}
 .card{margin-top:8px}
 body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;outline:2px solid #8a5a00;outline-offset:-2px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+
+.abas-wrap{position:relative;order:3;width:100%}
+.abas-wrap::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:1.6rem;font-weight:900;color:#f5c542;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(36,20,87,.35) 65%)}
+.abas-wrap::before{content:"‹";position:absolute;left:0;top:0;bottom:0;width:44px;z-index:2;display:flex;align-items:center;padding-left:6px;font-size:1.6rem;font-weight:900;color:#f5c542;pointer-events:none;opacity:0;background:linear-gradient(270deg,transparent,rgba(36,20,87,.35) 65%)}
+.abas-wrap.can-left::before{opacity:1}
+.abas-wrap.at-end::after{opacity:0}
+body.dia .abas-wrap::after{background:linear-gradient(90deg,transparent,rgba(255,246,221,.85) 65%)}
+body.dia .abas-wrap::before{background:linear-gradient(270deg,transparent,rgba(255,246,221,.85) 65%)}
+body:not(.logado) .abas-wrap{display:none}
+@media(max-width:640px){.btn-txt{display:inline}.abas button{flex:none;font-size:.78rem;padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -84,14 +95,14 @@ body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#f
 <button class="ghost" id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="iconeSol"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></g><path id="iconeLua" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a" style="display:none"/></svg><span class="so-desktop" id="temaTexto">Dia</span></button>
 <button class="ghost" id="sair" type="button" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="so-desktop">Sair</span></button>
 </div>
-<div class="abas" role="tablist">
-<button type="button" id="abaDashboard" aria-selected="true">Dashboard</button>
-<button type="button" id="abaMensagens" aria-selected="false">Mensagens</button>
-<button type="button" id="abaRanking" aria-selected="false">Ranking</button>
-<button type="button" id="abaJogos" aria-selected="false">Jogos</button>
-<button type="button" id="abaJogadores" aria-selected="false">Jogadores</button>
-<button type="button" id="abaUsuarios" aria-selected="false">Usuários</button>
-</div>
+<div class="abas-wrap"><div class="abas" role="tablist">
+<button type="button" id="abaDashboard" aria-selected="true" aria-label="Dashboard"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="btn-txt">Dashboard</span></button>
+<button type="button" id="abaMensagens" aria-selected="false" aria-label="Mensagens"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="btn-txt">Mensagens</span></button>
+<button type="button" id="abaRanking" aria-selected="false" aria-label="Ranking"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span class="btn-txt">Ranking</span></button>
+<button type="button" id="abaJogos" aria-selected="false" aria-label="Jogos"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg><span class="btn-txt">Jogos</span></button>
+<button type="button" id="abaJogadores" aria-selected="false" aria-label="Jogadores"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.4c1.6.7 2.5 2.2 2.5 4.6"/></svg><span class="btn-txt">Jogadores</span></button>
+<button type="button" id="abaUsuarios" aria-selected="false" aria-label="Usuários"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="btn-txt">Usuários</span></button>
+</div></div>
 </header>
 <main>
 <section id="loginCard" class="card">
@@ -103,7 +114,7 @@ body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#f
 <div style="position:relative"><input id="senha" type="password" autocomplete="current-password" required style="padding-right:52px">
 <button type="button" id="verSenha" aria-label="Mostrar senha" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;box-shadow:none;padding:8px;color:inherit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <p class="erro" id="loginErro" role="alert"></p>
-<button type="submit">Entrar</button>
+<button type="submit" aria-label="Entrar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="btn-txt">Entrar</span></button>
 </form>
 <div id="setupBox" class="oculto">
 <h2>Primeira configuração</h2>
@@ -216,7 +227,7 @@ body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#f
 </div>
 
 <div id="vistaUsuarios" class="card oculto">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Usuários</h2><button type="button" id="abrirModalUsr" aria-label="Adicionar usuário">+ Adicionar</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Usuários</h2><button type="button" id="abrirModalUsr" aria-label="Adicionar usuário" aria-label="Adicionar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="btn-txt">Adicionar</span></button></div>
 <div class="filtros">
 <input id="usrBusca" type="search" placeholder="Pesquisar nome ou e-mail" aria-label="Pesquisar usuários">
 <select id="usrPerfil" aria-label="Filtrar por perfil">
@@ -249,7 +260,7 @@ body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#f
 <select id="usrNovoPerfil" aria-label="Perfil do novo usuário"><option>Jogador</option><option>Administrador</option></select>
 </div>
 <p class="erro" id="usrErro" role="alert"></p>
-<button type="submit">Adicionar</button> <button type="button" class="ghost" id="fecharModalUsr">Cancelar</button>
+<button type="submit" aria-label="Adicionar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="btn-txt">Adicionar</span></button> <button type="button" class="ghost" id="fecharModalUsr" aria-label="Cancelar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="btn-txt">Cancelar</span></button>
 </form>
 </dialog>
 </div>
@@ -262,6 +273,9 @@ let token=sessionStorage.getItem('guilda-controle-token')||'';
 function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
 $('temaBtn').addEventListener('click',()=>aplicarTemaControle(!document.body.classList.contains('dia')));
 aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
+const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.abas-wrap');
+function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
+abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
 let mensagens=[],ranking=[],usuarios=[];
 const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa'};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
@@ -294,7 +308,7 @@ function renderMensagens(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('msgTotal').textContent=lista.length+' mensagem(ns)';
-  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Visto">'+(m.visto?'Vista':'Não vista')+'</td><td data-rotulo="Ações"><button type="button" class="ghost" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'">'+(m.visto?'Marcar não vista':'Marcar vista')+'</button></td></tr>').join('')
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Visto">'+(m.visto?'Vista':'Não vista')+'</td><td data-rotulo="Ações"><button type="button" class="ghost" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="btn-txt">'+(m.visto?'Marcar como não vista':'Marcar como vista')+'</span></button></td></tr>').join('')
     ||'<tr><td colspan="6">Nenhuma mensagem encontrada.</td></tr>';
   document.querySelectorAll('[data-visto]').forEach(b=>b.addEventListener('click',async()=>{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.estado,id:Number(b.dataset.visto)})});
@@ -420,8 +434,8 @@ function renderUsuarios(){
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
     +'</select></td>'
-    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Suspender':'Ativar')+'</button> '
-    +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'">Remover</button></td></tr>').join('')
+    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'" aria-label="'+(u.ativo?'Suspender':'Ativar')+'">'+(u.ativo?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>')+'<span class="btn-txt">'+(u.ativo?'Suspender':'Ativar')+'</span></button> '
+    +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'" aria-label="Remover"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="btn-txt">Remover</span></button></td></tr>').join('')
     ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
   document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
     if(b.dataset.acao==='remover'&&!confirm('Remover este usuário?'))return;
