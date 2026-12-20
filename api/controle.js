@@ -55,7 +55,8 @@ module.exports=async(req,res)=>{
     const em=email.trim().toLowerCase();
     if(em===EMAIL&&senhaConfere(senha,HASH)){
       const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
-      return res.status(200).json({ok:true,token,nome:process.env.CONTROLE_NOME||'Leonardo Maia'});
+      const cadastro=await buscarUsuario(em);
+      return res.status(200).json({ok:true,token,nome:(cadastro&&cadastro.nome)||process.env.CONTROLE_NOME||em});
     }
     const u=await buscarUsuario(em);
     if(u&&u.ativo&&u.perfil==='Administrador'&&senhaConfere(senha,u.senha_hash)){
