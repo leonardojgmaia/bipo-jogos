@@ -307,3 +307,9 @@
   .medalha{width:18px;height:18px;vertical-align:-3px;margin-left:5px}
   .medalha-ouro{color:#f5c542}.medalha-prata{color:#c0c6ce}.medalha-bronze{color:#cd7f32}
   button .ic{vertical-align:-3px}
+
+  button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  button .ic{width:18px;height:18px;flex:none}
+  .player-row{flex-wrap:nowrap}
+  .player-row button{flex:none}
+  @media(max-width:640px){nav a{font-size:.72rem;padding:5px 6px;gap:4px}nav a .ic{width:13px;height:13px}}

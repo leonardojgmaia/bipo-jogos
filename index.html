@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=20261220e">
+<link rel="stylesheet" href="css/style.css?v=20261220f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -209,7 +209,7 @@
 </symbol>
 </defs><symbol id="i-pause" viewBox="0 0 120 120"><rect x="30" y="22" width="20" height="76" rx="6" fill="#f5c542"/><rect x="70" y="22" width="20" height="76" rx="6" fill="#f5c542"/></symbol>
 <symbol id="i-seta" viewBox="0 0 64 64"><path d="M20 12l34 20-34 20z" fill="currentColor"/></symbol>
-<symbol id="i-play" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="#f5c542"/></symbol>
+<symbol id="i-play" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="#f5c542"/></symbol><symbol id="i-play-escuro" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="currentColor"/></symbol>
 <symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#8f83b8" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#8f83b8"/><path d="M18 102L102 18" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/></symbol>
 <symbol id="sc-mangueira" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
@@ -633,7 +633,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="snakeBest">0</span></span></div>
     <div class="stage" data-stage="cobrinha">
       <canvas id="snakeCanvas" width="320" height="320" aria-label="Jogo Draquinho"></canvas>
-      <div class="start-overlay" id="snakeOverlay"><button id="snakeStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="snakeOverlay"><button id="snakeStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
     <div class="dpad">
       <span></span><button data-dir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><span></span>
@@ -649,7 +649,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="memBest">0</span></span></div>
     <div class="stage grande" data-stage="memoria">
       <div id="memGrid"></div>
-      <div class="start-overlay" id="memOverlay"><button id="memStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="memOverlay"><button id="memStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -662,7 +662,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="archBest">0</span></span></div>
     <div class="stage grande" data-stage="alvo">
       <canvas id="archCanvas" width="320" height="403" aria-label="Jogo Arqueira"></canvas>
-      <div class="start-overlay" id="archOverlay"><button id="archStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="archOverlay"><button id="archStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -675,7 +675,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="starBest">0</span></span></div>
     <div class="stage grande" data-stage="estrela">
       <div class="arena" id="starArena"><button id="star" class="movel" type="button" aria-label="Estrela" hidden><svg class="ic" aria-hidden="true"><use href="#i-crystal"/></svg></button></div>
-      <div class="start-overlay" id="starOverlay"><button id="starStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="starOverlay"><button id="starStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -688,7 +688,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="hoseBest">0</span></span></div>
     <div class="stage" data-stage="mangueira">
       <canvas id="hoseCanvas" width="320" height="320" aria-label="Jogo Mangueira"></canvas>
-      <div class="start-overlay" id="hoseOverlay"><button id="hoseStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="hoseOverlay"><button id="hoseStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
     <div class="dpad">
       <span></span><button data-hdir="0,-1" type="button"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><span></span>
@@ -705,7 +705,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="towerBest">0</span></span></div>
     <div class="stage grande" data-stage="torres">
       <canvas id="towerCanvas" width="320" height="403" aria-label="Jogo Torres"></canvas>
-      <div class="start-overlay" id="towerOverlay"><button id="towerStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="towerOverlay"><button id="towerStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -719,7 +719,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="dunBest">0</span></span></div>
     <div class="stage" data-stage="masmorra">
       <canvas id="dungeonCanvas" width="320" height="320" aria-label="Jogo Masmorra"></canvas>
-      <div class="start-overlay" id="dunOverlay"><button id="dunStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="dunOverlay"><button id="dunStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
     <div class="dpad">
       <span></span><button data-ddir="0,-1" type="button" aria-label="Andar para cima"><svg class="ic" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-seta"/></svg></button><span></span>
@@ -737,7 +737,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="boatBest">0</span></span></div>
     <div class="stage" data-stage="barco">
       <canvas id="boatCanvas" width="320" height="320" aria-label="Jogo Barco"></canvas>
-      <div class="start-overlay" id="boatOverlay"><button id="boatStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="boatOverlay"><button id="boatStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
     <div class="dpad">
       <span></span><span></span><span></span>
@@ -755,7 +755,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="magoBest">0</span></span></div>
     <div class="stage grande" data-stage="mago">
       <div id="magoBox"><p id="magoTexto">Prepare-se, aventureiro!</p><div id="magoOpcoes"></div></div>
-      <div class="start-overlay" id="magoOverlay"><button id="magoStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="magoOverlay"><button id="magoStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -768,7 +768,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="forjaBest">0</span></span></div>
     <div class="stage grande" data-stage="forja">
       <canvas id="forgeCanvas" width="320" height="403" aria-label="Jogo Forja"></canvas>
-      <div class="start-overlay" id="forjaOverlay"><button id="forjaStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="forjaOverlay"><button id="forjaStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -781,7 +781,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="pipaBest">0</span></span></div>
     <div class="stage grande" data-stage="pipa">
       <canvas id="kiteCanvas" width="320" height="403" aria-label="Jogo Pipa"></canvas>
-      <div class="start-overlay" id="pipaOverlay"><button id="pipaStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="pipaOverlay"><button id="pipaStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -796,7 +796,7 @@
       <div id="dadoBox"></div>
       <p id="dadoMsg">Role os dados!</p>
       <button id="dadoBtn" type="button">Rolar (3)</button>
-      <div class="start-overlay" id="dadoOverlay"><button id="dadoStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="dadoOverlay"><button id="dadoStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -809,7 +809,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="bolBest">0</span></span></div>
     <div class="stage grande" data-stage="boliche">
       <canvas id="bolCanvas" width="320" height="403" aria-label="Jogo Boliche"></canvas>
-      <div class="start-overlay" id="bolOverlay"><button id="bolStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="bolOverlay"><button id="bolStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -822,7 +822,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="pesBest">0</span></span></div>
     <div class="stage grande" data-stage="pesca">
       <canvas id="pesCanvas" width="320" height="403" aria-label="Jogo Pesca"></canvas>
-      <div class="start-overlay" id="pesOverlay"><button id="pesStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="pesOverlay"><button id="pesStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -836,7 +836,7 @@
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="tirBest">0</span></span></div>
     <div class="stage grande" data-stage="tirolesa">
       <canvas id="tirCanvas" width="320" height="403" aria-label="Jogo Tirolesa"></canvas>
-      <div class="start-overlay" id="tirOverlay"><button id="tirStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Começar</button></div>
+      <div class="start-overlay" id="tirOverlay"><button id="tirStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Começar</button></div>
     </div>
   </section>
 
@@ -921,28 +921,28 @@
     </div>
   </div>
 </div></template>
-<script src="js/placar.js?v=20261220e"></script>
-<script src="js/som.js?v=20261220e"></script>
-<script src="js/fim-de-partida.js?v=20261220e"></script>
-<script src="js/jogos/draquinho.js?v=20261220e"></script>
-<script src="js/jogos/runas.js?v=20261220e"></script>
-<script src="js/jogos/arqueira.js?v=20261220e"></script>
-<script src="js/jogos/estrela.js?v=20261220e"></script>
-<script src="js/jogos/mangueira.js?v=20261220e"></script>
-<script src="js/jogos/torres.js?v=20261220e"></script>
-<script src="js/jogos/masmorra.js?v=20261220e"></script>
-<script src="js/jogos/barco.js?v=20261220e"></script>
-<script src="js/jogos/mago.js?v=20261220e"></script>
-<script src="js/jogos/forja.js?v=20261220e"></script>
-<script src="js/jogos/pipa.js?v=20261220e"></script>
-<script src="js/jogos/dado.js?v=20261220e"></script>
-<script src="js/jogos/boliche.js?v=20261220e"></script>
-<script src="js/jogos/pesca.js?v=20261220e"></script>
-<script src="js/jogos/tirolesa.js?v=20261220e"></script>
-<script src="js/hub.js?v=20261220e"></script>
-<script src="js/pausa.js?v=20261220e"></script>
-<script src="js/contato.js?v=20261220e"></script>
-<script src="js/tema.js?v=20261220e"></script>
-<script src="js/inicio.js?v=20261220e"></script>
+<script src="js/placar.js?v=20261220f"></script>
+<script src="js/som.js?v=20261220f"></script>
+<script src="js/fim-de-partida.js?v=20261220f"></script>
+<script src="js/jogos/draquinho.js?v=20261220f"></script>
+<script src="js/jogos/runas.js?v=20261220f"></script>
+<script src="js/jogos/arqueira.js?v=20261220f"></script>
+<script src="js/jogos/estrela.js?v=20261220f"></script>
+<script src="js/jogos/mangueira.js?v=20261220f"></script>
+<script src="js/jogos/torres.js?v=20261220f"></script>
+<script src="js/jogos/masmorra.js?v=20261220f"></script>
+<script src="js/jogos/barco.js?v=20261220f"></script>
+<script src="js/jogos/mago.js?v=20261220f"></script>
+<script src="js/jogos/forja.js?v=20261220f"></script>
+<script src="js/jogos/pipa.js?v=20261220f"></script>
+<script src="js/jogos/dado.js?v=20261220f"></script>
+<script src="js/jogos/boliche.js?v=20261220f"></script>
+<script src="js/jogos/pesca.js?v=20261220f"></script>
+<script src="js/jogos/tirolesa.js?v=20261220f"></script>
+<script src="js/hub.js?v=20261220f"></script>
+<script src="js/pausa.js?v=20261220f"></script>
+<script src="js/contato.js?v=20261220f"></script>
+<script src="js/tema.js?v=20261220f"></script>
+<script src="js/inicio.js?v=20261220f"></script>
 </body>
 </html>
