@@ -20,5 +20,6 @@ Padrões que valem para todos os jogos (não repetir nos docs de cada jogo):
 - Arte em SVG (cenas completas), nunca emoticons; temática anime e RPG
   medieval; nome simples de uma palavra; mecânica realmente diferente.
 - Ícones SVG alinhados nos botões, play escuro em botão amarelo.
-- Jogo novo entra como "Novo" primeiro na biblioteca/abas, a página abre nele,
+- Jogo novo entra como "Novo" primeiro na biblioteca/abas, mostrando as duas
+  tags (Novo e estilo) lado a lado no card, a página abre nele,
   e um novo "Em breve" entra por último, à direita da fila.
