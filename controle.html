@@ -72,6 +72,7 @@ body.dia tr{background:rgba(255,255,255,.55)}
 body:not(.logado) .abas,body:not(.logado) #sair,body:not(.logado) #nomeUsuario{display:none}
 main{padding-top:8px}
 .card{margin-top:8px}
+body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;outline:2px solid #8a5a00;outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -99,7 +100,8 @@ main{padding-top:8px}
 <label for="email">E-mail</label>
 <input id="email" type="email" autocomplete="username" required>
 <label for="senha">Senha</label>
-<input id="senha" type="password" autocomplete="current-password" required>
+<div style="position:relative"><input id="senha" type="password" autocomplete="current-password" required style="padding-right:52px">
+<button type="button" id="verSenha" aria-label="Mostrar senha" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;box-shadow:none;padding:8px;color:inherit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <p class="erro" id="loginErro" role="alert"></p>
 <button type="submit">Entrar</button>
 </form>
@@ -443,6 +445,7 @@ $('usrForm').addEventListener('submit',async e=>{
 $('abrirModalUsr').addEventListener('click',()=>{document.body.style.overflow='hidden';$('modalUsr').showModal()});
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
+$('verSenha').addEventListener('click',()=>{const i=$('senha');i.type=i.type==='password'?'text':'password';$('verSenha').setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha')});
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
