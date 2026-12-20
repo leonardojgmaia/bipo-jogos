@@ -1,12 +1,11 @@
 /* Balao — segure para aquecer e subir, solte para descer; vento lateral empurra */
 const balCv=$('balCanvas'),balCtx=balCv.getContext('2d');
-let balPts=0,balVidas=3,balOn=false,balPaused=false,balGen=0,balLast=0;
+let balPts=0,balGemasPegas=0,balVidas=3,balOn=false,balPaused=false,balGen=0,balLast=0;
 let balX=160,balY=250,balVy=0,balVx=0,balAlt=0,balSegurando=false,balInvuln=0;
 let balVento=0,balVentoT=0,balMsg='',balMsgT=0,balTempo=0,balAlvoX=null,balTeclas={};
 let balGemas=[],balNuvens=[],balFx=[],balSpawn=0;
 function balHud(){
   $('balPoints').textContent=balPts;
-  $('balAlt').textContent=Math.floor(balAlt)+'m';
   $('balLives').textContent=balVidas;
 }
 function drawBal(t){
@@ -179,7 +178,7 @@ function balLoop(t,gen){
   /* altitude e pontos por altura */
   const sobe=Math.max(0,-balVy)*dt*0.055;
   balAlt+=sobe;
-  balPts=balGemas.filter(g=>g.pega).length*20;
+  balPts=balGemasPegas*20;
   /* surgimento de gemas e tempestades */
   balSpawn-=dt;
   const ritmo=Math.max(0.85,1.7-balTempo*0.012);
@@ -198,9 +197,9 @@ function balLoop(t,gen){
   balGemas.forEach(gm=>{
     if(gm.pega)return;
     if(Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
-      gm.pega=true;som.fx('gema');
+      gm.pega=true;balGemasPegas++;som.fx('gema');
       balFx.push({at:performance.now(),txt:'+20',x:gm.x,y:gm.y});
-      balPts=balGemas.filter(g=>g.pega).length*20;
+      balPts=balGemasPegas*20;
     }
   });
   for(const n of balNuvens){
@@ -219,7 +218,7 @@ function balLoop(t,gen){
   requestAnimationFrame(tt=>balLoop(tt,gen));
 }
 function startBal(){
-  balPts=0;balVidas=3;balOn=true;balPaused=false;balFx=[];
+  balPts=0;balGemasPegas=0;balVidas=3;balOn=true;balPaused=false;balFx=[];
   balX=160;balY=250;balVy=0;balVx=0;balAlt=0;balTempo=0;
   balGemas=[];balNuvens=[];balSpawn=0.4;balInvuln=1;
   balVento=0;balVentoT=3;balSegurando=false;
