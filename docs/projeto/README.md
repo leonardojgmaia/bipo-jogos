@@ -54,3 +54,5 @@ meio da área, fim de partida dentro da área sem pop-up/scroll/corte, animaçã
 acertar, contadores numa linha só com símbolo SVG + valor, pontos inteiros,
 recorde exibido = recorde geral do jogo. Informações do projeto/GitHub não
 aparecem para os usuários — só aqui na documentação e no README.
+
+- [Padrões da Guilda](padroes.md)

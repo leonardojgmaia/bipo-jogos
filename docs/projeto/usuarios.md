@@ -1,10 +1,9 @@
 # Usuários e perfis
 
 Tabela `usuarios` no Supabase (criada por `querys/supabase-usuarios.sql`):
-`id`, `nome`, `email` (único), `senha_hash` (só hash PBKDF2 — nunca a senha),
-`perfil` (`Administrador` ou `Jogador`), `ativo`, `criado_em`. RLS ligado, sem
-acesso público; grants só para `service_role`, e todo acesso passa pelo
-porteiro (`js/api/controle.js`) com a chave secreta na Vercel.
+`id`, `nome`, `email` (único), senha só como hash (nunca a senha),
+`perfil` (`Administrador` ou `Jogador`), `ativo`, `criado_em`. Sem acesso
+público; todo acesso passa pelo porteiro (`js/api/controle.js`).
 
 - **Administrador:** acessa o `/controle` (se ativo).
 - **Jogador:** pode ser cadastrado/gerenciado agora; o login no site principal
