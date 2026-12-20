@@ -159,8 +159,8 @@ function balLoop(t,gen){
   balVentoT-=dt;
   if(balVentoT<=0){
     balVentoT=4+Math.random()*3;
-    balVento=(Math.random()*2-1)*70;
-    if(Math.abs(balVento)>34){balMsg=balVento>0?'Vento para a direita!':'Vento para a esquerda!';balMsgT=1.6}
+    balVento=(Math.random()<0.5?-1:1)*(46+Math.random()*44);
+    balMsg=balVento>0?'Vento para a direita!':'Vento para a esquerda!';balMsgT=1.6
   }
   /* inercia: segurar aquece e sobe, soltar esfria e desce */
   const acel=balSegurando?-260:150;
@@ -185,15 +185,15 @@ function balLoop(t,gen){
   if(balSpawn<=0){
     balSpawn=ritmo;
     if(Math.random()<0.65)
-      balGemas.push({x:348,y:50+Math.random()*300,fase:Math.random()*6,pega:false});
+      balGemas.push({x:balVento>0?-28:348,y:50+Math.random()*300,fase:Math.random()*6,pega:false});
     else
-      balNuvens.push({x:356,y:56+Math.random()*288,fase:Math.random()*6,bateu:false});
+      balNuvens.push({x:balVento>0?-36:356,y:56+Math.random()*288,fase:Math.random()*6,bateu:false});
   }
-  const ventoX=-(78+Math.min(70,balTempo*1.1));
+  const ventoX=balVento*(1.5+Math.min(0.7,balTempo*0.012));
   balGemas.forEach(gm=>{gm.x+=ventoX*dt;gm.y+=Math.sin(balTempo*2+gm.fase)*10*dt});
   balNuvens.forEach(n=>{n.x+=ventoX*0.85*dt;n.y+=Math.sin(balTempo+n.fase)*12*dt});
-  balGemas=balGemas.filter(gm=>gm.x>-40);
-  balNuvens=balNuvens.filter(n=>n.x>-70);
+  balGemas=balGemas.filter(gm=>gm.x>-40&&gm.x<360);
+  balNuvens=balNuvens.filter(n=>n.x>-70&&n.x<390);
   balGemas.forEach(gm=>{
     if(gm.pega)return;
     if(Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
@@ -221,7 +221,7 @@ function startBal(){
   balPts=0;balGemasPegas=0;balVidas=3;balOn=true;balPaused=false;balFx=[];
   balX=160;balY=250;balVy=0;balVx=0;balAlt=0;balTempo=0;
   balGemas=[];balNuvens=[];balSpawn=0.4;balInvuln=1;
-  balVento=0;balVentoT=3;balSegurando=false;
+  balVento=-60;balVentoT=5;balSegurando=false;
   balMsg='Segure e arraste!';balMsgT=2;
   $('balOverlay').classList.add('hide');
   balHud();balLast=performance.now();
