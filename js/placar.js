@@ -7,11 +7,13 @@ const store={
   saveScore(game,points){
     const all=this.scores(),p=this.player||'Visitante';
     all[p]=all[p]||{};
-    const prev=all[p][game]||0;
-    all[p][game]=Math.max(prev,points);
+    const prevLocal=all[p][game]||0;
+    let prev=prevLocal;
+    [all,placarGlobal||{}].forEach(src=>Object.values(src).forEach(g=>{prev=Math.max(prev,g[game]||0)}));
+    all[p][game]=Math.max(prevLocal,points);
     localStorage.setItem('bipo-hub-scores',JSON.stringify(all));renderScores();
     enviarPlacar(p,game,all[p][game]);
-    return {prev,best:all[p][game],isRecord:points>prev};
+    return {prev,best:Math.max(prev,points),isRecord:points>prev};
   }
 };
 /* Placar global: passa pelo porteiro /api/placar (a chave secreta fica na Vercel) */
