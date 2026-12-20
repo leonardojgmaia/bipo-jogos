@@ -14,3 +14,5 @@ alter table public.usuarios enable row level security;
 revoke all on public.usuarios from anon, authenticated;
 grant select, insert, update, delete on public.usuarios to service_role;
 grant select on public.mensagens to service_role;
+alter table public.mensagens add column if not exists visto boolean not null default false;
+grant update on public.mensagens to service_role;

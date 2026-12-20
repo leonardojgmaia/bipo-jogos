@@ -69,7 +69,7 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'){
     const tipo=(req.query&&req.query.tipo)||'';
     if(tipo==='mensagens'){
-      const r=await sb('mensagens?select=id,nome,assunto,mensagem,criado_em&order=criado_em.desc&limit=500');
+      const r=await sb('mensagens?select=id,nome,assunto,mensagem,criado_em,visto&order=criado_em.desc&limit=500');
       if(!r.ok)return res.status(502).json({erro:'banco indisponivel'});
       return res.status(200).json({mensagens:await r.json()});
     }
@@ -98,6 +98,13 @@ module.exports=async(req,res)=>{
       if(r.status===409)return res.status(409).json({erro:'e-mail ja cadastrado'});
       if(!r.ok)return res.status(502).json({erro:'nao consegui criar (tabela usuarios existe?)'});
       return res.status(201).json({ok:true});
+    }
+    if(acao==='marcar_visto'||acao==='marcar_nao_visto'){
+      if(!Number.isInteger(id))return res.status(400).json({erro:'id invalido'});
+      const r=await sb('mensagens?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},
+        body:JSON.stringify({visto:acao==='marcar_visto'})});
+      if(!r.ok)return res.status(502).json({erro:'falta a coluna visto: rode o SQL'});
+      return res.status(200).json({ok:true});
     }
     if(!Number.isInteger(id))return res.status(400).json({erro:'id invalido'});
     if(acao==='suspender'||acao==='ativar'){
