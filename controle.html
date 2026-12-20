@@ -37,12 +37,16 @@ h1{font-size:1.35rem}h2{font-size:1.1rem}
 .abas button{padding:10px 4px;font-size:.82rem}
 .filtros{grid-template-columns:1fr}
 .rolagem{overflow:visible}
-table,thead,tbody,tr,td{display:block;width:100%}
+table,thead,tbody{display:block;width:100%}tr,td{display:block;width:auto;box-sizing:border-box}
 thead{display:none}
 tr{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.35);border-radius:14px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 td{border:0;padding:0;word-break:break-word;min-width:0}
 td::before{content:attr(data-rotulo);display:block;color:#f5c542;font-family:Cinzel,Georgia,serif;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
 td[data-rotulo="Mensagem"],td[data-rotulo="E-mail"],td[data-rotulo="Ações"]{grid-column:1/-1}
+td:only-child{grid-column:1/-1;white-space:nowrap;font-size:.92rem}
+td[data-rotulo="Status"]{grid-column:1}
+td[data-rotulo="Perfil"]{grid-column:2}
+td[data-rotulo="Perfil"] select{width:100%;padding:9px 6px;font-size:.92rem}
 td select{margin:4px 0}
 button{padding:10px 16px}
 }
@@ -111,6 +115,8 @@ button{padding:10px 16px}
 <option value="pontos">Mais pontos</option>
 <option value="recentes">Atualizado por último</option>
 <option value="jogador">Jogador (A–Z)</option>
+<option value="mais-jogados">Mais jogados</option>
+<option value="menos-jogados">Menos jogados</option>
 </select>
 </div>
 <p><small id="rankTotal"></small></p>
@@ -120,7 +126,7 @@ button{padding:10px 16px}
 </table></div>
 </div>
 <div id="vistaUsuarios" class="card oculto">
-<h2>Usuários</h2>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Usuários</h2><button type="button" id="abrirModalUsr" aria-label="Adicionar usuário">+ Adicionar</button></div>
 <div class="filtros">
 <input id="usrBusca" type="search" placeholder="Pesquisar nome ou e-mail" aria-label="Pesquisar usuários">
 <select id="usrPerfil" aria-label="Filtrar por perfil">
@@ -129,13 +135,18 @@ button{padding:10px 16px}
 <select id="usrStatus" aria-label="Filtrar por status">
 <option value="">Todos os status</option><option value="ativo">Ativos</option><option value="suspenso">Suspensos</option>
 </select>
+<select id="usrOrdem" aria-label="Ordenar usuários">
+<option value="recentes">Mais recentes</option>
+<option value="nome">Nome (A–Z)</option>
+<option value="perfil">Perfil</option>
+<option value="status">Status</option>
+</select>
 </div>
 <p><small id="usrTotal"></small></p>
 <div class="rolagem"><table>
 <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
 <tbody id="usrCorpo"></tbody>
 </table></div>
-<p><button type="button" id="abrirModalUsr" aria-label="Adicionar usuário">+ Adicionar usuário</button></p>
 <dialog id="modalUsr">
 <h2>Adicionar usuário</h2>
 <form id="usrForm">
@@ -159,6 +170,7 @@ let token=sessionStorage.getItem('guilda-controle-token')||'';
 let mensagens=[],ranking=[],usuarios=[];
 const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa'};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
+const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
 async function api(caminho,opcoes={}){
   const r=await fetch(caminho,{...opcoes,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opcoes.headers||{})}});
   const dados=await r.json().catch(()=>({}));
@@ -181,7 +193,7 @@ async function carregar(){
 function renderMensagens(){
   const q=$('msgBusca').value.trim().toLowerCase(),data=$('msgData').value,ordem=$('msgOrdem').value;
   let lista=mensagens.filter(m=>(!q||(m.nome+' '+m.assunto+' '+m.mensagem).toLowerCase().includes(q))
-    &&(!data||String(m.criado_em||'').slice(0,10)===data));
+    &&(!data||dataLocal(m.criado_em)===data));
   lista.sort((a,b)=>ordem==='antigas'?String(a.criado_em).localeCompare(String(b.criado_em))
     :ordem==='nome'?a.nome.localeCompare(b.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
@@ -191,19 +203,26 @@ function renderMensagens(){
 }
 function renderRanking(){
   const q=$('rankBusca').value.trim().toLowerCase(),jogo=$('rankJogo').value,ordem=$('rankOrdem').value,data=$('rankData').value;
-  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo)&&(!data||String(x.updated_at||'').slice(0,10)===data));
+  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo)&&(!data||dataLocal(x.updated_at)===data));
+  const jogados={};ranking.forEach(x=>jogados[x.player]=(jogados[x.player]||0)+1);
   lista.sort((a,b)=>ordem==='recentes'?String(b.updated_at).localeCompare(String(a.updated_at))
     :ordem==='jogador'?a.player.localeCompare(b.player)||b.points-a.points
+    :ordem==='mais-jogados'?jogados[b.player]-jogados[a.player]||b.points-a.points
+    :ordem==='menos-jogados'?jogados[a.player]-jogados[b.player]||b.points-a.points
     :b.points-a.points);
   $('rankTotal').textContent=lista.length+' registro(s)';
   $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 function renderUsuarios(){
-  const q=$('usrBusca').value.trim().toLowerCase(),perfil=$('usrPerfil').value,status=$('usrStatus').value;
+  const q=$('usrBusca').value.trim().toLowerCase(),perfil=$('usrPerfil').value,status=$('usrStatus').value,ordem=$('usrOrdem').value;
   const lista=usuarios.filter(u=>(!q||(u.nome+' '+u.email).toLowerCase().includes(q))
     &&(!perfil||u.perfil===perfil)
     &&(!status||(status==='ativo')===!!u.ativo));
+  lista.sort((a,b)=>ordem==='nome'?a.nome.localeCompare(b.nome)
+    :ordem==='perfil'?a.perfil.localeCompare(b.perfil)||a.nome.localeCompare(b.nome)
+    :ordem==='status'?(b.ativo-a.ativo)||a.nome.localeCompare(b.nome)
+    :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('usrTotal').textContent=lista.length+' usuário(s)';
   $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+esc(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
@@ -230,7 +249,7 @@ $('usrForm').addEventListener('submit',async e=>{
     e.target.reset();$('modalUsr').close();await carregar();
   }catch(err){$('usrErro').textContent=err.message}
 });
-['usrBusca','usrPerfil','usrStatus'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
+['usrBusca','usrPerfil','usrStatus','usrOrdem'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
 $('abrirModalUsr').addEventListener('click',()=>$('modalUsr').showModal());
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('loginForm').addEventListener('submit',async e=>{
