@@ -28,8 +28,9 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-19 | [Boliche](docs/boliche/README.md) | Mire a bola que balança e derrube os pinos em 5 jogadas |
 | 2026-12-19 | [Pesca](docs/pesca/README.md) | Espere o "!", fisgue e acerte o verde 3 vezes |
 | 2026-12-20 | [Tirolesa](docs/tirolesa/README.md) | Segure para frear/subir, solte para acelerar: gemas e morcegos em 3 descidas |
+| 2026-12-20 | [Balão](docs/balao/README.md) | Segure para subir, solte para descer: vento, gemas e tempestades |
 
-Em breve: Balão (próximo), Foguete e Farol.
+Em breve: Foguete (próximo), Farol e Circo.
 
 ## Estrutura
 
