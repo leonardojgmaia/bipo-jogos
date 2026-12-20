@@ -144,7 +144,7 @@ button{padding:10px 16px}
 </div>
 <p><small id="jogosTotal"></small></p>
 <div class="rolagem"><table>
-<thead><tr><th>Jogo</th><th>Registros</th><th>Recorde</th><th>Jogador</th></tr></thead>
+<thead><tr><th>Jogo</th><th>Registros</th><th>Recorde</th><th>Jogador recorde</th><th>Primeiro registro</th><th>Último registro</th><th>Primeiro jogador</th><th>Último jogador</th></tr></thead>
 <tbody id="jogosCorpo"></tbody>
 </table></div>
 </div>
@@ -164,7 +164,7 @@ button{padding:10px 16px}
 </div>
 <p><small id="jogadoresTotal"></small></p>
 <div class="rolagem"><table>
-<thead><tr><th>Jogador</th><th>Jogos jogados</th><th>Pontos</th><th>Último registro</th></tr></thead>
+<thead><tr><th>Jogador</th><th>Jogos jogados</th><th>Pontos</th><th>Primeiro jogo</th><th>Último jogo</th><th>Primeiro registro</th><th>Último registro</th></tr></thead>
 <tbody id="jogadoresCorpo"></tbody>
 </table></div>
 </div>
@@ -264,9 +264,10 @@ function renderRanking(){
 function renderJogos(){
   const q=$('jogosBusca').value.trim().toLowerCase(),ordem=$('jogosOrdem').value;
   const porJogo={};
-  ranking.forEach(x=>{const j=porJogo[x.game]=porJogo[x.game]||{game:x.game,nome:NOMES[x.game]||x.game,registros:0,recorde:0,jogador:'',ultimo:''};
+  ranking.forEach(x=>{const j=porJogo[x.game]=porJogo[x.game]||{game:x.game,nome:NOMES[x.game]||x.game,registros:0,recorde:0,jogador:'',ultimo:'',primeiro:'',primeiroJogador:'',ultimoJogador:''};
     j.registros++;if(x.points>j.recorde){j.recorde=x.points;j.jogador=x.player}
-    if(String(x.updated_at)>j.ultimo)j.ultimo=String(x.updated_at)});
+    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogador=x.player}
+    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogador=x.player}});
   let lista=Object.values(porJogo).filter(j=>!q||j.nome.toLowerCase().includes(q));
   lista.sort((a,b)=>ordem==='menos'?a.registros-b.registros||b.recorde-a.recorde
     :ordem==='recentes'?b.ultimo.localeCompare(a.ultimo)
@@ -275,14 +276,16 @@ function renderJogos(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.registros-a.registros||b.recorde-a.recorde);
   $('jogosTotal').textContent=lista.length+' jogo(s)';
-  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+esc(j.nome)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador">'+esc(j.jogador)+'</td></tr>').join('')
-    ||'<tr><td colspan="4">Nenhum jogo encontrado.</td></tr>';
+  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+esc(j.nome)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador recorde">'+esc(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+esc(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+esc(j.ultimoJogador)+'</td></tr>').join('')
+    ||'<tr><td colspan="8">Nenhum jogo encontrado.</td></tr>';
 }
 function renderJogadores(){
   const q=$('jogadoresBusca').value.trim().toLowerCase(),ordem=$('jogadoresOrdem').value;
   const porJogador={};
-  ranking.forEach(x=>{const j=porJogador[x.player]=porJogador[x.player]||{nome:x.player,jogos:0,pontos:0,ultimo:''};
-    j.jogos++;j.pontos+=x.points;if(String(x.updated_at)>j.ultimo)j.ultimo=String(x.updated_at)});
+  ranking.forEach(x=>{const j=porJogador[x.player]=porJogador[x.player]||{nome:x.player,jogos:0,pontos:0,ultimo:'',primeiro:'',primeiroJogo:'',ultimoJogo:''};
+    j.jogos++;j.pontos+=x.points;
+    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogo=NOMES[x.game]||x.game}
+    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogo=NOMES[x.game]||x.game}});
   let lista=Object.values(porJogador).filter(j=>!q||j.nome.toLowerCase().includes(q));
   lista.sort((a,b)=>ordem==='menos'?a.jogos-b.jogos||b.pontos-a.pontos
     :ordem==='recentes'?b.ultimo.localeCompare(a.ultimo)
@@ -291,8 +294,8 @@ function renderJogadores(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.jogos-a.jogos||b.pontos-a.pontos);
   $('jogadoresTotal').textContent=lista.length+' jogador(es)';
-  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+esc(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
-    ||'<tr><td colspan="4">Nenhum jogador encontrado.</td></tr>';
+  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+esc(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+esc(j.primeiroJogo)+'</td><td data-rotulo="Último jogo">'+esc(j.ultimoJogo)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
+    ||'<tr><td colspan="7">Nenhum jogador encontrado.</td></tr>';
 }
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
 ['jogadoresBusca','jogadoresOrdem'].forEach(id=>$(id).addEventListener('input',renderJogadores));
