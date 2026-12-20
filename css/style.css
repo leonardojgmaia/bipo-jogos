@@ -135,6 +135,12 @@
     .stage{width:min(100%,620px)}
     .dpad{max-width:620px;margin-left:auto;margin-right:auto}
     body{font-size:1.08rem}
+    .score{font-size:1.3rem;padding:9px 6px}
+    .row4 .score{font-size:1.15rem;padding:8px 4px}
+    body.pseudo-fs .panel.active{overflow:hidden;padding:14px 20px}
+    body.pseudo-fs .stage{width:min(620px,calc(100dvh - 280px))}
+    body.pseudo-fs .stage.grande{width:min(620px,calc((100dvh - 280px)*.794))}
+    body.pseudo-fs .desc{display:none}
   }
   .stage.grande{aspect-ratio:440/554}
   .stage.grande canvas,.stage.grande .arena{height:100%}
@@ -183,7 +189,7 @@
   table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
   table.placar tr:last-child td{border-bottom:none}
   h1,h2,h3,header .logo{font-family:"Cinzel Decorative","Cinzel",Georgia,serif}
-  button,nav a,.tabs button,table.placar th,.tag{font-family:"Cinzel",Georgia,serif}
+  button,nav a,.tabs button,table.placar th,.tag,#infoBtn{font-family:"Cinzel",Georgia,serif}
   table.placar th{font-size:clamp(.66rem,3vw,.82rem);letter-spacing:.02em;
     overflow:visible;text-overflow:clip}
   #scores h3{margin:18px 0 6px;color:var(--gold)}
