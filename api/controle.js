@@ -55,12 +55,12 @@ module.exports=async(req,res)=>{
     const em=email.trim().toLowerCase();
     if(em===EMAIL&&senhaConfere(senha,HASH)){
       const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
-      return res.status(200).json({ok:true,token,perfil:'Administrador'});
+      return res.status(200).json({ok:true,token,nome:process.env.CONTROLE_NOME||'Leonardo Maia'});
     }
     const u=await buscarUsuario(em);
     if(u&&u.ativo&&u.perfil==='Administrador'&&senhaConfere(senha,u.senha_hash)){
       const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
-      return res.status(200).json({ok:true,token,perfil:'Administrador'});
+      return res.status(200).json({ok:true,token,nome:u.nome});
     }
     return res.status(401).json({erro:'e-mail ou senha incorretos, ou usuario suspenso/sem acesso'});
   }

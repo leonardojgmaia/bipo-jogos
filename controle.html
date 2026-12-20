@@ -81,7 +81,7 @@ button{padding:10px 16px}
 </section>
 
 <section id="painel" class="oculto">
-<p>Perfil: <strong>Administrador</strong> · <button class="ghost" id="sair" type="button">Sair</button></p>
+<p><strong id="nomeUsuario"></strong> · <button class="ghost" id="sair" type="button">Sair</button></p>
 <div class="abas" role="tablist">
 <button type="button" id="abaDashboard" aria-selected="true">Dashboard</button>
 <button type="button" id="abaMensagens" aria-selected="false">Mensagens</button>
@@ -411,7 +411,7 @@ $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
     const d=await api('/api/controle',{method:'POST',body:JSON.stringify({email:$('email').value,senha:$('senha').value})});
-    token=d.token;sessionStorage.setItem('guilda-controle-token',token);
+    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');$('nomeUsuario').textContent=d.nome||'';
     mostrarPainel();await carregar();
   }catch(err){
     if(err.dados&&err.dados.configurado===false)$('setupBox').classList.remove('oculto');
@@ -440,8 +440,8 @@ $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
-$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()});
-if(token){mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');location.reload()});
+if(token){$('nomeUsuario').textContent=sessionStorage.getItem('guilda-controle-nome')||'';mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
 </script>
 </body>
 </html>
