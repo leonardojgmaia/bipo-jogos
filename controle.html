@@ -56,7 +56,7 @@ header.topo h1{margin:0;font-size:1rem;font-weight:900;white-space:nowrap}
 .topo-acoes button{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
 .topo-acoes svg{width:20px;height:20px}
 #nomeUsuario{font-size:.95rem;white-space:nowrap}
-body.dia header.topo{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+body.dia header.topo{background:rgba(255,246,221,.88)}
 @media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-acoes button{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
 .so-desktop{display:none}
 @media(min-width:641px){.so-desktop{display:inline}}
@@ -69,6 +69,9 @@ body.dia th,body.dia td{border-bottom-color:rgba(122,92,20,.25)}
 body.dia small{color:#6b5518}
 body.dia code{background:#fdf3d0}
 body.dia tr{background:rgba(255,255,255,.55)}
+body:not(.logado) .abas,body:not(.logado) #sair,body:not(.logado) #nomeUsuario{display:none}
+main{padding-top:8px}
+.card{margin-top:8px}
 </style>
 </head>
 <body>
@@ -77,7 +80,7 @@ body.dia tr{background:rgba(255,255,255,.55)}
 <h1>Controle da Guilda</h1>
 <div class="topo-acoes">
 <strong id="nomeUsuario"></strong>
-<button class="ghost" id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span class="so-desktop" id="temaTexto">Dia</span></button>
+<button class="ghost" id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="iconeSol"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></g><path id="iconeLua" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a" style="display:none"/></svg><span class="so-desktop" id="temaTexto">Dia</span></button>
 <button class="ghost" id="sair" type="button" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="so-desktop">Sair</span></button>
 </div>
 <div class="abas" role="tablist">
@@ -254,7 +257,7 @@ body.dia tr{background:rgba(255,255,255,.55)}
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token=sessionStorage.getItem('guilda-controle-token')||'';
-function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);$('temaTexto').textContent=dia?'Noite':'Dia';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
+function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
 $('temaBtn').addEventListener('click',()=>aplicarTemaControle(!document.body.classList.contains('dia')));
 aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
 let mensagens=[],ranking=[],usuarios=[];
@@ -267,7 +270,7 @@ async function api(caminho,opcoes={}){
   if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
   return dados;
 }
-function mostrarPainel(){
+function mostrarPainel(){document.body.classList.add('logado');
   $('loginCard').classList.add('oculto');
   $('painel').classList.remove('oculto');
 }
