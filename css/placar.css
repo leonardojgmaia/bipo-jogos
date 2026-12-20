@@ -1,0 +1,44 @@
+/* Guilda de Jogos — placar (bloco 169-212 do antigo style.css, ordem de cascata preservada) */
+  .tabs-wrap{position:relative}
+  .tabs-wrap::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:44px;
+    display:grid;place-items:center;font-size:1.7rem;font-weight:700;color:var(--gold);
+    background:linear-gradient(90deg,transparent,#241457 65%);pointer-events:none;
+    border-radius:0 14px 14px 0;transition:opacity .2s}
+  .tabs-wrap.at-end::after{opacity:0}
+  .tabs-wrap::before{content:"‹";position:absolute;left:0;top:0;bottom:0;width:44px;z-index:2;
+    display:grid;place-items:center;font-size:1.7rem;font-weight:700;color:var(--gold);
+    background:linear-gradient(270deg,transparent,#241457 65%);pointer-events:none;
+    border-radius:14px 0 0 14px;transition:opacity .2s;opacity:0}
+  .tabs-wrap.can-left::before{opacity:1}
+  .panel,#jogar,#biblioteca,#placar,#em-breve{scroll-margin-top:118px}
+  .end-trophy{width:46px;height:46px;flex:0 0 auto}
+  table.placar{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(.88rem,4vw,1rem)}
+  table.placar th:nth-child(1),table.placar td:nth-child(1){width:38%}
+  table.placar th:nth-child(2),table.placar td:nth-child(2){width:32%}
+  table.placar th:nth-child(3),table.placar td:nth-child(3){width:30%}
+  table.placar th,table.placar td{padding:9px 6px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    border-bottom:1px solid rgba(255,255,255,.12)}
+  table.placar th{color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+  table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
+  table.placar tr:last-child td{border-bottom:none}
+  h1,h2,h3,header .logo{font-family:"Cinzel Decorative","Cinzel",Georgia,serif}
+  button,nav a,.tabs button,table.placar th,.tag,#infoBtn{font-family:"Cinzel",Georgia,serif}
+  table.placar th{font-size:clamp(.66rem,3vw,.82rem);letter-spacing:.02em;
+    overflow:visible;text-overflow:clip}
+  #scores h3{margin:18px 0 6px;color:var(--gold)}
+  #scores h3:first-child{margin-top:4px}
+  table.placar th:nth-child(1),table.placar td:nth-child(1){width:62%}
+  table.placar th:nth-child(2),table.placar td:nth-child(2){width:38%;text-align:right}
+  *{-webkit-tap-highlight-color:transparent}
+  .stage,.arena,#star,.dpad button,#memGrid button{user-select:none;-webkit-user-select:none}
+  #star{outline:none}
+  #star:focus{outline:none}
+  .panel[data-panel]{position:relative}
+  .eye{position:absolute;top:20px;right:14px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .eye:focus,.eye:active{outline:none;box-shadow:none;transform:none}
+  .eye .ic{width:26px;height:26px}
+  .pause-btn{position:absolute;top:20px;right:52px;background:none;border:0;padding:4px;cursor:pointer;box-shadow:none;outline:none}
+  .pause-btn:focus,.pause-btn:active{outline:none;box-shadow:none;transform:none}
+  .pause-btn .ic{width:26px;height:26px}
+  .desc.oculta{display:none}
+  .story{font-style:italic;color:#e8ddff;line-height:1.45;margin:6px 0}

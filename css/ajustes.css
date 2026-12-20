@@ -1,0 +1,18 @@
+/* Guilda de Jogos — ajustes (bloco 303-320 do antigo style.css, ordem de cascata preservada) */
+  .game-card{display:flex;flex-direction:column}
+  .game-card .play{margin-top:auto;align-self:flex-start}
+  nav a{display:inline-flex;align-items:center;gap:5px}
+  nav a .ic{width:15px;height:15px}
+  .medalha{width:18px;height:18px;vertical-align:-3px;margin-left:5px}
+  .medalha-ouro{color:#f5c542}.medalha-prata{color:#c0c6ce}.medalha-bronze{color:#cd7f32}
+  button .ic{vertical-align:-3px}
+
+  button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  button .ic{width:18px;height:18px;flex:none}
+  .player-row{flex-wrap:nowrap}
+  .player-row button{flex:none}
+  @media(max-width:640px){nav a{font-size:.72rem;padding:5px 6px;gap:4px}nav a .ic{width:13px;height:13px}}
+
+  .game-card h3{margin:6px 0 2px}
+  .game-card .muted{margin:2px 0 8px}
+  .game-card .tag{align-self:flex-start;width:auto}

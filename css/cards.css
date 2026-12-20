@@ -1,0 +1,25 @@
+/* Guilda de Jogos — cards (bloco 37-60 do antigo style.css, ordem de cascata preservada) */
+  .card{max-width:100%;background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid rgba(245,197,66,.5);outline:1px solid rgba(0,0,0,.4);
+    border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 3px rgba(245,197,66,.12)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .game-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px}
+  .cover{aspect-ratio:16/9;border:2px solid rgba(245,197,66,.55);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .c1{background:linear-gradient(160deg,#123f2e,#1f8a5b 55%,#0b2a1e)} .c2{background:linear-gradient(160deg,#2a1d5e,#6d3bd1 55%,#1a103f)}
+  .c3{background:linear-gradient(160deg,#5e1d2e,#b03a5b 55%,#3f1020)} .c4{background:linear-gradient(160deg,#4d3603,#c98f12 55%,#33230a)}
+  .c5{background:linear-gradient(160deg,#274156,#4a7fb5 55%,#16283a)} .c6{background:linear-gradient(160deg,#14532d,#2f9e5f 55%,#0b3520)}
+  .c7{background:linear-gradient(160deg,#581c87,#9d5cff 55%,#37105e)}
+  .c8{background:linear-gradient(160deg,#0e4d64,#1f8ab5 55%,#082f42)} .c9{background:linear-gradient(160deg,#5e2403,#c25e12 55%,#331503)}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:#10162e;background:var(--mint);border-radius:999px;padding:3px 10px}
+  .tag.soon{background:var(--gold)}
+  .arena{position:relative;width:100%;margin:auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;touch-action:none;
+    background:radial-gradient(circle at 50% 40%,#2a376e,#141b38);border:1px solid rgba(255,255,255,.09)}
+  .movel{position:absolute;background:none;box-shadow:none;padding:6px;line-height:1;transform:translate(-50%,-50%)}
+  .row{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:10px 0}
+  .row4 .score{font-size:clamp(.66rem,3vw,.85rem);padding:5px 2px}
+  .bib-lider{color:#f5c542;font-weight:bold}
+  body.dia .bib-lider{color:#8a5a00}
+  .bib-recorde{font-weight:900;margin:6px 0 10px;font-size:1.02rem}
+  .tag-dia{background:#e2543e;color:#fff;border-radius:999px;padding:2px 8px;font-size:.68rem;font-weight:900;vertical-align:.15em}
+  .tag-dia-card{background:linear-gradient(180deg,#ff9a5a,#e2543e)!important;color:#fff!important}
+  .score{flex:1 1 0;min-width:0;text-align:center;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 4px;font-weight:700;font-size:clamp(.78rem,3.6vw,.92rem);white-space:nowrap}

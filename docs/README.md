@@ -1,0 +1,40 @@
+# Documentação da Guilda de Jogos
+
+## Jogos (15)
+
+Um jogo novo por dia, mecânica realmente diferente a cada vez. O jogo do dia entra
+primeiro nas abas e na biblioteca com a marca **Novo** e a página abre nele; os
+demais ficam em ordem alfabética.
+
+| Jogo | Estreia | Doc |
+| --- | --- | --- |
+| Draquinho | 2026-12-18 | [draquinho](draquinho/README.md) |
+| Runas | 2026-12-18 | [runas](runas/README.md) |
+| Arqueira | 2026-12-18 | [arqueira](arqueira/README.md) |
+| Estrela | 2026-12-18 | [estrela](estrela/README.md) |
+| Mangueira | 2026-12-18 | [mangueira](mangueira/README.md) |
+| Torres | 2026-12-19 | [torres](torres/README.md) |
+| Masmorra | 2026-12-19 | [masmorra](masmorra/README.md) |
+| Barco | 2026-12-19 | [barco](barco/README.md) |
+| Mago | 2026-12-19 | [mago](mago/README.md) |
+| Forja | 2026-12-19 | [forja](forja/README.md) |
+| Pipa | 2026-12-19 | [pipa](pipa/README.md) |
+| Dado | 2026-12-19 | [dado](dado/README.md) |
+| Boliche | 2026-12-19 | [boliche](boliche/README.md) |
+| Pesca | 2026-12-19 | [pesca](pesca/README.md) |
+| Tirolesa | 2026-12-20 | [tirolesa](tirolesa/README.md) |
+
+**Em breve** (fila, sempre o novo por último/mais à direita): Balão (próximo),
+Foguete, Farol — cada um já com capa dia/noite própria e fundo bem diferente dos
+vizinhos.
+
+## Projeto
+
+- [Arquitetura e estrutura](projeto/README.md)
+- [Controle administrativo](projeto/controle.md)
+- [Usuários e perfis](projeto/usuarios.md)
+- [Ranking e placar](projeto/ranking.md)
+- [Mensagens e contato](projeto/mensagens.md)
+- [Tema dia/noite](projeto/tema-dia-noite.md)
+- [Banco de dados e querys](projeto/banco-de-dados.md)
+- [Publicação e rotina diária](projeto/publicacao.md)

@@ -1,0 +1,223 @@
+/* Controle da Guilda — lógica (extraída de controle.html) */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=sessionStorage.getItem('guilda-controle-token')||'';
+function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
+$('temaBtn').addEventListener('click',()=>aplicarTemaControle(!document.body.classList.contains('dia')));
+aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
+const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.abas-wrap');
+function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
+abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
+let mensagens=[],ranking=[],usuarios=[];
+const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa'};
+const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
+const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
+async function api(caminho,opcoes={}){
+  const r=await fetch(caminho,{...opcoes,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opcoes.headers||{})}});
+  const dados=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
+  return dados;
+}
+function mostrarPainel(){document.body.classList.add('logado');
+  $('loginCard').classList.add('oculto');
+  $('painel').classList.remove('oculto');
+}
+async function carregar(){
+  const seguro=async(tipo,chave)=>{try{return await api('/api/controle?tipo='+tipo)}
+    catch(e){const el=$(chave+'Total');if(el)el.textContent='Erro ao carregar: '+e.message;return{}}};
+  const [m,r,u]=await Promise.all([seguro('mensagens','msg'),seguro('ranking','rank'),seguro('usuarios','usr')]);
+  mensagens=m.mensagens||[];ranking=r.ranking||[];usuarios=u.usuarios||[];
+  const jogos=[...new Set(ranking.map(x=>x.game))].sort((a,b)=>(NOMES[a]||a).localeCompare(NOMES[b]||b));
+  $('rankJogo').innerHTML='<option value="">Todos os jogos</option>'+jogos.map(j=>'<option value="'+esc(j)+'">'+esc(NOMES[j]||j)+'</option>').join('');
+  if(m.mensagens)renderMensagens();if(r.ranking){renderRanking();renderJogos();renderJogadores()}renderDashboard();if(u.usuarios)renderUsuarios();
+}
+function renderMensagens(){
+  const q=$('msgBusca').value.trim().toLowerCase(),data=$('msgData').value,ordem=$('msgOrdem').value,visto=$('msgVisto').value;
+  let lista=mensagens.filter(m=>(!q||(m.nome+' '+m.assunto+' '+m.mensagem).toLowerCase().includes(q))
+    &&(!data||dataLocal(m.criado_em)===data)&&(!visto||(visto==='sim')===!!m.visto));
+  lista.sort((a,b)=>ordem==='antigas'?String(a.criado_em).localeCompare(String(b.criado_em))
+    :ordem==='nome'?a.nome.localeCompare(b.nome)
+    :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
+    :String(b.criado_em).localeCompare(String(a.criado_em)));
+  $('msgTotal').textContent=lista.length+' mensagem(ns)';
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Visto">'+(m.visto?'Vista':'Não vista')+'</td><td data-rotulo="Ações"><button type="button" class="ghost" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'">'+(m.visto?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12s3.5 6 9 6c2 0 3.7-.7 5.2-1.8M21 12s-1.2 2.2-3.2 3.9M9.9 5.2A9.4 9.4 0 0 1 12 5c6.5 0 10 7 10 7M6.6 7.1C3.9 8.9 2 12 2 12M4 4l16 16"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>')+'<span class="btn-txt">'+(m.visto?'Marcar como não vista':'Marcar como vista')+'</span></button></td></tr>').join('')
+    ||'<tr><td colspan="6">Nenhuma mensagem encontrada.</td></tr>';
+  document.querySelectorAll('[data-visto]').forEach(b=>b.addEventListener('click',async()=>{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.estado,id:Number(b.dataset.visto)})});
+    await carregar();
+  }));
+}
+function renderRanking(){
+  const q=$('rankBusca').value.trim().toLowerCase(),jogo=$('rankJogo').value,ordem=$('rankOrdem').value,data=$('rankData').value;
+  let lista=ranking.filter(x=>(!q||x.player.toLowerCase().includes(q))&&(!jogo||x.game===jogo)&&(!data||dataLocal(x.updated_at)===data));
+  lista.sort((a,b)=>ordem==='recentes'?String(b.updated_at).localeCompare(String(a.updated_at))
+    :ordem==='antigas'?String(a.updated_at).localeCompare(String(b.updated_at))
+    :ordem==='jogador'?a.player.localeCompare(b.player)||b.points-a.points
+    :ordem==='jogador-desc'?b.player.localeCompare(a.player)||b.points-a.points
+    :ordem==='pontos-asc'?a.points-b.points
+    :b.points-a.points);
+  $('rankTotal').textContent=lista.length+' registro(s)';
+  const medalhas={};
+  [...ranking].sort((a,b)=>b.points-a.points).forEach(x=>{const arr=medalhas[x.game]=medalhas[x.game]||[];if(arr.length<3&&!arr.includes(x.player))arr.push(x.player)});
+  const medalhaControle=x=>{const i=(medalhas[x.game]||[]).indexOf(x.player);if(i<0)return '';
+    const cores=['#f5c542','#c0c6ce','#cd7f32'];
+    return '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:5px" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="'+cores[i]+'"/></svg>'};
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+    ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
+}
+const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
+function barras(el,itens){
+  const max=Math.max(1,...itens.map(i=>i.valor));
+  el.innerHTML='<div class="grafico">'+itens.map(i=>'<div class="barra-linha"><span>'+esc(i.nome)+'</span><span class="barra"><i style="width:'+Math.round(i.valor/max*100)+'%"></i></span><strong>'+i.valor+'</strong></div>').join('')+'</div>'
+    ||'<p>Nenhum dado ainda.</p>';
+}
+function pizza(el,itens){
+  const total=itens.reduce((a,i)=>a+i.valor,0)||1;let ang=0;
+  const fatias=itens.map((i,idx)=>{const a0=ang;ang+=i.valor/total*360;
+    return {i,idx,a0,a1:ang}});
+  const ponto=a=>[90+80*Math.cos((a-90)*Math.PI/180),90+80*Math.sin((a-90)*Math.PI/180)];
+  const paths=fatias.map(f=>{const [x0,y0]=ponto(f.a0),[x1,y1]=ponto(f.a1);
+    const grande=(f.a1-f.a0)>180?1:0;
+    return itens.length===1?'<circle cx="90" cy="90" r="80" fill="'+CORES[0]+'"/>'
+      :'<path d="M90 90 L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A80 80 0 '+grande+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+CORES[f.idx%CORES.length]+'"/>'}).join('');
+  el.innerHTML='<div class="pizza"><svg width="180" height="180" viewBox="0 0 180 180" role="img">'+paths+'</svg><ul class="legenda">'
+    +itens.map((i,idx)=>'<li><i style="background:'+CORES[idx%CORES.length]+'"></i>'+esc(i.nome)+' — '+i.valor+' ('+Math.round(i.valor/total*100)+'%)</li>').join('')+'</ul></div>';
+}
+function crescimento(primeiros){
+  const porDia={};Object.values(primeiros).forEach(d=>porDia[d]=(porDia[d]||0)+1);
+  let acum=0;return Object.keys(porDia).sort().map(d=>({nome:d.split('-').reverse().join('/'),valor:acum+=porDia[d]}));
+}
+function renderDashboard(){
+  const jogadoresUnicos=new Set(ranking.map(x=>x.player)).size;
+  const jogosUnicos=new Set(ranking.map(x=>x.game)).size;
+  const naoVistas=mensagens.filter(m=>!m.visto).length;
+  $('dashResumo').innerHTML=[['Jogadores',jogadoresUnicos],['Jogos com registros',jogosUnicos],
+    ['Registros de ranking',ranking.length],['Mensagens',mensagens.length],['Não vistas',naoVistas]]
+    .map(([n,v])=>'<div class="card" style="margin:0;text-align:center"><strong style="font-size:1.6rem;color:#f5c542">'+v+'</strong><br>'+n+'</div>').join('');
+  const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
+  barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v})).sort((a,b)=>b.valor-a.valor));
+  const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
+  const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v})).sort((a,b)=>b.valor-a.valor);
+  const pizzaItens=top.slice(0,5);
+  if(top.length>5)pizzaItens.push({nome:'Outros',valor:top.slice(5).reduce((a,i)=>a+i.valor,0)});
+  pizza($('dashJogadores'),pizzaItens);
+  const primeiroJogador={},primeiroJogo={};
+  ranking.forEach(x=>{const d=dataLocal(x.updated_at);
+    if(!primeiroJogador[x.player]||d<primeiroJogador[x.player])primeiroJogador[x.player]=d;
+    if(!primeiroJogo[x.game]||d<primeiroJogo[x.game])primeiroJogo[x.game]=d});
+  barras($('dashCrescJogadores'),crescimento(primeiroJogador));
+  barras($('dashCrescJogos'),crescimento(primeiroJogo));
+  const msgDia={};mensagens.forEach(m=>{const d=dataLocal(m.criado_em);msgDia[d]=(msgDia[d]||0)+1});
+  barras($('dashMensagens'),Object.keys(msgDia).sort().map(d=>({nome:d.split('-').reverse().join('/'),valor:msgDia[d]})));
+}
+function renderJogos(){
+  const q=$('jogosBusca').value.trim().toLowerCase(),ordem=$('jogosOrdem').value;
+  const porJogo={};
+  ranking.forEach(x=>{const j=porJogo[x.game]=porJogo[x.game]||{game:x.game,nome:NOMES[x.game]||x.game,registros:0,recorde:0,jogador:'',ultimo:'',primeiro:'',primeiroJogador:'',ultimoJogador:''};
+    j.registros++;if(x.points>j.recorde){j.recorde=x.points;j.jogador=x.player}
+    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogador=x.player}
+    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogador=x.player}});
+  let lista=Object.values(porJogo).filter(j=>!q||j.nome.toLowerCase().includes(q));
+  lista.sort((a,b)=>ordem==='menos'?a.registros-b.registros||b.recorde-a.recorde
+    :ordem==='recentes'?b.ultimo.localeCompare(a.ultimo)
+    :ordem==='antigas'?a.ultimo.localeCompare(b.ultimo)
+    :ordem==='nome'?a.nome.localeCompare(b.nome)
+    :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
+    :b.registros-a.registros||b.recorde-a.recorde);
+  $('jogosTotal').textContent=lista.length+' jogo(s)';
+  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+esc(j.nome)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador recorde">'+esc(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+esc(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+esc(j.ultimoJogador)+'</td></tr>').join('')
+    ||'<tr><td colspan="8">Nenhum jogo encontrado.</td></tr>';
+}
+function renderJogadores(){
+  const q=$('jogadoresBusca').value.trim().toLowerCase(),ordem=$('jogadoresOrdem').value;
+  const porJogador={};
+  ranking.forEach(x=>{const j=porJogador[x.player]=porJogador[x.player]||{nome:x.player,jogos:0,pontos:0,ultimo:'',primeiro:'',primeiroJogo:'',ultimoJogo:''};
+    j.jogos++;j.pontos+=x.points;
+    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogo=NOMES[x.game]||x.game}
+    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogo=NOMES[x.game]||x.game}});
+  let lista=Object.values(porJogador).filter(j=>!q||j.nome.toLowerCase().includes(q));
+  lista.sort((a,b)=>ordem==='menos'?a.jogos-b.jogos||b.pontos-a.pontos
+    :ordem==='recentes'?b.ultimo.localeCompare(a.ultimo)
+    :ordem==='antigas'?a.ultimo.localeCompare(b.ultimo)
+    :ordem==='nome'?a.nome.localeCompare(b.nome)
+    :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
+    :b.jogos-a.jogos||b.pontos-a.pontos);
+  $('jogadoresTotal').textContent=lista.length+' jogador(es)';
+  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+esc(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+esc(j.primeiroJogo)+'</td><td data-rotulo="Último jogo">'+esc(j.ultimoJogo)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
+    ||'<tr><td colspan="7">Nenhum jogador encontrado.</td></tr>';
+}
+['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
+['jogadoresBusca','jogadoresOrdem'].forEach(id=>$(id).addEventListener('input',renderJogadores));
+function atualizarNome(){
+  try{const payload=JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
+    const eu=usuarios.find(u=>u.email===payload.email);
+    if(eu){$('nomeUsuario').textContent=eu.nome;sessionStorage.setItem('guilda-controle-nome',eu.nome)}}catch(e){}
+}
+function renderUsuarios(){
+  atualizarNome();
+  const q=$('usrBusca').value.trim().toLowerCase(),perfil=$('usrPerfil').value,status=$('usrStatus').value,ordem=$('usrOrdem').value;
+  const lista=usuarios.filter(u=>(!q||(u.nome+' '+u.email).toLowerCase().includes(q))
+    &&(!perfil||u.perfil===perfil)
+    &&(!status||(status==='ativo')===!!u.ativo));
+  lista.sort((a,b)=>ordem==='nome'?a.nome.localeCompare(b.nome)
+    :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
+    :ordem==='antigas'?String(a.criado_em).localeCompare(String(b.criado_em))
+    :ordem==='perfil'?a.perfil.localeCompare(b.perfil)||a.nome.localeCompare(b.nome)
+    :ordem==='status'?(b.ativo-a.ativo)||a.nome.localeCompare(b.nome)
+    :String(b.criado_em).localeCompare(String(a.criado_em)));
+  $('usrTotal').textContent=lista.length+' usuário(s)';
+  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+esc(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
+    +'<td data-rotulo="Status">'+(u.ativo?'Ativo':'Suspenso')+'</td>'
+    +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
+    +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
+    +'</select></td>'
+    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'" aria-label="'+(u.ativo?'Suspender':'Ativar')+'">'+(u.ativo?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>')+'<span class="btn-txt">'+(u.ativo?'Suspender':'Ativar')+'</span></button> '
+    +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'" aria-label="Remover"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="btn-txt">Remover</span></button></td></tr>').join('')
+    ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
+  document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
+    if(b.dataset.acao==='remover'&&!confirm('Remover este usuário?'))return;
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.acao,id:Number(b.dataset.id)})});
+    await carregar();
+  }));
+  document.querySelectorAll('[data-perfil]').forEach(sel=>sel.addEventListener('change',async()=>{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'trocar_perfil',id:Number(sel.dataset.perfil),perfil:sel.value})});
+    await carregar();
+  }));
+}
+$('usrForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('usrErro').textContent='';
+  try{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'criar_usuario',
+      nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value})});
+    e.target.reset();$('modalUsr').close();document.body.style.overflow='';await carregar();
+  }catch(err){$('usrErro').textContent=err.message}
+});
+['usrBusca','usrPerfil','usrStatus','usrOrdem'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
+$('abrirModalUsr').addEventListener('click',()=>{document.body.style.overflow='hidden';$('modalUsr').showModal()});
+$('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
+$('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
+$('verSenha').addEventListener('click',()=>{const i=$('senha');i.type=i.type==='password'?'text':'password';$('verSenha').setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha')});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginErro').textContent='';
+  try{
+    const d=await api('/api/controle',{method:'POST',body:JSON.stringify({email:$('email').value,senha:$('senha').value})});
+    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');$('nomeUsuario').textContent=d.nome||'';
+    mostrarPainel();await carregar();
+  }catch(err){
+    $('loginErro').textContent=err.message;
+  }
+});
+function aba(qual){
+  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios']]
+  .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
+}
+$('abaDashboard').addEventListener('click',()=>aba('dashboard'));
+$('abaMensagens').addEventListener('click',()=>aba('mensagens'));
+$('abaRanking').addEventListener('click',()=>aba('ranking'));
+$('abaJogos').addEventListener('click',()=>aba('jogos'));
+$('abaJogadores').addEventListener('click',()=>aba('jogadores'));
+$('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
+['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
+['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
+$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');location.reload()});
+if(token){$('nomeUsuario').textContent=sessionStorage.getItem('guilda-controle-nome')||'';mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
