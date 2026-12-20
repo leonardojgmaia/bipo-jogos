@@ -9,7 +9,7 @@
 
 Segure para aquecer o balão e subir; solte para esfriar e descer, com inércia.
 O vento lateral muda a cada poucos segundos e empurra o balão de verdade.
-Pontuação inteira: 1 ponto por metro de altitude + 20 por gema. Nuvens de
+Pontuação inteira: 20 pontos por gema. Nuvens de
 tempestade tiram 1 vida (3 vidas); o voo termina quando as vidas acabam.
 Dia com sol e céu azul, noite com lua e estrelas.
 

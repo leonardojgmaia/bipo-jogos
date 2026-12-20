@@ -41,7 +41,7 @@ function drawBal(t){
     c.beginPath();c.moveTo(0,403);c.quadraticCurveTo(80,base-36,170,base-8);
     c.quadraticCurveTo(250,base-40,320,base-14);c.lineTo(320,403);c.closePath();c.fill();
     /* castelinho da guilda */
-    c.fillStyle=dia?'#9aa0a8':'#3a2766';c.fillRect(24,base-52,34,44);
+    c.fillStyle=dia?'#9aa0a8':'#3a2766';c.fillRect(24,base-52,34,86);
     c.fillStyle=dia?'#6b7280':'#241743';
     c.beginPath();c.moveTo(20,base-52);c.lineTo(41,base-74);c.lineTo(62,base-52);c.closePath();c.fill();
     c.fillStyle='#f5c542';c.fillRect(36,base-38,9,13);
@@ -179,7 +179,7 @@ function balLoop(t,gen){
   /* altitude e pontos por altura */
   const sobe=Math.max(0,-balVy)*dt*0.055;
   balAlt+=sobe;
-  balPts=Math.floor(balAlt)+balGemas.filter(g=>g.pega).length*20;
+  balPts=balGemas.filter(g=>g.pega).length*20;
   /* surgimento de gemas e tempestades */
   balSpawn-=dt;
   const ritmo=Math.max(0.85,1.7-balTempo*0.012);
@@ -200,7 +200,7 @@ function balLoop(t,gen){
     if(Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
       gm.pega=true;som.fx('gema');
       balFx.push({at:performance.now(),txt:'+20',x:gm.x,y:gm.y});
-      balPts=Math.floor(balAlt)+balGemas.filter(g=>g.pega).length*20;
+      balPts=balGemas.filter(g=>g.pega).length*20;
     }
   });
   for(const n of balNuvens){
