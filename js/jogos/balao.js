@@ -2,7 +2,7 @@
 const balCv=$('balCanvas'),balCtx=balCv.getContext('2d');
 let balPts=0,balVidas=3,balOn=false,balPaused=false,balGen=0,balLast=0;
 let balX=160,balY=250,balVy=0,balVx=0,balAlt=0,balSegurando=false,balInvuln=0;
-let balVento=0,balVentoT=0,balMsg='',balMsgT=0,balTempo=0;
+let balVento=0,balVentoT=0,balMsg='',balMsgT=0,balTempo=0,balAlvoX=null,balTeclas={};
 let balGemas=[],balNuvens=[],balFx=[],balSpawn=0;
 function balHud(){
   $('balPoints').textContent=balPts;
@@ -166,7 +166,11 @@ function balLoop(t,gen){
   /* inercia: segurar aquece e sobe, soltar esfria e desce */
   const acel=balSegurando?-260:150;
   balVy=Math.max(-150,Math.min(170,balVy+acel*dt));
-  balVx+=(balVento-balVx)*Math.min(1,dt*0.9);
+  let alvoVx=balVento*0.35;
+  if(balAlvoX!==null)alvoVx=Math.max(-240,Math.min(240,(balAlvoX-balX)*5));
+  if(balTeclas.esq)alvoVx=-190;
+  if(balTeclas.dir)alvoVx=190;
+  balVx+=(alvoVx-balVx)*Math.min(1,dt*4);
   balY+=balVy*dt;balX+=balVx*dt;
   if(balX<46){balX=46;balVx=Math.abs(balVx)*0.4}
   if(balX>274){balX=274;balVx=-Math.abs(balVx)*0.4}
@@ -182,15 +186,15 @@ function balLoop(t,gen){
   if(balSpawn<=0){
     balSpawn=ritmo;
     if(Math.random()<0.65)
-      balGemas.push({x:36+Math.random()*248,y:-24,fase:Math.random()*6,pega:false});
+      balGemas.push({x:348,y:50+Math.random()*300,fase:Math.random()*6,pega:false});
     else
-      balNuvens.push({x:44+Math.random()*232,y:-34,fase:Math.random()*6,bateu:false});
+      balNuvens.push({x:356,y:56+Math.random()*288,fase:Math.random()*6,bateu:false});
   }
-  const desce=52+Math.min(60,balTempo*0.9);
-  balGemas.forEach(gm=>{gm.y+=desce*dt});
-  balNuvens.forEach(n=>{n.y+=(desce*0.82)*dt;n.x+=Math.sin(balTempo+n.fase)*14*dt});
-  balGemas=balGemas.filter(gm=>gm.y<440);
-  balNuvens=balNuvens.filter(n=>n.y<460);
+  const ventoX=-(78+Math.min(70,balTempo*1.1));
+  balGemas.forEach(gm=>{gm.x+=ventoX*dt;gm.y+=Math.sin(balTempo*2+gm.fase)*10*dt});
+  balNuvens.forEach(n=>{n.x+=ventoX*0.85*dt;n.y+=Math.sin(balTempo+n.fase)*12*dt});
+  balGemas=balGemas.filter(gm=>gm.x>-40);
+  balNuvens=balNuvens.filter(n=>n.x>-70);
   balGemas.forEach(gm=>{
     if(gm.pega)return;
     if(Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
@@ -219,7 +223,7 @@ function startBal(){
   balX=160;balY=250;balVy=0;balVx=0;balAlt=0;balTempo=0;
   balGemas=[];balNuvens=[];balSpawn=0.4;balInvuln=1;
   balVento=0;balVentoT=3;balSegurando=false;
-  balMsg='Segure para subir!';balMsgT=2;
+  balMsg='Segure e arraste!';balMsgT=2;
   $('balOverlay').classList.add('hide');
   balHud();balLast=performance.now();
   const gen=++balGen;
@@ -227,12 +231,18 @@ function startBal(){
 }
 balHud();drawBal(0);
 $('balStart').addEventListener('click',startBal);
-balCv.addEventListener('pointerdown',e=>{e.preventDefault();balSegurando=true});
-addEventListener('pointerup',()=>{balSegurando=false});
-addEventListener('pointercancel',()=>{balSegurando=false});
+function balPos(e){const r=balCv.getBoundingClientRect();return (e.clientX-r.left)/r.width*320}
+balCv.addEventListener('pointerdown',e=>{e.preventDefault();balSegurando=true;balAlvoX=balPos(e)});
+balCv.addEventListener('pointermove',e=>{if(balSegurando)balAlvoX=balPos(e)});
+addEventListener('pointerup',()=>{balSegurando=false;balAlvoX=null});
+addEventListener('pointercancel',()=>{balSegurando=false;balAlvoX=null});
 addEventListener('keydown',e=>{
   if(e.key===' '||e.key==='ArrowUp'||e.key==='w')balSegurando=true;
+  if(e.key==='ArrowLeft'||e.key==='a')balTeclas.esq=true;
+  if(e.key==='ArrowRight'||e.key==='d')balTeclas.dir=true;
 });
 addEventListener('keyup',e=>{
   if(e.key===' '||e.key==='ArrowUp'||e.key==='w')balSegurando=false;
+  if(e.key==='ArrowLeft'||e.key==='a')balTeclas.esq=false;
+  if(e.key==='ArrowRight'||e.key==='d')balTeclas.dir=false;
 });
