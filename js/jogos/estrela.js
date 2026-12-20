@@ -22,4 +22,4 @@ function starTick(){starTime--;$('starTime').textContent=starTime;
   if(starTime<=0){clearInterval(starTimer);starTimer=null;star.hidden=true;
     const r=store.saveScore('pega-a-estrela',starPts);
     
-    showEnd('A estrela se apagou!',starPts,r,()=>$('starStart').click(),'','estrela')}}
+    showEnd('Estrela apagada!',starPts,r,()=>$('starStart').click(),'','estrela')}}

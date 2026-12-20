@@ -42,7 +42,7 @@ function stepSnake(){
     clearInterval(snakeTimer);snakeTimer=null;
     const r=store.saveScore('cobrinha-neon',snakePts);
     
-    showEnd('Fim da missão do Draquinho!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
+    showEnd('Fim da missão!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
   }
   snake.unshift(head);
   if(head.x===food.x&&head.y===food.y){gemFx={x:food.x*C+C/2,y:food.y*C+C/2,at:performance.now()};som.fx('gema');snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}

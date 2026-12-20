@@ -39,7 +39,7 @@ function renderScores(){
     all[n]=all[n]||{};Object.entries(g).forEach(([k,v])=>all[n][k]=Math.max(all[n][k]||0,v));
   }));
   const meu=all[store.player||'Visitante']||{};
-  const rec=(id,game)=>{const el=$(id);if(el)el.textContent=Math.max(store.best(game),meu[game]||0)};
+  const rec=(id,game)=>{const el=$(id);if(el)el.textContent=Math.max(0,...Object.values(all).map(g=>g[game]||0))};
   rec('snakeBest','cobrinha-neon');rec('memBest','memoria-cosmica');
   rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
   rec('hoseBest','mangueira');rec('towerBest','torres');

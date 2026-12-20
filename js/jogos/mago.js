@@ -30,7 +30,7 @@ function magoHud(){
 function magoFim(){
   magoOn=false;clearInterval(magoTimer);magoTimer=null;
   const r=store.saveScore('mago',magoPts);
-  showEnd('O mago aprovou você!',magoPts,r,()=>$('magoStart').click(),
+  showEnd('Aprovado!',magoPts,r,()=>$('magoStart').click(),
     'Você acertou '+magoAcertos+' de 10 perguntas da guilda.','mago');
 }
 function magoPergunta(){
