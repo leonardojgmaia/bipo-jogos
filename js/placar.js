@@ -56,12 +56,13 @@ function renderScores(){
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
   const tbl=(head,rows)=>'<table class="placar"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+
     '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const medalha=i=>i<3?'<svg class="medalha medalha-'+['ouro','prata','bronze'][i]+'" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><use href="#i-medalha"/></svg>':'';
   const geral=players.map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)])
-    .sort((a,b)=>b[1]-a[1]).slice(0,10).map(r=>[esc(r[0]),r[1]+' pts']);
+    .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>[esc(r[0])+medalha(i),r[1]+' pts']);
   let html='<div class="placar-item"><h3>Placar geral</h3>'+tbl(['Aventureiro','Total'],geral)+'</div>';
   Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b])).forEach(k=>{
     const rows=players.filter(([,g])=>g[k]!=null).map(([n,g])=>[n,g[k]])
-      .sort((a,b)=>b[1]-a[1]).slice(0,10).map(r=>[esc(r[0]),r[1]+' pts']);
+      .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>[esc(r[0])+medalha(i),r[1]+' pts']);
     if(rows.length)html+='<div class="placar-item"><h3>'+names[k]+'</h3>'+tbl(['Aventureiro','Recorde'],rows)+'</div>';
   });
   $('scores').innerHTML=html;

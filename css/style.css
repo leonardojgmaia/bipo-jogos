@@ -299,3 +299,11 @@
   body:not(.dia) [fill="#8fd0f2"]{fill:#1d2b4d}
   body:not(.dia) [fill="#3f9e57"]{fill:#1e5c34}
   body:not(.dia) [fill="#2f7d44"]{fill:#14401f}
+
+  .game-card{display:flex;flex-direction:column}
+  .game-card .play{margin-top:auto;align-self:flex-start}
+  nav a{display:inline-flex;align-items:center;gap:5px}
+  nav a .ic{width:15px;height:15px}
+  .medalha{width:18px;height:18px;vertical-align:-3px;margin-left:5px}
+  .medalha-ouro{color:#f5c542}.medalha-prata{color:#c0c6ce}.medalha-bronze{color:#cd7f32}
+  button .ic{vertical-align:-3px}

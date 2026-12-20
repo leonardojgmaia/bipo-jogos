@@ -60,8 +60,8 @@ function overlayPausa(key){
   if(!ov){
     ov=document.createElement('div');ov.className='pause-overlay';
     ov.innerHTML='<div class="pause-card"><h2>Pausado</h2>'+
-      '<button type="button" class="pause-continuar">Continuar</button>'+
-      '<button type="button" class="ghost pause-recomecar">Recomeçar</button></div>';
+      '<button type="button" class="pause-continuar"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Continuar</button>'+
+      '<button type="button" class="ghost pause-recomecar"><svg class="ic" aria-hidden="true"><use href="#i-recomecar"/></svg> Recomeçar</button></div>';
     stage.appendChild(ov);
     ov.querySelector('.pause-continuar').onclick=()=>{
       ov.classList.remove('show');iconePausa(key,false);

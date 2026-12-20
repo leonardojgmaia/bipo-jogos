@@ -308,7 +308,7 @@ function renderMensagens(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('msgTotal').textContent=lista.length+' mensagem(ns)';
-  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Visto">'+(m.visto?'Vista':'Não vista')+'</td><td data-rotulo="Ações"><button type="button" class="ghost" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="btn-txt">'+(m.visto?'Marcar como não vista':'Marcar como vista')+'</span></button></td></tr>').join('')
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Visto">'+(m.visto?'Vista':'Não vista')+'</td><td data-rotulo="Ações"><button type="button" class="ghost" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'">'+(m.visto?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12s3.5 6 9 6c2 0 3.7-.7 5.2-1.8M21 12s-1.2 2.2-3.2 3.9M9.9 5.2A9.4 9.4 0 0 1 12 5c6.5 0 10 7 10 7M6.6 7.1C3.9 8.9 2 12 2 12M4 4l16 16"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>')+'<span class="btn-txt">'+(m.visto?'Marcar como não vista':'Marcar como vista')+'</span></button></td></tr>').join('')
     ||'<tr><td colspan="6">Nenhuma mensagem encontrada.</td></tr>';
   document.querySelectorAll('[data-visto]').forEach(b=>b.addEventListener('click',async()=>{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.estado,id:Number(b.dataset.visto)})});
@@ -325,7 +325,12 @@ function renderRanking(){
     :ordem==='pontos-asc'?a.points-b.points
     :b.points-a.points);
   $('rankTotal').textContent=lista.length+' registro(s)';
-  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+  const medalhas={};
+  [...ranking].sort((a,b)=>b.points-a.points).forEach(x=>{const arr=medalhas[x.game]=medalhas[x.game]||[];if(arr.length<3&&!arr.includes(x.player))arr.push(x.player)});
+  const medalhaControle=x=>{const i=(medalhas[x.game]||[]).indexOf(x.player);if(i<0)return '';
+    const cores=['#f5c542','#c0c6ce','#cd7f32'];
+    return '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:5px" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="'+cores[i]+'"/></svg>'};
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
