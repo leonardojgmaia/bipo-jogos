@@ -1,7 +1,8 @@
 # Pesca
 
 - **Estreia:** 2026-12-19
-- **Chave de pontuação:** `pesca` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `pesca`
+- **Teto no porteiro:** 1000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/pesca.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

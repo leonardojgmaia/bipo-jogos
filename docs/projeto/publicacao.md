@@ -18,4 +18,4 @@
   remover o Começar como atalho de correção.)
 - Jogo novo entra como arquivo próprio em `js/jogos/` + `<script>` no index +
   entrada em `pausaDefs`, placar, som e carrosséis da biblioteca e do placar,
-  capa dia/noite própria, limite de pontos no porteiro se preciso e doc em `docs/<nome>/`.
+  capa dia/noite própria, teto em `TETOS` se preciso e doc em `docs/<nome>/`.

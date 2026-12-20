@@ -21,8 +21,9 @@ site principal: a identidade é só o nome do aventureiro (até 10 caracteres).
 O navegador nunca fala direto com o Supabase: tudo passa pelas funções na
 Vercel (`js/api/placar.js`, `js/api/contato.js`, `js/api/controle.js`,
 `js/api/_lib.js`; entradas mínimas em `api/` porque a Vercel só executa funções
-em `/api` na raiz). Credenciais ficam só em variáveis de ambiente da
-hospedagem — nunca no git, no chat ou no cliente. O porteiro valida as
-requisições e protege os recordes contra valores inválidos e abuso; os
-detalhes e limites dessa proteção não são documentados aqui. O acesso público
-direto ao banco foi revogado.
+em `/api` na raiz). A chave secreta fica só na variável `SUPABASE_SECRET_KEY`
+da Vercel — nunca no git, no chat ou no cliente; nunca reintroduzir chave
+publishable no cliente. O porteiro valida a origem, aplica teto de pontos por
+jogo (`TETOS` em `js/api/placar.js`), só deixa o recorde subir e tem anti-spam.
+O acesso público direto (anon) foi revogado; as tabelas têm grant para
+`service_role`.

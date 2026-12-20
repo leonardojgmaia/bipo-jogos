@@ -1,7 +1,8 @@
 # Tirolesa
 
 - **Estreia:** 2026-12-20
-- **Chave de pontuação:** `tirolesa` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `tirolesa`
+- **Teto no porteiro:** 1500 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/tirolesa.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

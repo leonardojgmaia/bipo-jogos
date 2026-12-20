@@ -1,7 +1,8 @@
 # Masmorra
 
 - **Estreia:** 2026-12-19
-- **Chave de pontuação:** `masmorra` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `masmorra`
+- **Teto no porteiro:** 2000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/masmorra.js (canvas 320×320)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

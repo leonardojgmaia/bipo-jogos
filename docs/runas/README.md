@@ -1,7 +1,8 @@
 # Runas
 
 - **Estreia:** 2026-12-18
-- **Chave de pontuação:** `memoria-cosmica` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `memoria-cosmica`
+- **Teto no porteiro:** 200 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/runas.js (DOM)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

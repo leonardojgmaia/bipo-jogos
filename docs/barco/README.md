@@ -1,7 +1,8 @@
 # Barco
 
 - **Estreia:** 2026-12-19
-- **Chave de pontuação:** `barco` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `barco`
+- **Teto no porteiro:** 5000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/barco.js (canvas 320×320)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

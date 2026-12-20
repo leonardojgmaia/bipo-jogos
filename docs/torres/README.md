@@ -1,7 +1,8 @@
 # Torres
 
 - **Estreia:** 2026-12-19
-- **Chave de pontuação:** `torres` (não mudar — preserva os recordes)
+- **Chave de pontuação:** `torres`
+- **Teto no porteiro:** 10000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
 - **Código:** `js/jogos/torres.js (canvas)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

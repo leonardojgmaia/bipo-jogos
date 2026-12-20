@@ -38,8 +38,9 @@ onde couber) e setas nos dois lados do carrossel do menu superior.
 
 ## Autenticação
 
-Administrador principal configurado fora do repositório, em variáveis de
-ambiente da hospedagem (valores e nomes nunca documentados aqui). Usuários cadastrados no painel
+Administrador principal via variáveis de ambiente da Vercel (valores nunca no
+git nem no chat): `CONTROLE_EMAIL`, `CONTROLE_SENHA_HASH` (hash PBKDF2, nunca a
+senha) e `CONTROLE_SECRET` (assina a sessão). Usuários cadastrados no painel
 ficam na tabela `usuarios` (ver [usuarios.md](usuarios.md)); só ativos com
 perfil Administrador entram. A API é `js/api/controle.js` (entrada em
 `api/controle.js`).
