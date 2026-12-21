@@ -26,6 +26,9 @@ async function carregarPlacarGlobal(){
     const rows=await r.json(),all={};
     rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points)});
     placarGlobal=all;renderScores();
+    const locais=store.scores();
+    Object.entries(locais).forEach(([n,g])=>Object.entries(g).forEach(([k,v])=>{
+      if(v>((all[n]||{})[k]||0))enviarPlacar(n,k,v)}));
   }catch(e){}
 }
 async function enviarPlacar(player,game,points){

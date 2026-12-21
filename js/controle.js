@@ -9,7 +9,7 @@ const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.a
 function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
 let mensagens=[],ranking=[],usuarios=[];
-const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa'};
+const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol'};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
 async function api(caminho,opcoes={}){
