@@ -6,7 +6,7 @@ h1,h2{font-family:Cinzel,Georgia,serif}
 label{display:block;margin:12px 0 4px;font-weight:bold}
 input,select{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid rgba(245,197,66,.5);background:#1d1140;color:#fff7e6;font-size:1rem}
 button{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;font-weight:800;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-family:Cinzel,Georgia,serif}
-button.ghost{background:rgba(255,255,255,.1);color:#fff7e6;border:1px solid rgba(255,255,255,.3)}
+button.ghost,a.ghost{background:rgba(255,255,255,.1);color:#fff7e6;border:1px solid rgba(255,255,255,.3)}
 .erro{color:#ff9a9a;min-height:1.4em}
 .abas{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.abas button{color:#d8c9ff;background:rgba(255,255,255,.06);border:0;box-shadow:none;font-weight:700;font-size:.85rem;padding:5px 9px;border-radius:999px;white-space:nowrap;flex:1}body.dia .abas button{color:#8a6d1f;background:rgba(122,92,20,.1)}.abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a}
 
@@ -44,17 +44,17 @@ header.topo{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur
 header.topo img{width:30px;height:30px;border-radius:8px}
 header.topo h1{margin:0;font-size:1rem;font-weight:900;white-space:nowrap}
 .topo-acoes{display:flex;align-items:center;gap:8px;margin-left:auto}
-.topo-acoes button{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
+.topo-acoes button,.topo-acoes a{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
 .topo-acoes svg{width:20px;height:20px}
 #nomeUsuario{font-size:.95rem;white-space:nowrap}
 body.dia header.topo{background:rgba(255,246,221,.88)}
-@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-acoes button{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
+@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-acoes button,.topo-acoes a{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
 .so-desktop{display:none}
 @media(min-width:641px){.so-desktop{display:inline}}
 body.dia{background:linear-gradient(180deg,#b7e3a8,#eef7dc);color:#3a2a08}
 body.dia .card,body.dia dialog{background:linear-gradient(180deg,#fffdf4,#fdf3d0);color:#3a2a08;border-color:rgba(122,92,20,.55)}
 body.dia input,body.dia select{background:#fffdf4;color:#3a2a08;border-color:rgba(122,92,20,.55)}
-body.dia button.ghost{background:rgba(122,92,20,.12);color:#3a2a08;border-color:rgba(122,92,20,.5)}
+body.dia button.ghost,body.dia a.ghost{background:rgba(122,92,20,.12);color:#3a2a08;border-color:rgba(122,92,20,.5)}
 body.dia th,body.dia td::before{color:#8a5a00}
 body.dia th,body.dia td{border-bottom-color:rgba(122,92,20,.25)}
 body.dia small{color:#6b5518}
@@ -75,3 +75,5 @@ body.dia .abas-wrap::after{background:linear-gradient(90deg,transparent,rgba(255
 body.dia .abas-wrap::before{background:linear-gradient(270deg,transparent,rgba(255,246,221,.85) 65%)}
 body:not(.logado) .abas-wrap{display:none}
 @media(max-width:640px){.btn-txt{display:inline}.abas button{flex:none;font-size:.78rem;padding:7px 10px}}
+
+.topo-acoes a{text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800}
