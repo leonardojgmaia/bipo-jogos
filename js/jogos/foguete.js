@@ -34,9 +34,10 @@ function drawFog(t){
       c.beginPath();c.arc(x,y,i%5===0?2.4:1.4,0,7);c.fill();
     }
     c.globalAlpha=1;
-    c.fillStyle='#7b2ff7';c.beginPath();c.arc(272,54,24,0,7);c.fill();
     c.strokeStyle='#f5c542';c.lineWidth=5;
-    c.beginPath();c.ellipse(272,54,40,10,-0.28,0,7);c.stroke();
+    c.beginPath();c.ellipse(272,54,40,10,-0.28,Math.PI,2*Math.PI);c.stroke();
+    c.fillStyle='#7b2ff7';c.beginPath();c.arc(272,54,24,0,7);c.fill();
+    c.beginPath();c.ellipse(272,54,40,10,-0.28,0,Math.PI);c.stroke();
   }
   /* itens: estrela (+30) e tanque de combustivel */
   fogItens.forEach(it=>{
