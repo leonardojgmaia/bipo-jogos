@@ -17,7 +17,7 @@
   .car-wrap::after{right:0;background:linear-gradient(270deg,rgba(23,16,43,.92),transparent)}
   .car-wrap.at-end::after{opacity:0}
 
-  .car-btn{top:0;height:52%;width:44px;height:auto;border-radius:0;background:none;box-shadow:none;border:none;
+  .car-btn{top:10%;height:64%;width:64px;align-items:center;border-radius:0;background:none;box-shadow:none;border:none;
     font-size:1.7rem;font-weight:700;color:var(--gold)}
   .car-prev{left:0;background:linear-gradient(270deg,transparent,#241457 65%);border-radius:14px 0 0 14px}
   .car-next{right:0;background:linear-gradient(90deg,transparent,#241457 65%);border-radius:0 14px 14px 0}
