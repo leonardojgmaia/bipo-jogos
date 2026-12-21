@@ -32,6 +32,11 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 });
 const tabsEl=document.querySelector('.tabs'),tabsWrap=document.querySelector('.tabs-wrap');
 function tabsHint(){tabsWrap.classList.toggle('at-end',tabsEl.scrollLeft+tabsEl.clientWidth>=tabsEl.scrollWidth-6);tabsWrap.classList.toggle('can-left',tabsEl.scrollLeft>6)}
+tabsEl.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}},{passive:false});
+let tabArrasta=false,tabX=0,tabScroll=0,tabMexeu=false;
+tabsEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;tabArrasta=true;tabMexeu=false;tabX=e.clientX;tabScroll=tabsEl.scrollLeft});
+addEventListener('pointermove',e=>{if(!tabArrasta)return;const dx=e.clientX-tabX;if(Math.abs(dx)>4)tabMexeu=true;if(tabMexeu)tabsEl.scrollLeft=tabScroll-dx});
+addEventListener('pointerup',()=>{if(!tabArrasta)return;tabArrasta=false;if(tabMexeu){const b=ev=>{ev.preventDefault();ev.stopPropagation()};tabsEl.addEventListener('click',b,{capture:true,once:true});setTimeout(()=>tabsEl.removeEventListener('click',b,{capture:true}),50)}});
 tabsEl.addEventListener('scroll',tabsHint,{passive:true});addEventListener('resize',tabsHint);tabsHint();
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.open);
@@ -41,10 +46,34 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 
 document.querySelectorAll('.car-wrap').forEach(w=>{
   const car=w.querySelector('.carrossel');
-  const passo=()=>Math.max(200,car.clientWidth*0.86);
-  w.querySelector('.car-prev').addEventListener('click',()=>car.scrollBy({left:-passo(),behavior:'smooth'}));
-  w.querySelector('.car-next').addEventListener('click',()=>car.scrollBy({left:passo(),behavior:'smooth'}));
-  const hint=()=>{w.classList.toggle('at-end',car.scrollLeft+car.clientWidth>=car.scrollWidth-6);w.classList.toggle('can-left',car.scrollLeft>6)};
+  const itens=()=>[...car.children];
+  const centro=el=>el.offsetLeft+el.offsetWidth/2-car.clientWidth/2;
+  const atual=()=>{let m=0,d=1e9;itens().forEach((el,i)=>{const dd=Math.abs(centro(el)-car.scrollLeft);if(dd<d){d=dd;m=i}});return m};
+  const ir=i=>{const a=itens();i=Math.max(0,Math.min(a.length-1,i));car.scrollTo({left:centro(a[i]),behavior:'smooth'})};
+  w.querySelector('.car-prev').addEventListener('click',e=>{e.stopPropagation();ir(atual()-1)});
+  w.querySelector('.car-next').addEventListener('click',e=>{e.stopPropagation();ir(atual()+1)});
+  car.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();car.scrollLeft+=e.deltaY}
+  },{passive:false});
+  let arrastando=false,inicioX=0,inicioScroll=0,mexeu=false;
+  car.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse')return;
+    arrastando=true;mexeu=false;inicioX=e.clientX;inicioScroll=car.scrollLeft;
+  });
+  addEventListener('pointermove',e=>{
+    if(!arrastando)return;
+    const dx=e.clientX-inicioX;
+    if(Math.abs(dx)>4){mexeu=true;car.classList.add('arrastando')}
+    if(mexeu)car.scrollLeft=inicioScroll-dx;
+  });
+  addEventListener('pointerup',()=>{
+    if(!arrastando)return;arrastando=false;
+    if(mexeu){car.classList.remove('arrastando');ir(atual());
+      const bloquear=ev=>{ev.preventDefault();ev.stopPropagation()};
+      car.addEventListener('click',bloquear,{capture:true,once:true});
+      setTimeout(()=>car.removeEventListener('click',bloquear,{capture:true}),50)}
+  });
+  const hint=()=>{w.classList.toggle('at-end',atual()>=itens().length-1);w.classList.toggle('can-left',atual()>0)};
   car.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);
   new MutationObserver(hint).observe(car,{childList:true});hint();
 });
