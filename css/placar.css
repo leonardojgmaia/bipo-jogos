@@ -22,7 +22,7 @@
   table.placar td:last-child,table.placar th:last-child{text-align:right;font-weight:800;color:#ffd23f}
   table.placar tr:last-child td{border-bottom:none}
   h1,h2,h3,header .logo{font-family:"Cinzel Decorative","Cinzel",Georgia,serif}
-  button,nav a,.tabs button,table.placar th,.tag,#infoBtn{font-family:"Cinzel",Georgia,serif}
+  button,nav a,.tabs button,table.placar th,.tag,#infoBtn,#adminBtn{font-family:"Cinzel",Georgia,serif}
   table.placar th{font-size:clamp(.66rem,3vw,.82rem);letter-spacing:.02em;
     overflow:visible;text-overflow:clip}
   #scores h3{margin:18px 0 6px;color:var(--gold)}
