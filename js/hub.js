@@ -50,13 +50,17 @@ document.querySelectorAll('.car-wrap').forEach(w=>{
   const car=w.querySelector('.carrossel');
   const itens=()=>[...car.children];
   const centro=el=>el.offsetLeft+el.offsetWidth/2-car.clientWidth/2;
-  const atual=()=>{let m=0,d=1e9;itens().forEach((el,i)=>{const dd=Math.abs(centro(el)-car.scrollLeft);if(dd<d){d=dd;m=i}});return m};
-  const ir=i=>{const a=itens();i=Math.max(0,Math.min(a.length-1,i));car.scrollTo({left:centro(a[i]),behavior:'smooth'})};
+  const atual=()=>{let m=0,d=1e9;itens().forEach((el,i)=>{const alvo=innerWidth>640?el.offsetLeft:centro(el);const dd=Math.abs(alvo-car.scrollLeft);if(dd<d){d=dd;m=i}});return m};
+  const ir=i=>{const a=itens();i=Math.max(0,Math.min(a.length-1,i));car.scrollTo({left:innerWidth>640?a[i].offsetLeft:centro(a[i]),behavior:'smooth'})};
   const passoItens=()=>innerWidth>640?2:1;
   w.querySelector('.car-prev').addEventListener('click',e=>{e.stopPropagation();ir(atual()-passoItens())});
   w.querySelector('.car-next').addEventListener('click',e=>{e.stopPropagation();ir(atual()+passoItens())});
+  let rodaTrava=0;
   w.addEventListener('wheel',e=>{
-    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();car.scrollLeft+=e.deltaY}
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    e.preventDefault();
+    const agora=Date.now();if(agora-rodaTrava<350)return;rodaTrava=agora;
+    ir(atual()+(e.deltaY>0?passoItens():-passoItens()));
   },{passive:false});
   let arrastando=false,inicioX=0,inicioScroll=0,mexeu=false;
   car.addEventListener('pointerdown',e=>{
