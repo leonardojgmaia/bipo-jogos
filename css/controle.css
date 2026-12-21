@@ -62,7 +62,7 @@ body.dia th,body.dia td{border-bottom-color:rgba(122,92,20,.25)}
 body.dia small{color:#6b5518}
 body.dia code{background:#fdf3d0}
 body.dia tr{background:rgba(255,255,255,.55)}
-body:not(.logado) .abas,body:not(.logado) .topo-linha2{display:none}
+body:not(.logado) .abas,body:not(.logado) #sair,body:not(.logado) #nomeUsuario{display:none}
 main{padding-top:8px}
 .card{margin-top:8px}
 body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;outline:2px solid #8a5a00;outline-offset:-2px}
