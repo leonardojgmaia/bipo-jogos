@@ -66,4 +66,3 @@
   @media (min-width:641px){.carrossel>*{scroll-snap-align:start}}
 
 
-  @media (min-width:641px){.carrossel{padding-left:18px;padding-right:18px}.carrossel>*{flex-basis:calc(50% - 25px)}}
