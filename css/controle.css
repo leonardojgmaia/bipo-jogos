@@ -81,3 +81,7 @@ body:not(.logado) .abas-wrap{display:none}
 .topo-acoes a{text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800}
 
 .btn-pequeno{padding:6px 12px;font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+
+body.dia .barra{background:rgba(122,92,20,.18)}
+body.dia .barra i{background:linear-gradient(90deg,#8a5a00,#d99a06)}
+@media(min-width:641px){.dash-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;align-items:start}}

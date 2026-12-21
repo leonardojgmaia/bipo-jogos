@@ -13,7 +13,7 @@
 <header class="topo">
 <div class="topo-linha topo-linha1"><img src="favicon.svg" alt=""><h1>Controle Guilda</h1><div class="topo-acoes"><strong id="nomeUsuario"></strong><button class="ghost" id="sair" type="button" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="so-desktop">Sair</span></button><a class="ghost" id="voltarJogo" href="/" target="_blank" rel="noopener" aria-label="Voltar ao jogo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="so-desktop">Jogar</span></a><button class="ghost" id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="iconeSol"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></g><path id="iconeLua" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a" style="display:none"/></svg><span class="so-desktop" id="temaTexto">Dia</span></button></div></div>
 <div class="abas-wrap"><div class="abas" role="tablist">
-<button type="button" id="abaDashboard" aria-selected="true" aria-label="Dashboard"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="btn-txt">Dashboard</span></button>
+<button type="button" id="abaDashboard" aria-selected="true" aria-label="Painel"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="btn-txt">Painel</span></button>
 <button type="button" id="abaMensagens" aria-selected="false" aria-label="Mensagens"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="btn-txt">Mensagens</span></button>
 <button type="button" id="abaRanking" aria-selected="false" aria-label="Ranking"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span class="btn-txt">Ranking</span></button>
 <button type="button" id="abaJogos" aria-selected="false" aria-label="Jogos"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg><span class="btn-txt">Jogos</span></button>
@@ -38,13 +38,15 @@
 <section id="painel" class="oculto">
 
 <div id="vistaDashboard" class="card">
-<h2>Dashboard</h2>
+<h2>Painel</h2>
 <div id="dashResumo" class="filtros"></div>
-<h2>Preferência de jogos</h2><div id="dashJogos"></div>
-<h2>Engajamento de jogadores</h2><div id="dashJogadores"></div>
-<h2>Crescimento de jogadores</h2><div id="dashCrescJogadores"></div>
-<h2>Crescimento de jogos</h2><div id="dashCrescJogos"></div>
-<h2>Mensagens por dia</h2><div id="dashMensagens"></div>
+<div class="dash-grade">
+<div><h2>Preferência de jogos</h2><div id="dashJogos"></div></div>
+<div><h2>Engajamento de jogadores</h2><div id="dashJogadores"></div></div>
+<div><h2>Crescimento de jogadores</h2><div id="dashCrescJogadores"></div></div>
+<div><h2>Crescimento de jogos</h2><div id="dashCrescJogos"></div></div>
+<div><h2>Mensagens por dia</h2><div id="dashMensagens"></div></div>
+</div>
 </div>
 
 <div id="vistaMensagens" class="card oculto">
