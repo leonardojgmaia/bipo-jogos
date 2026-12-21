@@ -67,4 +67,4 @@
 
 
 
-  @media (min-width:641px){.carrossel{padding-left:64px;padding-right:64px}.carrossel>*{flex-basis:calc(50% - 71px)}.tabs{padding-left:44px;padding-right:44px}}
+  @media (min-width:641px){.car-wrap{margin:0 64px}.car-prev{left:-64px}.car-next{right:-64px}.tabs-wrap{margin:0 44px}.tabs-prev{left:-44px}.tabs-next{right:-44px}}
