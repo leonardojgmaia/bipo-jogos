@@ -42,3 +42,5 @@
   .pause-btn .ic{width:26px;height:26px}
   .desc.oculta{display:none}
   .story{font-style:italic;color:#e8ddff;line-height:1.45;margin:6px 0}
+
+  #infoBtn,#adminBtn{font-weight:800}
