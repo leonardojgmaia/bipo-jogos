@@ -66,3 +66,5 @@
   @media (min-width:641px){.carrossel>*{scroll-snap-align:start}}
 
 
+
+  @media (min-width:641px){.carrossel{padding-left:64px;padding-right:64px}.carrossel>*{flex-basis:calc(50% - 71px)}.tabs{padding-left:44px;padding-right:44px}}
