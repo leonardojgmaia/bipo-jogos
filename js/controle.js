@@ -91,8 +91,8 @@ function renderDashboard(){
   const jogadoresUnicos=new Set(ranking.map(x=>x.player)).size;
   const jogosUnicos=new Set(ranking.map(x=>x.game)).size;
   const naoVistas=mensagens.filter(m=>!m.visto).length;
-  $('dashResumo').innerHTML=[['Jogadores',jogadoresUnicos],['Jogos com registros',jogosUnicos],
-    ['Registros de ranking',ranking.length],['Mensagens',mensagens.length],['Não vistas',naoVistas]]
+  $('dashResumo').innerHTML=[['Jogadores',jogadoresUnicos],['Jogos',jogosUnicos],
+    ['Rankings',ranking.length],['Mensagens',mensagens.length],['Não vistas',naoVistas]]
     .map(([n,v])=>'<div class="card" style="margin:0;text-align:center"><strong style="font-size:1.6rem;color:#f5c542">'+v+'</strong><br>'+n+'</div>').join('');
   const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
   barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v})).sort((a,b)=>b.valor-a.valor));
