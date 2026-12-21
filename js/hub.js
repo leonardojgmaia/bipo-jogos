@@ -32,6 +32,8 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 });
 const tabsEl=document.querySelector('.tabs'),tabsWrap=document.querySelector('.tabs-wrap');
 function tabsHint(){tabsWrap.classList.toggle('at-end',tabsEl.scrollLeft+tabsEl.clientWidth>=tabsEl.scrollWidth-6);tabsWrap.classList.toggle('can-left',tabsEl.scrollLeft>6)}
+document.querySelector('.tabs-prev').addEventListener('click',e=>{e.stopPropagation();tabsEl.scrollBy({left:-tabsEl.clientWidth*0.7,behavior:'smooth'})});
+document.querySelector('.tabs-next').addEventListener('click',e=>{e.stopPropagation();tabsEl.scrollBy({left:tabsEl.clientWidth*0.7,behavior:'smooth'})});
 tabsEl.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}},{passive:false});
 let tabArrasta=false,tabX=0,tabScroll=0,tabMexeu=false;
 tabsEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;tabArrasta=true;tabMexeu=false;tabX=e.clientX;tabScroll=tabsEl.scrollLeft});
