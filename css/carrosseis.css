@@ -65,4 +65,5 @@
   .tabs-btn{border-radius:0;align-items:center;justify-content:center}
   @media (min-width:641px){.carrossel>*{scroll-snap-align:start}}
 
-  @media (min-width:641px){.car-prev{left:-14px}.car-next{right:-14px}.tabs-prev{left:-10px}.tabs-next{right:-10px}}
+
+  @media (min-width:641px){.carrossel{padding-left:18px;padding-right:18px}.carrossel>*{flex-basis:calc(50% - 25px)}}
