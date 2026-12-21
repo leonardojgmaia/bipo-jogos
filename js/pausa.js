@@ -57,6 +57,10 @@ const pausaDefs={
     pausar:()=>{fogPaused=true;fogAlvoX=null;fogAlvoY=null},
     continuar:()=>{fogPaused=false;fogLast=performance.now();
       const gen=fogGen;requestAnimationFrame(t=>fogLoop(t,gen))}},
+  farol:{start:'farStart',tema:'farol',rodando:()=>farOn&&!farPaused,
+    pausar:()=>{farPaused=true},
+    continuar:()=>{farPaused=false;farLast=performance.now();
+      const gen=farGen;requestAnimationFrame(t=>farLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

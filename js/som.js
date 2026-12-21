@@ -44,6 +44,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     tirolesa:{ritmo:200,mel:[587,659,784,659,880,784,659,587,523,587,659,784,880,0,784,0],baixo:[147,0,220,0,147,0,196,0]},
     balao:{ritmo:380,mel:[392,0,523,0,659,0,784,0,659,0,523,0,440,0,392,0],baixo:[98,0,0,0,131,0,0,0]},
     foguete:{ritmo:240,mel:[440,0,659,0,880,0,659,0,784,0,1047,0,880,0,659,0],baixo:[110,0,165,0,131,0,196,0]},
+    farol:{ritmo:360,mel:[330,0,392,0,494,0,392,0,440,0,392,0,330,0,294,0],baixo:[82,0,0,0,98,0,0,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
@@ -58,7 +59,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete'],['farStart','farol']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 /* iPhone: destrava o audio no primeiro toque */
 function destravarAudio(){som.init();if(!som.ctx)return;
