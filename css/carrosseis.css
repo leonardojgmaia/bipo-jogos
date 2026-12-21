@@ -42,8 +42,6 @@
 
   .carrossel.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
 
-  .car-btn,.car-prev,.car-next{background:transparent!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-  .car-wrap::before,.car-wrap::after{display:none}
   .carrossel{scrollbar-width:none;-ms-overflow-style:none}
   .carrossel::-webkit-scrollbar{width:0;height:0;display:none}
   .tabs{scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
@@ -52,4 +50,14 @@
   .tabs-prev{left:0}.tabs-next{right:0}
   .tabs-wrap:not(.can-left) .tabs-prev{opacity:0;pointer-events:none}
   .tabs-wrap.at-end .tabs-next{opacity:0;pointer-events:none}
-  .tabs-wrap::before,.tabs-wrap::after{display:none}
+
+  .car-btn{top:0;height:100%;width:64px}
+  .car-prev{background:linear-gradient(270deg,transparent,rgba(36,20,87,.45) 70%)}
+  .car-next{background:linear-gradient(90deg,transparent,rgba(36,20,87,.45) 70%)}
+  body.dia .car-prev{background:linear-gradient(270deg,transparent,rgba(255,246,221,.9) 70%)}
+  body.dia .car-next{background:linear-gradient(90deg,transparent,rgba(255,246,221,.9) 70%)}
+
+  .tabs-prev{background:linear-gradient(270deg,transparent,rgba(36,20,87,.45) 70%)}
+  .tabs-next{background:linear-gradient(90deg,transparent,rgba(36,20,87,.45) 70%)}
+  body.dia .tabs-prev{background:linear-gradient(270deg,transparent,rgba(255,246,221,.9) 70%)}
+  body.dia .tabs-next{background:linear-gradient(90deg,transparent,rgba(255,246,221,.9) 70%)}
