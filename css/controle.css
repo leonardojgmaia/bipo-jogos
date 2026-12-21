@@ -79,3 +79,5 @@ body:not(.logado) .abas-wrap{display:none}
 @media(max-width:640px){.btn-txt{display:inline}.abas button{flex:none;font-size:.78rem;padding:7px 10px}}
 
 .topo-acoes a{text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800}
+
+.btn-pequeno{padding:6px 12px;font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
