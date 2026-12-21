@@ -40,15 +40,17 @@ td[data-rotulo="Perfil"] select{width:100%;padding:9px 6px;font-size:.92rem}
 td select{margin:4px 0}
 button{padding:10px 16px}
 }
-header.topo{position:sticky;top:0;z-index:50;flex-wrap:wrap;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+header.topo{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(23,16,43,.85);border-bottom:2px solid rgba(245,197,66,.45);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.topo-linha{display:flex;align-items:center;gap:8px}
+.topo-linha2{justify-content:flex-end}
 header.topo img{width:30px;height:30px;border-radius:8px}
 header.topo h1{margin:0;font-size:1rem;font-weight:900;white-space:nowrap}
 .topo-acoes{display:flex;align-items:center;gap:8px;margin-left:auto}
-.topo-acoes button,.topo-acoes a{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
-.topo-acoes svg{width:20px;height:20px}
+.topo-linha button,.topo-linha a{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);box-sizing:border-box}
+.topo-linha svg{width:20px;height:20px}
 #nomeUsuario{font-size:.95rem;white-space:nowrap}
 body.dia header.topo{background:rgba(255,246,221,.88)}
-@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-acoes button,.topo-acoes a{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
+@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-linha button,.topo-linha a{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
 .so-desktop{display:none}
 @media(min-width:641px){.so-desktop{display:inline}}
 body.dia{background:linear-gradient(180deg,#b7e3a8,#eef7dc);color:#3a2a08}
@@ -60,7 +62,7 @@ body.dia th,body.dia td{border-bottom-color:rgba(122,92,20,.25)}
 body.dia small{color:#6b5518}
 body.dia code{background:#fdf3d0}
 body.dia tr{background:rgba(255,255,255,.55)}
-body:not(.logado) .abas,body:not(.logado) #sair,body:not(.logado) #nomeUsuario{display:none}
+body:not(.logado) .abas,body:not(.logado) .topo-linha2{display:none}
 main{padding-top:8px}
 .card{margin-top:8px}
 body.dia .abas button[aria-selected="true"]{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;outline:2px solid #8a5a00;outline-offset:-2px}
