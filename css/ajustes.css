@@ -24,12 +24,28 @@
 body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
 #perfilFechar{position:absolute;top:10px;right:12px;background:none;border:none;color:inherit;cursor:pointer;padding:4px}
 #perfilFechar .ic{width:26px;height:26px}
-#perfilVoltar{background:none;border:none;color:var(--gold);font:inherit;font-weight:800;cursor:pointer;padding:0 0 8px}
-body.dia #perfilVoltar{color:#8a5a00}
 #perfilNome{font-family:Cinzel,serif;margin:4px 0}
-.perfil-carrossel{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.perfil-carrossel{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+.perfil-carrossel::-webkit-scrollbar{width:0;height:0;display:none}
 .perfil-card{flex:0 0 72%;scroll-snap-align:center;background:rgba(245,197,66,.14);border:2px solid rgba(245,197,66,.45);border-radius:16px;padding:16px;text-align:center}
 body.dia .perfil-card{background:rgba(255,255,255,.55)}
 .perfil-card h3{font-family:Cinzel,serif;margin:0 0 6px}
 .perfil-num{font-size:1.6rem;font-weight:900;color:var(--gold);margin:4px 0}
 body.dia .perfil-num{color:#8a5a00}
+
+body.modal-aberto{overflow:hidden}
+.perfil-cab{display:flex;align-items:center;gap:14px}
+.perfil-avatar{width:64px;height:64px;flex:none}
+.perfil-capa{width:100%;height:auto;border-radius:10px;display:block}
+.perfil-pos{color:#37c8d9;font-weight:800}
+body.dia .perfil-pos{color:#0b6e7d}
+.perfil-voce{color:#ff9ecb;font-weight:700}
+body.dia .perfil-voce{color:#b0005e}
+.perfil-card .medalha{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
+.perfil-wrap .car-btn{top:50%;transform:translateY(-50%)}
+@media(min-width:760px){
+  #perfilModal{width:min(94vw,980px)}
+  .perfil-carrossel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));overflow-x:visible;overflow-y:auto;max-height:58dvh;cursor:default}
+  .perfil-card{flex:none}
+  .perfil-wrap .car-btn{display:none}
+}
