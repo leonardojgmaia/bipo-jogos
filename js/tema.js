@@ -1,6 +1,6 @@
 /* Dia e noite: tema salvo, muda hub, jogos e sons */
 window.temaDia=localStorage.getItem('bipo-tema')==='dia';
-function redesenharJogos(){try{drawSnake()}catch(e){}try{drawArch()}catch(e){}try{drawTower(performance.now())}catch(e){}try{drawHose(performance.now())}catch(e){}try{drawDungeon()}catch(e){}try{drawBoat(performance.now())}catch(e){}try{drawForge(performance.now())}catch(e){}try{drawKite(performance.now())}catch(e){}try{drawBol(performance.now())}catch(e){}try{drawPes(performance.now())}catch(e){}try{drawTir(performance.now())}catch(e){}try{drawBal(performance.now())}catch(e){}try{drawFog(performance.now())}catch(e){}try{drawFar(performance.now())}catch(e){}}
+function redesenharJogos(){try{drawSnake()}catch(e){}try{drawArch()}catch(e){}try{drawTower(performance.now())}catch(e){}try{drawHose(performance.now())}catch(e){}try{drawDungeon()}catch(e){}try{drawBoat(performance.now())}catch(e){}try{drawForge(performance.now())}catch(e){}try{drawKite(performance.now())}catch(e){}try{drawBol(performance.now())}catch(e){}try{drawPes(performance.now())}catch(e){}try{drawTir(performance.now())}catch(e){}try{drawBal(performance.now())}catch(e){}try{drawFog(performance.now())}catch(e){}try{drawFar(performance.now())}catch(e){}try{drawCir(performance.now())}catch(e){}}
 function aplicarTema(){
   document.body.classList.toggle('dia',window.temaDia);
   $('temaUse').setAttribute('href',window.temaDia?'#i-lua':'#i-sol');

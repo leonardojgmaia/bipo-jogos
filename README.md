@@ -31,8 +31,9 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-20 | [Balão](docs/balao/README.md) | Segure para subir, solte para descer: vento, gemas e tempestades |
 | 2026-12-20 | [Foguete](docs/foguete/README.md) | Arraste para pilotar entre asteroides, pegue estrelas e tanques |
 | 2026-12-21 | [Farol](docs/farol/README.md) | Gire o feixe de luz e guie os barcos até o porto |
+| 2026-12-22 | [Circo](docs/circo/README.md) | Equilibre-se na corda bamba contra o vento e atravesse a tenda |
 
-Em breve: Circo (próximo), Ponte e Moinho.
+Em breve: Ponte (próximo), Moinho e Vulcão.
 
 ## Estrutura
 
