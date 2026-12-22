@@ -17,33 +17,3 @@
   .game-card .muted{margin:2px 0 8px}
   .game-card .tag{align-self:flex-start;width:auto}
   .game-card .tags{display:flex;gap:6px;align-self:flex-start}
-
-#loginModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,520px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
-#loginModal::backdrop{background:rgba(10,6,24,.72)}
-body.dia #loginModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
-#loginFechar{position:absolute;top:10px;right:12px;background:none;border:none;color:inherit;font-size:1.6rem;cursor:pointer}
-.login-form{display:grid;gap:12px;margin-top:10px}
-.login-form label{display:grid;gap:6px;font-weight:700}
-.login-form input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid rgba(245,197,66,.45);background:#17102b;color:#fff;font:inherit}
-body.dia .login-form input{background:#fffdf4;color:#3a2a08;border-color:rgba(122,92,20,.55)}
-.login-principal{justify-self:start}
-.login-status{min-height:1.2em;margin:0;color:#ffb3c8}
-body.dia .login-status{color:#b00040}
-.login-troca button{background:none;border:none;color:var(--gold);font:inherit;font-weight:800;cursor:pointer;padding:0}
-body.dia .login-troca button{color:#8a5a00}
-.conta-cab .ic{width:34px;height:34px;vertical-align:-10px}
-.conta-tabela{overflow:auto;max-height:40dvh}
-.oculto{display:none!important}
-
-.conta-topo{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin:0 0 6px;font-weight:800}
-.conta-topo button{font:inherit}
-#contaNomeTopo{color:var(--gold)}
-body.dia #contaNomeTopo{color:#8a5a00}
-.perfil-cab{display:flex;gap:16px;align-items:center;background:linear-gradient(90deg,rgba(245,197,66,.22),rgba(123,47,247,.22));border:2px solid rgba(245,197,66,.5);border-radius:16px;padding:14px}
-.perfil-avatar{width:72px;height:72px;flex:none}
-.perfil-cab strong{font-family:Cinzel,serif;font-size:1.4rem}
-.perfil-nivel{display:inline-block;margin-top:4px;background:#7b2ff7;color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800}
-
-.perfil-link{background:none;border:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline dotted}
-#perfilVoltar{background:none;border:none;color:var(--gold);font:inherit;font-weight:800;cursor:pointer;padding:0 0 8px}
-body.dia #perfilVoltar{color:#8a5a00}

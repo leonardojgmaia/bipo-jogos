@@ -89,14 +89,3 @@ body.dia .barra i{background:linear-gradient(90deg,#8a5a00,#d99a06)}
 .grafico{margin:10px 0 22px}.barra-linha{display:grid;grid-template-columns:minmax(90px,34%) 1fr 44px;gap:8px;align-items:center;margin:6px 0}.barra{height:20px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#f5c542);border-radius:999px}.pizza{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.legenda{list-style:none;padding:0;margin:0}.legenda li{margin:5px 0}.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
 body.dia .barra{background:rgba(122,92,20,.18)}
 body.dia .barra i{background:linear-gradient(90deg,#8a5a00,#d99a06)}
-
-.perfil-link{background:none;border:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline dotted}
-#perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,520px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
-#perfilModal::backdrop{background:rgba(10,6,24,.72)}
-body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
-#perfilVoltarControle{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;cursor:pointer;padding:0 0 8px}
-body.dia #perfilVoltarControle{color:#8a5a00}
-.perfil-cab{background:linear-gradient(90deg,rgba(245,197,66,.22),rgba(123,47,247,.22));border:2px solid rgba(245,197,66,.5);border-radius:16px;padding:14px}
-.perfil-cab strong{font-family:Cinzel,serif;font-size:1.4rem}
-.perfil-nivel{display:inline-block;margin-top:4px;background:#7b2ff7;color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800}
-.conta-tabela{overflow:auto;max-height:40dvh}
