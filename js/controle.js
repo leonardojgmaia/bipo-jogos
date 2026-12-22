@@ -62,7 +62,7 @@ function renderRanking(){
   const medalhaControle=x=>{const i=(medalhas[x.game]||[]).indexOf(x.player);if(i<0)return '';
     const cores=['#f5c542','#c0c6ce','#cd7f32'];
     return '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:5px" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="'+cores[i]+'"/></svg>'};
-  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+'<button type="button" class="perfil-link" data-perfil-nome="'+esc(x.player)+'">'+esc(x.player)+'</button>'+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
@@ -143,7 +143,7 @@ function renderJogadores(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.jogos-a.jogos||b.pontos-a.pontos);
   $('jogadoresTotal').textContent=lista.length+' jogador(es)';
-  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+esc(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+esc(j.primeiroJogo)+'</td><td data-rotulo="Último jogo">'+esc(j.ultimoJogo)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
+  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador"><button type="button" class="perfil-link" data-perfil-nome="'+esc(j.nome)+'">'+esc(j.nome)+'</button></td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+esc(j.primeiroJogo)+'</td><td data-rotulo="Último jogo">'+esc(j.ultimoJogo)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
     ||'<tr><td colspan="7">Nenhum jogador encontrado.</td></tr>';
 }
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
@@ -221,3 +221,26 @@ $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');location.reload()});
 if(token){$('nomeUsuario').textContent=sessionStorage.getItem('guilda-controle-nome')||'';mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+
+function abrirPerfilControle(nome){
+  const all={};ranking.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points)});
+  const geral=Object.entries(all).map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]);
+  const pos=geral.findIndex(([n])=>n===nome),meu=all[nome]||{},pontos=pos>=0?geral[pos][1]:0;
+  $('perfilNome').textContent=nome;
+  $('perfilNivel').textContent=pontos>=8000?'Lenda da Guilda':pontos>=4000?'Mestre Aventureiro':pontos>=2000?'Cavaleiro':pontos>=800?'Escudeiro':'Aventureiro';
+  $('perfilResumo').innerHTML=pos>=0?('Está em <strong>'+(pos+1)+'º</strong> de '+geral.length+' jogadores, com <strong>'+pontos+' pts</strong> no placar geral.'
+    +(geral[0]&&geral[0][0]!==nome?' O líder é <strong>'+esc(geral[0][0])+'</strong>, com '+geral[0][1]+' pts.':' É o líder da guilda!'))
+    :'Ainda sem pontos no placar.';
+  $('perfilJogos').innerHTML=Object.keys(NOMES).map(k=>{
+    const rec=Math.max(0,...Object.values(all).map(g=>g[k]||0));
+    const lider=Object.entries(all).find(([,g])=>(g[k]||0)===rec&&rec>0);
+    const p=Object.entries(all).filter(([,g])=>(g[k]||0)>(meu[k]||0)).length+1;
+    return{nome:NOMES[k],meu:meu[k]||0,pos:p,lider:lider?lider[0]:'—',rec};
+  }).sort((a,b)=>b.meu-a.meu).map(l=>'<tr><td>'+esc(l.nome)+'</td><td>'+l.meu+' pts</td><td>'+l.pos+'º</td><td>'+esc(l.lider)+' · '+l.rec+' pts</td></tr>').join('');
+  $('perfilModal').showModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-perfil-nome]');
+  if(b)abrirPerfilControle(b.dataset.perfilNome);
+});
+$('perfilVoltarControle').addEventListener('click',()=>$('perfilModal').close());
