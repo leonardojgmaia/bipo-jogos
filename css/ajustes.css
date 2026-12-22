@@ -17,3 +17,19 @@
   .game-card .muted{margin:2px 0 8px}
   .game-card .tag{align-self:flex-start;width:auto}
   .game-card .tags{display:flex;gap:6px;align-self:flex-start}
+
+.perfil-link{background:none;border:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline dotted}
+#perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,560px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
+#perfilModal::backdrop{background:rgba(10,6,24,.72)}
+body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
+#perfilFechar{position:absolute;top:10px;right:12px;background:none;border:none;color:inherit;cursor:pointer;padding:4px}
+#perfilFechar .ic{width:26px;height:26px}
+#perfilVoltar{background:none;border:none;color:var(--gold);font:inherit;font-weight:800;cursor:pointer;padding:0 0 8px}
+body.dia #perfilVoltar{color:#8a5a00}
+#perfilNome{font-family:Cinzel,serif;margin:4px 0}
+.perfil-carrossel{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.perfil-card{flex:0 0 72%;scroll-snap-align:center;background:rgba(245,197,66,.14);border:2px solid rgba(245,197,66,.45);border-radius:16px;padding:16px;text-align:center}
+body.dia .perfil-card{background:rgba(255,255,255,.55)}
+.perfil-card h3{font-family:Cinzel,serif;margin:0 0 6px}
+.perfil-num{font-size:1.6rem;font-weight:900;color:var(--gold);margin:4px 0}
+body.dia .perfil-num{color:#8a5a00}
