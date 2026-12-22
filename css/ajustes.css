@@ -68,3 +68,4 @@ body.dia .perfil-voce.perdendo{color:#c40000}
 
 #perfilResumo span{display:block;margin:4px 0}
 @media(max-width:759px){#perfilResumo{font-size:.88rem}}
+.bib-recorde{font-size:.92rem;white-space:nowrap}
