@@ -55,5 +55,5 @@ body.dia .perfil-avatar{color:#bfe3ff}
 .perfil-num{font-size:1.35rem}
 @media(max-width:759px){.perfil-card{flex-basis:64%}}
 @media(min-width:760px){#perfilModal{width:min(94vw,860px)}.perfil-card{flex-basis:30%}}
-.perfil-jogar{width:44px;height:44px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;margin-top:6px}
+.perfil-jogar{height:44px;border-radius:999px;padding:0 18px;gap:6px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:6px}
 .perfil-jogar .ic{width:22px;height:22px}

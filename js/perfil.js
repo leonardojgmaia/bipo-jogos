@@ -32,7 +32,7 @@
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
         +(nome===eu?'':'<p class="perfil-voce">Você: '+(meu[k]||0)+' pts</p>')
         +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+' pts</p>'
-        +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg></button></article>';
+        +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Jogar</button></article>';
     }).join('');
     document.body.classList.add('modal-aberto');
     modal.showModal();
