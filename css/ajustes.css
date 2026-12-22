@@ -51,3 +51,14 @@ body.dia .perfil-voce{color:#b0005e}
 }
 
 .perfil-icone{width:56px;height:56px}
+
+.perfil-avatar{color:#2b1a5e}
+body.dia .perfil-avatar{color:#bfe3ff}
+#perfilModal{overflow:hidden}
+#perfilResumo{margin:6px 0 10px;text-align:center}
+.perfil-card{padding:12px 10px}
+.perfil-card p{margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfil-icone{width:44px;height:44px}
+.perfil-num{font-size:1.35rem}
+.perfil-avatar{width:104px;height:104px}
+@media(max-width:759px){.perfil-card{flex-basis:64%}}
