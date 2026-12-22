@@ -46,10 +46,23 @@
   $('perfilPrev').addEventListener('click',()=>car.scrollBy({left:-car.clientWidth*.8,behavior:'smooth'}));
   $('perfilNext').addEventListener('click',()=>car.scrollBy({left:car.clientWidth*.8,behavior:'smooth'}));
   car.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();car.scrollLeft+=e.deltaY}},{passive:false});
-  let arrastando=false,inicioX=0,inicioScroll=0;
-  car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;arrastando=true;inicioX=e.clientX;inicioScroll=car.scrollLeft});
-  car.addEventListener('pointermove',e=>{if(arrastando)car.scrollLeft=inicioScroll-(e.clientX-inicioX)});
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>car.addEventListener(ev,()=>arrastando=false));
+  let arrastando=false,inicioX=0,inicioScroll=0,mexeu=false;
+  car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;arrastando=true;mexeu=false;inicioX=e.clientX;inicioScroll=car.scrollLeft});
+  addEventListener('pointermove',e=>{
+    if(!arrastando)return;
+    const dx=e.clientX-inicioX;
+    if(Math.abs(dx)>4)mexeu=true;
+    if(mexeu)car.scrollLeft=inicioScroll-dx;
+  });
+  addEventListener('pointerup',()=>{
+    if(!arrastando)return;arrastando=false;
+    if(mexeu){
+      const bloquear=ev=>{ev.preventDefault();ev.stopPropagation()};
+      car.addEventListener('click',bloquear,{capture:true,once:true});
+      setTimeout(()=>car.removeEventListener('click',bloquear,{capture:true}),50);
+    }
+  });
+  addEventListener('pointercancel',()=>arrastando=false);
   document.addEventListener('click',e=>{
     const jogar=e.target.closest('[data-perfil-jogar]');
     if(jogar){fechar();const alvo=document.querySelector('[data-open="'+jogar.dataset.perfilJogar+'"]');if(alvo)alvo.click();return}
