@@ -18,10 +18,9 @@
     const pos=geral.findIndex(([n])=>n===nome),minhaPos=geral.findIndex(([n])=>n===eu);
     const pontos=pos>=0?geral[pos][1]:0,meusPontos=minhaPos>=0?geral[minhaPos][1]:0;
     $('perfilNome').textContent=nome;
-    $('perfilResumo').innerHTML=(pos>=0?'<strong>'+(pos+1)+'º</strong> de '+geral.length+' no placar geral, com <strong>'+pontos+' pts</strong>. ':'Sem pontos no placar geral ainda. ')
-      +(nome===eu?'Esse é você!':'Você ('+esc(eu)+') tem <strong>'+meusPontos+' pts</strong>'
-        +(minhaPos>=0?', em '+(minhaPos+1)+'º':'')
-        +(pontos>meusPontos?' — faltam <strong>'+(pontos-meusPontos)+' pts</strong> para alcançar.':pontos<meusPontos?' — você está <strong>'+(meusPontos-pontos)+' pts</strong> na frente!':' — empatados!'));
+    $('perfilResumo').innerHTML=(pos>=0?'<span>'+(pos+1)+'º de '+geral.length+' no placar geral, com <strong>'+pontos+' pts</strong></span>':'<span>Sem pontos no placar geral ainda</span>')
+      +(nome===eu?'<span>Esse é você!</span>':'<span>Você ('+esc(eu)+') tem <strong>'+meusPontos+' pts</strong>'+(minhaPos>=0?', em '+(minhaPos+1)+'º':'')+'</span>'
+        +'<span>'+(pontos>meusPontos?'Faltam <strong>'+(pontos-meusPontos)+' pts</strong> para alcançar '+esc(nome):pontos<meusPontos?'Você está <strong>'+(meusPontos-pontos)+' pts</strong> na frente de '+esc(nome)+'!':'Vocês estão empatados!')+'</span>');
     const medalha=p=>p<=3?'<svg class="medalha medalha-'+['ouro','prata','bronze'][p-1]+'" aria-label="'+['Ouro','Prata','Bronze'][p-1]+'"><use href="#i-medalha"/></svg>':'';
     car.innerHTML=Object.keys(NOMES).sort((a,b)=>NOMES[a].localeCompare(NOMES[b])).map(k=>{
       const rec=Math.max(0,...Object.values(all).map(g=>g[k]||0));
@@ -30,7 +29,7 @@
       return '<article class="perfil-card"><svg class="perfil-icone" aria-hidden="true"><use href="#'+ICONES[k]+'"/></svg><h3>'+NOMES[k]+'</h3>'
         +'<p class="perfil-num">'+(dele[k]||0)+' pts</p>'
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
-        +(nome===eu?'':'<p class="perfil-voce">Você: '+(meu[k]||0)+' pts</p>')
+        +(nome===eu?'':'<p class="perfil-voce '+((meu[k]||0)>(dele[k]||0)?'ganhando':(meu[k]||0)<(dele[k]||0)?'perdendo':'')+'">Você: '+(meu[k]||0)+' pts '+((meu[k]||0)>(dele[k]||0)?'▲':(meu[k]||0)<(dele[k]||0)?'▼':'')+'</p>')
         +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+' pts</p>'
         +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Jogar</button></article>';
     }).join('');

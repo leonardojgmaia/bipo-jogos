@@ -57,3 +57,13 @@ body.dia .perfil-avatar{color:#bfe3ff}
 @media(min-width:760px){#perfilModal{width:min(94vw,860px)}.perfil-card{flex-basis:30%}}
 .perfil-jogar{height:44px;border-radius:999px;padding:0 18px;gap:6px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:6px}
 .perfil-jogar .ic{width:22px;height:22px}
+
+.perfil-voce.ganhando{color:#3ddc84}
+body.dia .perfil-voce.ganhando{color:#0a7a3d}
+.perfil-voce.perdendo{color:#ff5c5c}
+body.dia .perfil-voce.perdendo{color:#c40000}
+.perfil-card p{margin:8px 0}
+.perfil-card{padding:16px 12px}
+#perfilResumo{margin:10px 0 16px;line-height:1.5}
+
+#perfilResumo span{display:block;margin:4px 0}
