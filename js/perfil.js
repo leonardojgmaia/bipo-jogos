@@ -1,6 +1,7 @@
 /* Modal de perfil: resultado em cada jogo, comparando com o jogador da sessão */
 (function(){
   const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo'};
+  const ABRIR={'cobrinha-neon':'cobrinha','memoria-cosmica':'memoria','acerte-o-alvo':'alvo','pega-a-estrela':'estrela'};
   const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo'};
   const modal=$('perfilModal'),car=$('perfilCarrossel');
   function todos(){
@@ -30,7 +31,8 @@
         +'<p class="perfil-num">'+(dele[k]||0)+' pts</p>'
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
         +(nome===eu?'':'<p class="perfil-voce">Você: '+(meu[k]||0)+' pts</p>')
-        +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+' pts</p></article>';
+        +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+' pts</p>'
+        +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg></button></article>';
     }).join('');
     document.body.classList.add('modal-aberto');
     modal.showModal();
@@ -50,6 +52,8 @@
   car.addEventListener('pointermove',e=>{if(arrastando)car.scrollLeft=inicioScroll-(e.clientX-inicioX)});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>car.addEventListener(ev,()=>arrastando=false));
   document.addEventListener('click',e=>{
+    const jogar=e.target.closest('[data-perfil-jogar]');
+    if(jogar){fechar();const alvo=document.querySelector('[data-open="'+jogar.dataset.perfilJogar+'"]');if(alvo)alvo.click();return}
     const b=e.target.closest('[data-perfil-nome]');
     if(b)abrirPerfil(b.dataset.perfilNome);
   });
