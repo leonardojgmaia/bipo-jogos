@@ -67,3 +67,4 @@ body.dia .perfil-voce.perdendo{color:#c40000}
 #perfilResumo{margin:10px 0 16px;line-height:1.5}
 
 #perfilResumo span{display:block;margin:4px 0}
+@media(max-width:759px){#perfilResumo{font-size:.88rem}}
