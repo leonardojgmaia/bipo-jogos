@@ -89,3 +89,4 @@ body.dia .barra i{background:linear-gradient(90deg,#8a5a00,#d99a06)}
 .grafico{margin:10px 0 22px}.barra-linha{display:grid;grid-template-columns:minmax(90px,34%) 1fr 44px;gap:8px;align-items:center;margin:6px 0}.barra{height:20px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#f5c542);border-radius:999px}.pizza{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.legenda{list-style:none;padding:0;margin:0}.legenda li{margin:5px 0}.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
 body.dia .barra{background:rgba(122,92,20,.18)}
 body.dia .barra i{background:linear-gradient(90deg,#8a5a00,#d99a06)}
+td[data-rotulo="Recorde"],td[data-rotulo="Pontos"]{white-space:nowrap}
