@@ -1,7 +1,7 @@
 /* Modal de perfil: resultado em cada jogo, comparando com o jogador da sessão */
 (function(){
   const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo'};
-  const CAPAS={'cobrinha-neon':'sc-dragao','memoria-cosmica':'sc-runas','acerte-o-alvo':'sc-arco','pega-a-estrela':'sc-estrela','mangueira':'sc-mangueira','torres':'sc-torres','masmorra':'sc-masmorra','barco':'sc-barco','mago':'sc-mago','forja':'sc-forja','pipa':'sc-pipa','dado':'sc-dado','boliche':'sc-boliche','pesca':'sc-pesca','tirolesa':'sc-tirolesa','balao':'sc-balao','foguete':'sc-foguete','farol':'sc-farol','circo':'sc-circo'};
+  const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo'};
   const modal=$('perfilModal'),car=$('perfilCarrossel');
   function todos(){
     const all={};
@@ -26,8 +26,7 @@
       const rec=Math.max(0,...Object.values(all).map(g=>g[k]||0));
       const lider=Object.entries(all).find(([,g])=>(g[k]||0)===rec&&rec>0);
       const posJogo=Object.entries(all).filter(([,g])=>(g[k]||0)>(dele[k]||0)).length+1;
-      const capa=CAPAS[k]+(window.temaDia?'-dia':'');
-      return '<article class="perfil-card"><svg class="perfil-capa" aria-hidden="true"><use href="#'+capa+'"/></svg><h3>'+NOMES[k]+'</h3>'
+      return '<article class="perfil-card"><svg class="perfil-icone" aria-hidden="true"><use href="#'+ICONES[k]+'"/></svg><h3>'+NOMES[k]+'</h3>'
         +'<p class="perfil-num">'+(dele[k]||0)+' pts</p>'
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
         +(nome===eu?'':'<p class="perfil-voce">Você: '+(meu[k]||0)+' pts</p>')

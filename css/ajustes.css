@@ -34,8 +34,8 @@ body.dia .perfil-card{background:rgba(255,255,255,.55)}
 body.dia .perfil-num{color:#8a5a00}
 
 body.modal-aberto{overflow:hidden}
-.perfil-cab{display:flex;align-items:center;gap:14px}
-.perfil-avatar{width:64px;height:64px;flex:none}
+.perfil-cab{display:grid;justify-items:center;gap:8px;text-align:center}
+.perfil-avatar{width:120px;height:120px}
 .perfil-capa{width:100%;height:auto;border-radius:10px;display:block}
 .perfil-pos{color:#37c8d9;font-weight:800}
 body.dia .perfil-pos{color:#0b6e7d}
@@ -49,3 +49,5 @@ body.dia .perfil-voce{color:#b0005e}
   .perfil-card{flex:none}
   .perfil-wrap .car-btn{display:none}
 }
+
+.perfil-icone{width:56px;height:56px}
