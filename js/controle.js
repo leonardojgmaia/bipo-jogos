@@ -2,9 +2,34 @@
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token=sessionStorage.getItem('guilda-controle-token')||'';
-function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
+function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);if(window.renderizarAvataresModal)renderizarAvataresModal();$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
 $('temaBtn').addEventListener('click',()=>aplicarTemaControle(!document.body.classList.contains('dia')));
 aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
+/* carrossel de avatar das modais Adicionar/Editar usuário (js/avatares.js):
+   começa no Humano homem, setas alternam classe/sexo pra testar;
+   o id escolhido fica em dataset.avatarId, ainda sem salvar no banco */
+function renderizarAvataresModal(){
+  document.querySelectorAll('[data-avatar-carrossel]').forEach(c=>{
+    const id=c.dataset.avatarId||Avatares.padrao;
+    c.dataset.avatarId=id;
+    c.querySelector('[data-avatar-img]').innerHTML=Avatares.svg(id,document.body.classList.contains('dia'));
+    const rotulo=c.parentElement.querySelector('[data-avatar-rotulo]');
+    if(rotulo)rotulo.textContent=Avatares.obter(id).rotulo;
+  });
+}
+window.renderizarAvataresModal=renderizarAvataresModal;
+function reiniciarAvatarModal(dialogId){
+  const c=$(dialogId).querySelector('[data-avatar-carrossel]');
+  if(c){c.dataset.avatarId=Avatares.padrao;renderizarAvataresModal()}
+}
+document.querySelectorAll('[data-avatar-carrossel]').forEach(c=>{
+  c.querySelectorAll('[data-avatar-dir]').forEach(b=>b.addEventListener('click',()=>{
+    const id=c.dataset.avatarId||Avatares.padrao;
+    c.dataset.avatarId=Number(b.dataset.avatarDir)>0?Avatares.proximo(id):Avatares.anterior(id);
+    renderizarAvataresModal();
+  }));
+});
+renderizarAvataresModal();
 const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.abas-wrap');
 function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
@@ -249,7 +274,7 @@ function abrirEditarUsuario(u){
     .forEach(id=>$(id).disabled=!u);
   $('editarSalvar').classList.toggle('oculto',!u);
   if(!u)$('editarErro').textContent='Sua conta é a do administrador principal e não tem um cadastro editável por aqui. Para alterar nome, e-mail ou senha, use as variáveis de ambiente do projeto na Vercel.';
-  document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
+  reiniciarAvatarModal('modalEditarUsr');document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
 }
 /* botão com o nome no topo (igual ao modo de jogo): altera o próprio usuário */
 $('nomeUsuario').addEventListener('click',async()=>{
@@ -267,7 +292,7 @@ $('usrForm').addEventListener('submit',async e=>{
   }catch(err){$('usrErro').textContent=err.message}
 });
 ['usrBusca','usrPerfil','usrStatus','usrOrdem'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
-$('abrirModalUsr').addEventListener('click',()=>{document.body.style.overflow='hidden';$('modalUsr').showModal()});
+$('abrirModalUsr').addEventListener('click',()=>{reiniciarAvatarModal('modalUsr');document.body.style.overflow='hidden';$('modalUsr').showModal()});
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
 $('editarUsrForm').addEventListener('submit',async e=>{

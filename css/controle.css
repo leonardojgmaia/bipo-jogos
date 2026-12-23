@@ -283,3 +283,20 @@ body.dia .modal-usuario-avatar svg{color:#bfe3ff}
 @media(max-width:640px){
 .modal-usuario-avatar svg{width:88px;height:88px}
 }
+
+/* Carrossel de avatar nas modais Adicionar/Editar usuário: setas
+   redondas douradas como as dos carrosséis, ao lado da imagem,
+   com o nome da classe + sexo embaixo. Só pra testar por enquanto
+   (o id escolhido ainda não é salvo). */
+.avatar-carrossel{display:flex;align-items:center;justify-content:center;gap:14px}
+.avatar-seta{flex:0 0 auto;width:40px;height:40px;border-radius:50%;padding:0;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,#ffe066,#f5c542);color:#3a2a08;
+ border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.avatar-rotulo{text-align:center;margin:6px 0 0;font-family:Cinzel,serif;
+ font-weight:700;letter-spacing:.04em;color:#f5c542}
+body.dia .avatar-rotulo{color:#8a5a00}
+@media(max-width:640px){
+.avatar-carrossel{gap:10px}
+.avatar-seta{width:38px;height:38px}
+}

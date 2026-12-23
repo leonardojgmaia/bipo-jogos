@@ -1,0 +1,50 @@
+# Avatares de perfil
+
+Biblioteca de avatares SVG em `svg/avatares.svg`, no mesmo estilo do avatar
+atual (boneco no círculo, anel dourado, pescoço curto ligado ao corpo, pele
+onde é pele): **12 classes × homem/mulher × noite/dia = 48 símbolos**,
+`viewBox="0 0 120 120"`, fundo roxo escuro `#2b1a5e` à noite e azul clarinho
+`#bfe3ff` de dia (o fundo já vai embutido em cada símbolo).
+
+A seleção já aparece nas modais **Adicionar usuário** e **Editar usuário** do
+`/controle`, com setas de carrossel ao lado da imagem começando no Humano
+homem — por enquanto só para testar: o id escolhido **ainda não é salvo** no
+banco nem ligado ao cadastro do jogo. O Humano homem é a mesma figura do
+avatar atual (`#i-avatar`); a Humana é a versão feminina dele.
+
+## Classes e IDs
+
+Padrão do ID: `avatar-<classe>-<homem|mulher>-<noite|dia>`.
+
+| Classe | `<classe>` |
+| --- | --- |
+| Humano | `humano` |
+| Bárbaro | `barbaro` |
+| Mago | `mago` |
+| Arqueiro Elfo | `arqueiro-elfo` |
+| Clérigo | `clerigo` |
+| Goblin | `goblin` |
+| Lobisomem | `lobisomem` |
+| Ladino | `ladino` |
+| Bardo | `bardo` |
+| Druida | `druida` |
+| Bruxo | `bruxo` |
+| Vampiro | `vampiro` |
+
+## Uso pelo JavaScript (`js/avatares.js`)
+
+O arquivo `js/avatares.js` guarda os 48 desenhos e expõe `window.Avatares`.
+O **id estável para salvar no banco** é classe+sexo, sem o tema
+(ex.: `mago-mulher`); dia/noite vem do tema da tela na hora de desenhar.
+
+```js
+Avatares.lista                  // [{id, classeId, classe, sexoId, sexo}...] (24)
+Avatares.padrao                 // 'humano-homem'
+Avatares.obter('mago-mulher')   // {id, classeId, classe, sexoId, sexo, rotulo}
+Avatares.svg('mago-mulher', true)  // string <svg> pronta (true = dia)
+Avatares.proximo(id)            // próximo id da lista (dá a volta)
+Avatares.anterior(id)           // id anterior da lista (dá a volta)
+```
+
+`svg/avatares.svg` continua como a biblioteca-fonte dos desenhos (símbolos
+`avatar-<classe>-<homem|mulher>-<noite|dia>`, cada um com `<title>`).
