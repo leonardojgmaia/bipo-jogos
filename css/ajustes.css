@@ -112,3 +112,21 @@ body.dia .visitante-aviso{color:#7a4a00}
 .perfil-editar-linha{text-align:center;margin:0 0 12px}
 .perfil-editar{height:42px;border-radius:999px;padding:0 20px;font-weight:800}
 .perfil-editar[hidden]{display:none}
+
+/* Filtros da Biblioteca e do Placar */
+.filtro-wrap{position:relative;max-width:420px;margin:10px 0 14px}
+.filtro-wrap input{width:100%;max-width:none;box-sizing:border-box;padding:10px 44px 10px 14px;border-radius:999px;
+  border:2px solid rgba(245,197,66,.45);background:#17102b;color:#fff7e6;font:inherit}
+.filtro-wrap input::placeholder{color:#b9a8e8}
+body.dia .filtro-wrap input{background:#fffdf4;color:#3a2a08;border-color:rgba(122,92,20,.55)}
+body.dia .filtro-wrap input::placeholder{color:#a08c5a}
+.filtro-limpar{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;
+  background:none;border:none;box-shadow:none;padding:6px;color:#f5c542;cursor:pointer}
+body.dia .filtro-limpar{color:#6b5510}
+.filtro-limpar .ic{width:20px;height:20px}
+.filtro-limpar:active{transform:translateY(-50%)}
+.filtro-limpar[hidden]{display:none}
+.filtro-vazio{white-space:nowrap;margin:10px 0 14px}
+.filtro-vazio[hidden]{display:none}
+.car-wrap[hidden]{display:none}
+.carrossel>[hidden],table.placar tr[hidden]{display:none!important}

@@ -47,10 +47,10 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 
 document.querySelectorAll('.car-wrap').forEach(w=>{
   const car=w.querySelector('.carrossel');
-  const itens=()=>[...car.children];
+  const itens=()=>[...car.children].filter(el=>!el.hidden);
   const centro=el=>el.offsetLeft+el.offsetWidth/2-car.clientWidth/2;
   const atual=()=>{let m=0,d=1e9;itens().forEach((el,i)=>{const alvo=innerWidth>640?el.offsetLeft:centro(el);const dd=Math.abs(alvo-car.scrollLeft);if(dd<d){d=dd;m=i}});return m};
-  const ir=i=>{const a=itens();i=Math.max(0,Math.min(a.length-1,i));car.scrollTo({left:innerWidth>640?a[i].offsetLeft:centro(a[i]),behavior:'smooth'})};
+  const ir=i=>{const a=itens();if(!a.length)return;i=Math.max(0,Math.min(a.length-1,i));car.scrollTo({left:innerWidth>640?a[i].offsetLeft:centro(a[i]),behavior:'smooth'})};
   const passoItens=()=>innerWidth>640?2:1;
   w.querySelector('.car-prev').addEventListener('click',e=>{e.stopPropagation();ir(atual()-passoItens())});
   w.querySelector('.car-next').addEventListener('click',e=>{e.stopPropagation();ir(atual()+passoItens())});
