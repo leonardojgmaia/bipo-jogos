@@ -200,6 +200,7 @@ $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
 /* olhinhos de mostrar/ocultar senha (login + adicionar usuário) */
 document.querySelectorAll('[data-olho]').forEach(btn=>btn.addEventListener('click',()=>{
   const i=$(btn.dataset.olho);i.type=i.type==='password'?'text':'password';
+  btn.classList.toggle('exibindo',i.type==='text');btn.setAttribute('aria-pressed',i.type==='text');
   btn.setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha');
 }));
 $('loginForm').addEventListener('submit',async e=>{
