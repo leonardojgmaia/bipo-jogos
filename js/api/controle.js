@@ -42,13 +42,13 @@ async function buscarUsuario(email){
 }
 /* duplicado case-insensitive por nome ou e-mail (ilike sem curingas do usuário),
    mesmo padrão do cadastro de jogador. Retorna {nome,email} ou null se falhar. */
-async function duplicado(nome,email){
+async function duplicado(nome,email,excetoId){
   const esc=v=>v.replace(/[%_\\]/g,'\\$&');
-  const q=campo=>sb('usuarios?select=id&'+campo+'=ilike.'+encodeURIComponent(esc(campo==='nome'?nome:email))+'&limit=1');
+  const q=campo=>sb('usuarios?select=id&'+campo+'=ilike.'+encodeURIComponent(esc(campo==='nome'?nome:email))+'&limit=10');
   const [rn,re]=await Promise.all([q('nome'),q('email')]);
   if(!rn.ok||!re.ok)return null;
   const [ln,le]=await Promise.all([rn.json(),re.json()]);
-  return {nome:ln.length>0,email:le.length>0};
+  return {nome:ln.some(u=>u.id!==excetoId),email:le.some(u=>u.id!==excetoId)};
 }
 function erroDuplicado(d){
   if(d.nome&&d.email)return 'já existe usuário com esse nome e com esse e-mail';
@@ -102,7 +102,7 @@ module.exports=async(req,res)=>{
     return res.status(400).json({erro:'tipo invalido'});
   }
   if(req.method==='POST'){
-    const {acao,id,nome,email,senha,perfil}=corpo;
+    const {acao,id,nome,email,senha,perfil,ativo}=corpo;
     if(acao==='criar_usuario'){
       if(typeof nome!=='string'||!nome.trim()||nome.length>60||
          typeof email!=='string'||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||
@@ -124,6 +124,35 @@ module.exports=async(req,res)=>{
       }
       if(!r.ok)return res.status(502).json({erro:'nao consegui criar (tabela usuarios existe?)'});
       return res.status(201).json({ok:true});
+    }
+    if(acao==='editar_usuario'){
+      if(!Number.isInteger(id))return res.status(400).json({erro:'id invalido'});
+      if(typeof nome!=='string'||!nome.trim()||nome.length>60||
+         typeof email!=='string'||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||
+         !PERFIS.includes(perfil)||typeof ativo!=='boolean'||
+         (senha!==undefined&&senha!==''&&(typeof senha!=='string'||senha.length<8)))
+        return res.status(400).json({erro:'campos invalidos (nova senha com 8+ caracteres)'});
+      const nm=nome.trim(),em=email.trim().toLowerCase();
+      if(nm.toLowerCase()==='visitante')
+        return res.status(409).json({erro:'"Visitante" é o nome de quem não está logado, escolha outro nome'});
+      const ra=await sb('usuarios?select=id,email&id=eq.'+id+'&limit=1');
+      if(!ra.ok)return res.status(502).json({erro:'nao consegui editar agora, tente de novo'});
+      const atual=(await ra.json())[0];
+      if(!atual)return res.status(404).json({erro:'usuário não encontrado'});
+      let dup=await duplicado(nm,em,id);
+      if(!dup)return res.status(502).json({erro:'nao consegui editar agora, tente de novo'});
+      if(EMAIL&&em===EMAIL&&atual.email!==EMAIL)dup.email=true;
+      if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
+      const dados={nome:nm,email:em,perfil,ativo};
+      if(senha)dados.senha_hash=gerarHash(senha);
+      const r=await sb('usuarios?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},
+        body:JSON.stringify(dados)});
+      if(r.status===409){ /* corrida entre a conferência e o update */
+        dup=await duplicado(nm,em,id);
+        return res.status(409).json({erro:dup?erroDuplicado(dup):'já existe usuário com esse e-mail'});
+      }
+      if(!r.ok)return res.status(502).json({erro:'nao consegui editar (tabela usuarios existe?)'});
+      return res.status(200).json({ok:true});
     }
     if(acao==='marcar_visto'||acao==='marcar_nao_visto'){
       if(!Number.isInteger(id))return res.status(400).json({erro:'id invalido'});

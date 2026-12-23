@@ -8,7 +8,7 @@ aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
 const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.abas-wrap');
 function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
-let mensagens=[],ranking=[],usuarios=[];
+let mensagens=[],ranking=[],usuarios=[],editandoId=null;
 const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
@@ -171,13 +171,24 @@ function renderUsuarios(){
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
     +'</select></td>'
-    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'" aria-label="'+(u.ativo?'Suspender':'Ativar')+'">'+(u.ativo?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>')+'<span class="btn-txt">'+(u.ativo?'Suspender':'Ativar')+'</span></button> '
+    +'<td data-rotulo="Ações"><button type="button" class="ghost" data-editar="'+u.id+'" aria-label="Editar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg><span class="btn-txt">Editar</span></button> '
+    +'<button type="button" class="ghost" data-acao="'+(u.ativo?'suspender':'ativar')+'" data-id="'+u.id+'" aria-label="'+(u.ativo?'Suspender':'Ativar')+'">'+(u.ativo?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>')+'<span class="btn-txt">'+(u.ativo?'Suspender':'Ativar')+'</span></button> '
     +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'" aria-label="Remover"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="btn-txt">Remover</span></button></td></tr>').join('')
     ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
   document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
     if(b.dataset.acao==='remover'&&!confirm('Remover este usuário?'))return;
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.acao,id:Number(b.dataset.id)})});
     await carregar();
+  }));
+  document.querySelectorAll('[data-editar]').forEach(b=>b.addEventListener('click',()=>{
+    const u=usuarios.find(x=>x.id===Number(b.dataset.editar));if(!u)return;
+    editandoId=u.id;$('editarErro').textContent='';
+    $('editarNome').value=u.nome;$('editarEmail').value=u.email;
+    $('editarPerfil').value=u.perfil;$('editarStatus').value=u.ativo?'ativo':'suspenso';
+    ['editarSenha','editarSenha2'].forEach(id=>{const i=$(id);i.value='';i.type='password';
+      const olho=document.querySelector('[data-olho="'+id+'"]');
+      olho.classList.remove('exibindo');olho.setAttribute('aria-pressed','false');olho.setAttribute('aria-label','Mostrar senha')});
+    document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
   }));
   document.querySelectorAll('[data-perfil]').forEach(sel=>sel.addEventListener('change',async()=>{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'trocar_perfil',id:Number(sel.dataset.perfil),perfil:sel.value})});
@@ -197,7 +208,21 @@ $('usrForm').addEventListener('submit',async e=>{
 $('abrirModalUsr').addEventListener('click',()=>{document.body.style.overflow='hidden';$('modalUsr').showModal()});
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
-/* olhinhos de mostrar/ocultar senha (login + adicionar usuário) */
+$('editarUsrForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('editarErro').textContent='';
+  const senha=$('editarSenha').value;
+  if(senha&&senha.length<8){$('editarErro').textContent='A nova senha precisa de 8 ou mais caracteres.';$('editarSenha').focus();return}
+  if(senha!==$('editarSenha2').value){$('editarErro').textContent='As senhas não conferem. Confira e tente de novo.';$('editarSenha2').focus();return}
+  try{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'editar_usuario',id:editandoId,
+      nome:$('editarNome').value,email:$('editarEmail').value,perfil:$('editarPerfil').value,
+      ativo:$('editarStatus').value==='ativo',...(senha?{senha}:{})})});
+    e.target.reset();$('modalEditarUsr').close();document.body.style.overflow='';await carregar();
+  }catch(err){$('editarErro').textContent=err.message}
+});
+$('fecharModalEditarUsr').addEventListener('click',()=>$('modalEditarUsr').close());
+$('modalEditarUsr').addEventListener('close',()=>document.body.style.overflow='');
+/* olhinhos de mostrar/ocultar senha (login + adicionar/editar usuário) */
 document.querySelectorAll('[data-olho]').forEach(btn=>btn.addEventListener('click',()=>{
   const i=$(btn.dataset.olho);i.type=i.type==='password'?'text':'password';
   btn.classList.toggle('exibindo',i.type==='text');btn.setAttribute('aria-pressed',i.type==='text');

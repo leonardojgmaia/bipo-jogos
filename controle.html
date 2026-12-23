@@ -7,7 +7,7 @@
 <title>Controle da Guilda</title>
 <link rel="icon" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/controle.css?v=20261223l">
+<link rel="stylesheet" href="css/controle.css?v=20261223m">
 </head>
 <body>
 <header class="topo">
@@ -172,9 +172,24 @@
 <button type="submit" aria-label="Adicionar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="btn-txt">Adicionar</span></button> <button type="button" class="ghost" id="fecharModalUsr" aria-label="Cancelar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="btn-txt">Cancelar</span></button>
 </form>
 </dialog>
+<dialog id="modalEditarUsr">
+<h2>Editar usuário</h2>
+<form id="editarUsrForm">
+<div class="filtros">
+<input id="editarNome" placeholder="Nome" maxlength="60" required aria-label="Nome do usuário">
+<input id="editarEmail" type="email" placeholder="E-mail" required aria-label="E-mail do usuário">
+<span class="senha-wrap"><input id="editarSenha" type="password" placeholder="Nova senha (vazio mantém a atual)" autocomplete="new-password" aria-label="Nova senha (vazio mantém a atual)"><button type="button" class="senha-olho" data-olho="editarSenha" aria-label="Mostrar senha"><svg class="olho-aberto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="olho-fechado" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10q9 8 18 0"/><path d="M6 13l-1.5 3M12 15v3.5M18 13l1.5 3"/></svg></button></span>
+<span class="senha-wrap"><input id="editarSenha2" type="password" placeholder="Confirmar nova senha" autocomplete="new-password" aria-label="Confirmar nova senha"><button type="button" class="senha-olho" data-olho="editarSenha2" aria-label="Mostrar senha"><svg class="olho-aberto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="olho-fechado" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10q9 8 18 0"/><path d="M6 13l-1.5 3M12 15v3.5M18 13l1.5 3"/></svg></button></span>
+<select id="editarPerfil" aria-label="Perfil do usuário"><option>Jogador</option><option>Administrador</option></select>
+<select id="editarStatus" aria-label="Status do usuário"><option value="ativo">Ativo</option><option value="suspenso">Suspenso</option></select>
+</div>
+<p class="erro" id="editarErro" role="alert"></p>
+<button type="submit" aria-label="Salvar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span class="btn-txt">Salvar</span></button> <button type="button" class="ghost" id="fecharModalEditarUsr" aria-label="Cancelar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="btn-txt">Cancelar</span></button>
+</form>
+</dialog>
 </div>
 </section>
 </main>
-<script src="js/controle.js?v=20261223l"></script>
+<script src="js/controle.js?v=20261223m"></script>
 </body>
 </html>
