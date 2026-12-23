@@ -105,3 +105,14 @@ td[data-rotulo="Recorde"],td[data-rotulo="Pontos"]{white-space:nowrap}
 .senha-olho.exibindo .olho-fechado{opacity:1;transform:scaleY(1)}
 .senha-olho:active{transform:translateY(-50%)}
 body.dia .senha-olho{color:#6b5510}
+
+/* desktop: Usuários — ações numa linha só e Perfil sem cortar */
+@media(min-width:641px){
+#usrCorpo td[data-rotulo="Ações"]{white-space:nowrap;font-size:0}
+#usrCorpo td[data-rotulo="Ações"] button{padding:8px 13px;font-size:.8rem;gap:5px;white-space:nowrap}
+#usrCorpo td[data-rotulo="Ações"] button+button{margin-left:6px}
+#usrCorpo td[data-rotulo="Ações"] .btn-ic{width:15px;height:15px;flex:none}
+#usrCorpo td[data-rotulo="Perfil"]{width:178px}
+#usrCorpo td[data-rotulo="Perfil"] select{padding:9px 10px;font-size:.92rem}
+#msgCorpo td[data-rotulo="Ações"]{white-space:nowrap}
+}
