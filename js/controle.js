@@ -186,6 +186,7 @@ function renderUsuarios(){
 }
 $('usrForm').addEventListener('submit',async e=>{
   e.preventDefault();$('usrErro').textContent='';
+  if($('usrSenha').value!==$('usrSenha2').value){$('usrErro').textContent='As senhas não conferem. Confira e tente de novo.';$('usrSenha2').focus();return}
   try{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'criar_usuario',
       nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value})});
@@ -196,7 +197,11 @@ $('usrForm').addEventListener('submit',async e=>{
 $('abrirModalUsr').addEventListener('click',()=>{document.body.style.overflow='hidden';$('modalUsr').showModal()});
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
-$('verSenha').addEventListener('click',()=>{const i=$('senha');i.type=i.type==='password'?'text':'password';$('verSenha').setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha')});
+/* olhinhos de mostrar/ocultar senha (login + adicionar usuário) */
+document.querySelectorAll('[data-olho]').forEach(btn=>btn.addEventListener('click',()=>{
+  const i=$(btn.dataset.olho);i.type=i.type==='password'?'text':'password';
+  btn.setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha');
+}));
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
