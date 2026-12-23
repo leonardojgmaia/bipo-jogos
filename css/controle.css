@@ -34,9 +34,12 @@ td{border:0;padding:0;word-break:break-word;min-width:0}
 td::before{content:attr(data-rotulo);display:block;color:#f5c542;font-family:Cinzel,Georgia,serif;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
 td[data-rotulo="Mensagem"],td[data-rotulo="E-mail"],td[data-rotulo="Ações"],td[data-rotulo="Nome"],td[data-rotulo="Jogador"]{grid-column:1/-1}
 td:only-child{grid-column:1/-1;white-space:nowrap;font-size:.92rem}
-td[data-rotulo="Status"]{grid-column:1}
-td[data-rotulo="Perfil"]{grid-column:2}
+td[data-rotulo="Status"],td[data-rotulo="Perfil"]{grid-column:1/-1}
 td[data-rotulo="Perfil"] select{width:100%;padding:9px 6px;font-size:.92rem}
+#usrCorpo td[data-rotulo="Ações"]{white-space:nowrap;font-size:0}
+#usrCorpo td[data-rotulo="Ações"] button{width:calc((100% - 8px)/3);box-sizing:border-box;padding:7px 2px;font-size:.62rem;gap:3px;white-space:nowrap}
+#usrCorpo td[data-rotulo="Ações"] button+button{margin-left:4px}
+#usrCorpo td[data-rotulo="Ações"] .btn-ic{width:13px;height:13px;flex:none}
 td select{margin:4px 0}
 button{padding:10px 16px}
 }
