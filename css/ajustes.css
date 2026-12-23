@@ -194,3 +194,16 @@ body.dia .filtro-limpar{color:#6b5510}
   .player-linha #sairBtn .btn-txt{display:inline}
   .player-linha #perfilBtn .ic,.player-linha #sairBtn .ic{width:15px;height:15px}
 }
+
+/* Ícone do perfil acompanha o tema (mesmo fundo do avatar do modal:
+   roxo escuro à noite, azul clarinho de dia), no botão com o nome do
+   jogador e nos botões de cadastro com o mesmo ícone. */
+#perfilBtn .ic,#cadastroBtn .ic,#cadastroModal .auth-enviar .ic{color:#2b1a5e}
+body.dia #perfilBtn .ic,body.dia #cadastroBtn .ic,body.dia #cadastroModal .auth-enviar .ic{color:#bfe3ff}
+
+/* Abas de seleção de jogo com borda nos dois temas: de dia a borda
+   branca translúcida sumia no fundo claro; vira marrom dourado, e a
+   selecionada ganha borda dourada escura nos dois temas. */
+.tabs button.active{border-color:rgba(138,90,0,.55)}
+body.dia .tabs button{background:rgba(255,246,221,.72);border-color:rgba(122,92,20,.55);color:#3a2a08}
+body.dia .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gold));border-color:#8a5a00;color:#26200a}

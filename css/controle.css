@@ -156,3 +156,9 @@ body.dia #dashResumo .total-ic,body.dia #dashResumo .totalizador strong{color:#8
 body.dia #dashResumo .totalizador:hover{border-color:#8a5a00}
 body.dia #dashResumo .totalizador:focus-visible{outline-color:#8a5a00}
 @media(min-width:641px){#dashResumo{grid-template-columns:repeat(6,1fr)}#dashResumo .total-ic{width:20px;height:20px}}
+
+/* abas do controle com borda nos dois temas, como as de seleção de jogo */
+.abas button{border:1px solid rgba(255,255,255,.22)}
+.abas button[aria-selected="true"]{border-color:rgba(138,90,0,.55)}
+body.dia .abas button{border-color:rgba(122,92,20,.5)}
+body.dia .abas button[aria-selected="true"]{border-color:#8a5a00;outline:none}
