@@ -29,19 +29,19 @@
     /* Editar meu usuário: só no perfil do próprio jogador logado */
     const sessao=(typeof sessaoJogador==='function')?sessaoJogador():null;
     $('perfilEditarBtn').hidden=!(sessao&&nome===sessao.nome);
-    $('perfilResumo').innerHTML=(pos>=0?'<span>'+(pos+1)+'º de '+geral.length+' no placar geral, com <strong>'+pontos+' pts</strong></span>':'<span>Sem pontos no placar geral ainda</span>')
-      +(nome===eu?'<span>Esse é você!</span>':'<span>Você ('+esc(eu)+') tem <strong>'+meusPontos+' pts</strong>'+(minhaPos>=0?', em '+(minhaPos+1)+'º':'')+'</span>'
-        +'<span>'+(pontos>meusPontos?'Faltam <strong>'+(pontos-meusPontos)+' pts</strong> para alcançar '+esc(nome):pontos<meusPontos?'Você está <strong>'+(meusPontos-pontos)+' pts</strong> na frente de '+esc(nome)+'!':'Vocês estão empatados!')+'</span>');
+    $('perfilResumo').innerHTML=(pos>=0?'<span>'+(pos+1)+'º de '+geral.length+' no placar geral, com <strong>'+pontos+'</strong></span>':'<span>Sem pontos no placar geral ainda</span>')
+      +(nome===eu?'<span>Esse é você!</span>':'<span>Você ('+esc(eu)+') tem <strong>'+meusPontos+'</strong>'+(minhaPos>=0?', em '+(minhaPos+1)+'º':'')+'</span>'
+        +'<span>'+(pontos>meusPontos?'Faltam <strong>'+(pontos-meusPontos)+'</strong> para alcançar '+esc(nome):pontos<meusPontos?'Você está <strong>'+(meusPontos-pontos)+'</strong> na frente de '+esc(nome)+'!':'Vocês estão empatados!')+'</span>');
     const medalha=p=>p<=3?'<svg class="medalha medalha-'+['ouro','prata','bronze'][p-1]+'" aria-label="'+['Ouro','Prata','Bronze'][p-1]+'"><use href="#i-medalha"/></svg>':'';
     car.innerHTML=Object.keys(NOMES).sort((a,b)=>NOMES[a].localeCompare(NOMES[b])).map(k=>{
       const rec=Math.max(0,...Object.values(all).map(g=>g[k]||0));
       const lider=Object.entries(all).find(([,g])=>(g[k]||0)===rec&&rec>0);
       const posJogo=Object.entries(all).filter(([,g])=>(g[k]||0)>(dele[k]||0)).length+1;
       return '<article class="perfil-card"><svg class="perfil-icone" aria-hidden="true"><use href="#'+ICONES[k]+'"/></svg><h3>'+NOMES[k]+'</h3>'
-        +'<p class="perfil-num">'+(dele[k]||0)+' pts</p>'
+        +'<p class="perfil-num">'+(dele[k]||0)+'</p>'
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
-        +(nome===eu?'':'<p class="perfil-voce '+((meu[k]||0)>(dele[k]||0)?'ganhando':(meu[k]||0)<(dele[k]||0)?'perdendo':'')+'">Você: '+(meu[k]||0)+' pts '+((meu[k]||0)>(dele[k]||0)?'▲':(meu[k]||0)<(dele[k]||0)?'▼':'')+'</p>')
-        +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+' pts</p>'
+        +(nome===eu?'':'<p class="perfil-voce '+((meu[k]||0)>(dele[k]||0)?'ganhando':(meu[k]||0)<(dele[k]||0)?'perdendo':'')+'">Você: '+(meu[k]||0)+' '+((meu[k]||0)>(dele[k]||0)?'▲':(meu[k]||0)<(dele[k]||0)?'▼':'')+'</p>')
+        +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+'</p>'
         +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Jogar</button></article>';
     }).join('');
     document.body.classList.add('modal-aberto');

@@ -227,7 +227,7 @@ function tirLoop(t,gen){
     tirPts+=100;som.fx('perfeito');
     if(tirDescida>=3){
       const bonus=tirVidas*50;tirPts+=bonus;tirHud();
-      tirFim('Chegou ao outro lado!','Três descidas completas e bônus de '+bonus+' pts pelas vidas.');
+      tirFim('Chegou ao outro lado!','Três descidas completas e bônus de '+bonus+' pelas vidas.');
       return;
     }
     tirDescida++;tirNovaDescida();tirHud();

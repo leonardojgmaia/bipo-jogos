@@ -129,7 +129,7 @@ function renderRanking(){
   const medalhaControle=x=>{const i=(medalhas[x.game]||[]).indexOf(x.player);if(i<0)return '';
     const cores=['#f5c542','#c0c6ce','#cd7f32'];
     return '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:5px" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="'+cores[i]+'"/></svg>'};
-  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+nomePessoa(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+nomeJogo(x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+nomePessoa(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+nomeJogo(x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+'</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
@@ -213,7 +213,7 @@ function renderJogos(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.registros-a.registros||b.recorde-a.recorde);
   $('jogosTotal').textContent=lista.length+' jogo(s)';
-  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+nomeJogo(j.game)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador recorde">'+nomePessoa(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+nomePessoa(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+nomePessoa(j.ultimoJogador)+'</td></tr>').join('')
+  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+nomeJogo(j.game)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+'</td><td data-rotulo="Jogador recorde">'+nomePessoa(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+nomePessoa(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+nomePessoa(j.ultimoJogador)+'</td></tr>').join('')
     ||'<tr><td colspan="8">Nenhum jogo encontrado.</td></tr>';
 }
 function renderJogadores(){
@@ -231,7 +231,7 @@ function renderJogadores(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.jogos-a.jogos||b.pontos-a.pontos);
   $('jogadoresTotal').textContent=lista.length+' jogador(es)';
-  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+nomePessoa(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+nomeJogo(j.primeiroJogoChave)+'</td><td data-rotulo="Último jogo">'+nomeJogo(j.ultimoJogoChave)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
+  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+nomePessoa(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+'</td><td data-rotulo="Primeiro jogo">'+nomeJogo(j.primeiroJogoChave)+'</td><td data-rotulo="Último jogo">'+nomeJogo(j.ultimoJogoChave)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
     ||'<tr><td colspan="7">Nenhum jogador encontrado.</td></tr>';
 }
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
