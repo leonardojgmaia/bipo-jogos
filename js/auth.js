@@ -1,9 +1,9 @@
 /* Cadastro e login do jogador.
    Deslogado: aventureiro "Visitante" (ranking registrado nesse nome),
    com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
-   texto; Perfil e Sair só logado — no desktop no topo (nome separado +
-   botão "Perfil"), no mobile o botão Perfil mostra o nome do jogador
-   (sem nome separado) ao lado do Sair. Sessão em localStorage
+   texto; Perfil e Sair só logado — o botão Perfil mostra o nome do
+   jogador (sem nome separado): no desktop no topo, no mobile ao lado
+   do Sair. Sessão em localStorage
    (nome/e-mail, sem senha). */
 (function(){
   /* Desktop: nome do aventureiro + Cadastre-se/Entrar sobem para o topo,
@@ -80,8 +80,9 @@
     $('sairBtn').hidden=!logado;
     $('perfilBtn').hidden=!logado;
     $('perfilBtn').dataset.perfilNome=logado?nome:'';
-    /* mobile: o botão Perfil mostra o nome real da sessão (atualiza ao
-       logar e ao editar o nome, pois ambos passam por aplicarEstado) */
+    /* o botão Perfil mostra o nome real da sessão, mobile e desktop
+       (atualiza ao logar e ao editar o nome, pois ambos passam por
+       aplicarEstado) */
     $('perfilBtn').querySelector('.btn-nome').textContent=logado?nome:'';
     $('perfilBtn').setAttribute('aria-label',logado?'Perfil de '+nome:'Meu perfil');
     $('visitanteAviso').hidden=logado;

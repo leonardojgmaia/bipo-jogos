@@ -160,12 +160,19 @@ body.dia .filtro-limpar{color:#6b5510}
   .top-actions{gap:4px}
 }
 
-/* Mobile logado: o botão Perfil mostra o nome do jogador (ícone + nome,
-   sem nome separado) ao lado do Sair, numa linha com nome de até 10
-   caracteres. Desktop continua com nome separado + "Perfil" no topo
-   (.btn-nome só aparece no mobile). Deslogado não muda: Visitante +
-   Cadastre-se/Entrar abaixo. */
+/* Logado (mobile e desktop): o botão Perfil mostra o nome do jogador
+   (ícone + nome, sem nome separado). No mobile fica ao lado do Sair,
+   abaixo; no desktop fica no topo, na ordem nome/Sair/Sobre/
+   Administrador/Som/Dia-Noite, e o bloco do aventureiro some (o
+   margin-left:auto volta para os botões do topo). Deslogado não muda:
+   Visitante + Cadastre-se/Entrar (no topo no desktop, abaixo no mobile). */
 #perfilBtn .btn-nome{display:none}
+@media(min-width:641px){
+  header:has(#perfilBtn:not([hidden])) .player-row{display:none}
+  header:has(#perfilBtn:not([hidden])) .top-actions{margin-left:auto}
+  header #perfilBtn .btn-txt{display:none}
+  header #perfilBtn .btn-nome{display:inline;white-space:nowrap}
+}
 @media(max-width:640px){
   .player-linha{gap:5px;max-width:100%}
   .player-linha:has(>#perfilBtn:not([hidden])) .player-nome{display:none}
