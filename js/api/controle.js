@@ -40,6 +40,21 @@ async function buscarUsuario(email){
   const rows=await r.json();
   return rows[0]||null;
 }
+/* duplicado case-insensitive por nome ou e-mail (ilike sem curingas do usuário),
+   mesmo padrão do cadastro de jogador. Retorna {nome,email} ou null se falhar. */
+async function duplicado(nome,email){
+  const esc=v=>v.replace(/[%_\\]/g,'\\$&');
+  const q=campo=>sb('usuarios?select=id&'+campo+'=ilike.'+encodeURIComponent(esc(campo==='nome'?nome:email))+'&limit=1');
+  const [rn,re]=await Promise.all([q('nome'),q('email')]);
+  if(!rn.ok||!re.ok)return null;
+  const [ln,le]=await Promise.all([rn.json(),re.json()]);
+  return {nome:ln.length>0,email:le.length>0};
+}
+function erroDuplicado(d){
+  if(d.nome&&d.email)return 'já existe usuário com esse nome e com esse e-mail';
+  if(d.nome)return 'já existe usuário com esse nome, escolha outro';
+  return 'já existe usuário com esse e-mail';
+}
 module.exports=async(req,res)=>{
   if(!configOk(res))return;
   if(!origemOk(req))return res.status(403).json({erro:'origem'});
@@ -93,10 +108,20 @@ module.exports=async(req,res)=>{
          typeof email!=='string'||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||
          typeof senha!=='string'||senha.length<8||!PERFIS.includes(perfil))
         return res.status(400).json({erro:'campos invalidos (senha com 8+ caracteres)'});
+      const nm=nome.trim(),em=email.trim().toLowerCase();
+      if(nm.toLowerCase()==='visitante')
+        return res.status(409).json({erro:'"Visitante" é o nome de quem não está logado, escolha outro nome'});
+      let dup=await duplicado(nm,em);
+      if(!dup)return res.status(502).json({erro:'nao consegui criar agora, tente de novo'});
+      if(EMAIL&&em===EMAIL)dup.email=true;
+      if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
       const r=await sb('usuarios',{method:'POST',headers:{Prefer:'return=minimal'},
-        body:JSON.stringify({nome:nome.trim(),email:email.trim().toLowerCase(),
+        body:JSON.stringify({nome:nm,email:em,
           senha_hash:gerarHash(senha),perfil,ativo:true})});
-      if(r.status===409)return res.status(409).json({erro:'e-mail ja cadastrado'});
+      if(r.status===409){ /* corrida: alguém cadastrou entre a conferência e o insert */
+        dup=await duplicado(nm,em);
+        return res.status(409).json({erro:dup?erroDuplicado(dup):'já existe usuário com esse e-mail'});
+      }
       if(!r.ok)return res.status(502).json({erro:'nao consegui criar (tabela usuarios existe?)'});
       return res.status(201).json({ok:true});
     }
