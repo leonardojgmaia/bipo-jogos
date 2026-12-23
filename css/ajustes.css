@@ -87,3 +87,13 @@ body.dia .auth-modal input{background:#fffdf4;color:#3a2a08;border:1px solid rgb
 body.dia .auth-erro{color:#b00020}
 .auth-enviar{justify-self:center;padding:10px 26px}
 .auth-enviar:disabled{opacity:.6}
+
+/* Aventureiro como texto + sessão (Visitante/logado) */
+.player-nome{font-family:Cinzel,serif;font-weight:900;font-size:1.15rem;color:var(--gold,#f5c542);padding:7px 6px;white-space:nowrap}
+body.dia .player-nome{color:#8a5a00}
+.visitante-aviso{margin:8px auto 2px;max-width:560px;font-weight:700;color:#ffd9a0}
+body.dia .visitante-aviso{color:#7a4a00}
+.player-row button[hidden]{display:none}
+.senha-wrap{position:relative;display:block}
+.senha-wrap input{padding-right:44px}
+.auth-olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;box-shadow:none;padding:8px;color:inherit;cursor:pointer}

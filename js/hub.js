@@ -1,4 +1,3 @@
-$('savePlayer').onclick=()=>{store.player=$('player').value.trim().slice(0,10);renderScores()};
 function alternarTelaCheia(){
   const sair=()=>{document.body.classList.remove('pseudo-fs');
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};

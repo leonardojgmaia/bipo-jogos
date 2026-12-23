@@ -1,4 +1,7 @@
 const $=id=>document.getElementById(id);
+/* Sessão do jogador (nome/e-mail, sem senha): sem login, o aventureiro é Visitante */
+function sessaoJogador(){try{const s=JSON.parse(localStorage.getItem('guilda-jogador-sessao')||'null');
+  return s&&s.nome?{nome:String(s.nome).slice(0,10),email:String(s.email||'')}:null}catch(e){return null}}
 const store={
   get player(){return localStorage.getItem('bipo-hub-player')||''},
   set player(v){localStorage.setItem('bipo-hub-player',v)},
@@ -16,6 +19,7 @@ const store={
     return {prev,best:Math.max(prev,points),isRecord:points>prev};
   }
 };
+store.player=(sessaoJogador()||{}).nome||'Visitante';
 /* Placar global: passa pelo porteiro /api/placar (a chave secreta fica na Vercel) */
 let placarGlobal=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -70,4 +74,3 @@ function renderScores(){
   });
   $('scores').innerHTML=html;
 }
-$('player').value=store.player;

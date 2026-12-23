@@ -1,5 +1,7 @@
-/* Cadastro e login do jogador: ao entrar, preenche o aventureiro e
-   aciona o mesmo fluxo do botão Salvar (nome salvo + rankings). */
+/* Cadastro e login do jogador.
+   Deslogado: aventureiro "Visitante" (ranking registrado nesse nome),
+   com Cadastre-se/Entrar e o alerta. Logado: nome do usuário como
+   texto, só o botão Sair. Sessão em localStorage (nome/e-mail, sem senha). */
 (function(){
   const cadastro=$('cadastroModal'),entrar=$('entrarModal');
   function abrir(modal){
@@ -16,10 +18,40 @@
   });
   $('cadastroBtn').addEventListener('click',()=>abrir(cadastro));
   $('entrarBtn').addEventListener('click',()=>abrir(entrar));
-  function reconhecer(nome){
-    $('player').value=String(nome||'').trim().slice(0,10);
-    $('savePlayer').click();
+  /* olho de mostrar/ocultar senha (mesmo padrão do /controle) */
+  document.querySelectorAll('[data-olho]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=$(btn.dataset.olho);
+      i.type=i.type==='password'?'text':'password';
+      btn.setAttribute('aria-label',i.type==='password'?'Mostrar senha':'Ocultar senha');
+    });
+  });
+  function aplicarEstado(){
+    const s=sessaoJogador(),logado=!!s;
+    const nome=logado?s.nome:'Visitante';
+    $('playerNome').textContent=nome;
+    $('cadastroBtn').hidden=logado;
+    $('entrarBtn').hidden=logado;
+    $('sairBtn').hidden=!logado;
+    $('visitanteAviso').hidden=logado;
+    /* reconhecimento nos rankings: o aventureiro atual passa a ser esse nome */
+    store.player=nome;
+    renderScores();
   }
+  function reconhecer(nome,email){
+    const limpo=String(nome||'').trim().slice(0,10);
+    if(!limpo)return;
+    localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:limpo,email:String(email||'')}));
+    aplicarEstado();
+    /* recordes locais desse nome sobem para o placar global */
+    const mine=store.scores()[limpo]||{};
+    Object.entries(mine).forEach(([g,v])=>{if(v>0)enviarPlacar(limpo,g,v)});
+  }
+  $('sairBtn').addEventListener('click',()=>{
+    localStorage.removeItem('guilda-jogador-sessao');
+    aplicarEstado();
+  });
+  aplicarEstado();
   async function enviar(acao,dados,erroEl,botao){
     erroEl.textContent='';botao.disabled=true;
     try{
@@ -41,7 +73,7 @@
     if(senha.length<8){erro.textContent='A senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';return}
     const j=await enviar('cadastrar',{nome,email,senha},erro,e.target.querySelector('.auth-enviar'));
-    if(j){fechar(cadastro);reconhecer(j.nome)}
+    if(j){fechar(cadastro);reconhecer(j.nome,email)}
   });
   $('entrarForm').addEventListener('submit',async e=>{
     e.preventDefault();
@@ -49,6 +81,6 @@
     if(!emailOk(email)){erro.textContent='Informe um e-mail válido.';return}
     if(!senha){erro.textContent='Informe sua senha.';return}
     const j=await enviar('entrar',{email,senha},erro,e.target.querySelector('.auth-enviar'));
-    if(j){fechar(entrar);reconhecer(j.nome)}
+    if(j){fechar(entrar);reconhecer(j.nome,email)}
   });
 })();
