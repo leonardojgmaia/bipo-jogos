@@ -117,7 +117,10 @@ body.dia .senha-olho{color:#6b5510}
 #msgCorpo td[data-rotulo="Ações"]{white-space:nowrap}
 }
 
-/* tela sem scroll: só registros da tabela e gráficos do Painel rolam */
+/* desktop: tela sem scroll — só registros da tabela e gráficos do Painel rolam.
+   Mobile rola a página inteira, como era antes. */
+dialog{max-height:92dvh;overflow-y:auto;box-sizing:border-box}
+@media(min-width:641px){
 html,body{height:100dvh;overflow:hidden}
 body{display:flex;flex-direction:column}
 header.topo{flex:none}
@@ -126,15 +129,17 @@ main{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-dire
 #painel:not(.oculto){flex:1;min-height:0;display:flex;flex-direction:column}
 #painel .card:not(.oculto){flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
 #painel .card>*{flex:none}
+/* totalizadores do Painel menores, os 5 numa linha só */
+#dashResumo{grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+#dashResumo .card{padding:10px 6px;border-radius:14px;font-size:.9rem}
+#dashResumo strong{font-size:1.3rem!important}
 #painel .rolagem{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-#painel thead th{position:sticky;top:0;z-index:2;background:#33245f}
-body.dia #painel thead th{background:#fdf3d0}
+/* cabeçalho fixo com a cor antiga: mesmo degradê do card (antes era
+   transparente sobre ele), título dourado à noite e marrom de dia */
+#painel thead th{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#3a2766,#33245f)}
+body.dia #painel thead th{background:linear-gradient(180deg,#fffdf4,#fdf3d0)}
 #painel .dash-grade{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
-dialog{max-height:92dvh;overflow-y:auto;box-sizing:border-box}
 .rolagem,.dash-grade{scrollbar-width:thin;scrollbar-color:rgba(245,197,66,.55) transparent}
 .rolagem::-webkit-scrollbar,.dash-grade::-webkit-scrollbar{width:8px;height:8px}
 .rolagem::-webkit-scrollbar-thumb,.dash-grade::-webkit-scrollbar-thumb{background:rgba(245,197,66,.45);border-radius:999px}
-@media(max-width:640px){
-main{padding-bottom:10px}
-#painel .rolagem{overflow-y:auto;overflow-x:hidden}
 }
