@@ -7,8 +7,14 @@ onde é pele): **12 classes × homem/mulher × noite/dia = 48 símbolos**,
 `#bfe3ff` de dia (o fundo já vai embutido em cada símbolo).
 
 A seleção aparece nas modais **Adicionar usuário** e **Editar usuário** do
-`/controle`, com setas de carrossel ao lado da imagem (Adicionar começa no
-Humano homem; Editar abre no avatar salvo). O id escolhido **é salvo no
+`/controle` e, no ambiente de jogar, nas modais **Cadastre-se** e **Editar
+meu usuário**, com setas de carrossel ao lado da imagem, sem título embaixo
+(Adicionar/Cadastre-se começam no Humano homem; Editar abre no avatar
+salvo). No jogo, o avatar salvo aparece ao lado do nome no **placar**
+(geral e por jogo, medalha preservada), no líder da **biblioteca**, no
+botão nome do topo (logado) e no modal de **perfil** da pessoa; o porteiro
+do placar (`js/api/placar.js`) devolve o avatar de cada jogador buscando em
+`usuarios` pelo nome (sem cadastro ou sem a coluna, padrão). O id escolhido **é salvo no
 banco**, na coluna `avatar` de `public.usuarios` (texto, padrão
 `'humano-homem'`, check com os 24 ids — criada por
 `querys/supabase-usuarios.sql`). O porteiro valida o id contra a lista

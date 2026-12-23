@@ -1,4 +1,4 @@
-const {origemOk,limite,sb,configOk}=require('./_lib');
+const {origemOk,limite,sb,configOk,AVATAR_PADRAO,avatarValido}=require('./_lib');
 const TETOS={'cobrinha-neon':10000,'memoria-cosmica':200,'acerte-o-alvo':500,
   'pega-a-estrela':3000,'mangueira':600,'torres':10000,'masmorra':2000,'barco':5000,'mago':3000,'forja':500,'pipa':3000,'dado':600,'boliche':800,'pesca':1000,'tirolesa':3000,'balao':6000,'foguete':6000,'farol':6000,'circo':8000,'ponte':8000};
 module.exports=async(req,res)=>{
@@ -6,7 +6,18 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'){
     const r=await sb('scores?select=player,game,points');
     if(!r.ok)return res.status(502).json({erro:'banco indisponivel',status:r.status});
-    return res.status(200).json(await r.json());
+    const rows=await r.json();
+    /* avatar salvo de cada jogador (usuarios por nome); sem cadastro
+       ou sem a coluna avatar, padrão — placar nunca quebra por isso */
+    const avatares={};
+    try{
+      const u=await sb('usuarios?select=nome,avatar');
+      if(u.ok)(await u.json()).forEach(x=>{
+        const av=avatarValido(x.avatar);
+        if(av&&x.nome){avatares[x.nome]=av;avatares[String(x.nome).toLowerCase()]=av}});
+    }catch(e){}
+    rows.forEach(x=>{x.avatar=avatares[x.player]||avatares[String(x.player).toLowerCase()]||AVATAR_PADRAO});
+    return res.status(200).json(rows);
   }
   if(req.method!=='POST')return res.status(405).json({erro:'metodo'});
   if(!origemOk(req))return res.status(403).json({erro:'origem'});

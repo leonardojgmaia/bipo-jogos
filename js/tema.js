@@ -7,6 +7,10 @@ function aplicarTema(){
   $('temaTxt').textContent=window.temaDia?'Noite':'Dia';
   document.querySelectorAll('use[href^="#sc-"]').forEach(u=>{const base=u.getAttribute('href').replace(/-dia$/,'');u.setAttribute('href',base+(window.temaDia?'-dia':''))});
   redesenharJogos();
+  if(typeof renderScores==='function')renderScores();
+  if(window.renderizarAvataresJogo)renderizarAvataresJogo();
+  if(window.atualizarAvatarTopo)atualizarAvatarTopo();
+  if(window.atualizarAvatarPerfil)atualizarAvatarPerfil();
 }
 $('temaBtn').onclick=()=>{window.temaDia=!window.temaDia;localStorage.setItem('bipo-tema',window.temaDia?'dia':'noite');aplicarTema();som.fx('clique')};
 aplicarTema();

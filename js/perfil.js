@@ -4,6 +4,13 @@
   const ABRIR={'cobrinha-neon':'cobrinha','memoria-cosmica':'memoria','acerte-o-alvo':'alvo','pega-a-estrela':'estrela'};
   const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte'};
   const modal=$('perfilModal'),car=$('perfilCarrossel');
+  let perfilAtual='';
+  function renderizarAvatarPerfil(){
+    const el=$('perfilAvatar');if(!el||typeof Avatares==='undefined')return;
+    const av=(typeof avatarDoJogador==='function')?avatarDoJogador(perfilAtual):Avatares.padrao;
+    el.innerHTML=Avatares.svg(Avatares.obter(av)?av:Avatares.padrao,document.body.classList.contains('dia'));
+  }
+  window.atualizarAvatarPerfil=renderizarAvatarPerfil;
   function todos(){
     const all={};
     [store.scores(),placarGlobal||{}].forEach(src=>Object.entries(src).forEach(([n,g])=>{
@@ -17,6 +24,7 @@
     const geral=Object.entries(all).map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]);
     const pos=geral.findIndex(([n])=>n===nome),minhaPos=geral.findIndex(([n])=>n===eu);
     const pontos=pos>=0?geral[pos][1]:0,meusPontos=minhaPos>=0?geral[minhaPos][1]:0;
+    perfilAtual=nome;renderizarAvatarPerfil();
     $('perfilNome').textContent=nome;
     /* Editar meu usuário: só no perfil do próprio jogador logado */
     const sessao=(typeof sessaoJogador==='function')?sessaoJogador():null;

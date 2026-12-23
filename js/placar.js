@@ -22,13 +22,28 @@ const store={
 store.player=(sessaoJogador()||{}).nome||'Visitante';
 /* Placar global: passa pelo porteiro /api/placar (a chave secreta fica na Vercel) */
 let placarGlobal=null;
+/* avatar salvo de cada jogador (vem do porteiro /api/placar junto das
+   linhas; sem cadastro ou sem a coluna, padrão humano-homem) */
+let avataresJogadores={};
+function avatarDoJogador(nome){
+  const s=(typeof sessaoJogador==='function')?sessaoJogador():null;
+  if(s&&s.nome===nome&&s.avatar)return s.avatar;
+  return avataresJogadores[nome]||'humano-homem';
+}
+function icAvatarJogador(nome){
+  if(typeof Avatares==='undefined')return '';
+  const id=Avatares.obter(avatarDoJogador(nome))?avatarDoJogador(nome):Avatares.padrao;
+  return '<span class="ic-avatar-jogo" aria-hidden="true">'+Avatares.svg(id,document.body.classList.contains('dia'))+'</span>';
+}
+window.avatarDoJogador=avatarDoJogador;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function carregarPlacarGlobal(){
   try{
     const r=await fetch('/api/placar');
     if(!r.ok)return;
     const rows=await r.json(),all={};
-    rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points)});
+    rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points);
+      if(x.avatar)avataresJogadores[x.player]=x.avatar});
     placarGlobal=all;renderScores();
     const locais=store.scores();
     Object.entries(locais).forEach(([n,g])=>Object.entries(g).forEach(([k,v])=>{
@@ -57,7 +72,7 @@ function renderScores(){
     let lider='',maior=0;
     Object.entries(all).forEach(([n,g])=>{const v=g[el.dataset.recorde]||0;
       if(v>maior){maior=v;lider=n}});
-    el.innerHTML=maior?('<button type="button" class="perfil-link bib-lider" data-perfil-nome="'+esc(lider)+'">'+esc(lider)+'</button> · '+maior+' pts'):'0'});
+    el.innerHTML=maior?('<button type="button" class="perfil-link bib-lider" data-perfil-nome="'+esc(lider)+'">'+icAvatarJogador(lider)+esc(lider)+'</button> · '+maior+' pts'):'0'});
   const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
@@ -65,11 +80,11 @@ function renderScores(){
     '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const medalha=i=>i<3?'<svg class="medalha medalha-'+['ouro','prata','bronze'][i]+'" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><use href="#i-medalha"/></svg>':'';
   const geral=players.map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)])
-    .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>['<button type="button" class="perfil-link" data-perfil-nome="'+esc(r[0])+'">'+esc(r[0])+'</button>'+medalha(i),r[1]+' pts']);
+    .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>['<button type="button" class="perfil-link" data-perfil-nome="'+esc(r[0])+'">'+icAvatarJogador(r[0])+esc(r[0])+'</button>'+medalha(i),r[1]+' pts']);
   let html='<div class="placar-item"><h3>Placar geral</h3>'+tbl(['Aventureiro','Total'],geral)+'</div>';
   Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b])).forEach(k=>{
     const rows=players.filter(([,g])=>g[k]!=null).map(([n,g])=>[n,g[k]])
-      .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>['<button type="button" class="perfil-link" data-perfil-nome="'+esc(r[0])+'">'+esc(r[0])+'</button>'+medalha(i),r[1]+' pts']);
+      .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>['<button type="button" class="perfil-link" data-perfil-nome="'+esc(r[0])+'">'+icAvatarJogador(r[0])+esc(r[0])+'</button>'+medalha(i),r[1]+' pts']);
     if(rows.length)html+='<div class="placar-item"><h3>'+names[k]+'</h3>'+tbl(['Aventureiro','Recorde'],rows)+'</div>';
   });
   $('scores').innerHTML=html;

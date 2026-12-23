@@ -35,6 +35,42 @@
   if(desktop.addEventListener)desktop.addEventListener('change',posicionarAventureiro);
   else if(desktop.addListener)desktop.addListener(posicionarAventureiro);
   const cadastro=$('cadastroModal'),entrar=$('entrarModal'),editar=$('editarModal');
+  /* carrossel de avatar igual ao /controle (js/avatares.js): setas
+     alternam classe/sexo, sem título embaixo, recorte circular.
+     Editar começa no avatar salvo da sessão; Cadastre-se, no padrão. */
+  function renderizarAvataresJogo(){
+    document.querySelectorAll('[data-avatar-carrossel-jogo]').forEach(c=>{
+      const id=Avatares.obter(c.dataset.avatarId)?c.dataset.avatarId:Avatares.padrao;
+      c.dataset.avatarId=id;
+      c.querySelector('[data-avatar-img]').innerHTML=Avatares.svg(id,document.body.classList.contains('dia'));
+    });
+  }
+  window.renderizarAvataresJogo=renderizarAvataresJogo;
+  function reiniciarAvatarJogo(modal,avatarId){
+    const c=modal.querySelector('[data-avatar-carrossel-jogo]');
+    if(c){c.dataset.avatarId=Avatares.obter(avatarId)?avatarId:Avatares.padrao;renderizarAvataresJogo()}
+  }
+  function avatarEscolhido(modal){
+    const c=modal.querySelector('[data-avatar-carrossel-jogo]');
+    const id=c&&c.dataset.avatarId;
+    return Avatares.obter(id)?id:Avatares.padrao;
+  }
+  document.querySelectorAll('[data-avatar-carrossel-jogo]').forEach(c=>{
+    c.querySelectorAll('[data-avatar-dir]').forEach(b=>b.addEventListener('click',()=>{
+      const id=c.dataset.avatarId||Avatares.padrao;
+      c.dataset.avatarId=Number(b.dataset.avatarDir)>0?Avatares.proximo(id):Avatares.anterior(id);
+      renderizarAvataresJogo();
+    }));
+  });
+  renderizarAvataresJogo();
+  /* botão nome no topo (logado) mostra o avatar salvo, dia/noite */
+  function atualizarAvatarTopo(){
+    const el=$('perfilBtnAvatar');if(!el)return;
+    const s=sessaoJogador();
+    const id=s&&Avatares.obter(s.avatar)?s.avatar:Avatares.padrao;
+    el.innerHTML=Avatares.svg(id,document.body.classList.contains('dia'));
+  }
+  window.atualizarAvatarTopo=atualizarAvatarTopo;
   function abrir(modal){
     document.body.classList.add('modal-aberto');
     modal.showModal();
@@ -56,9 +92,10 @@
       const olho=document.querySelector('[data-olho="'+id+'"]');
       if(olho){olho.classList.remove('exibindo');olho.setAttribute('aria-pressed','false');olho.setAttribute('aria-label','Mostrar senha')}
     });
+    reiniciarAvatarJogo(editar,s.avatar);
     abrir(editar);
   });
-  $('cadastroBtn').addEventListener('click',()=>abrir(cadastro));
+  $('cadastroBtn').addEventListener('click',()=>{reiniciarAvatarJogo(cadastro,Avatares.padrao);abrir(cadastro)});
   $('entrarBtn').addEventListener('click',()=>abrir(entrar));
   /* olho de mostrar/ocultar senha (mesmo padrão do /controle) */
   document.querySelectorAll('[data-olho]').forEach(btn=>{
@@ -86,6 +123,7 @@
     $('perfilBtn').querySelector('.btn-nome').textContent=logado?nome:'';
     $('perfilBtn').setAttribute('aria-label',logado?'Perfil de '+nome:'Meu perfil');
     $('visitanteAviso').hidden=logado;
+    atualizarAvatarTopo();
     /* reconhecimento nos rankings: o aventureiro atual passa a ser esse nome */
     store.player=nome;
     renderScores();
@@ -128,7 +166,7 @@
     if(!emailOk(email)){erro.textContent='Informe um e-mail válido.';return}
     if(senha.length<8){erro.textContent='A senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';return}
-    const j=await enviar('cadastrar',{nome,email,senha},erro,e.target.querySelector('.auth-enviar'));
+    const j=await enviar('cadastrar',{nome,email,senha,avatar:avatarEscolhido(cadastro)},erro,e.target.querySelector('.auth-enviar'));
     if(j){fechar(cadastro);reconhecer(j.nome,email,j.avatar)}
   });
   $('entrarForm').addEventListener('submit',async e=>{
@@ -151,7 +189,7 @@
     if(!senhaAtual){erro.textContent='Informe sua senha atual para salvar.';$('editarSenhaAtual').focus();return}
     if(senha&&senha.length<8){erro.textContent='A nova senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';$('editarSenha2').focus();return}
-    const j=await enviar('editar',{emailAtual:s.email,nome,email,senhaAtual,...(s.avatar?{avatar:s.avatar}:{}),...(senha?{senha,senha2}:{})},
+    const j=await enviar('editar',{emailAtual:s.email,nome,email,senhaAtual,avatar:avatarEscolhido(editar),...(senha?{senha,senha2}:{})},
       erro,e.target.querySelector('.auth-enviar'));
     if(j){
       fechar(editar);

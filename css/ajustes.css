@@ -285,3 +285,27 @@ body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
 header .logo{background:none;color:inherit;box-shadow:none;padding:2px 6px 2px 2px;border:2px solid transparent;border-radius:999px;cursor:pointer}
 header .logo:hover,header .logo:focus-visible{border-color:#f5c542}
 body.dia header .logo:hover,body.dia header .logo:focus-visible{border-color:#8a5a00}
+
+/* Avatar do jogador (js/avatares.js): carrossel nas modais Cadastre-se/
+   Editar meu usuário igual ao /controle, sem título embaixo, recorte
+   circular; ícone salvo ao lado do nome no placar/biblioteca/topo. */
+.avatar-carrossel{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.avatar-seta{flex:0 0 auto;width:40px;height:40px;border-radius:50%;padding:0;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,#ffe066,#f5c542);color:#3a2a08;
+ border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.modal-usuario-avatar{display:flex;justify-content:center;border-radius:50%;overflow:hidden;flex:0 0 auto}
+.modal-usuario-avatar svg{display:block;width:104px;height:104px;border-radius:50%;overflow:hidden}
+.ic-avatar-jogo{display:inline-flex;flex:none;vertical-align:-4px}
+.ic-avatar-jogo svg{width:20px;height:20px;border-radius:50%;overflow:hidden;display:block}
+.topo-avatar-jogo{display:inline-flex;flex:none}
+.topo-avatar-jogo svg{width:20px;height:20px;border-radius:50%;overflow:hidden;display:block}
+.perfil-avatar{display:flex;justify-content:center;border-radius:50%;overflow:hidden}
+.perfil-avatar svg{display:block;width:104px;height:104px;border-radius:50%;overflow:hidden}
+@media(max-width:640px){
+ .avatar-carrossel{gap:10px}
+ .avatar-seta{width:38px;height:38px}
+ .modal-usuario-avatar svg{width:88px;height:88px}
+ .ic-avatar-jogo svg{width:18px;height:18px}
+ .topo-avatar-jogo svg{width:18px;height:18px}
+}
