@@ -1,7 +1,7 @@
 /* Cadastro e login do jogador.
    Deslogado: aventureiro "Visitante" (ranking registrado nesse nome),
-   com Cadastre-se/Entrar e o alerta. Logado: nome do usuário como
-   texto, só o botão Sair. Sessão em localStorage (nome/e-mail, sem senha). */
+   com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
+   texto, com o botão Sair ao lado do nome. Sessão em localStorage (nome/e-mail, sem senha). */
 (function(){
   const cadastro=$('cadastroModal'),entrar=$('entrarModal');
   function abrir(modal){
@@ -32,6 +32,7 @@
     $('playerNome').textContent=nome;
     $('cadastroBtn').hidden=logado;
     $('entrarBtn').hidden=logado;
+    $('playerAcoes').hidden=logado;
     $('sairBtn').hidden=!logado;
     $('visitanteAviso').hidden=logado;
     /* reconhecimento nos rankings: o aventureiro atual passa a ser esse nome */

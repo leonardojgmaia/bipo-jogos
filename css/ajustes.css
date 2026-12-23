@@ -94,7 +94,9 @@ body.dia .player-nome{color:#8a5a00}
 .visitante-aviso{margin:8px auto 2px;max-width:560px;font-weight:700;color:#ffd9a0}
 body.dia .visitante-aviso{color:#7a4a00}
 .player-row{flex-direction:column;gap:8px}
+.player-linha{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:nowrap}
 .player-acoes{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.player-acoes[hidden]{display:none}
 .player-row button[hidden]{display:none}
 .senha-wrap{position:relative;display:block}
 .senha-wrap input{padding-right:48px}
