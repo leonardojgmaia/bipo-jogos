@@ -7,7 +7,7 @@
 <title>Controle da Guilda</title>
 <link rel="icon" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/controle.css?v=20261223zr">
+<link rel="stylesheet" href="css/controle.css?v=20261223zs">
 </head>
 <body>
 <header class="topo">
@@ -190,7 +190,13 @@
 <div class="modal-acoes"><button type="submit" id="editarSalvar" aria-label="Salvar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span class="btn-txt">Salvar</span></button> <button type="button" class="ghost" id="fecharModalEditarUsr" aria-label="Cancelar"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="btn-txt">Cancelar</span></button></div>
 </form>
 </dialog>
+<dialog id="modalRemoverUsr" aria-labelledby="removerTitulo" aria-describedby="removerTexto">
+<h2 id="removerTitulo">Remover usuário</h2>
+<p class="remover-texto" id="removerTexto">Remover <strong id="removerNome"></strong>?</p>
+<p class="erro" id="removerErro" role="alert"></p>
+<div class="modal-acoes"><button type="button" id="removerSim" aria-label="Sim, remover usuário"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span class="btn-txt">Sim</span></button> <button type="button" class="ghost" id="removerNao" aria-label="Não, manter usuário"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="btn-txt">Não</span></button></div>
+</dialog>
 </main>
-<script src="js/controle.js?v=20261223zr"></script>
+<script src="js/controle.js?v=20261223zs"></script>
 </body>
 </html>

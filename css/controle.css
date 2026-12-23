@@ -230,3 +230,9 @@ body.dia .topo-linha a.ghost:hover,body.dia .topo-linha a.ghost:focus-visible{bo
 @media(max-width:640px){
 .topo-linha button.ghost,.topo-linha a.ghost,.topo-linha #nomeUsuario{padding:0}
 }
+
+/* modal de confirmação de remoção de usuário (Sim/Não) */
+.remover-texto{font-size:1.05rem;line-height:1.45;margin:8px 0 4px}
+.remover-texto strong{color:#f5c542;overflow-wrap:anywhere}
+body.dia .remover-texto strong{color:#8a5a00}
+#modalRemoverUsr .erro:empty{min-height:0;margin:0}

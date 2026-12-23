@@ -8,7 +8,7 @@ aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
 const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.abas-wrap');
 function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
-let mensagens=[],ranking=[],usuarios=[],editandoId=null;
+let mensagens=[],ranking=[],usuarios=[],editandoId=null,removendoId=null;
 const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
@@ -205,7 +205,16 @@ function renderUsuarios(){
     +'<button type="button" class="ghost" data-acao="remover" data-id="'+u.id+'" aria-label="Remover"><svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="btn-txt">Remover</span></button></td></tr>').join('')
     ||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
   document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',async()=>{
-    if(b.dataset.acao==='remover'&&!confirm('Remover este usuário?'))return;
+    if(b.dataset.acao==='remover'){
+      const u=usuarios.find(x=>x.id===Number(b.dataset.id));
+      removendoId=Number(b.dataset.id);
+      $('removerNome').textContent=u?u.nome:'este usuário';
+      $('removerErro').textContent='';
+      document.body.style.overflow='hidden';
+      $('modalRemoverUsr').showModal();
+      $('removerNao').focus();
+      return;
+    }
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.acao,id:Number(b.dataset.id)})});
     await carregar();
   }));
@@ -273,6 +282,22 @@ $('editarUsrForm').addEventListener('submit',async e=>{
 });
 $('fecharModalEditarUsr').addEventListener('click',()=>$('modalEditarUsr').close());
 $('modalEditarUsr').addEventListener('close',()=>document.body.style.overflow='');
+/* remover usuário: confirmação em modal do projeto (Sim/Não), sem alert */
+$('removerNao').addEventListener('click',()=>$('modalRemoverUsr').close());
+$('removerSim').addEventListener('click',async()=>{
+  if(removendoId==null)return;
+  $('removerErro').textContent='';
+  $('removerSim').disabled=true;$('removerNao').disabled=true;
+  try{
+    await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'remover',id:removendoId})});
+    $('modalRemoverUsr').close();
+    await carregar();
+  }catch(err){$('removerErro').textContent=err.message}
+  finally{$('removerSim').disabled=false;$('removerNao').disabled=false}
+});
+$('modalRemoverUsr').addEventListener('close',()=>{
+  removendoId=null;document.body.style.overflow='';
+});
 /* olhinhos de mostrar/ocultar senha (login + adicionar/editar usuário) */
 document.querySelectorAll('[data-olho]').forEach(btn=>btn.addEventListener('click',()=>{
   const i=$(btn.dataset.olho);i.type=i.type==='password'?'text':'password';
