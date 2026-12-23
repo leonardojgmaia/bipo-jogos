@@ -69,6 +69,7 @@
     const nome=$('cadastroNome').value.trim(),email=$('cadastroEmail').value.trim(),
       senha=$('cadastroSenha').value,senha2=$('cadastroSenha2').value,erro=$('cadastroErro');
     if(!nome){erro.textContent='Informe seu nome de aventureiro.';return}
+    if(nome.toLowerCase()==='visitante'){erro.textContent='"Visitante" é o nome de quem não está logado, escolha outro nome.';return}
     if(!emailOk(email)){erro.textContent='Informe um e-mail válido.';return}
     if(senha.length<8){erro.textContent='A senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';return}
