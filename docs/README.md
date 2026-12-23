@@ -1,6 +1,6 @@
 # Documentação da Guilda de Jogos
 
-## Jogos (19)
+## Jogos (20)
 
 Um jogo novo por dia, mecânica realmente diferente a cada vez. O jogo do dia entra
 primeiro nas abas e na biblioteca com a marca **Novo** e a página abre nele; os
@@ -27,9 +27,10 @@ demais ficam em ordem alfabética.
 | Foguete | 2026-12-20 | [foguete](foguete/README.md) |
 | Farol | 2026-12-21 | [farol](farol/README.md) |
 | Circo | 2026-12-22 | [circo](circo/README.md) |
+| Ponte | 2026-12-23 | [ponte](ponte/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Ponte (próximo),
-Moinho, Vulcão — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Moinho (próximo),
+Vulcão, Tesouro — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto
