@@ -70,3 +70,20 @@ body.dia .perfil-voce.perdendo{color:#c40000}
 @media(max-width:759px){#perfilResumo{font-size:.88rem}}
 .bib-recorde{font-size:.92rem;white-space:nowrap}
 #perfilResumo strong{white-space:nowrap}
+
+/* Cadastro e login do jogador (ao lado do Salvar) */
+.player-row{flex-wrap:wrap}
+.auth-modal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,420px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
+.auth-modal::backdrop{background:rgba(10,6,24,.72)}
+body.dia .auth-modal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
+.auth-modal h2{font-family:Cinzel,serif;margin:2px 0 14px;text-align:center}
+.auth-fechar{position:absolute;top:10px;right:12px;background:none;border:none;color:inherit;cursor:pointer;padding:4px;box-shadow:none}
+.auth-fechar .ic{width:26px;height:26px}
+.auth-modal form{display:grid;gap:12px}
+.auth-modal label{display:grid;gap:5px;font-weight:700;text-align:left}
+.auth-modal input{width:100%;max-width:none;padding:10px 14px}
+body.dia .auth-modal input{background:#fffdf4;color:#3a2a08;border:1px solid rgba(122,92,20,.45)}
+.auth-erro{margin:0;min-height:1.2em;color:#ff9e9e;font-weight:700;text-align:center}
+body.dia .auth-erro{color:#b00020}
+.auth-enviar{justify-self:center;padding:10px 26px}
+.auth-enviar:disabled{opacity:.6}
