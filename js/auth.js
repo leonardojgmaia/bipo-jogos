@@ -36,6 +36,8 @@
     $('entrarBtn').hidden=logado;
     $('playerAcoes').hidden=logado;
     $('sairBtn').hidden=!logado;
+    $('perfilBtn').hidden=!logado;
+    $('perfilBtn').dataset.perfilNome=logado?nome:'';
     $('visitanteAviso').hidden=logado;
     /* reconhecimento nos rankings: o aventureiro atual passa a ser esse nome */
     store.player=nome;
