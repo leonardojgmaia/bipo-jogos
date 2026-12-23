@@ -130,3 +130,21 @@ body.dia .filtro-limpar{color:#6b5510}
 .filtro-vazio[hidden]{display:none}
 .car-wrap[hidden]{display:none}
 .carrossel>[hidden],table.placar tr[hidden]{display:none!important}
+
+/* Desktop: aventureiro no topo (nome + Cadastre-se/Entrar antes dos
+   botões superiores); mobile continua abaixo. Frase do Visitante centrada. */
+@media(min-width:641px){
+  header .player-row{flex-direction:row;flex-wrap:nowrap;gap:6px;margin:0 0 0 auto}
+  header .player-nome{font-size:1rem;padding:6px 2px}
+  header .player-acoes{gap:6px;flex-wrap:nowrap}
+  header .player-acoes button{height:38px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+  header .top-actions{margin-left:0}
+  .hero .visitante-aviso{margin:8px auto 2px;text-align:center}
+}
+@media(min-width:641px) and (max-width:1350px){
+  header{gap:6px}
+  header nav a{padding:5px 7px;font-size:.8rem}
+  header .player-acoes button{padding:6px 9px}
+  #somBtn,#infoBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:6px 9px;min-width:0}
+  .top-actions{gap:4px}
+}

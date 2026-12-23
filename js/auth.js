@@ -3,6 +3,22 @@
    com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
    texto; Perfil e Sair no topo, só logado. Sessão em localStorage (nome/e-mail, sem senha). */
 (function(){
+  /* Desktop: nome do aventureiro + Cadastre-se/Entrar sobem para o topo,
+     antes dos botões superiores. Mobile: continuam abaixo, como hoje. */
+  const playerRow=document.querySelector('.player-row');
+  const hero=document.querySelector('.hero');
+  const topo=document.querySelector('header .top-actions');
+  const desktop=window.matchMedia('(min-width:641px)');
+  function posicionarAventureiro(){
+    if(desktop.matches){
+      if(playerRow.parentElement!==topo.parentElement)topo.parentElement.insertBefore(playerRow,topo);
+    }else if(playerRow.parentElement!==hero){
+      hero.insertBefore(playerRow,$('visitanteAviso'));
+    }
+  }
+  posicionarAventureiro();
+  if(desktop.addEventListener)desktop.addEventListener('change',posicionarAventureiro);
+  else if(desktop.addListener)desktop.addListener(posicionarAventureiro);
   const cadastro=$('cadastroModal'),entrar=$('entrarModal'),editar=$('editarModal');
   function abrir(modal){
     document.body.classList.add('modal-aberto');
