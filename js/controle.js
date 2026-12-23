@@ -67,9 +67,9 @@ function renderRanking(){
 }
 const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
 function barras(el,itens){
+  if(!itens.length){el.innerHTML='<p>Nenhum dado ainda.</p>';return}
   const max=Math.max(1,...itens.map(i=>i.valor));
-  el.innerHTML='<div class="grafico">'+itens.map(i=>'<div class="barra-linha"><span>'+esc(i.nome)+'</span><span class="barra"><i style="width:'+Math.round(i.valor/max*100)+'%"></i></span><strong>'+i.valor+'</strong></div>').join('')+'</div>'
-    ||'<p>Nenhum dado ainda.</p>';
+  el.innerHTML='<div class="grafico">'+itens.map(i=>'<div class="barra-linha"><span>'+esc(i.nome)+'</span><span class="barra"><i style="width:'+Math.round(i.valor/max*100)+'%"></i></span><strong>'+i.valor+'</strong></div>').join('')+'</div>';
 }
 function pizza(el,itens){
   const total=itens.reduce((a,i)=>a+i.valor,0)||1;let ang=0;
@@ -91,9 +91,27 @@ function renderDashboard(){
   const jogadoresUnicos=new Set(ranking.map(x=>x.player)).size;
   const jogosUnicos=new Set(ranking.map(x=>x.game)).size;
   const naoVistas=mensagens.filter(m=>!m.visto).length;
-  $('dashResumo').innerHTML=[['Jogadores',jogadoresUnicos],['Jogos',jogosUnicos],
-    ['Rankings',ranking.length],['Mensagens',mensagens.length],['Não vistas',naoVistas]]
-    .map(([n,v])=>'<div class="card" style="margin:0;text-align:center"><strong style="font-size:1.6rem;color:#f5c542">'+v+'</strong><br>'+n+'</div>').join('');
+  /* ícones = os mesmos das abas correspondentes */
+  const icTotal={
+    'Jogadores':'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.4c1.6.7 2.5 2.2 2.5 4.6"/>',
+    'Jogos':'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/>',
+    'Rankings':'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>',
+    'Mensagens':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    'Não vistas':'<path d="M3 12s3.5 6 9 6c2 0 3.7-.7 5.2-1.8M21 12s-1.2 2.2-3.2 3.9M9.9 5.2A9.4 9.4 0 0 1 12 5c6.5 0 10 7 10 7M6.6 7.1C3.9 8.9 2 12 2 12M4 4l16 16"/>',
+    'Usuários':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>'
+  };
+  /* clicar no totalizador leva à aba correspondente */
+  $('dashResumo').innerHTML=[['Jogadores',jogadoresUnicos,'jogadores'],['Jogos',jogosUnicos,'jogos'],
+    ['Rankings',ranking.length,'ranking'],['Mensagens',mensagens.length,'mensagens'],
+    ['Não vistas',naoVistas,'mensagens-nao-vistas'],['Usuários',usuarios.length,'usuarios']]
+    .map(([n,v,destino])=>'<button type="button" class="card totalizador" data-aba="'+destino+'" aria-label="'+n+': '+v+'. Ir para a aba correspondente"><svg class="total-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+icTotal[n]+'</svg><strong>'+v+'</strong><span>'+n+'</span></button>').join('');
+  document.querySelectorAll('#dashResumo [data-aba]').forEach(b=>b.addEventListener('click',()=>{
+    const destino=b.dataset.aba;
+    if(destino==='mensagens'||destino==='mensagens-nao-vistas'){
+      $('msgVisto').value=destino==='mensagens-nao-vistas'?'nao':'';
+      renderMensagens();aba('mensagens');
+    }else aba(destino);
+  }));
   const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
   barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v})).sort((a,b)=>b.valor-a.valor));
   const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
@@ -107,6 +125,9 @@ function renderDashboard(){
     if(!primeiroJogo[x.game]||d<primeiroJogo[x.game])primeiroJogo[x.game]=d});
   barras($('dashCrescJogadores'),crescimento(primeiroJogador));
   barras($('dashCrescJogos'),crescimento(primeiroJogo));
+  const cadastroUsuario={};
+  usuarios.forEach((u,i)=>{const d=dataLocal(u.criado_em);if(d)cadastroUsuario[i]=d});
+  barras($('dashCrescUsuarios'),crescimento(cadastroUsuario));
   const msgDia={};mensagens.forEach(m=>{const d=dataLocal(m.criado_em);msgDia[d]=(msgDia[d]||0)+1});
   barras($('dashMensagens'),Object.keys(msgDia).sort().map(d=>({nome:d.split('-').reverse().join('/'),valor:msgDia[d]})));
 }

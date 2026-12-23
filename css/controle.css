@@ -129,10 +129,10 @@ main{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-dire
 #painel:not(.oculto){flex:1;min-height:0;display:flex;flex-direction:column}
 #painel .card:not(.oculto){flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
 #painel .card>*{flex:none}
-/* totalizadores do Painel menores, os 5 numa linha só */
-#dashResumo{grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
-#dashResumo .card{padding:10px 6px;border-radius:14px;font-size:.9rem}
-#dashResumo strong{font-size:1.3rem!important}
+/* totalizadores do Painel menores, os 6 numa linha só */
+#dashResumo{grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
+#dashResumo .card{padding:8px 4px;border-radius:14px;font-size:.82rem}
+#dashResumo strong{font-size:1.15rem!important}
 #painel .rolagem{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 /* cabeçalho fixo com a cor antiga: mesmo degradê do card (antes era
    transparente sobre ele), título dourado à noite e marrom de dia */
@@ -143,3 +143,16 @@ body.dia #painel thead th{background:linear-gradient(180deg,#fffdf4,#fdf3d0)}
 .rolagem::-webkit-scrollbar,.dash-grade::-webkit-scrollbar{width:8px;height:8px}
 .rolagem::-webkit-scrollbar-thumb,.dash-grade::-webkit-scrollbar-thumb{background:rgba(245,197,66,.45);border-radius:999px}
 }
+
+/* totalizadores do Painel com os ícones das abas, clicáveis para a aba */
+#dashResumo{grid-template-columns:repeat(2,1fr)}
+#dashResumo .totalizador{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff7e6;font-family:Georgia,serif;font-weight:normal;cursor:pointer;width:100%;box-sizing:border-box}
+#dashResumo .totalizador:hover{border-color:#f5c542}
+#dashResumo .totalizador:focus-visible{outline:2px solid #f5c542;outline-offset:2px}
+#dashResumo .total-ic{width:22px;height:22px;color:#f5c542;flex:none}
+#dashResumo .totalizador strong{font-size:1.6rem;line-height:1.1;color:#f5c542}
+body.dia #dashResumo .totalizador{color:#3a2a08}
+body.dia #dashResumo .total-ic,body.dia #dashResumo .totalizador strong{color:#8a5a00}
+body.dia #dashResumo .totalizador:hover{border-color:#8a5a00}
+body.dia #dashResumo .totalizador:focus-visible{outline-color:#8a5a00}
+@media(min-width:641px){#dashResumo{grid-template-columns:repeat(6,1fr)}#dashResumo .total-ic{width:20px;height:20px}}
