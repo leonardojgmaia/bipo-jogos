@@ -90,18 +90,16 @@ body.dia .auth-erro{color:#b00020}
 /* Aventureiro como texto + sessão (Visitante/logado) */
 .player-nome{font-family:Cinzel,serif;font-weight:900;font-size:1.15rem;color:var(--gold,#f5c542);padding:7px 6px;white-space:nowrap}
 body.dia .player-nome{color:#8a5a00}
-/* Pirata One nas frases do hero e nas regras/história do olhinho.
+/* Pirata One só nas frases do hero, perto do usuário.
    Blackletter rende menor que o tamanho nominal: fonte um pouco maior
-   e peso 400 (único da família; negrito sintético borraria a leitura). */
+   e peso 400 (único da família; negrito sintético borraria a leitura).
+   História/regras do olhinho ficam na fonte herdada (Georgia). */
 .hero .hero-frase{font-family:"Pirata One",Georgia,serif;font-weight:400;
   font-size:clamp(1.32rem,5vw,1.5rem);line-height:1.3;letter-spacing:.02em}
 .hero .visitante-aviso{font-family:"Pirata One",Georgia,serif;
   margin:8px auto 2px;max-width:640px;font-weight:400;
   font-size:clamp(1.22rem,4.6vw,1.38rem);line-height:1.35;letter-spacing:.02em;color:#ffa8a8}
 body.dia .hero .visitante-aviso{color:#b83a48}
-.desc{font-family:"Pirata One",Georgia,serif;
-  font-size:clamp(1.22rem,4.8vw,1.34rem);line-height:1.42;letter-spacing:.015em}
-.desc .story{line-height:1.42}
 .player-row{flex-direction:column;gap:8px}
 .player-linha{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:nowrap}
 .player-acoes{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
