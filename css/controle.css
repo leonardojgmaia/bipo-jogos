@@ -214,3 +214,19 @@ body.dia a.ghost:hover,body.dia a.ghost:focus-visible,
 body.dia .abas button:not(:disabled):hover,body.dia .abas button:not(:disabled):focus-visible,
 body.dia #dashResumo .totalizador:hover,body.dia #dashResumo .totalizador:focus-visible,
 body.dia .senha-olho:hover,body.dia .senha-olho:focus-visible{border-color:#8a5a00}
+
+/* Correção hover topo do controle: .topo-linha button/a tinha
+   border:none com especificidade maior que .ghost, então Usuário,
+   Sair, Jogar e Dia/Noite não tinham borda para o hover colorir
+   (e à noite o fundo é dourado, onde borda dourada some).
+   Reserva 2px transparente e hover marrom dourado nos dois temas,
+   padding compensado para não deslocar. */
+.topo-linha button.ghost,.topo-linha a.ghost{border:2px solid transparent;padding:4px 10px}
+.topo-linha #nomeUsuario{padding:4px 12px 4px 6px}
+.topo-linha button.ghost:not(:disabled):hover,.topo-linha button.ghost:not(:disabled):focus-visible,
+.topo-linha a.ghost:hover,.topo-linha a.ghost:focus-visible,
+body.dia .topo-linha button.ghost:not(:disabled):hover,body.dia .topo-linha button.ghost:not(:disabled):focus-visible,
+body.dia .topo-linha a.ghost:hover,body.dia .topo-linha a.ghost:focus-visible{border-color:#8a5a00}
+@media(max-width:640px){
+.topo-linha button.ghost,.topo-linha a.ghost,.topo-linha #nomeUsuario{padding:0}
+}
