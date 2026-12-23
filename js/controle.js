@@ -30,6 +30,7 @@ function meuUsuario(){const em=emailSessao().toLowerCase();
 function mostrarPainel(){document.body.classList.add('logado');
   $('loginCard').classList.add('oculto');
   $('painel').classList.remove('oculto');
+  $('logoTopo').setAttribute('aria-label','Controle Guilda — voltar ao topo e abrir o Painel');
 }
 async function carregar(){
   const seguro=async(tipo,chave)=>{try{return await api('/api/controle?tipo='+tipo)}
@@ -329,10 +330,15 @@ $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guil
 if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
 
 /* Logo/nome do site: volta ao topo — página no mobile e, no desktop,
-   também o topo das áreas internas que rolam (registros e gráficos) */
+   também o topo das áreas internas que rolam (registros e gráficos).
+   Logado, também abre a aba Painel; deslogado, só volta ao topo. */
 $('logoTopo').addEventListener('click',()=>{
   const suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const comportamento=suave?'smooth':'auto';
+  if(document.body.classList.contains('logado')){
+    aba('dashboard');
+    abasEl.scrollTo({left:0,behavior:comportamento});
+  }
   scrollTo({top:0,behavior:comportamento});
   document.querySelectorAll('.rolagem,.dash-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
 });
