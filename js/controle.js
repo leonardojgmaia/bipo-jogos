@@ -18,6 +18,15 @@ async function api(caminho,opcoes={}){
   if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
   return dados;
 }
+function definirNome(nome){$('nomeUsuarioTexto').textContent=nome||'';
+  $('nomeUsuario').setAttribute('aria-label',nome?'Alterar meu usuário ('+nome+')':'Alterar meu usuário')}
+function emailSessao(){
+  const salvo=sessionStorage.getItem('guilda-controle-email');
+  if(salvo)return salvo;
+  try{return JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch(e){return ''}
+}
+function meuUsuario(){const em=emailSessao().toLowerCase();
+  return usuarios.find(u=>String(u.email).toLowerCase()===em)||null}
 function mostrarPainel(){document.body.classList.add('logado');
   $('loginCard').classList.add('oculto');
   $('painel').classList.remove('oculto');
@@ -170,9 +179,8 @@ function renderJogadores(){
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
 ['jogadoresBusca','jogadoresOrdem'].forEach(id=>$(id).addEventListener('input',renderJogadores));
 function atualizarNome(){
-  try{const payload=JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
-    const eu=usuarios.find(u=>u.email===payload.email);
-    if(eu){$('nomeUsuario').textContent=eu.nome;sessionStorage.setItem('guilda-controle-nome',eu.nome)}}catch(e){}
+  const eu=meuUsuario();
+  if(eu){definirNome(eu.nome);sessionStorage.setItem('guilda-controle-nome',eu.nome)}
 }
 function renderUsuarios(){
   atualizarNome();
@@ -202,20 +210,37 @@ function renderUsuarios(){
     await carregar();
   }));
   document.querySelectorAll('[data-editar]').forEach(b=>b.addEventListener('click',()=>{
-    const u=usuarios.find(x=>x.id===Number(b.dataset.editar));if(!u)return;
-    editandoId=u.id;$('editarErro').textContent='';
-    $('editarNome').value=u.nome;$('editarEmail').value=u.email;
-    $('editarPerfil').value=u.perfil;$('editarStatus').value=u.ativo?'ativo':'suspenso';
-    ['editarSenha','editarSenha2'].forEach(id=>{const i=$(id);i.value='';i.type='password';
-      const olho=document.querySelector('[data-olho="'+id+'"]');
-      olho.classList.remove('exibindo');olho.setAttribute('aria-pressed','false');olho.setAttribute('aria-label','Mostrar senha')});
-    document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
+    const u=usuarios.find(x=>x.id===Number(b.dataset.editar));if(u)abrirEditarUsuario(u);
   }));
   document.querySelectorAll('[data-perfil]').forEach(sel=>sel.addEventListener('change',async()=>{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'trocar_perfil',id:Number(sel.dataset.perfil),perfil:sel.value})});
     await carregar();
   }));
 }
+function abrirEditarUsuario(u){
+  editandoId=u?u.id:null;$('editarErro').textContent='';
+  $('editarTitulo').textContent=u?'Editar usuário':'Alterar meu usuário';
+  $('editarNome').value=u?u.nome:($('nomeUsuarioTexto').textContent||'');
+  $('editarEmail').value=u?u.email:emailSessao();
+  $('editarPerfil').value=u?u.perfil:'Administrador';
+  $('editarStatus').value=!u||u.ativo?'ativo':'suspenso';
+  ['editarSenha','editarSenha2'].forEach(id=>{const i=$(id);i.value='';i.type='password';
+    const olho=document.querySelector('[data-olho="'+id+'"]');
+    olho.classList.remove('exibindo');olho.setAttribute('aria-pressed','false');olho.setAttribute('aria-label','Mostrar senha')});
+  /* administrador principal (variáveis da Vercel) sem cadastro na tabela:
+     modal abre só com a explicação, sem campos editáveis nem Salvar */
+  ['editarNome','editarEmail','editarSenha','editarSenha2','editarPerfil','editarStatus']
+    .forEach(id=>$(id).disabled=!u);
+  $('editarSalvar').classList.toggle('oculto',!u);
+  if(!u)$('editarErro').textContent='Sua conta é a do administrador principal e não tem um cadastro editável por aqui. Para alterar nome, e-mail ou senha, use as variáveis de ambiente do projeto na Vercel.';
+  document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
+}
+/* botão com o nome no topo (igual ao modo de jogo): altera o próprio usuário */
+$('nomeUsuario').addEventListener('click',async()=>{
+  let eu=meuUsuario();
+  if(!eu&&!usuarios.length){try{await carregar()}catch(e){}eu=meuUsuario()}
+  abrirEditarUsuario(eu);
+});
 $('usrForm').addEventListener('submit',async e=>{
   e.preventDefault();$('usrErro').textContent='';
   if($('usrSenha').value!==$('usrSenha2').value){$('usrErro').textContent='As senhas não conferem. Confira e tente de novo.';$('usrSenha2').focus();return}
@@ -235,9 +260,14 @@ $('editarUsrForm').addEventListener('submit',async e=>{
   if(senha&&senha.length<8){$('editarErro').textContent='A nova senha precisa de 8 ou mais caracteres.';$('editarSenha').focus();return}
   if(senha!==$('editarSenha2').value){$('editarErro').textContent='As senhas não conferem. Confira e tente de novo.';$('editarSenha2').focus();return}
   try{
+    const eu=meuUsuario(),editouSiMesmo=!!eu&&eu.id===editandoId;
+    const novoNome=$('editarNome').value.trim(),novoEmail=$('editarEmail').value.trim().toLowerCase();
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'editar_usuario',id:editandoId,
       nome:$('editarNome').value,email:$('editarEmail').value,perfil:$('editarPerfil').value,
       ativo:$('editarStatus').value==='ativo',...(senha?{senha}:{})})});
+    if(editouSiMesmo){definirNome(novoNome);
+      sessionStorage.setItem('guilda-controle-nome',novoNome);
+      sessionStorage.setItem('guilda-controle-email',novoEmail)}
     e.target.reset();$('modalEditarUsr').close();document.body.style.overflow='';await carregar();
   }catch(err){$('editarErro').textContent=err.message}
 });
@@ -253,7 +283,7 @@ $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
     const d=await api('/api/controle',{method:'POST',body:JSON.stringify({email:$('email').value,senha:$('senha').value})});
-    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');$('nomeUsuario').textContent=d.nome||'';
+    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');sessionStorage.setItem('guilda-controle-email',$('email').value.trim().toLowerCase());definirNome(d.nome||'');
     mostrarPainel();await carregar();
   }catch(err){
     $('loginErro').textContent=err.message;
@@ -271,5 +301,5 @@ $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
-$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');location.reload()});
-if(token){$('nomeUsuario').textContent=sessionStorage.getItem('guilda-controle-nome')||'';mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');location.reload()});
+if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
