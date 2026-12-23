@@ -4,7 +4,7 @@ const ponCv=$('ponCanvas'),ponCtx=ponCv.getContext('2d');
 const PON_TOTAL=10,PON_BASE=292;
 let ponPts=0,ponTrav=0,ponVidas=3,ponOn=false,ponPaused=false,ponGen=0,ponLast=0;
 let ponFase='espera',ponTabua=0,ponAng=0,ponHeroiX=58,ponQueda=0,ponFx=[],ponMsg='',ponMsgT=0;
-let ponPlats=[],ponAtual=0,ponCamX=0,ponCamAlvo=0;
+let ponPlats=[],ponAtual=0,ponCamX=0,ponCamAlvo=0,ponPontes=[];
 function ponHud(){$('ponPoints').textContent=ponPts;$('ponTrav').textContent=ponTrav+'/'+PON_TOTAL;$('ponLives').textContent=ponVidas}
 /* mundo em coordenadas próprias: margem inicial, 9 pilares e margem final */
 function ponGerarMundo(){
@@ -97,6 +97,13 @@ function drawPon(t){
       }
     }
   });
+  /* pontes já atravessadas: ficam no lugar atrás do herói, não somem */
+  ponPontes.forEach(p=>{
+    const sx=p.x-cam;
+    if(sx+p.larg<-10||sx>330)return;
+    c.fillStyle='#a06a35';c.fillRect(sx,baseY-7,p.larg,7);
+    c.fillStyle='#7c4f22';for(let x=12;x<p.larg;x+=22)c.fillRect(sx+x,baseY-7,3,7);
+  });
   /* tábua: cresce em pé (-90°) e deita até ficar RETA (0°) sobre os pilares */
   if(ponTabua>0){
     c.save();c.translate(ponOrigem()-cam,baseY);c.rotate(ponAng);
@@ -156,6 +163,8 @@ function ponLoop(t,gen){
     const destino=pousou?Math.min(fimTabua,prox.x+prox.larg-24):fimTabua;
     if(ponHeroiX>=destino){
       if(pousou){
+        /* a ponte atravessada fica no lugar, formando o caminho atrás */
+        ponPontes.push({x:ponOrigem(),larg:ponTabua});
         const centro=prox.tipo==='pilar'&&Math.abs(fimTabua-(prox.x+prox.larg/2))<=7;
         ponTrav++;ponAtual++;
         if(prox.tipo==='final'){
@@ -198,7 +207,7 @@ function ponLoop(t,gen){
 }
 function startPon(){
   ponPts=0;ponTrav=0;ponVidas=3;ponOn=true;ponPaused=false;ponFx=[];
-  ponGerarMundo();ponAtual=0;ponCamX=0;ponCamAlvo=0;
+  ponGerarMundo();ponAtual=0;ponCamX=0;ponCamAlvo=0;ponPontes=[];
   ponFase='espera';ponTabua=0;ponAng=0;ponHeroiX=ponPosicaoEspera();ponQueda=0;
   ponMsg='Na margem do rio: segure!';ponMsgT=2.4;
   $('ponOverlay').classList.add('hide');
