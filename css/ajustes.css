@@ -257,3 +257,24 @@ body.dia .car-btn:hover,body.dia .car-btn:focus-visible,
 body.dia .tabs-btn:hover,body.dia .tabs-btn:focus-visible,
 body.dia .dado-dado:hover,body.dia .dado-dado:focus-visible,
 body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
+/* Botões do topo (Perfil/Sair/Sobre/Administrador/Som/Dia-Noite e o
+   #fs): a regra antiga em partidas.css usa IDs com border:none, que
+   vence por especificidade a reserva geral acima — sem borda, o hover
+   só trocava a cor de uma borda inexistente. Aqui a reserva é refeita
+   com os mesmos IDs; o padding compensa os 2px para o tamanho externo
+   continuar o mesmo, e o hover/foco mostra a borda marrom dourada
+   sobre o fundo dourado nos dois temas, sem deslocar nada. */
+#fs,#somBtn,#infoBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{
+  border:2px solid transparent;padding:4px 10px}
+#fs:hover,#fs:focus-visible,
+#somBtn:hover,#somBtn:focus-visible,
+#infoBtn:hover,#infoBtn:focus-visible,
+#temaBtn:hover,#temaBtn:focus-visible,
+#adminBtn:hover,#adminBtn:focus-visible,
+#perfilBtn:hover,#perfilBtn:focus-visible,
+#sairBtn:hover,#sairBtn:focus-visible{border-color:#8a5a00}
+@media(min-width:641px) and (max-width:1350px){
+  #somBtn,#infoBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:4px 7px}}
+@media(max-width:640px){
+  #fs,#somBtn,#infoBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:0}
+  .player-linha #perfilBtn,.player-linha #sairBtn{padding:4px 6px}}
