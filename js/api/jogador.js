@@ -1,6 +1,7 @@
-// Cadastro e login do jogador (perfil Jogador em public.usuarios).
-// Senha só como hash PBKDF2, igual ao controle. Administrador não entra
-// por aqui: continua só no /controle.
+// Cadastro e login do jogador (public.usuarios). Cadastro cria só Jogador;
+// o Entrar aceita qualquer perfil ativo (Jogador ou Administrador) e também
+// o administrador principal das variáveis da Vercel, igual ao /controle.
+// Senha só como hash PBKDF2.
 const crypto=require('crypto');
 const {origemOk,limite,sb,configOk}=require('./_lib');
 function senhaConfere(senha,hash){
@@ -45,8 +46,15 @@ module.exports=async(req,res)=>{
   if(acao==='entrar'){
     if(typeof senha!=='string'||!senha)
       return res.status(400).json({erro:'informe sua senha'});
+    const emailPrincipal=(process.env.CONTROLE_EMAIL||'').trim().toLowerCase();
+    const hashPrincipal=process.env.CONTROLE_SENHA_HASH||'';
+    if(emailPrincipal&&hashPrincipal&&em===emailPrincipal&&senhaConfere(senha,hashPrincipal)){
+      const cadastro=await buscarUsuario(em);
+      const nome=(cadastro&&cadastro.nome)||process.env.CONTROLE_NOME||em.split('@')[0].slice(0,10);
+      return res.status(200).json({ok:true,nome});
+    }
     const u=await buscarUsuario(em);
-    if(u&&u.ativo&&u.perfil==='Jogador'&&senhaConfere(senha,u.senha_hash))
+    if(u&&u.ativo&&senhaConfere(senha,u.senha_hash))
       return res.status(200).json({ok:true,nome:u.nome});
     return res.status(401).json({erro:'e-mail ou senha incorretos'});
   }
