@@ -190,3 +190,27 @@ dialog .filtros{grid-template-columns:1fr}
 
 /* botões das modais de usuário alinhados à direita */
 .modal-acoes{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* Hover de borda em todos os botões, como nos totalizadores do
+   Painel: borda de 2px já reservada e transparente no estado normal
+   (quem já tinha borda — ghost, abas, totalizadores — mantém a sua),
+   então mouse ou foco de teclado só mudam a cor, sem deslocar o
+   layout. Dourados ganham borda marrom dourada nos dois temas;
+   ghost/abas/totalizadores/olhinho ganham dourada à noite e marrom
+   de dia. */
+button,.topo-linha button:not(.ghost),.topo-linha a:not(.ghost),.senha-olho{
+  border:2px solid transparent;transition:border-color .18s ease}
+.senha-olho{border-radius:50%;padding:6px;box-sizing:border-box}
+.senha-olho .olho-fechado{left:6px;top:6px}
+button:not(:disabled):hover,button:not(:disabled):focus-visible,
+.topo-linha a:hover,.topo-linha a:focus-visible{border-color:#8a5a00}
+button.ghost:not(:disabled):hover,button.ghost:not(:disabled):focus-visible,
+a.ghost:hover,a.ghost:focus-visible,
+.abas button:not(:disabled):hover,.abas button:not(:disabled):focus-visible,
+#dashResumo .totalizador:hover,#dashResumo .totalizador:focus-visible,
+.senha-olho:hover,.senha-olho:focus-visible{border-color:#f5c542}
+body.dia button.ghost:not(:disabled):hover,body.dia button.ghost:not(:disabled):focus-visible,
+body.dia a.ghost:hover,body.dia a.ghost:focus-visible,
+body.dia .abas button:not(:disabled):hover,body.dia .abas button:not(:disabled):focus-visible,
+body.dia #dashResumo .totalizador:hover,body.dia #dashResumo .totalizador:focus-visible,
+body.dia .senha-olho:hover,body.dia .senha-olho:focus-visible{border-color:#8a5a00}

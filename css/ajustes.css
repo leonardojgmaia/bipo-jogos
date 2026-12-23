@@ -207,3 +207,53 @@ body.dia #perfilBtn .ic,body.dia #cadastroBtn .ic,body.dia #cadastroModal .auth-
 .tabs button.active{border-color:rgba(138,90,0,.55)}
 body.dia .tabs button{background:rgba(255,246,221,.72);border-color:rgba(122,92,20,.55);color:#3a2a08}
 body.dia .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gold));border-color:#8a5a00;color:#26200a}
+
+/* Hover de borda em todos os botões (mesmo conceito dos totalizadores
+   do Painel): borda de 2px já reservada e transparente no estado
+   normal, então passar o mouse — ou focar pelo teclado — só muda a
+   cor, sem deslocar o layout. Botões dourados ganham borda marrom
+   dourada (visível sobre o dourado nos dois temas); botões escuros,
+   ghost, abas e ícones ganham borda dourada à noite e marrom de dia.
+   Exceções: .perfil-link (nome clicável, sem borda/sombra por decisão
+   anterior, mantém o hover de cor) e #star (alvo do jogo Estrela). */
+button,nav a,#infoBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,
+.auth-olho,.filtro-limpar,.car-btn,.tabs-btn,.dado-dado{
+  border:2px solid transparent;transition:border-color .18s ease}
+.car-btn{transition:opacity .25s,border-color .18s ease}
+.eye,.pause-btn,.fs-btn,.auth-fechar{border-radius:999px;padding:2px}
+.auth-olho{border-radius:50%;padding:6px}
+.auth-olho .olho-fechado{left:6px;top:6px}
+.filtro-limpar{border-radius:50%;padding:4px}
+.dado-dado{border-radius:20px}
+:where(button:not(:disabled):not(.perfil-link):not(#star)):hover,
+:where(button:not(:disabled):not(.perfil-link):not(#star)):focus-visible,
+nav a:hover,nav a:focus-visible,
+#infoBtn:hover,#infoBtn:focus-visible,
+#adminBtn:hover,#adminBtn:focus-visible{border-color:#8a5a00}
+.tabs button:not(:disabled):hover,.tabs button:not(:disabled):focus-visible,
+.end-actions .ghost:hover,.end-actions .ghost:focus-visible,
+.pause-card .ghost:hover,.pause-card .ghost:focus-visible,
+#memGrid button:hover,#memGrid button:focus-visible,
+.eye:hover,.eye:focus-visible,.pause-btn:hover,.pause-btn:focus-visible,
+.fs-btn:hover,.fs-btn:focus-visible,
+.auth-fechar:hover,.auth-fechar:focus-visible,
+.auth-olho:hover,.auth-olho:focus-visible,
+.filtro-limpar:hover,.filtro-limpar:focus-visible,
+.car-btn:hover,.car-btn:focus-visible,
+.tabs-btn:hover,.tabs-btn:focus-visible,
+.dado-dado:hover,.dado-dado:focus-visible,
+nav a:hover,nav a:focus-visible{border-color:#f5c542}
+body.dia .tabs button:not(:disabled):hover,body.dia .tabs button:not(:disabled):focus-visible,
+body.dia .end-actions .ghost:hover,body.dia .end-actions .ghost:focus-visible,
+body.dia .pause-card .ghost:hover,body.dia .pause-card .ghost:focus-visible,
+body.dia #memGrid button:hover,body.dia #memGrid button:focus-visible,
+body.dia .eye:hover,body.dia .eye:focus-visible,
+body.dia .pause-btn:hover,body.dia .pause-btn:focus-visible,
+body.dia .fs-btn:hover,body.dia .fs-btn:focus-visible,
+body.dia .auth-fechar:hover,body.dia .auth-fechar:focus-visible,
+body.dia .auth-olho:hover,body.dia .auth-olho:focus-visible,
+body.dia .filtro-limpar:hover,body.dia .filtro-limpar:focus-visible,
+body.dia .car-btn:hover,body.dia .car-btn:focus-visible,
+body.dia .tabs-btn:hover,body.dia .tabs-btn:focus-visible,
+body.dia .dado-dado:hover,body.dia .dado-dado:focus-visible,
+body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
