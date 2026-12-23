@@ -1,7 +1,7 @@
 /* Cadastro e login do jogador.
    Deslogado: aventureiro "Visitante" (ranking registrado nesse nome),
    com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
-   texto, com o botão Sair ao lado do nome. Sessão em localStorage (nome/e-mail, sem senha). */
+   texto; Perfil e Sair no topo, só logado. Sessão em localStorage (nome/e-mail, sem senha). */
 (function(){
   const cadastro=$('cadastroModal'),entrar=$('entrarModal'),editar=$('editarModal');
   function abrir(modal){
