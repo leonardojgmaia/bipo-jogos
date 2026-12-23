@@ -163,8 +163,11 @@ function ponLoop(t,gen){
     const destino=pousou?Math.min(fimTabua,prox.x+prox.larg-24):fimTabua;
     if(ponHeroiX>=destino){
       if(pousou){
-        /* a ponte atravessada fica no lugar, formando o caminho atrás */
+        /* a ponte atravessada fica no lugar, formando o caminho atrás;
+           zera a tábua atual já aqui, senão ela é desenhada de novo a
+           partir da borda do pilar novo (ponAtual avança) e apaga depois */
         ponPontes.push({x:ponOrigem(),larg:ponTabua});
+        ponTabua=0;ponAng=0;
         const centro=prox.tipo==='pilar'&&Math.abs(fimTabua-(prox.x+prox.larg/2))<=7;
         ponTrav++;ponAtual++;
         if(prox.tipo==='final'){
