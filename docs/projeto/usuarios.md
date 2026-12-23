@@ -12,5 +12,7 @@ porteiro (`js/api/controle.js`) com a chave secreta na Vercel.
 
 No painel: filtro por perfil/status e pesquisa, adicionar em modal pelo botão
 "+ Adicionar" ao lado do título "Usuários" (modal trava a rolagem do fundo),
-suspender/ativar, remover e trocar perfil. No card, Status à esquerda e Perfil
-à direita, ao lado do Status (não do nome), sem cortar o texto do perfil.
+suspender/ativar, remover e trocar perfil. Não há coluna Status: o botão
+Suspender/Ativar indica a situação (e o filtro por status continua), com
+Ativar e Suspender sempre do mesmo tamanho. No card mobile, Perfil ocupa a
+largura toda, sem cortar o texto do perfil.
