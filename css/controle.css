@@ -187,3 +187,6 @@ body.dia #nomeUsuario .perfil-ic{color:#bfe3ff}
 dialog{width:min(92vw,420px)}
 dialog .filtros{grid-template-columns:1fr}
 }
+
+/* botões das modais de usuário alinhados à direita */
+.modal-acoes{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
