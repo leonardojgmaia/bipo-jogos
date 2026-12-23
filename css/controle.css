@@ -271,3 +271,15 @@ body.dia .nome-ic .ic-usuario{color:#bfe3ff}
 @media(max-width:640px){
 .nome-ic .ic-jogo,.nome-ic .ic-usuario{width:18px;height:18px}
 }
+
+/* Avatar grande nas modais Adicionar/Editar usuário, como no modal
+   de Perfil do jogo: boneco no círculo, fundo roxo escuro à noite
+   e azul clarinho de dia, centralizado acima do título. A altura
+   continua limitada a 92dvh com rolagem interna do dialog. */
+.modal-usuario>h2{text-align:center;margin:8px 0 14px}
+.modal-usuario-avatar{display:flex;justify-content:center}
+.modal-usuario-avatar svg{width:104px;height:104px;color:#2b1a5e}
+body.dia .modal-usuario-avatar svg{color:#bfe3ff}
+@media(max-width:640px){
+.modal-usuario-avatar svg{width:88px;height:88px}
+}
