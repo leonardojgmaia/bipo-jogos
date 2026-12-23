@@ -10,6 +10,13 @@ function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
 let mensagens=[],ranking=[],usuarios=[],editandoId=null,removendoId=null;
 const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
+/* ícones ao lado dos nomes: jogo usa os mesmos ICONES do perfil
+   (símbolos em controle.html); usuário/jogador usa o avatar, com
+   fundo roxo escuro à noite e azul clarinho de dia (via CSS) */
+const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte'};
+const icJogo=g=>ICONES[g]?'<svg class="ic-jogo" aria-hidden="true"><use href="#'+ICONES[g]+'"/></svg>':'';
+const nomeJogo=g=>'<span class="nome-ic">'+icJogo(g)+'<span>'+esc(NOMES[g]||g)+'</span></span>';
+const nomePessoa=n=>'<span class="nome-ic"><svg class="ic-usuario" aria-hidden="true"><use href="#i-avatar"/></svg><span>'+esc(n)+'</span></span>';
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
 async function api(caminho,opcoes={}){
@@ -50,7 +57,7 @@ function renderMensagens(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('msgTotal').textContent=lista.length+' mensagem(ns)';
-  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+esc(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Ações"><button type="button" class="ghost btn-pequeno" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'">'+(!m.visto?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12s3.5 6 9 6c2 0 3.7-.7 5.2-1.8M21 12s-1.2 2.2-3.2 3.9M9.9 5.2A9.4 9.4 0 0 1 12 5c6.5 0 10 7 10 7M6.6 7.1C3.9 8.9 2 12 2 12M4 4l16 16"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>')+'<span class="btn-txt">'+(m.visto?'Visto':'Não visto')+'</span></button></td></tr>').join('')
+  $('msgCorpo').innerHTML=lista.map(m=>'<tr><td data-rotulo="Data">'+esc(fmtData(m.criado_em))+'</td><td data-rotulo="Nome">'+nomePessoa(m.nome)+'</td><td data-rotulo="Assunto">'+esc(m.assunto)+'</td><td data-rotulo="Mensagem">'+esc(m.mensagem)+'</td><td data-rotulo="Ações"><button type="button" class="ghost btn-pequeno" data-visto="'+m.id+'" data-estado="'+(m.visto?'marcar_nao_visto':'marcar_visto')+'" aria-label="'+(m.visto?'Marcar como não vista':'Marcar como vista')+'">'+(!m.visto?'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12s3.5 6 9 6c2 0 3.7-.7 5.2-1.8M21 12s-1.2 2.2-3.2 3.9M9.9 5.2A9.4 9.4 0 0 1 12 5c6.5 0 10 7 10 7M6.6 7.1C3.9 8.9 2 12 2 12M4 4l16 16"/></svg>':'<svg class="btn-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>')+'<span class="btn-txt">'+(m.visto?'Visto':'Não visto')+'</span></button></td></tr>').join('')
     ||'<tr><td colspan="6">Nenhuma mensagem encontrada.</td></tr>';
   document.querySelectorAll('[data-visto]').forEach(b=>b.addEventListener('click',async()=>{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:b.dataset.estado,id:Number(b.dataset.visto)})});
@@ -72,14 +79,14 @@ function renderRanking(){
   const medalhaControle=x=>{const i=(medalhas[x.game]||[]).indexOf(x.player);if(i<0)return '';
     const cores=['#f5c542','#c0c6ce','#cd7f32'];
     return '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:5px" aria-label="'+['Ouro','Prata','Bronze'][i]+'"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="'+cores[i]+'"/></svg>'};
-  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+esc(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+esc(NOMES[x.game]||x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
+  $('rankCorpo').innerHTML=lista.map(x=>'<tr><td data-rotulo="Jogador">'+nomePessoa(x.player)+medalhaControle(x)+'</td><td data-rotulo="Jogo">'+nomeJogo(x.game)+'</td><td data-rotulo="Recorde">'+esc(x.points)+' pts</td><td data-rotulo="Atualizado">'+esc(fmtData(x.updated_at))+'</td></tr>').join('')
     ||'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
 }
 const CORES=['#f5c542','#7ee8c7','#ff7aa8','#7cc7ff','#b388ff','#ffb26b','#8fce62','#e2543e'];
 function barras(el,itens){
   if(!itens.length){el.innerHTML='<p>Nenhum dado ainda.</p>';return}
   const max=Math.max(1,...itens.map(i=>i.valor));
-  el.innerHTML='<div class="grafico">'+itens.map(i=>'<div class="barra-linha"><span>'+esc(i.nome)+'</span><span class="barra"><i style="width:'+Math.round(i.valor/max*100)+'%"></i></span><strong>'+i.valor+'</strong></div>').join('')+'</div>';
+  el.innerHTML='<div class="grafico">'+itens.map(i=>'<div class="barra-linha"><span class="nome-ic">'+(i.icone||'')+'<span>'+esc(i.nome)+'</span></span><span class="barra"><i style="width:'+Math.round(i.valor/max*100)+'%"></i></span><strong>'+i.valor+'</strong></div>').join('')+'</div>';
 }
 function pizza(el,itens){
   const total=itens.reduce((a,i)=>a+i.valor,0)||1;let ang=0;
@@ -91,7 +98,7 @@ function pizza(el,itens){
     return itens.length===1?'<circle cx="90" cy="90" r="80" fill="'+CORES[0]+'"/>'
       :'<path d="M90 90 L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A80 80 0 '+grande+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+CORES[f.idx%CORES.length]+'"/>'}).join('');
   el.innerHTML='<div class="pizza"><svg width="180" height="180" viewBox="0 0 180 180" role="img">'+paths+'</svg><ul class="legenda">'
-    +itens.map((i,idx)=>'<li><i style="background:'+CORES[idx%CORES.length]+'"></i>'+esc(i.nome)+' — '+i.valor+' ('+Math.round(i.valor/total*100)+'%)</li>').join('')+'</ul></div>';
+    +itens.map((i,idx)=>'<li><i style="background:'+CORES[idx%CORES.length]+'"></i><span class="nome-ic">'+(i.icone||'')+'<span>'+esc(i.nome)+'</span></span> — '+i.valor+' ('+Math.round(i.valor/total*100)+'%)</li>').join('')+'</ul></div>';
 }
 function crescimento(primeiros){
   const porDia={};Object.values(primeiros).forEach(d=>porDia[d]=(porDia[d]||0)+1);
@@ -123,9 +130,9 @@ function renderDashboard(){
     }else aba(destino);
   }));
   const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
-  barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v})).sort((a,b)=>b.valor-a.valor));
+  barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v,icone:icJogo(g)})).sort((a,b)=>b.valor-a.valor));
   const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
-  const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v})).sort((a,b)=>b.valor-a.valor);
+  const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v,icone:'<svg class="ic-usuario" aria-hidden="true"><use href="#i-avatar"/></svg>'})).sort((a,b)=>b.valor-a.valor);
   const pizzaItens=top.slice(0,5);
   if(top.length>5)pizzaItens.push({nome:'Outros',valor:top.slice(5).reduce((a,i)=>a+i.valor,0)});
   pizza($('dashJogadores'),pizzaItens);
@@ -156,16 +163,16 @@ function renderJogos(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.registros-a.registros||b.recorde-a.recorde);
   $('jogosTotal').textContent=lista.length+' jogo(s)';
-  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+esc(j.nome)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador recorde">'+esc(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+esc(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+esc(j.ultimoJogador)+'</td></tr>').join('')
+  $('jogosCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogo">'+nomeJogo(j.game)+'</td><td data-rotulo="Registros">'+j.registros+'</td><td data-rotulo="Recorde">'+j.recorde+' pts</td><td data-rotulo="Jogador recorde">'+nomePessoa(j.jogador)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td><td data-rotulo="Primeiro jogador">'+nomePessoa(j.primeiroJogador)+'</td><td data-rotulo="Último jogador">'+nomePessoa(j.ultimoJogador)+'</td></tr>').join('')
     ||'<tr><td colspan="8">Nenhum jogo encontrado.</td></tr>';
 }
 function renderJogadores(){
   const q=$('jogadoresBusca').value.trim().toLowerCase(),ordem=$('jogadoresOrdem').value;
   const porJogador={};
-  ranking.forEach(x=>{const j=porJogador[x.player]=porJogador[x.player]||{nome:x.player,jogos:0,pontos:0,ultimo:'',primeiro:'',primeiroJogo:'',ultimoJogo:''};
+  ranking.forEach(x=>{const j=porJogador[x.player]=porJogador[x.player]||{nome:x.player,jogos:0,pontos:0,ultimo:'',primeiro:'',primeiroJogo:'',ultimoJogo:'',primeiroJogoChave:'',ultimoJogoChave:''};
     j.jogos++;j.pontos+=x.points;
-    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogo=NOMES[x.game]||x.game}
-    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogo=NOMES[x.game]||x.game}});
+    if(!j.primeiro||String(x.updated_at)<j.primeiro){j.primeiro=String(x.updated_at);j.primeiroJogo=NOMES[x.game]||x.game;j.primeiroJogoChave=x.game}
+    if(String(x.updated_at)>j.ultimo){j.ultimo=String(x.updated_at);j.ultimoJogo=NOMES[x.game]||x.game;j.ultimoJogoChave=x.game}});
   let lista=Object.values(porJogador).filter(j=>!q||j.nome.toLowerCase().includes(q));
   lista.sort((a,b)=>ordem==='menos'?a.jogos-b.jogos||b.pontos-a.pontos
     :ordem==='recentes'?b.ultimo.localeCompare(a.ultimo)
@@ -174,7 +181,7 @@ function renderJogadores(){
     :ordem==='nome-desc'?b.nome.localeCompare(a.nome)
     :b.jogos-a.jogos||b.pontos-a.pontos);
   $('jogadoresTotal').textContent=lista.length+' jogador(es)';
-  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+esc(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+esc(j.primeiroJogo)+'</td><td data-rotulo="Último jogo">'+esc(j.ultimoJogo)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
+  $('jogadoresCorpo').innerHTML=lista.map(j=>'<tr><td data-rotulo="Jogador">'+nomePessoa(j.nome)+'</td><td data-rotulo="Jogos jogados">'+j.jogos+'</td><td data-rotulo="Pontos">'+j.pontos+' pts</td><td data-rotulo="Primeiro jogo">'+nomeJogo(j.primeiroJogoChave)+'</td><td data-rotulo="Último jogo">'+nomeJogo(j.ultimoJogoChave)+'</td><td data-rotulo="Primeiro registro">'+esc(fmtData(j.primeiro))+'</td><td data-rotulo="Último registro">'+esc(fmtData(j.ultimo))+'</td></tr>').join('')
     ||'<tr><td colspan="7">Nenhum jogador encontrado.</td></tr>';
 }
 ['jogosBusca','jogosOrdem'].forEach(id=>$(id).addEventListener('input',renderJogos));
@@ -196,7 +203,7 @@ function renderUsuarios(){
     :ordem==='status'?(b.ativo-a.ativo)||a.nome.localeCompare(b.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('usrTotal').textContent=lista.length+' usuário(s)';
-  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+esc(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
+  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+nomePessoa(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
     +'</select></td>'

@@ -256,3 +256,18 @@ body.dia .remover-texto strong{color:#8a5a00}
 .topo-linha button.logo-controle:hover,.topo-linha button.logo-controle:focus-visible{border-color:#f5c542}
 body.dia .topo-linha button.logo-controle:hover,body.dia .topo-linha button.logo-controle:focus-visible{border-color:#8a5a00}
 @media(max-width:640px){.logo-controle .logo-titulo{font-size:.8rem}.topo-linha button.logo-controle{width:auto;min-width:0;height:auto;padding:2px 6px 2px 2px}}
+
+/* Ícone ao lado de nome de jogo/usuário/jogador em todo o controle:
+   jogo = mesmo ícone do perfil; usuário = avatar com fundo roxo
+   escuro à noite e azul clarinho de dia. Uma linha, alinhado. */
+.nome-ic{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle;max-width:100%}
+.nome-ic>span{overflow:hidden;text-overflow:ellipsis}
+.nome-ic .ic-jogo,.nome-ic .ic-usuario{width:20px;height:20px;flex:none}
+.nome-ic .ic-usuario{color:#2b1a5e}
+body.dia .nome-ic .ic-usuario{color:#bfe3ff}
+.barra-linha .nome-ic{min-width:0}
+.legenda .nome-ic{vertical-align:middle}
+.remover-texto .nome-ic{vertical-align:-5px}
+@media(max-width:640px){
+.nome-ic .ic-jogo,.nome-ic .ic-usuario{width:18px;height:18px}
+}
