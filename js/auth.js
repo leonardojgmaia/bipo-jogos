@@ -3,18 +3,29 @@
    com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
    texto, com o botão Sair ao lado do nome. Sessão em localStorage (nome/e-mail, sem senha). */
 (function(){
-  const cadastro=$('cadastroModal'),entrar=$('entrarModal');
+  const cadastro=$('cadastroModal'),entrar=$('entrarModal'),editar=$('editarModal');
   function abrir(modal){
     document.body.classList.add('modal-aberto');
     modal.showModal();
     const primeiro=modal.querySelector('input');if(primeiro)primeiro.focus();
   }
   function fechar(modal){modal.close()}
-  [cadastro,entrar].forEach(modal=>{
-    modal.addEventListener('close',()=>document.body.classList.remove('modal-aberto'));
+  [cadastro,entrar,editar].forEach(modal=>{
+    modal.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('modal-aberto')});
     /* só o X fecha: Esc não fecha */
     modal.addEventListener('cancel',e=>e.preventDefault());
     modal.querySelector('[data-auth-fechar]').addEventListener('click',()=>fechar(modal));
+  });
+  $('perfilEditarBtn').addEventListener('click',()=>{
+    const s=sessaoJogador();if(!s)return;
+    $('editarNome').value=s.nome;$('editarEmail').value=s.email||'';
+    $('editarErro').textContent='';
+    ['editarSenhaAtual','editarSenha','editarSenha2'].forEach(id=>{
+      const i=$(id);i.value='';i.type='password';
+      const olho=document.querySelector('[data-olho="'+id+'"]');
+      if(olho){olho.classList.remove('exibindo');olho.setAttribute('aria-pressed','false');olho.setAttribute('aria-label','Mostrar senha')}
+    });
+    abrir(editar);
   });
   $('cadastroBtn').addEventListener('click',()=>abrir(cadastro));
   $('entrarBtn').addEventListener('click',()=>abrir(entrar));
@@ -88,5 +99,26 @@
     if(!senha){erro.textContent='Informe sua senha.';return}
     const j=await enviar('entrar',{email,senha},erro,e.target.querySelector('.auth-enviar'));
     if(j){fechar(entrar);reconhecer(j.nome,email)}
+  });
+  $('editarForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const s=sessaoJogador(),erro=$('editarErro');
+    if(!s){erro.textContent='Entre na sua conta para editar.';return}
+    const nome=$('editarNome').value.trim(),email=$('editarEmail').value.trim(),
+      senhaAtual=$('editarSenhaAtual').value,senha=$('editarSenha').value,senha2=$('editarSenha2').value;
+    if(!nome){erro.textContent='Informe seu nome de aventureiro.';return}
+    if(nome.toLowerCase()==='visitante'){erro.textContent='"Visitante" é o nome de quem não está logado, escolha outro nome.';return}
+    if(!emailOk(email)){erro.textContent='Informe um e-mail válido.';return}
+    if(!senhaAtual){erro.textContent='Informe sua senha atual para salvar.';$('editarSenhaAtual').focus();return}
+    if(senha&&senha.length<8){erro.textContent='A nova senha precisa de 8 ou mais caracteres.';return}
+    if(senha!==senha2){erro.textContent='As senhas não conferem.';$('editarSenha2').focus();return}
+    const j=await enviar('editar',{emailAtual:s.email,nome,email,senhaAtual,...(senha?{senha,senha2}:{})},
+      erro,e.target.querySelector('.auth-enviar'));
+    if(j){
+      fechar(editar);
+      reconhecer(j.nome,j.email||email);
+      /* perfil (ainda aberto atrás) atualiza já com o nome novo */
+      if($('perfilModal').open&&window.abrirPerfil)abrirPerfil(j.nome);
+    }
   });
 })();

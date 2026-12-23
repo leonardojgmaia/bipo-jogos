@@ -18,6 +18,9 @@
     const pos=geral.findIndex(([n])=>n===nome),minhaPos=geral.findIndex(([n])=>n===eu);
     const pontos=pos>=0?geral[pos][1]:0,meusPontos=minhaPos>=0?geral[minhaPos][1]:0;
     $('perfilNome').textContent=nome;
+    /* Editar meu usuário: só no perfil do próprio jogador logado */
+    const sessao=(typeof sessaoJogador==='function')?sessaoJogador():null;
+    $('perfilEditarBtn').hidden=!(sessao&&nome===sessao.nome);
     $('perfilResumo').innerHTML=(pos>=0?'<span>'+(pos+1)+'º de '+geral.length+' no placar geral, com <strong>'+pontos+' pts</strong></span>':'<span>Sem pontos no placar geral ainda</span>')
       +(nome===eu?'<span>Esse é você!</span>':'<span>Você ('+esc(eu)+') tem <strong>'+meusPontos+' pts</strong>'+(minhaPos>=0?', em '+(minhaPos+1)+'º':'')+'</span>'
         +'<span>'+(pontos>meusPontos?'Faltam <strong>'+(pontos-meusPontos)+' pts</strong> para alcançar '+esc(nome):pontos<meusPontos?'Você está <strong>'+(meusPontos-pontos)+' pts</strong> na frente de '+esc(nome)+'!':'Vocês estão empatados!')+'</span>');
@@ -34,7 +37,7 @@
         +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Jogar</button></article>';
     }).join('');
     document.body.classList.add('modal-aberto');
-    modal.showModal();
+    if(!modal.open)modal.showModal();
     car.scrollLeft=0;atualizarSetas();
   }
   function atualizarSetas(){
@@ -72,5 +75,6 @@
   $('perfilFechar').addEventListener('click',fechar);
   $('perfilFechar').addEventListener('pointerdown',e=>{e.stopPropagation()});
   modal.addEventListener('cancel',e=>e.preventDefault());
-  modal.addEventListener('close',()=>document.body.classList.remove('modal-aberto'));
+  modal.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('modal-aberto')});
+  window.abrirPerfil=abrirPerfil;
 })();

@@ -24,13 +24,14 @@ async function buscarUsuario(email){
 }
 /* duplicado case-insensitive por nome ou e-mail (ilike sem curingas do usuário).
    Retorna {nome:boolean,email:boolean} ou null se a conferência falhar. */
-async function duplicado(nome,email){
+async function duplicado(nome,email,excluirId){
   const esc=v=>v.replace(/[%_\\]/g,'\\$&');
-  const q=campo=>sb('usuarios?select=id&'+campo+'=ilike.'+encodeURIComponent(esc(campo==='nome'?nome:email))+'&limit=1');
+  const q=campo=>sb('usuarios?select=id&'+campo+'=ilike.'+encodeURIComponent(esc(campo==='nome'?nome:email))+'&limit=5');
   const [rn,re]=await Promise.all([q('nome'),q('email')]);
   if(!rn.ok||!re.ok)return null;
   const [ln,le]=await Promise.all([rn.json(),re.json()]);
-  return {nome:ln.length>0,email:le.length>0};
+  const outro=rows=>rows.some(r=>r.id!==excluirId);
+  return {nome:outro(ln),email:outro(le)};
 }
 function erroDuplicado(d){
   if(d.nome&&d.email)return 'esse nome e esse e-mail já estão cadastrados, use o Entrar';
@@ -42,7 +43,7 @@ module.exports=async(req,res)=>{
   if(!origemOk(req))return res.status(403).json({erro:'origem'});
   if(req.method!=='POST')return res.status(405).json({erro:'método'});
   if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
-  const {acao,nome,email,senha}=req.body||{};
+  const {acao,nome,email,senha,senha2,emailAtual,senhaAtual}=req.body||{};
   const em=typeof email==='string'?email.trim().toLowerCase():'';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))
     return res.status(400).json({erro:'informe um e-mail válido'});
@@ -82,6 +83,47 @@ module.exports=async(req,res)=>{
     if(u&&u.ativo&&senhaConfere(senha,u.senha_hash))
       return res.status(200).json({ok:true,nome:u.nome});
     return res.status(401).json({erro:'e-mail ou senha incorretos'});
+  }
+  if(acao==='editar'){
+    /* editar o próprio usuário: a sessão local sozinha não prova identidade,
+       então a senha atual é exigida e conferida aqui */
+    const nm=typeof nome==='string'?nome.trim():'';
+    const emAtual=typeof emailAtual==='string'?emailAtual.trim().toLowerCase():'';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emAtual))
+      return res.status(400).json({erro:'entre na sua conta para editar'});
+    if(!nm||nm.length>10)
+      return res.status(400).json({erro:'nome de aventureiro com até 10 caracteres'});
+    if(nm.toLowerCase()==='visitante')
+      return res.status(409).json({erro:'"Visitante" é o nome de quem não está logado, escolha outro nome'});
+    if(typeof senhaAtual!=='string'||!senhaAtual)
+      return res.status(400).json({erro:'informe sua senha atual para salvar'});
+    if(senha!==undefined&&senha!==''&&(typeof senha!=='string'||senha.length<8))
+      return res.status(400).json({erro:'a nova senha precisa de 8 ou mais caracteres'});
+    if(senha&&senha!==senha2)
+      return res.status(400).json({erro:'as senhas não conferem'});
+    const emailPrincipal=(process.env.CONTROLE_EMAIL||'').trim().toLowerCase();
+    const hashPrincipal=process.env.CONTROLE_SENHA_HASH||'';
+    const u=await buscarUsuario(emAtual);
+    if(!u||!u.ativo||!senhaConfere(senhaAtual,u.senha_hash)){
+      /* administrador principal das variáveis: sem cadastro editável */
+      if(emailPrincipal&&hashPrincipal&&emAtual===emailPrincipal&&senhaConfere(senhaAtual,hashPrincipal))
+        return res.status(409).json({erro:'sua conta é a do administrador principal e não tem cadastro editável por aqui'});
+      return res.status(401).json({erro:'senha atual incorreta'});
+    }
+    let dup=await duplicado(nm,em,u.id);
+    if(!dup)return res.status(502).json({erro:'não consegui salvar agora, tente de novo'});
+    if(emailPrincipal&&em===emailPrincipal&&u.email!==emailPrincipal)dup.email=true;
+    if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
+    const dados={nome:nm,email:em};
+    if(senha)dados.senha_hash=gerarHash(senha);
+    const r=await sb('usuarios?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},
+      body:JSON.stringify(dados)});
+    if(r.status===409){ /* corrida entre a conferência e o update */
+      dup=await duplicado(nm,em,u.id);
+      return res.status(409).json({erro:dup?erroDuplicado(dup):'esse e-mail já está cadastrado, use o Entrar'});
+    }
+    if(!r.ok)return res.status(502).json({erro:'não consegui salvar agora, tente de novo'});
+    return res.status(200).json({ok:true,nome:nm,email:em});
   }
   return res.status(400).json({erro:'ação inválida'});
 };

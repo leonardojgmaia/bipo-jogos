@@ -107,3 +107,8 @@ body.dia .visitante-aviso{color:#7a4a00}
 .auth-olho.exibindo .olho-aberto{opacity:0;transform:scaleY(.3)}
 .auth-olho.exibindo .olho-fechado{opacity:1;transform:scaleY(1)}
 .auth-olho:active{transform:translateY(-50%)}
+
+/* Editar meu usuário (só no perfil do próprio logado) */
+.perfil-editar-linha{text-align:center;margin:0 0 12px}
+.perfil-editar{height:42px;border-radius:999px;padding:0 20px;font-weight:800}
+.perfil-editar[hidden]{display:none}
