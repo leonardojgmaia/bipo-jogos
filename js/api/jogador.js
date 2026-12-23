@@ -46,8 +46,19 @@ module.exports=async(req,res)=>{
   if(!configOk(res))return;
   if(!origemOk(req))return res.status(403).json({erro:'origem'});
   if(req.method!=='POST')return res.status(405).json({erro:'método'});
-  if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
   const {acao,nome,email,senha,senha2,emailAtual,senhaAtual,avatar}=req.body||{};
+  /* recuperar o avatar salvo (sessão antiga sem avatar ou avatar trocado
+     no /controle): devolve só o avatar, que já é público no placar;
+     limite próprio pra não gastar as tentativas de login */
+  if(acao==='avatar'){
+    if(!limite(req,60,600000,'jogador-avatar'))return res.status(429).json({erro:'calma ai'});
+    const emAv=typeof email==='string'?email.trim().toLowerCase():'';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emAv))
+      return res.status(400).json({erro:'informe um e-mail válido'});
+    const uAv=await buscarUsuario(emAv);
+    return res.status(200).json({ok:true,avatar:(uAv&&uAv.avatar)||AVATAR_PADRAO});
+  }
+  if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
   const avatarOk=avatar===undefined?null:avatarValido(avatar);
   const em=typeof email==='string'?email.trim().toLowerCase():'';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))

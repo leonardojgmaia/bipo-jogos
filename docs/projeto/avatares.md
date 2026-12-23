@@ -20,7 +20,12 @@ banco**, na coluna `avatar` de `public.usuarios` (texto, padrão
 `querys/supabase-usuarios.sql`). O porteiro valida o id contra a lista
 (`js/api/_lib.js`); id fora da lista é rejeitado. Lista de usuários, login
 do `/controle`, cadastro/login/editar do jogador retornam o avatar, e a
-sessão do jogador o guarda. Se a coluna ainda não existir (SQL não rodado),
+sessão do jogador o guarda. Ao abrir o jogo logado (e ao abrir o Editar
+meu usuário), o cliente recupera o avatar do banco pela ação `avatar` do
+porteiro do jogador (devolve só o avatar, público no placar) e atualiza a
+sessão — sessão antiga sem avatar ou avatar trocado no `/controle` depois
+do login não ficam presos no padrão; no placar, o avatar do banco vence o
+da sessão. Se a coluna ainda não existir (SQL não rodado),
 login e lista continuam funcionando com o padrão, e salvar avatar responde
 pedindo para rodar o SQL. O Humano homem é a mesma figura do avatar atual
 (`#i-avatar`); a Humana é a versão feminina dele.

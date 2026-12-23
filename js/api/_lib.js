@@ -6,8 +6,8 @@ function origemOk(req){
   const o=req.headers.origin||req.headers.referer||'';
   return o.startsWith('https://guildadejogos.vercel.app');
 }
-function limite(req,max,janelaMs){
-  const ip=(req.headers['x-forwarded-for']||'').split(',')[0].trim()||'sem-ip';
+function limite(req,max,janelaMs,chave){
+  const ip=((req.headers['x-forwarded-for']||'').split(',')[0].trim()||'sem-ip')+(chave?'|'+chave:'');
   const agora=Date.now(),lista=(hits.get(ip)||[]).filter(t=>agora-t<janelaMs);
   if(lista.length>=max)return false;
   lista.push(agora);hits.set(ip,lista);return true;

@@ -67,7 +67,8 @@
   function atualizarAvatarTopo(){
     const el=$('perfilBtnAvatar');if(!el)return;
     const s=sessaoJogador();
-    const id=s&&Avatares.obter(s.avatar)?s.avatar:Avatares.padrao;
+    const av=s&&typeof avatarDoJogador==='function'?avatarDoJogador(s.nome):(s&&s.avatar);
+    const id=Avatares.obter(av)?av:Avatares.padrao;
     el.innerHTML=Avatares.svg(id,document.body.classList.contains('dia'));
   }
   window.atualizarAvatarTopo=atualizarAvatarTopo;
@@ -83,7 +84,26 @@
     modal.addEventListener('cancel',e=>e.preventDefault());
     modal.querySelector('[data-auth-fechar]').addEventListener('click',()=>fechar(modal));
   });
-  $('perfilEditarBtn').addEventListener('click',()=>{
+  /* busca o avatar salvo no banco e atualiza a sessão (sessão antiga
+     sem avatar, ou avatar trocado no /controle depois do login) */
+  async function recuperarAvatarBanco(){
+    const s=sessaoJogador();if(!s||!s.email)return;
+    try{
+      const r=await fetch('/api/jogador',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({acao:'avatar',email:s.email})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok&&Avatares.obter(j.avatar)){
+        if(window.registrarAvatarJogador)registrarAvatarJogador(s.nome,j.avatar);
+        if(j.avatar!==s.avatar){
+          localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:s.nome,email:s.email,avatar:j.avatar}));
+          aplicarEstado();
+        }else atualizarAvatarTopo();
+      }
+    }catch(e){}
+  }
+  window.recuperarAvatarBanco=recuperarAvatarBanco;
+  $('perfilEditarBtn').addEventListener('click',async ()=>{
+    await recuperarAvatarBanco();
     const s=sessaoJogador();if(!s)return;
     $('editarNome').value=s.nome;$('editarEmail').value=s.email||'';
     $('editarErro').textContent='';
@@ -135,6 +155,7 @@
     const atual=sessaoJogador();
     const av=typeof avatar==='string'&&avatar?avatar:(atual&&atual.avatar)||'humano-homem';
     localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:limpo,email:String(email||''),avatar:av}));
+    if(window.registrarAvatarJogador)registrarAvatarJogador(limpo,av);
     aplicarEstado();
     /* recordes locais desse nome sobem para o placar global */
     const mine=store.scores()[limpo]||{};
@@ -145,6 +166,7 @@
     aplicarEstado();
   });
   aplicarEstado();
+  recuperarAvatarBanco();
   async function enviar(acao,dados,erroEl,botao){
     erroEl.textContent='';botao.disabled=true;
     try{

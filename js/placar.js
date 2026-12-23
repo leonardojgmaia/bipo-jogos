@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 /* Sessão do jogador (nome/e-mail/avatar, sem senha): sem login, Visitante */
 function sessaoJogador(){try{const s=JSON.parse(localStorage.getItem('guilda-jogador-sessao')||'null');
-  return s&&s.nome?{nome:String(s.nome).slice(0,10),email:String(s.email||''),avatar:String(s.avatar||'humano-homem')}:null}catch(e){return null}}
+  return s&&s.nome?{nome:String(s.nome).slice(0,10),email:String(s.email||''),avatar:String(s.avatar||'')}:null}catch(e){return null}}
 const store={
   get player(){return localStorage.getItem('bipo-hub-player')||''},
   set player(v){localStorage.setItem('bipo-hub-player',v)},
@@ -26,10 +26,18 @@ let placarGlobal=null;
    linhas; sem cadastro ou sem a coluna, padrão humano-homem) */
 let avataresJogadores={};
 function avatarDoJogador(nome){
+  /* o avatar do banco (porteiro) vence o da sessão: sessão antiga pode
+     não ter avatar ou ter um trocado depois no /controle */
+  const doBanco=avataresJogadores[nome]||avataresJogadores[String(nome).toLowerCase()];
+  if(doBanco)return doBanco;
   const s=(typeof sessaoJogador==='function')?sessaoJogador():null;
   if(s&&s.nome===nome&&s.avatar)return s.avatar;
-  return avataresJogadores[nome]||'humano-homem';
+  return 'humano-homem';
 }
+function registrarAvatarJogador(nome,avatar){
+  if(nome&&avatar){avataresJogadores[nome]=avatar;avataresJogadores[String(nome).toLowerCase()]=avatar}
+}
+window.registrarAvatarJogador=registrarAvatarJogador;
 function icAvatarJogador(nome){
   if(typeof Avatares==='undefined')return '';
   const id=Avatares.obter(avatarDoJogador(nome))?avatarDoJogador(nome):Avatares.padrao;
@@ -43,8 +51,13 @@ async function carregarPlacarGlobal(){
     if(!r.ok)return;
     const rows=await r.json(),all={};
     rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points);
-      if(x.avatar)avataresJogadores[x.player]=x.avatar});
-    placarGlobal=all;renderScores();
+      if(x.avatar)registrarAvatarJogador(x.player,x.avatar)});
+    placarGlobal=all;
+    const s=typeof sessaoJogador==='function'?sessaoJogador():null;
+    if(s){const av=avatarDoJogador(s.nome);
+      if(av&&av!==s.avatar){try{localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:s.nome,email:s.email,avatar:av}))}catch(e){}
+        if(window.atualizarAvatarTopo)atualizarAvatarTopo();}}
+    renderScores();
     const locais=store.scores();
     Object.entries(locais).forEach(([n,g])=>Object.entries(g).forEach(([k,v])=>{
       if(v>((all[n]||{})[k]||0))enviarPlacar(n,k,v)}));
