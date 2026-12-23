@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
-/* Sessão do jogador (nome/e-mail, sem senha): sem login, o aventureiro é Visitante */
+/* Sessão do jogador (nome/e-mail/avatar, sem senha): sem login, Visitante */
 function sessaoJogador(){try{const s=JSON.parse(localStorage.getItem('guilda-jogador-sessao')||'null');
-  return s&&s.nome?{nome:String(s.nome).slice(0,10),email:String(s.email||'')}:null}catch(e){return null}}
+  return s&&s.nome?{nome:String(s.nome).slice(0,10),email:String(s.email||''),avatar:String(s.avatar||'humano-homem')}:null}catch(e){return null}}
 const store={
   get player(){return localStorage.getItem('bipo-hub-player')||''},
   set player(v){localStorage.setItem('bipo-hub-player',v)},

@@ -2,7 +2,8 @@
 
 Tabela `usuarios` no Supabase (criada por `querys/supabase-usuarios.sql`):
 `id`, `nome`, `email` (único), `senha_hash` (só hash PBKDF2 — nunca a senha),
-`perfil` (`Administrador` ou `Jogador`), `ativo`, `criado_em`. RLS ligado, sem
+`perfil` (`Administrador` ou `Jogador`), `ativo`, `avatar` (id classe+sexo,
+padrão `humano-homem`, ver `avatares.md`), `criado_em`. RLS ligado, sem
 acesso público; grants só para `service_role`, e todo acesso passa pelo
 porteiro (`js/api/controle.js`) com a chave secreta na Vercel.
 

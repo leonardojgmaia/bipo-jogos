@@ -3,7 +3,7 @@
 // (Vercel); sessões assinadas com CONTROLE_SECRET (Vercel). Usuários criados
 // no painel ficam na tabela usuarios do Supabase, senha só como hash.
 const crypto=require('crypto');
-const {origemOk,limite,sb,configOk}=require('./_lib');
+const {origemOk,limite,sb,configOk,AVATAR_PADRAO,avatarValido,faltaColunaAvatar,ERRO_AVATAR_SQL}=require('./_lib');
 const EMAIL=(process.env.CONTROLE_EMAIL||'').trim().toLowerCase();
 const HASH=process.env.CONTROLE_SENHA_HASH||'';
 const SECRET=process.env.CONTROLE_SECRET||'';
@@ -35,10 +35,15 @@ function gerarHash(senha){
   return 'pbkdf2$210000$'+salt.toString('base64')+'$'+calc.toString('base64');
 }
 async function buscarUsuario(email){
-  const r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo&email=eq.'+encodeURIComponent(email)+'&limit=1');
+  /* com avatar; se a coluna ainda não existir (SQL não rodado), tenta sem
+     ela para o login atual não quebrar */
+  let r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo,avatar&email=eq.'+encodeURIComponent(email)+'&limit=1');
+  if(!r.ok)r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo&email=eq.'+encodeURIComponent(email)+'&limit=1');
   if(!r.ok)return null;
   const rows=await r.json();
-  return rows[0]||null;
+  const u=rows[0]||null;
+  if(u)u.avatar=avatarValido(u.avatar)||AVATAR_PADRAO;
+  return u;
 }
 /* duplicado case-insensitive por nome ou e-mail (ilike sem curingas do usuário),
    mesmo padrão do cadastro de jogador. Retorna {nome,email} ou null se falhar. */
@@ -71,12 +76,12 @@ module.exports=async(req,res)=>{
     if(em===EMAIL&&senhaConfere(senha,HASH)){
       const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
       const cadastro=await buscarUsuario(em);
-      return res.status(200).json({ok:true,token,nome:(cadastro&&cadastro.nome)||process.env.CONTROLE_NOME||em});
+      return res.status(200).json({ok:true,token,nome:(cadastro&&cadastro.nome)||process.env.CONTROLE_NOME||em,avatar:(cadastro&&cadastro.avatar)||AVATAR_PADRAO});
     }
     const u=await buscarUsuario(em);
     if(u&&u.ativo&&u.perfil==='Administrador'&&senhaConfere(senha,u.senha_hash)){
       const token=assinar({email:em,perfil:'Administrador',exp:Date.now()+12*3600*1000});
-      return res.status(200).json({ok:true,token,nome:u.nome});
+      return res.status(200).json({ok:true,token,nome:u.nome,avatar:u.avatar});
     }
     return res.status(401).json({erro:'e-mail ou senha incorretos, ou usuario suspenso/sem acesso'});
   }
@@ -95,14 +100,18 @@ module.exports=async(req,res)=>{
       return res.status(200).json({ranking:await r.json()});
     }
     if(tipo==='usuarios'){
-      const r=await sb('usuarios?select=id,nome,email,perfil,ativo,criado_em&order=criado_em.desc&limit=500');
+      let r=await sb('usuarios?select=id,nome,email,perfil,ativo,criado_em,avatar&order=criado_em.desc&limit=500');
+      if(!r.ok) /* coluna avatar ainda não criada: lista sem ela, padrão */
+        r=await sb('usuarios?select=id,nome,email,perfil,ativo,criado_em&order=criado_em.desc&limit=500');
       if(!r.ok)return res.status(502).json({erro:'tabela usuarios indisponivel: rode o querys/supabase-usuarios.sql'});
-      return res.status(200).json({usuarios:await r.json()});
+      const usuarios=(await r.json()).map(u=>({...u,avatar:avatarValido(u.avatar)||AVATAR_PADRAO}));
+      return res.status(200).json({usuarios});
     }
     return res.status(400).json({erro:'tipo invalido'});
   }
   if(req.method==='POST'){
-    const {acao,id,nome,email,senha,perfil,ativo}=corpo;
+    const {acao,id,nome,email,senha,perfil,ativo,avatar}=corpo;
+    const avatarOk=avatar===undefined?AVATAR_PADRAO:avatarValido(avatar);
     if(acao==='criar_usuario'){
       if(typeof nome!=='string'||!nome.trim()||nome.length>60||
          typeof email!=='string'||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||
@@ -115,14 +124,15 @@ module.exports=async(req,res)=>{
       if(!dup)return res.status(502).json({erro:'nao consegui criar agora, tente de novo'});
       if(EMAIL&&em===EMAIL)dup.email=true;
       if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
+      if(!avatarOk)return res.status(400).json({erro:'avatar invalido'});
       const r=await sb('usuarios',{method:'POST',headers:{Prefer:'return=minimal'},
         body:JSON.stringify({nome:nm,email:em,
-          senha_hash:gerarHash(senha),perfil,ativo:true})});
+          senha_hash:gerarHash(senha),perfil,ativo:true,avatar:avatarOk})});
       if(r.status===409){ /* corrida: alguém cadastrou entre a conferência e o insert */
         dup=await duplicado(nm,em);
         return res.status(409).json({erro:dup?erroDuplicado(dup):'já existe usuário com esse e-mail'});
       }
-      if(!r.ok)return res.status(502).json({erro:'nao consegui criar (tabela usuarios existe?)'});
+      if(!r.ok)return res.status(502).json({erro:await faltaColunaAvatar(r)?ERRO_AVATAR_SQL:'nao consegui criar (tabela usuarios existe?)'});
       return res.status(201).json({ok:true});
     }
     if(acao==='editar_usuario'){
@@ -143,7 +153,8 @@ module.exports=async(req,res)=>{
       if(!dup)return res.status(502).json({erro:'nao consegui editar agora, tente de novo'});
       if(EMAIL&&em===EMAIL&&atual.email!==EMAIL)dup.email=true;
       if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
-      const dados={nome:nm,email:em,perfil,ativo};
+      if(!avatarOk)return res.status(400).json({erro:'avatar invalido'});
+      const dados={nome:nm,email:em,perfil,ativo,avatar:avatarOk};
       if(senha)dados.senha_hash=gerarHash(senha);
       const r=await sb('usuarios?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},
         body:JSON.stringify(dados)});
@@ -151,7 +162,7 @@ module.exports=async(req,res)=>{
         dup=await duplicado(nm,em,id);
         return res.status(409).json({erro:dup?erroDuplicado(dup):'já existe usuário com esse e-mail'});
       }
-      if(!r.ok)return res.status(502).json({erro:'nao consegui editar (tabela usuarios existe?)'});
+      if(!r.ok)return res.status(502).json({erro:await faltaColunaAvatar(r)?ERRO_AVATAR_SQL:'nao consegui editar (tabela usuarios existe?)'});
       return res.status(200).json({ok:true});
     }
     if(acao==='marcar_visto'||acao==='marcar_nao_visto'){

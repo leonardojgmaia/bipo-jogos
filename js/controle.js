@@ -2,12 +2,12 @@
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token=sessionStorage.getItem('guilda-controle-token')||'';
-function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);if(window.renderizarAvataresModal)renderizarAvataresModal();$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
+function aplicarTemaControle(dia){document.body.classList.toggle('dia',dia);if(window.renderizarAvataresModal)renderizarAvataresModal();if(window.atualizarIconesAvatar)atualizarIconesAvatar();$('temaTexto').textContent=dia?'Noite':'Dia';$('iconeSol').style.display=dia?'none':'';$('iconeLua').style.display=dia?'':'none';localStorage.setItem('guilda-controle-tema',dia?'dia':'noite')}
 $('temaBtn').addEventListener('click',()=>aplicarTemaControle(!document.body.classList.contains('dia')));
 aplicarTemaControle(localStorage.getItem('guilda-controle-tema')==='dia');
 /* carrossel de avatar das modais Adicionar/Editar usuário (js/avatares.js):
-   começa no Humano homem, setas alternam classe/sexo pra testar;
-   o id escolhido fica em dataset.avatarId, ainda sem salvar no banco */
+   Adicionar começa no Humano homem; Editar abre no avatar salvo do usuário.
+   O id escolhido (dataset.avatarId) vai no criar/editar e salva no banco. */
 function renderizarAvataresModal(){
   document.querySelectorAll('[data-avatar-carrossel]').forEach(c=>{
     const id=c.dataset.avatarId||Avatares.padrao;
@@ -18,9 +18,19 @@ function renderizarAvataresModal(){
   });
 }
 window.renderizarAvataresModal=renderizarAvataresModal;
-function reiniciarAvatarModal(dialogId){
+function reiniciarAvatarModal(dialogId,avatarId){
   const c=$(dialogId).querySelector('[data-avatar-carrossel]');
-  if(c){c.dataset.avatarId=Avatares.padrao;renderizarAvataresModal()}
+  if(c){c.dataset.avatarId=Avatares.obter(avatarId)?avatarId:Avatares.padrao;renderizarAvataresModal()}
+}
+function avatarModal(dialogId){
+  const c=$(dialogId).querySelector('[data-avatar-carrossel]');
+  const id=c&&c.dataset.avatarId;
+  return Avatares.obter(id)?id:Avatares.padrao;
+}
+/* ícone do avatar salvo, no tema atual; sem avatar válido, padrão */
+function icAvatar(avatarId){
+  const id=Avatares.obter(avatarId)?avatarId:Avatares.padrao;
+  return '<span class="ic-avatar-salvo" aria-hidden="true">'+Avatares.svg(id,document.body.classList.contains('dia'))+'</span>';
 }
 document.querySelectorAll('[data-avatar-carrossel]').forEach(c=>{
   c.querySelectorAll('[data-avatar-dir]').forEach(b=>b.addEventListener('click',()=>{
@@ -41,7 +51,11 @@ const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alv
 const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte'};
 const icJogo=g=>ICONES[g]?'<svg class="ic-jogo" aria-hidden="true"><use href="#'+ICONES[g]+'"/></svg>':'';
 const nomeJogo=g=>'<span class="nome-ic">'+icJogo(g)+'<span>'+esc(NOMES[g]||g)+'</span></span>';
-const nomePessoa=n=>'<span class="nome-ic"><svg class="ic-usuario" aria-hidden="true"><use href="#i-avatar"/></svg><span>'+esc(n)+'</span></span>';
+const nomePessoa=(n,avatarId)=>{
+  let av=avatarId;
+  if(!av){const u=usuarios.find(x=>x.nome===n);av=u&&u.avatar}
+  return '<span class="nome-ic">'+icAvatar(av)+'<span>'+esc(n)+'</span></span>';
+};
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
 async function api(caminho,opcoes={}){
@@ -50,8 +64,19 @@ async function api(caminho,opcoes={}){
   if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
   return dados;
 }
-function definirNome(nome){$('nomeUsuarioTexto').textContent=nome||'';
-  $('nomeUsuario').setAttribute('aria-label',nome?'Alterar meu usuário ('+nome+')':'Alterar meu usuário')}
+function definirNome(nome,avatarId){$('nomeUsuarioTexto').textContent=nome||'';
+  $('nomeUsuario').setAttribute('aria-label',nome?'Alterar meu usuário ('+nome+')':'Alterar meu usuário');
+  const av=Avatares.obter(avatarId)?avatarId:(sessionStorage.getItem('guilda-controle-avatar')||Avatares.padrao);
+  sessionStorage.setItem('guilda-controle-avatar',av);
+  $('nomeUsuarioAvatar').innerHTML=Avatares.svg(av,document.body.classList.contains('dia'))}
+/* trocar dia/noite redesenha os avatares salvos já na tela (topo + listas) */
+function atualizarIconesAvatar(){
+  if(!window.__controlePronto)return;
+  const eu=typeof usuarios!=='undefined'?meuUsuario():null;
+  definirNome($('nomeUsuarioTexto').textContent,eu&&eu.avatar);
+  if(usuarios.length){renderUsuarios();renderRanking();renderJogos();renderJogadores();renderMensagens();renderDashboard()}
+}
+window.atualizarIconesAvatar=atualizarIconesAvatar;
 function emailSessao(){
   const salvo=sessionStorage.getItem('guilda-controle-email');
   if(salvo)return salvo;
@@ -157,7 +182,7 @@ function renderDashboard(){
   const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
   barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v,icone:icJogo(g)})).sort((a,b)=>b.valor-a.valor));
   const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
-  const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v,icone:'<svg class="ic-usuario" aria-hidden="true"><use href="#i-avatar"/></svg>'})).sort((a,b)=>b.valor-a.valor);
+  const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v,icone:icAvatar((usuarios.find(u=>u.nome===n)||{}).avatar)})).sort((a,b)=>b.valor-a.valor);
   const pizzaItens=top.slice(0,5);
   if(top.length>5)pizzaItens.push({nome:'Outros',valor:top.slice(5).reduce((a,i)=>a+i.valor,0)});
   pizza($('dashJogadores'),pizzaItens);
@@ -213,7 +238,7 @@ function renderJogadores(){
 ['jogadoresBusca','jogadoresOrdem'].forEach(id=>$(id).addEventListener('input',renderJogadores));
 function atualizarNome(){
   const eu=meuUsuario();
-  if(eu){definirNome(eu.nome);sessionStorage.setItem('guilda-controle-nome',eu.nome)}
+  if(eu){definirNome(eu.nome,eu.avatar);sessionStorage.setItem('guilda-controle-nome',eu.nome)}
 }
 function renderUsuarios(){
   atualizarNome();
@@ -228,7 +253,7 @@ function renderUsuarios(){
     :ordem==='status'?(b.ativo-a.ativo)||a.nome.localeCompare(b.nome)
     :String(b.criado_em).localeCompare(String(a.criado_em)));
   $('usrTotal').textContent=lista.length+' usuário(s)';
-  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+nomePessoa(u.nome)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
+  $('usrCorpo').innerHTML=lista.map(u=>'<tr><td data-rotulo="Nome">'+nomePessoa(u.nome,u.avatar)+'</td><td data-rotulo="E-mail">'+esc(u.email)+'</td>'
     +'<td data-rotulo="Perfil"><select data-perfil="'+u.id+'" aria-label="Perfil de '+esc(u.nome)+'">'
     +['Administrador','Jogador'].map(pf=>'<option'+(pf===u.perfil?' selected':'')+'>'+pf+'</option>').join('')
     +'</select></td>'
@@ -241,6 +266,7 @@ function renderUsuarios(){
       const u=usuarios.find(x=>x.id===Number(b.dataset.id));
       removendoId=Number(b.dataset.id);
       $('removerNome').textContent=u?u.nome:'este usuário';
+      $('removerAvatar').innerHTML=Avatares.svg(u&&Avatares.obter(u.avatar)?u.avatar:Avatares.padrao,document.body.classList.contains('dia'));
       $('removerErro').textContent='';
       document.body.style.overflow='hidden';
       $('modalRemoverUsr').showModal();
@@ -274,7 +300,7 @@ function abrirEditarUsuario(u){
     .forEach(id=>$(id).disabled=!u);
   $('editarSalvar').classList.toggle('oculto',!u);
   if(!u)$('editarErro').textContent='Sua conta é a do administrador principal e não tem um cadastro editável por aqui. Para alterar nome, e-mail ou senha, use as variáveis de ambiente do projeto na Vercel.';
-  reiniciarAvatarModal('modalEditarUsr');document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
+  reiniciarAvatarModal('modalEditarUsr',u&&u.avatar);document.body.style.overflow='hidden';$('modalEditarUsr').showModal();
 }
 /* botão com o nome no topo (igual ao modo de jogo): altera o próprio usuário */
 $('nomeUsuario').addEventListener('click',async()=>{
@@ -287,7 +313,7 @@ $('usrForm').addEventListener('submit',async e=>{
   if($('usrSenha').value!==$('usrSenha2').value){$('usrErro').textContent='As senhas não conferem. Confira e tente de novo.';$('usrSenha2').focus();return}
   try{
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'criar_usuario',
-      nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value})});
+      nome:$('usrNome').value,email:$('usrEmail').value,senha:$('usrSenha').value,perfil:$('usrNovoPerfil').value,avatar:avatarModal('modalUsr')})});
     e.target.reset();$('modalUsr').close();document.body.style.overflow='';await carregar();
   }catch(err){$('usrErro').textContent=err.message}
 });
@@ -305,8 +331,8 @@ $('editarUsrForm').addEventListener('submit',async e=>{
     const novoNome=$('editarNome').value.trim(),novoEmail=$('editarEmail').value.trim().toLowerCase();
     await api('/api/controle',{method:'POST',body:JSON.stringify({acao:'editar_usuario',id:editandoId,
       nome:$('editarNome').value,email:$('editarEmail').value,perfil:$('editarPerfil').value,
-      ativo:$('editarStatus').value==='ativo',...(senha?{senha}:{})})});
-    if(editouSiMesmo){definirNome(novoNome);
+      ativo:$('editarStatus').value==='ativo',avatar:avatarModal('modalEditarUsr'),...(senha?{senha}:{})})});
+    if(editouSiMesmo){definirNome(novoNome,avatarModal('modalEditarUsr'));
       sessionStorage.setItem('guilda-controle-nome',novoNome);
       sessionStorage.setItem('guilda-controle-email',novoEmail)}
     e.target.reset();$('modalEditarUsr').close();document.body.style.overflow='';await carregar();
@@ -340,7 +366,7 @@ $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();$('loginErro').textContent='';
   try{
     const d=await api('/api/controle',{method:'POST',body:JSON.stringify({email:$('email').value,senha:$('senha').value})});
-    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');sessionStorage.setItem('guilda-controle-email',$('email').value.trim().toLowerCase());definirNome(d.nome||'');
+    token=d.token;sessionStorage.setItem('guilda-controle-token',token);sessionStorage.setItem('guilda-controle-nome',d.nome||'');sessionStorage.setItem('guilda-controle-email',$('email').value.trim().toLowerCase());definirNome(d.nome||'',d.avatar);
     mostrarPainel();await carregar();
   }catch(err){
     $('loginErro').textContent=err.message;
@@ -358,7 +384,7 @@ $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
-$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');location.reload()});
+$('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');sessionStorage.removeItem('guilda-controle-avatar');location.reload()});
 if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
 
 /* Logo/nome do site: volta ao topo — página no mobile e, no desktop,
@@ -374,3 +400,5 @@ $('logoTopo').addEventListener('click',()=>{
   scrollTo({top:0,behavior:comportamento});
   document.querySelectorAll('.rolagem,.dash-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
 });
+
+window.__controlePronto=true;

@@ -6,11 +6,18 @@ onde é pele): **12 classes × homem/mulher × noite/dia = 48 símbolos**,
 `viewBox="0 0 120 120"`, fundo roxo escuro `#2b1a5e` à noite e azul clarinho
 `#bfe3ff` de dia (o fundo já vai embutido em cada símbolo).
 
-A seleção já aparece nas modais **Adicionar usuário** e **Editar usuário** do
-`/controle`, com setas de carrossel ao lado da imagem começando no Humano
-homem — por enquanto só para testar: o id escolhido **ainda não é salvo** no
-banco nem ligado ao cadastro do jogo. O Humano homem é a mesma figura do
-avatar atual (`#i-avatar`); a Humana é a versão feminina dele.
+A seleção aparece nas modais **Adicionar usuário** e **Editar usuário** do
+`/controle`, com setas de carrossel ao lado da imagem (Adicionar começa no
+Humano homem; Editar abre no avatar salvo). O id escolhido **é salvo no
+banco**, na coluna `avatar` de `public.usuarios` (texto, padrão
+`'humano-homem'`, check com os 24 ids — criada por
+`querys/supabase-usuarios.sql`). O porteiro valida o id contra a lista
+(`js/api/_lib.js`); id fora da lista é rejeitado. Lista de usuários, login
+do `/controle`, cadastro/login/editar do jogador retornam o avatar, e a
+sessão do jogador o guarda. Se a coluna ainda não existir (SQL não rodado),
+login e lista continuam funcionando com o padrão, e salvar avatar responde
+pedindo para rodar o SQL. O Humano homem é a mesma figura do avatar atual
+(`#i-avatar`); a Humana é a versão feminina dele.
 
 ## Classes e IDs
 

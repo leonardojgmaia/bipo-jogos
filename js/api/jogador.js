@@ -3,7 +3,7 @@
 // o administrador principal das variáveis da Vercel, igual ao /controle.
 // Senha só como hash PBKDF2.
 const crypto=require('crypto');
-const {origemOk,limite,sb,configOk}=require('./_lib');
+const {origemOk,limite,sb,configOk,AVATAR_PADRAO,avatarValido,faltaColunaAvatar,ERRO_AVATAR_SQL}=require('./_lib');
 function senhaConfere(senha,hash){
   const partes=String(hash||'').split('$');
   if(partes.length!==4||partes[0]!=='pbkdf2')return false;
@@ -17,10 +17,14 @@ function gerarHash(senha){
   return 'pbkdf2$210000$'+salt.toString('base64')+'$'+calc.toString('base64');
 }
 async function buscarUsuario(email){
-  const r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo&email=eq.'+encodeURIComponent(email)+'&limit=1');
+  /* com avatar; sem a coluna (SQL não rodado) tenta sem, login não quebra */
+  let r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo,avatar&email=eq.'+encodeURIComponent(email)+'&limit=1');
+  if(!r.ok)r=await sb('usuarios?select=id,nome,email,senha_hash,perfil,ativo&email=eq.'+encodeURIComponent(email)+'&limit=1');
   if(!r.ok)return null;
   const rows=await r.json();
-  return rows[0]||null;
+  const u=rows[0]||null;
+  if(u)u.avatar=avatarValido(u.avatar)||AVATAR_PADRAO;
+  return u;
 }
 /* duplicado case-insensitive por nome ou e-mail (ilike sem curingas do usuário).
    Retorna {nome:boolean,email:boolean} ou null se a conferência falhar. */
@@ -43,7 +47,8 @@ module.exports=async(req,res)=>{
   if(!origemOk(req))return res.status(403).json({erro:'origem'});
   if(req.method!=='POST')return res.status(405).json({erro:'método'});
   if(!limite(req,10,600000))return res.status(429).json({erro:'muitas tentativas, espere um pouco'});
-  const {acao,nome,email,senha,senha2,emailAtual,senhaAtual}=req.body||{};
+  const {acao,nome,email,senha,senha2,emailAtual,senhaAtual,avatar}=req.body||{};
+  const avatarOk=avatar===undefined?null:avatarValido(avatar);
   const em=typeof email==='string'?email.trim().toLowerCase():'';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))
     return res.status(400).json({erro:'informe um e-mail válido'});
@@ -60,14 +65,18 @@ module.exports=async(req,res)=>{
     if(!dup)return res.status(502).json({erro:'não consegui cadastrar agora, tente de novo'});
     if(emailPrincipal&&em===emailPrincipal)dup.email=true;
     if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
+    if(avatar!==undefined&&!avatarOk)
+      return res.status(400).json({erro:'avatar inválido'});
+    const novo={nome:nm,email:em,senha_hash:gerarHash(senha),perfil:'Jogador',ativo:true};
+    if(avatarOk)novo.avatar=avatarOk;
     const r=await sb('usuarios',{method:'POST',headers:{Prefer:'return=minimal'},
-      body:JSON.stringify({nome:nm,email:em,senha_hash:gerarHash(senha),perfil:'Jogador',ativo:true})});
+      body:JSON.stringify(novo)});
     if(r.status===409){ /* corrida: alguém cadastrou entre a conferência e o insert */
       dup=await duplicado(nm,em);
       return res.status(409).json({erro:dup?erroDuplicado(dup):'esse e-mail já está cadastrado, use o Entrar'});
     }
-    if(!r.ok)return res.status(502).json({erro:'não consegui cadastrar agora, tente de novo'});
-    return res.status(201).json({ok:true,nome:nm});
+    if(!r.ok)return res.status(502).json({erro:await faltaColunaAvatar(r)?ERRO_AVATAR_SQL:'não consegui cadastrar agora, tente de novo'});
+    return res.status(201).json({ok:true,nome:nm,avatar:avatarOk||AVATAR_PADRAO});
   }
   if(acao==='entrar'){
     if(typeof senha!=='string'||!senha)
@@ -77,11 +86,11 @@ module.exports=async(req,res)=>{
     if(emailPrincipal&&hashPrincipal&&em===emailPrincipal&&senhaConfere(senha,hashPrincipal)){
       const cadastro=await buscarUsuario(em);
       const nome=(cadastro&&cadastro.nome)||process.env.CONTROLE_NOME||em.split('@')[0].slice(0,10);
-      return res.status(200).json({ok:true,nome});
+      return res.status(200).json({ok:true,nome,avatar:(cadastro&&cadastro.avatar)||AVATAR_PADRAO});
     }
     const u=await buscarUsuario(em);
     if(u&&u.ativo&&senhaConfere(senha,u.senha_hash))
-      return res.status(200).json({ok:true,nome:u.nome});
+      return res.status(200).json({ok:true,nome:u.nome,avatar:u.avatar});
     return res.status(401).json({erro:'e-mail ou senha incorretos'});
   }
   if(acao==='editar'){
@@ -114,7 +123,10 @@ module.exports=async(req,res)=>{
     if(!dup)return res.status(502).json({erro:'não consegui salvar agora, tente de novo'});
     if(emailPrincipal&&em===emailPrincipal&&u.email!==emailPrincipal)dup.email=true;
     if(dup.nome||dup.email)return res.status(409).json({erro:erroDuplicado(dup)});
+    if(avatar!==undefined&&!avatarOk)
+      return res.status(400).json({erro:'avatar inválido'});
     const dados={nome:nm,email:em};
+    if(avatarOk)dados.avatar=avatarOk;
     if(senha)dados.senha_hash=gerarHash(senha);
     const r=await sb('usuarios?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},
       body:JSON.stringify(dados)});
@@ -122,8 +134,8 @@ module.exports=async(req,res)=>{
       dup=await duplicado(nm,em,u.id);
       return res.status(409).json({erro:dup?erroDuplicado(dup):'esse e-mail já está cadastrado, use o Entrar'});
     }
-    if(!r.ok)return res.status(502).json({erro:'não consegui salvar agora, tente de novo'});
-    return res.status(200).json({ok:true,nome:nm,email:em});
+    if(!r.ok)return res.status(502).json({erro:await faltaColunaAvatar(r)?ERRO_AVATAR_SQL:'não consegui salvar agora, tente de novo'});
+    return res.status(200).json({ok:true,nome:nm,email:em,avatar:avatarOk||u.avatar});
   }
   return res.status(400).json({erro:'ação inválida'});
 };

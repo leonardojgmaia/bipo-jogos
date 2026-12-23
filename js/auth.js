@@ -90,10 +90,13 @@
     store.player=nome;
     renderScores();
   }
-  function reconhecer(nome,email){
+  function reconhecer(nome,email,avatar){
     const limpo=String(nome||'').trim().slice(0,10);
     if(!limpo)return;
-    localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:limpo,email:String(email||'')}));
+    /* avatar salvo no banco vem na resposta; sem ele, mantém o da sessão */
+    const atual=sessaoJogador();
+    const av=typeof avatar==='string'&&avatar?avatar:(atual&&atual.avatar)||'humano-homem';
+    localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:limpo,email:String(email||''),avatar:av}));
     aplicarEstado();
     /* recordes locais desse nome sobem para o placar global */
     const mine=store.scores()[limpo]||{};
@@ -126,7 +129,7 @@
     if(senha.length<8){erro.textContent='A senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';return}
     const j=await enviar('cadastrar',{nome,email,senha},erro,e.target.querySelector('.auth-enviar'));
-    if(j){fechar(cadastro);reconhecer(j.nome,email)}
+    if(j){fechar(cadastro);reconhecer(j.nome,email,j.avatar)}
   });
   $('entrarForm').addEventListener('submit',async e=>{
     e.preventDefault();
@@ -134,7 +137,7 @@
     if(!emailOk(email)){erro.textContent='Informe um e-mail válido.';return}
     if(!senha){erro.textContent='Informe sua senha.';return}
     const j=await enviar('entrar',{email,senha},erro,e.target.querySelector('.auth-enviar'));
-    if(j){fechar(entrar);reconhecer(j.nome,email)}
+    if(j){fechar(entrar);reconhecer(j.nome,email,j.avatar)}
   });
   $('editarForm').addEventListener('submit',async e=>{
     e.preventDefault();
@@ -148,11 +151,11 @@
     if(!senhaAtual){erro.textContent='Informe sua senha atual para salvar.';$('editarSenhaAtual').focus();return}
     if(senha&&senha.length<8){erro.textContent='A nova senha precisa de 8 ou mais caracteres.';return}
     if(senha!==senha2){erro.textContent='As senhas não conferem.';$('editarSenha2').focus();return}
-    const j=await enviar('editar',{emailAtual:s.email,nome,email,senhaAtual,...(senha?{senha,senha2}:{})},
+    const j=await enviar('editar',{emailAtual:s.email,nome,email,senhaAtual,...(s.avatar?{avatar:s.avatar}:{}),...(senha?{senha,senha2}:{})},
       erro,e.target.querySelector('.auth-enviar'));
     if(j){
       fechar(editar);
-      reconhecer(j.nome,j.email||email);
+      reconhecer(j.nome,j.email||email,j.avatar);
       /* perfil (ainda aberto atrás) atualiza já com o nome novo */
       if($('perfilModal').open&&window.abrirPerfil)abrirPerfil(j.nome);
     }
