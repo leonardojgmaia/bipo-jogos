@@ -18,7 +18,10 @@
   .game-card .tag{align-self:flex-start;width:auto}
   .game-card .tags{display:flex;gap:6px;align-self:flex-start}
 
-.perfil-link{background:none;border:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline dotted}
+.perfil-link{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:none}
+body.dia .perfil-link{color:#8a5a00}
+.perfil-link:hover,.perfil-link:focus-visible{color:#ffd23f}
+body.dia .perfil-link:hover,body.dia .perfil-link:focus-visible{color:#6f4700}
 #perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,560px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
 #perfilModal::backdrop{background:rgba(10,6,24,.72)}
 body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
