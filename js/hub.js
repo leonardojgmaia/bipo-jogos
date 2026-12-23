@@ -83,3 +83,9 @@ document.querySelectorAll('.car-wrap').forEach(w=>{
   car.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);
   new MutationObserver(hint).observe(car,{childList:true});hint();
 });
+
+/* Logo/nome do site: volta ao topo da tela com rolagem suave */
+document.getElementById('logoTopo')?.addEventListener('click',()=>{
+  const suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({top:0,behavior:suave?'smooth':'auto'});
+});

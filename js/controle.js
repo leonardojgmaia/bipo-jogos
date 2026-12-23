@@ -327,3 +327,12 @@ $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');location.reload()});
 if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+
+/* Logo/nome do site: volta ao topo — página no mobile e, no desktop,
+   também o topo das áreas internas que rolam (registros e gráficos) */
+$('logoTopo').addEventListener('click',()=>{
+  const suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const comportamento=suave?'smooth':'auto';
+  scrollTo({top:0,behavior:comportamento});
+  document.querySelectorAll('.rolagem,.dash-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
+});

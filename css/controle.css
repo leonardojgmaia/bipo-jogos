@@ -247,3 +247,12 @@ body.dia .remover-texto strong{color:#8a5a00}
 @media(max-width:640px){
 #usrCorpo td[data-rotulo="Ações"] .btn-status{width:calc((100% - 8px)/3)}
 }
+
+/* Logo clicável: volta ao topo (página no mobile; áreas internas de
+   rolagem no desktop). Sem caixa estranha: fundo/sombra removidos,
+   borda de hover reservada de 2px transparente, sem deslocar. */
+.topo-linha button.logo-controle{background:none;color:inherit;box-shadow:none;min-width:0;width:auto;height:auto;padding:2px 6px 2px 2px;border:2px solid transparent;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.logo-controle .logo-titulo{font-family:Cinzel,Georgia,serif;font-size:1rem;font-weight:900;white-space:nowrap}
+.topo-linha button.logo-controle:hover,.topo-linha button.logo-controle:focus-visible{border-color:#f5c542}
+body.dia .topo-linha button.logo-controle:hover,body.dia .topo-linha button.logo-controle:focus-visible{border-color:#8a5a00}
+@media(max-width:640px){.logo-controle .logo-titulo{font-size:.8rem}.topo-linha button.logo-controle{width:auto;min-width:0;height:auto;padding:2px 6px 2px 2px}}
