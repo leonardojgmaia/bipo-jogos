@@ -1,19 +1,34 @@
 /* Cadastro e login do jogador.
    Deslogado: aventureiro "Visitante" (ranking registrado nesse nome),
    com Cadastre-se/Entrar abaixo e o alerta. Logado: nome do usuário como
-   texto; Perfil e Sair no topo, só logado. Sessão em localStorage (nome/e-mail, sem senha). */
+   texto; Perfil e Sair só logado — no desktop no topo (nome separado +
+   botão "Perfil"), no mobile o botão Perfil mostra o nome do jogador
+   (sem nome separado) ao lado do Sair. Sessão em localStorage
+   (nome/e-mail, sem senha). */
 (function(){
   /* Desktop: nome do aventureiro + Cadastre-se/Entrar sobem para o topo,
-     antes dos botões superiores. Mobile: continuam abaixo, como hoje. */
+     antes dos botões superiores, e Perfil/Sair ficam no topo.
+     Mobile: nome e Cadastre-se/Entrar continuam abaixo, e Perfil/Sair
+     vão para o lado do nome. Os mesmos elementos são movidos (sem duplicar). */
   const playerRow=document.querySelector('.player-row');
+  const playerLinha=document.querySelector('.player-linha');
   const hero=document.querySelector('.hero');
   const topo=document.querySelector('header .top-actions');
+  const perfilBtn=$('perfilBtn'),sairBtn=$('sairBtn'),infoBtn=$('infoBtn');
   const desktop=window.matchMedia('(min-width:641px)');
   function posicionarAventureiro(){
     if(desktop.matches){
       if(playerRow.parentElement!==topo.parentElement)topo.parentElement.insertBefore(playerRow,topo);
-    }else if(playerRow.parentElement!==hero){
-      hero.insertBefore(playerRow,$('visitanteAviso'));
+      if(perfilBtn.parentElement!==topo){
+        topo.insertBefore(perfilBtn,infoBtn);
+        topo.insertBefore(sairBtn,infoBtn);
+      }
+    }else{
+      if(playerRow.parentElement!==hero)hero.insertBefore(playerRow,$('visitanteAviso'));
+      if(perfilBtn.parentElement!==playerLinha){
+        playerLinha.appendChild(perfilBtn);
+        playerLinha.appendChild(sairBtn);
+      }
     }
   }
   posicionarAventureiro();
@@ -65,6 +80,10 @@
     $('sairBtn').hidden=!logado;
     $('perfilBtn').hidden=!logado;
     $('perfilBtn').dataset.perfilNome=logado?nome:'';
+    /* mobile: o botão Perfil mostra o nome real da sessão (atualiza ao
+       logar e ao editar o nome, pois ambos passam por aplicarEstado) */
+    $('perfilBtn').querySelector('.btn-nome').textContent=logado?nome:'';
+    $('perfilBtn').setAttribute('aria-label',logado?'Perfil de '+nome:'Meu perfil');
     $('visitanteAviso').hidden=logado;
     /* reconhecimento nos rankings: o aventureiro atual passa a ser esse nome */
     store.player=nome;
