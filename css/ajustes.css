@@ -309,3 +309,20 @@ body.dia header .logo:hover,body.dia header .logo:focus-visible{border-color:#8a
  .ic-avatar-jogo svg{width:18px;height:18px}
  .topo-avatar-jogo svg{width:18px;height:18px}
 }
+
+/* Placar: nome inteiro sem redução/corte (avatar + nome + medalha).
+   Fonte geral da tabela menor e pontos ainda menores, coluna do nome
+   bem mais larga que a dos pontos. */
+table.placar{font-size:.92rem}
+table.placar th:nth-child(1),table.placar td:nth-child(1){width:72%}
+table.placar th:nth-child(2),table.placar td:nth-child(2){width:28%;text-align:right}
+table.placar th,table.placar td{padding:8px 4px}
+table.placar td:first-child{overflow:visible;text-overflow:clip;white-space:nowrap}
+table.placar td:last-child{font-size:.85rem;white-space:nowrap}
+table.placar .ic-avatar-jogo{margin-right:5px}
+table.placar .medalha{width:16px;height:16px;margin-left:4px}
+@media(max-width:640px){
+ table.placar{font-size:.82rem}
+ table.placar td:last-child{font-size:.76rem}
+ table.placar th{font-size:.62rem}
+}
