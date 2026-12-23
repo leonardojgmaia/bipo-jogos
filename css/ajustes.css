@@ -18,7 +18,7 @@
   .game-card .tag{align-self:flex-start;width:auto}
   .game-card .tags{display:flex;gap:6px;align-self:flex-start}
 
-.perfil-link{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:none}
+.perfil-link{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none}
 body.dia .perfil-link{color:#8a5a00}
 .perfil-link:hover,.perfil-link:focus-visible{color:#ffd23f}
 body.dia .perfil-link:hover,body.dia .perfil-link:focus-visible{color:#6f4700}
