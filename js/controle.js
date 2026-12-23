@@ -14,7 +14,7 @@ function renderizarAvataresModal(){
     c.dataset.avatarId=id;
     c.querySelector('[data-avatar-img]').innerHTML=Avatares.svg(id,document.body.classList.contains('dia'));
     const rotulo=c.parentElement.querySelector('[data-avatar-rotulo]');
-    if(rotulo){const a=Avatares.obter(id);rotulo.textContent=a.classeId==='humano'?'':a.rotulo;rotulo.style.visibility=a.classeId==='humano'?'hidden':''}
+    if(rotulo){rotulo.textContent='';rotulo.style.display='none'}
   });
 }
 window.renderizarAvataresModal=renderizarAvataresModal;
