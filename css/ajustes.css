@@ -90,6 +90,7 @@ body.dia .auth-erro{color:#b00020}
 /* Aventureiro como texto + sessão (Visitante/logado) */
 .player-nome{font-family:Cinzel,serif;font-weight:900;font-size:1.15rem;color:var(--gold,#f5c542);padding:7px 6px;white-space:nowrap}
 body.dia .player-nome{color:#8a5a00}
+.hero .hero-frase{font-weight:700}
 .hero .visitante-aviso{margin:8px auto 2px;max-width:560px;font-weight:700;color:#ffa8a8}
 body.dia .hero .visitante-aviso{color:#b83a48}
 .player-row{flex-direction:column;gap:8px}
