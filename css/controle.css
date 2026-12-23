@@ -179,3 +179,11 @@ body.dia #nomeUsuario .perfil-ic{color:#bfe3ff}
 #nomeUsuario .perfil-ic{width:20px;height:20px}
 #nomeUsuarioTexto{display:none}
 }
+
+/* modais de usuário (adicionar/editar): uma coluna só no desktop,
+   largura funcional; altura com rolagem interna se precisar.
+   Mobile já era uma coluna. */
+@media(min-width:641px){
+dialog{width:min(92vw,420px)}
+dialog .filtros{grid-template-columns:1fr}
+}
