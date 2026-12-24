@@ -362,12 +362,17 @@ body.dia .rodape a{color:#8a5a00}
 
 /* Página de Política de Privacidade (privacidade.html) */
 .privacidade-logo{color:var(--ink);text-decoration:none;font-family:Cinzel,Georgia,serif}
-.privacidade h3{font-size:1.15rem;margin:22px 0 6px}
+/* Todos os títulos em uma linha, à esquerda; o título principal no
+   mesmo tamanho dos subtítulos (1.15rem) */
+.privacidade h2,.privacidade h3{font-size:1.15rem;white-space:nowrap;text-align:left}
+.privacidade h3{margin:22px 0 6px}
+@media(max-width:640px){
+  .privacidade h2,.privacidade h3{font-size:min(1.15rem,4.6vw)}
+}
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
 body.dia .privacidade a{color:#8a5a00}
-/* Ícone anônimo grande e centralizado no topo do card, título abaixo
-   ocupando a linha toda (centralizado, uma linha, dentro da borda) */
+/* Ícone anônimo grande e centralizado no topo do card, título abaixo à esquerda */
 .privacidade-icone{display:block;width:88px;height:88px;margin:2px auto 8px}
 .privacidade-voltar{margin-top:26px}
 /* Voltar = mesmo botão Jogar dos cards: amarelo, play escuro, mesmo hover */
