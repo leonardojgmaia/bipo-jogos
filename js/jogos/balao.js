@@ -1,13 +1,43 @@
 /* Balao — segure para aquecer e subir, solte para descer; vento lateral empurra */
 const balCv=$('balCanvas'),balCtx=balCv.getContext('2d');
 let balPts=0,balGemasPegas=0,balVidas=3,balOn=false,balPaused=false,balGen=0,balLast=0;
-let balX=160,balY=250,balVy=0,balVx=0,balAlt=0,balSegurando=false,balInvuln=0;
+let balX=160,balY=316,balVy=0,balVx=0,balAlt=0,balSegurando=false,balInvuln=0;
 let balVento=0,balVentoT=0,balMsg='',balMsgT=0,balTempo=0,balAlvoX=null,balTeclas={};
 let balGemas=[],balNuvens=[],balFx=[],balSpawn=0;
+let balPousando=false,balPousoT=0,balPousoDe={x:160,y:250};
 function balHud(){
   $('balPoints').textContent=balPts;
   $('balGems').textContent=balGemasPegas+'/50';
   $('balLives').textContent=balVidas;
+}
+function desenhaCampoBal(c,chaoY,dia){
+  /* campo de decolagem/pouso: grama, celeiro, cerca e alvo do cesto */
+  c.fillStyle=dia?'#5da244':'#1f4d3a';
+  c.beginPath();c.moveTo(0,403);c.quadraticCurveTo(90,chaoY-26,180,chaoY-8);
+  c.quadraticCurveTo(260,chaoY-24,320,chaoY-10);c.lineTo(320,403);
+  c.closePath();c.fill();
+  /* celeiro */
+  const by=chaoY-6;
+  c.fillStyle='#a03a2e';c.fillRect(248,by-44,52,44);
+  c.fillStyle='#7c2a20';c.beginPath();c.moveTo(242,by-44);c.lineTo(274,by-66);
+  c.lineTo(306,by-44);c.closePath();c.fill();
+  c.strokeStyle='#fff6dd';c.lineWidth=3;c.strokeRect(264,by-28,20,28);
+  c.beginPath();c.moveTo(264,by-28);c.lineTo(284,by);c.moveTo(284,by-28);
+  c.lineTo(264,by);c.stroke();
+  /* cerca */
+  c.strokeStyle='#8a5a2b';c.lineWidth=3.4;
+  c.beginPath();c.moveTo(8,chaoY-12);c.lineTo(112,chaoY-16);c.stroke();
+  for(let fx=14;fx<112;fx+=18){c.beginPath();
+    c.moveTo(fx,chaoY-24);c.lineTo(fx,chaoY+2);c.stroke()}
+  /* alvo de pouso sob o cesto */
+  c.strokeStyle='#f5c542';c.lineWidth=3.4;
+  c.beginPath();c.ellipse(160,chaoY+8,44,11,0,0,7);c.stroke();
+  c.strokeStyle='#e2543e';
+  c.beginPath();c.ellipse(160,chaoY+8,24,6,0,0,7);c.stroke();
+  /* sacos de areia da decolagem */
+  c.fillStyle='#c9a86a';
+  [[104,4],[212,4]].forEach(q=>{c.beginPath();
+    c.ellipse(q[0],chaoY+q[1],13,8,0,0,7);c.fill()});
 }
 function drawBal(t){
   const dia=window.temaDia,now=t||0,c=balCtx;
@@ -45,6 +75,12 @@ function drawBal(t){
     c.fillStyle=dia?'#6b7280':'#241743';
     c.beginPath();c.moveTo(20,base-52);c.lineTo(41,base-74);c.lineTo(62,base-52);c.closePath();c.fill();
     c.fillStyle='#f5c542';c.fillRect(36,base-38,9,13);
+    desenhaCampoBal(c,378,dia);
+  }
+  /* no pouso final o campo volta a aparecer por baixo */
+  if(balPousando){
+    const e=Math.min(1,balPousoT);
+    desenhaCampoBal(c,452-(452-378)*(e*e*(3-2*e)),dia);
   }
   /* gemas */
   balGemas.forEach(gm=>{
@@ -156,6 +192,17 @@ function balLoop(t,gen){
   const dt=Math.min(0.05,(t-balLast)/1000||0.016);balLast=t;balTempo+=dt;
   if(balMsgT>0)balMsgT-=dt;
   if(balInvuln>0)balInvuln-=dt;
+  if(balPousando){ /* descida final até o campo de pouso */
+    balPousoT+=dt/1.8;
+    const e=Math.min(1,balPousoT),suave=e*e*(3-2*e);
+    balX=balPousoDe.x+(160-balPousoDe.x)*suave;
+    balY=balPousoDe.y+(316-balPousoDe.y)*suave;
+    balVx=0;balVy=0;
+    if(e>=1){balHud(); /* pousado: campo fica na tela do fim */
+      balFim('Voo completo!','Você pegou as 50 gemas e pousou no campo da guilda.');
+      return}
+    drawBal(t);requestAnimationFrame(tt=>balLoop(tt,gen));return;
+  }
   /* vento muda a cada 4-7s e empurra de verdade */
   balVentoT-=dt;
   if(balVentoT<=0){
@@ -176,6 +223,7 @@ function balLoop(t,gen){
   if(balX>274){balX=274;balVx=-Math.abs(balVx)*0.4}
   if(balY<78){balY=78;balVy=Math.max(0,balVy)}
   if(balY>330){balY=330;balVy=Math.min(0,balVy)}
+  if(balAlt<8&&balY>316){balY=316;balVy=Math.min(0,balVy)} /* no campo, antes de decolar */
   /* altitude e pontos por altura */
   const sobe=Math.max(0,-balVy)*dt*0.055;
   balAlt+=sobe;
@@ -203,8 +251,10 @@ function balLoop(t,gen){
       balPts=balGemasPegas*20;
     }
   });
-  if(balGemasPegas>=50){ /* 50 gemas: voo completo */
-    balHud();balFim('Voo completo!','Você pegou as 50 gemas do céu da guilda.');return;
+  if(balGemasPegas>=50&&!balPousando){ /* 50 gemas: hora de pousar no campo */
+    balPousando=true;balPousoT=0;balPousoDe={x:balX,y:balY};
+    balSegurando=false;balMsg='Pousando no campo!';balMsgT=1.8;
+    balHud();drawBal(t);requestAnimationFrame(tt=>balLoop(tt,gen));return;
   }
   for(const n of balNuvens){
     if(n.bateu||balInvuln>0)continue;
@@ -223,10 +273,10 @@ function balLoop(t,gen){
 }
 function startBal(){
   balPts=0;balGemasPegas=0;balVidas=3;balOn=true;balPaused=false;balFx=[];
-  balX=160;balY=250;balVy=0;balVx=0;balAlt=0;balTempo=0;
+  balX=160;balY=316;balVy=0;balPousando=false;balPousoT=0;balVx=0;balAlt=0;balTempo=0;
   balGemas=[];balNuvens=[];balSpawn=0.4;balInvuln=1;
   balVento=-60;balVentoT=5;balSegurando=false;
-  balMsg='Segure e arraste!';balMsgT=2;
+  balMsg='Segure para decolar!';balMsgT=2;
   $('balOverlay').classList.add('hide');
   balHud();balLast=performance.now();
   const gen=++balGen;

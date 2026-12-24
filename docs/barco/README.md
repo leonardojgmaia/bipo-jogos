@@ -7,7 +7,7 @@
 
 ## Mecânica
 
-Desvie das pedras do rio e pegue moedas de ouro. Pontuação inteira: 1 ponto por metro + 10 por moeda. A correnteza acelera; 3 vidas, com invencibilidade breve ao bater. Ao navegar 600 metros o barco chega ao porto e a partida termina com vitória. Máximo: 600 pontos de distância mais as moedas do caminho (spawn limitado, abaixo de 1000).
+Desvie das pedras do rio e pegue moedas de ouro. Pontuação inteira: 1 ponto por metro + 10 por moeda. A correnteza acelera; 3 vidas, com invencibilidade breve ao bater. O barco sai do píer da guilda (visível ficando para trás) e, ao navegar 600 metros, atraca no píer do porto, que se aproxima nos metros finais com bandeirinhas de festa; a partida termina com vitória. Máximo: 600 pontos de distância mais as moedas do caminho (spawn limitado, abaixo de 1000).
 
 ## Controles
 

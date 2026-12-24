@@ -3,6 +3,7 @@ const farCv=$('farCanvas'),farCtx=farCv.getContext('2d');
 let farPts=0,farGuiados=0,farVidas=3,farOn=false,farPaused=false,farGen=0,farLast=0;
 let farAng=Math.PI/2,farAlvoAng=Math.PI/2,farTempo=0,farMsg='',farMsgT=0;
 let farBarcos=[],farFx=[],farSpawn=0,farTeclas={};
+let farAmanhecendo=false,farAmanhecerT=0;
 const FAR_LAMP={x:160,y:166};
 function farHud(){
   $('farPoints').textContent=farPts;
@@ -32,6 +33,20 @@ function drawFar(t){
     c.beginPath();c.arc(44,46,19,0,7);c.fill();
     c.fillStyle='#0c1a44';c.beginPath();c.arc(54,40,16,0,7);c.fill();
   }
+  /* amanhecer do final: o céu clareia e o sol nasce no horizonte */
+  const amanhecer=farAmanhecendo?Math.min(1,farAmanhecerT):0;
+  if(amanhecer>0){
+    const ag=c.createLinearGradient(0,0,0,270);
+    ag.addColorStop(0,'rgba(255,183,140,'+(0.85*amanhecer)+')');
+    ag.addColorStop(.65,'rgba(255,214,150,'+(0.9*amanhecer)+')');
+    ag.addColorStop(1,'rgba(255,240,190,'+(0.95*amanhecer)+')');
+    c.fillStyle=ag;c.fillRect(0,0,320,270);
+    const solY=262-amanhecer*118;
+    c.fillStyle='rgba(255,224,102,'+(0.45*amanhecer)+')';
+    c.beginPath();c.arc(262,solY,44,0,7);c.fill();
+    c.fillStyle='#ffe066';c.beginPath();c.arc(262,solY,27,0,7);c.fill();
+    c.fillStyle='#fff3c4';c.beginPath();c.arc(262,solY,19,0,7);c.fill();
+  }
   /* mar */
   const mar=c.createLinearGradient(0,248,0,403);
   if(dia){mar.addColorStop(0,'#2fa8d8');mar.addColorStop(1,'#14719e')}
@@ -50,7 +65,7 @@ function drawFar(t){
   /* feixe de luz */
   const alcance=330,abertura=0.17;
   const feixe=c.createRadialGradient(FAR_LAMP.x,FAR_LAMP.y,8,FAR_LAMP.x,FAR_LAMP.y,alcance);
-  feixe.addColorStop(0,dia?'rgba(255,240,160,.75)':'rgba(255,224,102,.8)');
+  feixe.addColorStop(0,'rgba(255,224,102,'+((dia?.75:.8)*(1-amanhecer*.85))+')');
   feixe.addColorStop(1,'rgba(255,224,102,0)');
   c.fillStyle=feixe;c.beginPath();c.moveTo(FAR_LAMP.x,FAR_LAMP.y);
   c.arc(FAR_LAMP.x,FAR_LAMP.y,alcance,farAng-abertura,farAng+abertura);
@@ -88,6 +103,24 @@ function drawFar(t){
   c.beginPath();c.moveTo(160,126);c.lineTo(160,112);c.stroke();
   c.fillStyle='#f5c542';
   c.beginPath();c.moveTo(160,112);c.lineTo(178,117);c.lineTo(160,122);c.closePath();c.fill();
+  /* porto ao amanhecer: píer com os barcos guiados já atracados */
+  if(amanhecer>0){
+    c.globalAlpha=amanhecer;
+    c.fillStyle='#6e451f';
+    [26,86,226,286].forEach(px=>c.fillRect(px,370,8,33));
+    c.fillStyle='#a06a35';c.fillRect(8,356,304,14);
+    c.fillStyle='#c98f5a';c.fillRect(8,356,304,5);
+    [[52,'#e2543e'],[118,'#37c8d9'],[206,'#f5c542'],[268,'#5de28c']].forEach(b=>{
+      c.fillStyle='#8a5a2b';c.beginPath();
+      c.moveTo(b[0]-24,356);c.lineTo(b[0]+24,356);c.lineTo(b[0]+15,368);
+      c.lineTo(b[0]-15,368);c.closePath();c.fill();
+      c.strokeStyle='#5a3a14';c.lineWidth=3;
+      c.beginPath();c.moveTo(b[0],356);c.lineTo(b[0],326);c.stroke();
+      c.fillStyle=b[1];c.beginPath();c.moveTo(b[0]+2,327);
+      c.lineTo(b[0]+19,350);c.lineTo(b[0]+2,350);c.closePath();c.fill();
+    });
+    c.globalAlpha=1;
+  }
   /* barcos */
   farBarcos.forEach(b=>{
     if(b.bateu)return;
@@ -140,6 +173,14 @@ function farLoop(t,gen){
   if(!farOn||farPaused||gen!==farGen)return;
   const dt=Math.min(0.05,(t-farLast)/1000||0.016);farLast=t;farTempo+=dt;
   if(farMsgT>0)farMsgT-=dt;
+  if(farAmanhecendo){ /* fim da noite: amanhece com os barcos no porto */
+    farAmanhecerT+=dt/2;
+    farBarcos.forEach(b=>{if(!b.bateu)b.x+=b.dir*40*dt});
+    if(farAmanhecerT>=1){farAmanhecerT=1; /* amanhecer fica na tela do fim */
+      farFim('Porto seguro!','Você guiou os 20 barcos e o dia amanheceu no porto.');
+      return}
+    drawFar(t);requestAnimationFrame(tt=>farLoop(tt,gen));return;
+  }
   if(farTeclas.esq)farAlvoAng=Math.max(0.22,farAlvoAng-dt*1.9);
   if(farTeclas.dir)farAlvoAng=Math.min(Math.PI-0.22,farAlvoAng+dt*1.9);
   const passo=Math.max(-3.4*dt,Math.min(3.4*dt,farDif(farAlvoAng,farAng)));
@@ -168,8 +209,10 @@ function farLoop(t,gen){
           const valor=b.ouro?500:250;farPts+=valor;som.fx('gema');
           farFx.push({at:performance.now(),txt:'+'+valor,x:b.x,y:b.y-52});
           farHud();
-          if(farGuiados>=20){ /* 20 barcos: porto seguro */
-            farFim('Porto seguro!','Você guiou os 20 barcos até o porto.');return;
+          if(farGuiados>=20){ /* 20 barcos: amanhece no porto */
+            farAmanhecendo=true;farAmanhecerT=0;
+            farMsg='Amanheceu no porto!';farMsgT=2;
+            drawFar(t);requestAnimationFrame(tt=>farLoop(tt,gen));return;
           }
         }
       }else{
@@ -193,6 +236,7 @@ function farLoop(t,gen){
 function startFar(){
   farPts=0;farGuiados=0;farVidas=3;farOn=true;farPaused=false;farFx=[];
   farAng=Math.PI/2;farAlvoAng=Math.PI/2;farTempo=0;farBarcos=[];farSpawn=0.5;
+  farAmanhecendo=false;farAmanhecerT=0;
   farMsg='Gire a luz até os barcos!';farMsgT=2.2;
   $('farOverlay').classList.add('hide');
   farHud();farLast=performance.now();

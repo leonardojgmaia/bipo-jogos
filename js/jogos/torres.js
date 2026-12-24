@@ -9,7 +9,7 @@ function towerBase(){return[{x:85,w:150,c:0},{x:92,w:136,c:1}]}
 function towerTopoY(){return TH-34-tower.length*TBH+towerCam}
 function novaPedra(){
   const topo=tower[tower.length-1];
-  pedra={x:0,w:topo.w,c:tower.length%towerCores.length};
+  pedra={x:0,w:topo.w,c:tower.length%towerCores.length,telhado:tower.length-2===31};
   pedraDir=Math.random()<.5?-1:1;
   pedra.x=pedraDir>0?0:TW-pedra.w;
   pedraVel=Math.min(265,95+tower.length*10);
@@ -25,6 +25,34 @@ function desenhaPedra(x,y,w,c,topo){
     tctx.beginPath();tctx.moveTo(wx,y+20);tctx.lineTo(wx,y+11);tctx.quadraticCurveTo(wx+5,y+5,wx+10,y+11);tctx.lineTo(wx+10,y+20);tctx.closePath();tctx.fill()}
   if(topo&&w>=52){tctx.fillStyle=escuro;
     for(let bx=x+2;bx+12<=x+w;bx+=20)tctx.fillRect(bx,y-8,12,8)}
+}
+function desenhaTelhado(x,y,w){
+  /* última peça: telhado que coroa a torre (base em y+TBH, cume acima) */
+  const base=y+TBH,cume=y-20,cx=x+w/2;
+  tctx.fillStyle='#b03a5b';
+  tctx.beginPath();tctx.moveTo(x-8,base);tctx.lineTo(cx,cume);tctx.lineTo(x+w+8,base);
+  tctx.closePath();tctx.fill();
+  tctx.strokeStyle='#7c2440';tctx.lineWidth=2.5;tctx.stroke();
+  /* fileiras de telhas */
+  tctx.strokeStyle='rgba(124,36,64,.65)';tctx.lineWidth=2;
+  [.32,.58,.84].forEach(f=>{
+    const yy=cume+(base-cume)*f,meia=(w/2+8)*f;
+    tctx.beginPath();tctx.moveTo(cx-meia,yy);tctx.lineTo(cx+meia,yy);tctx.stroke()});
+  /* chaminé com fumacinha */
+  if(w>=56){
+    tctx.fillStyle='#8d99c9';tctx.fillRect(x+w-24,cume+16,13,24);
+    tctx.fillStyle='#5b6aa8';tctx.fillRect(x+w-26,cume+13,17,6);
+    tctx.fillStyle='rgba(255,255,255,.75)';
+    tctx.beginPath();tctx.arc(x+w-17,cume+4,5,0,7);
+    tctx.arc(x+w-12,cume-4,6.5,0,7);tctx.fill();
+  }
+  /* bandeirinha da guilda no cume */
+  tctx.strokeStyle='#5a3a14';tctx.lineWidth=3;
+  tctx.beginPath();tctx.moveTo(cx,cume);tctx.lineTo(cx,cume-17);tctx.stroke();
+  tctx.fillStyle='#f5c542';
+  tctx.beginPath();tctx.moveTo(cx,cume-17);tctx.lineTo(cx+22,cume-12);
+  tctx.lineTo(cx,cume-7);tctx.closePath();tctx.fill();
+  tctx.fillStyle='#7b2ff7';tctx.beginPath();tctx.arc(cx+7,cume-12,3,0,7);tctx.fill();
 }
 function drawTower(t){
   const grad=tctx.createLinearGradient(0,0,0,TH);
@@ -51,20 +79,26 @@ function drawTower(t){
   if(gy<TH+40){tctx.fillStyle=window.temaDia?'#3f9e57':'#1c4d33';tctx.fillRect(0,gy,TW,TH-gy+40);
     tctx.fillStyle='#2f7d44';tctx.fillRect(0,gy,TW,8);
     tctx.fillStyle='#8a6a3a';tctx.fillRect(60,gy,200,10)}
-  tower.forEach((b,i)=>desenhaPedra(b.x,TH-34-(i+1)*TBH+towerCam,b.w,b.c,i===tower.length-1&&!pedra));
+  tower.forEach((b,i)=>{
+    const by=TH-34-(i+1)*TBH+towerCam;
+    if(b.telhado)desenhaTelhado(b.x,by,b.w);
+    else desenhaPedra(b.x,by,b.w,b.c,i===tower.length-1&&!pedra);
+  });
   if(pedra&&towerOn){
     const y=towerTopoY()-TBH-34+Math.sin(t/280)*3;
     tctx.strokeStyle='#c9a86a';tctx.lineWidth=3;tctx.setLineDash([6,5]);
     tctx.beginPath();tctx.moveTo(pedra.x+pedra.w/2,0);tctx.lineTo(pedra.x+pedra.w/2,y);tctx.stroke();tctx.setLineDash([]);
     tctx.fillStyle='#f5c542';tctx.beginPath();tctx.arc(pedra.x+pedra.w/2,y-2,5,0,7);tctx.fill();
-    desenhaPedra(pedra.x,y,pedra.w,pedra.c,false);
+    if(pedra.telhado)desenhaTelhado(pedra.x,y,pedra.w);
+    else desenhaPedra(pedra.x,y,pedra.w,pedra.c,false);
     /* guia do encaixe */
     const topo=tower[tower.length-1];
     tctx.strokeStyle='rgba(245,197,66,.4)';tctx.lineWidth=2;tctx.setLineDash([4,5]);
     tctx.strokeRect(topo.x,towerTopoY()-TBH,topo.w,TBH);tctx.setLineDash([]);
   }
   caindo.forEach(f=>{tctx.save();tctx.translate(f.x+f.w/2,f.y+TBH/2);tctx.rotate(f.rot);
-    desenhaPedra(-f.w/2,-TBH/2,f.w,f.c,false);tctx.restore()});
+    if(f.telhado)desenhaTelhado(-f.w/2,-TBH/2,f.w);
+    else desenhaPedra(-f.w/2,-TBH/2,f.w,f.c,false);tctx.restore()});
   poeira.forEach(d=>{tctx.fillStyle='rgba(243,229,195,'+Math.max(0,d.vida)+')';
     tctx.beginPath();tctx.arc(d.x,d.y,d.r,0,7);tctx.fill()});
   if(towerFx){const age=(performance.now()-towerFx.at)/500;
@@ -105,7 +139,7 @@ function soltaPedra(){
   const encaixe=dir-esq,y=towerTopoY()-TBH;
   if(encaixe<=4){
     som.fx('queda');
-    caindo.push({x:pedra.x,y:y-34,w:pedra.w,c:pedra.c,vx:pedraDir*40,vy:0,rot:0,vr:pedraDir*1.6});
+    caindo.push({x:pedra.x,y:y-34,w:pedra.w,c:pedra.c,telhado:pedra.telhado,vx:pedraDir*40,vy:0,rot:0,vr:pedraDir*1.6});
     pedra=null;
     const gen=towerGen;
     setTimeout(()=>{if(gen===towerGen&&towerOn)towerFim()},650);
@@ -114,13 +148,14 @@ function soltaPedra(){
   const perfeito=Math.abs(pedra.x-topo.x)<=5;
   if(pedra.x<topo.x)caindo.push({x:pedra.x,y,w:topo.x-pedra.x,c:pedra.c,vx:-46,vy:0,rot:0,vr:-1.8});
   if(pedra.x+pedra.w>topo.x+topo.w)caindo.push({x:topo.x+topo.w,y,w:pedra.x+pedra.w-(topo.x+topo.w),c:pedra.c,vx:46,vy:0,rot:0,vr:1.8});
-  const novo=perfeito?{x:topo.x,w:topo.w,c:pedra.c}:{x:esq,w:encaixe,c:pedra.c};
+  const novo=perfeito?{x:topo.x,w:topo.w,c:pedra.c,telhado:pedra.telhado}
+    :{x:esq,w:encaixe,c:pedra.c,telhado:pedra.telhado};
   tower.push(novo);
   const ganho=perfeito?30:10;towerPts+=ganho;
   $('towerPoints').textContent=towerPts;
   $('towerFloors').textContent=tower.length-2;
   som.fx(perfeito?'perfeito':'pedra');
-  towerFx={x:novo.x+novo.w/2,y:y+TBH/2,at:performance.now(),txt:perfeito?'Perfeito! +30':'+10'};
+  towerFx={x:novo.x+novo.w/2,y:y+TBH/2,at:performance.now(),txt:pedra.telhado?'Telhado posto!':(perfeito?'Perfeito! +30':'+10')};
   for(let i=0;i<12;i++)poeira.push({x:novo.x+Math.random()*novo.w,y:y+TBH,vx:(Math.random()-.5)*90,vy:-20-Math.random()*46,r:2+Math.random()*3.4,vida:.8});
   towerCamAlvo=Math.max(0,(tower.length-8)*TBH);
   if(tower.length-2>=32){ /* 32 andares: torre pronta, sem nova pedra */

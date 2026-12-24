@@ -13,7 +13,7 @@ mantenha a luz em um barco até o círculo acima dele encher para guiá-lo de
 volta ao porto. Pontuação inteira: 250 pontos por barco guiado e 500 pelo
 barco dourado (mais rápido e precisa de mais tempo de luz), contados ao
 guiar. Barco que bate nas pedras tira 1 vida (3 vidas); a partida termina
-sem vidas ou ao guiar 20 barcos, com vitória. O HUD mostra o contador de
+sem vidas ou, ao guiar 20 barcos, com o amanhecer no porto (sol nascendo, feixe apagando e barcos atracados no píer), com vitória. O HUD mostra o contador de
 barcos guiados (x/20). Máximo teórico: 10000 pontos (20 barcos × 500). Noite com lua e estrelas; dia com sol e nuvens, feixe mais claro.
 
 ## Controles

@@ -3,6 +3,7 @@ const fogCv=$('fogCanvas'),fogCtx=fogCv.getContext('2d');
 let fogPts=0,fogEstrelas=0,fogVidas=3,fogComb=100,fogOn=false,fogPaused=false,fogGen=0,fogLast=0;
 let fogX=160,fogY=300,fogAlvoX=null,fogAlvoY=null,fogInvuln=0,fogTempo=0,fogMsg='',fogMsgT=0;
 let fogAst=[],fogItens=[],fogFx=[],fogSpawn=0,fogTeclas={};
+let fogChegando=false,fogChegadaT=0,fogChegadaDe={x:160,y:300};
 function fogHud(){
   $('fogPoints').textContent=fogPts;
   $('fogStars').textContent=fogEstrelas+'/35';
@@ -39,6 +40,48 @@ function drawFog(t){
     c.beginPath();c.ellipse(272,54,40,10,-0.28,Math.PI,2*Math.PI);c.stroke();
     c.fillStyle='#7b2ff7';c.beginPath();c.arc(272,54,24,0,7);c.fill();
     c.beginPath();c.ellipse(272,54,40,10,-0.28,0,Math.PI);c.stroke();
+  }
+  /* destino: planeta com anel se aproximando nas últimas estrelas */
+  if(fogEstrelas>=29||fogChegando){
+    const prog=fogChegando?1:Math.min(1,(fogEstrelas-29)/6);
+    const py=-78+prog*168,pr=34+prog*30;
+    c.strokeStyle='#f5c542';c.lineWidth=6;
+    c.beginPath();c.ellipse(160,py,pr*1.7,pr*0.42,-0.22,Math.PI,2*Math.PI);c.stroke();
+    const pg=c.createRadialGradient(160-pr*.35,py-pr*.35,6,160,py,pr);
+    pg.addColorStop(0,'#b388ff');pg.addColorStop(1,'#5e35b1');
+    c.fillStyle=pg;c.beginPath();c.arc(160,py,pr,0,7);c.fill();
+    c.fillStyle='rgba(255,255,255,.35)';
+    c.beginPath();c.ellipse(160-pr*.3,py+pr*.25,pr*.42,pr*.16,-0.3,0,7);c.fill();
+    c.beginPath();c.ellipse(160+pr*.36,py-pr*.3,pr*.3,pr*.12,-0.3,0,7);c.fill();
+    c.strokeStyle='#f5c542';
+    c.beginPath();c.ellipse(160,py,pr*1.7,pr*0.42,-0.22,0,Math.PI);c.stroke();
+    /* anel de atracação da estação */
+    c.strokeStyle='#37c8d9';c.lineWidth=4;
+    c.beginPath();c.arc(160,py+pr+16,15,0,7);c.stroke();
+    c.fillStyle='#ffe066';c.beginPath();c.arc(160,py+pr+16,4,0,7);c.fill();
+  }
+  /* plataforma de lançamento, ficando para trás na decolagem */
+  const platY=368+fogTempo*58;
+  if(platY<440){
+    /* torre de serviço */
+    c.strokeStyle=dia?'#5a6b8f':'#8d99c9';c.lineWidth=4;
+    c.beginPath();c.moveTo(96,platY);c.lineTo(96,platY-118);
+    c.moveTo(116,platY);c.lineTo(116,platY-118);c.stroke();
+    c.lineWidth=2.6;
+    for(let ty=0;ty<5;ty++){c.beginPath();
+      c.moveTo(96,platY-ty*24);c.lineTo(116,platY-ty*24-24);
+      c.moveTo(116,platY-ty*24);c.lineTo(96,platY-ty*24-24);c.stroke()}
+    c.fillStyle='#e2543e';c.fillRect(92,platY-128,28,12);
+    c.strokeStyle='#5a6b8f';c.lineWidth=4;
+    c.beginPath();c.moveTo(116,platY-104);c.lineTo(146,platY-104);c.stroke();
+    /* base e fumaça da decolagem */
+    c.fillStyle=dia?'#8d99c9':'#3a2766';c.fillRect(52,platY,216,14);
+    c.fillStyle='#f5c542';c.fillRect(52,platY,216,4);
+    c.fillStyle='rgba(255,255,255,.65)';
+    for(let i=0;i<7;i++){const sx=86+i*25+Math.sin(now/300+i)*5;
+      c.beginPath();c.ellipse(sx,platY+20+((i*13)%10),20,10,0,0,7);c.fill()}
+    c.fillStyle=dia?'#5da244':'#1f4d3a';c.fillRect(0,platY+14,52,50);
+    c.fillRect(268,platY+14,52,50);
   }
   /* itens: estrela (+100) e tanque de combustivel */
   fogItens.forEach(it=>{
@@ -135,6 +178,16 @@ function fogLoop(t,gen){
   const dt=Math.min(0.05,(t-fogLast)/1000||0.016);fogLast=t;fogTempo+=dt;
   if(fogMsgT>0)fogMsgT-=dt;
   if(fogInvuln>0)fogInvuln-=dt;
+  if(fogChegando){ /* atracação final no planeta destino */
+    fogChegadaT+=dt/1.7;
+    const e=Math.min(1,fogChegadaT),suave=e*e*(3-2*e);
+    fogX=fogChegadaDe.x+(160-fogChegadaDe.x)*suave;
+    fogY=fogChegadaDe.y+(196-fogChegadaDe.y)*suave;
+    if(e>=1){fogChegando=false;fogHud();
+      fogFim('Chegou às estrelas!','Você pegou as 35 estrelas e atracou no planeta da guilda.');
+      return}
+    drawFog(t);requestAnimationFrame(tt=>fogLoop(tt,gen));return;
+  }
   /* pilotagem: arrastar ou setas */
   let vx=0,vy=0;
   if(fogAlvoX!==null){vx=(fogAlvoX-fogX)*6;vy=(fogAlvoY-fogY)*6}
@@ -187,8 +240,10 @@ function fogLoop(t,gen){
       fogHud();
     }
   });
-  if(fogEstrelas>=35){ /* 35 estrelas: chegou às estrelas */
-    fogHud();fogFim('Chegou às estrelas!','Você pegou as 35 estrelas do caminho.');return;
+  if(fogEstrelas>=35&&!fogChegando){ /* 35 estrelas: atracar no destino */
+    fogChegando=true;fogChegadaT=0;fogChegadaDe={x:fogX,y:fogY};
+    fogAlvoX=null;fogAlvoY=null;fogMsg='Atracando no planeta!';fogMsgT=1.7;
+    fogHud();drawFog(t);requestAnimationFrame(tt=>fogLoop(tt,gen));return;
   }
   for(const a of fogAst){
     if(a.bateu||fogInvuln>0)continue;
@@ -207,7 +262,7 @@ function fogLoop(t,gen){
 }
 function startFog(){
   fogPts=0;fogEstrelas=0;fogVidas=3;fogComb=100;fogOn=true;fogPaused=false;fogFx=[];
-  fogX=160;fogY=300;fogAlvoX=null;fogAlvoY=null;fogTempo=0;
+  fogX=160;fogY=300;fogChegando=false;fogChegadaT=0;fogAlvoX=null;fogAlvoY=null;fogTempo=0;
   fogAst=[];fogItens=[];fogSpawn=0.4;fogInvuln=1;
   fogMsg='Arraste para pilotar!';fogMsgT=2;
   $('fogOverlay').classList.add('hide');

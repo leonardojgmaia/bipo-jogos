@@ -35,6 +35,45 @@ function drawBoat(t){
     bctx.strokeStyle='rgba(255,255,255,.55)';
     bctx.beginPath();bctx.arc(p.x,p.y+p.r*0.8,p.r*0.9,0.1*Math.PI,0.9*Math.PI);bctx.stroke();
   });
+  /* píer de saída (fica para trás) e píer do porto (se aproxima no fim) */
+  const desenhaPier=(py,chegada)=>{
+    if(py<-60||py>340)return;
+    bctx.fillStyle='#6e451f';
+    [44,104,164,224,276].forEach(px=>bctx.fillRect(px,py+10,9,34));
+    bctx.fillStyle='#a06a35';bctx.fillRect(18,py,284,15);
+    bctx.fillStyle='#c98f5a';bctx.fillRect(18,py,284,5);
+    bctx.strokeStyle='#6e451f';bctx.lineWidth=2;
+    for(let px=34;px<300;px+=24){bctx.beginPath();
+      bctx.moveTo(px,py+2);bctx.lineTo(px,py+14);bctx.stroke()}
+    /* lampiões nas pontas */
+    [30,290].forEach(px=>{
+      bctx.strokeStyle='#5a3a14';bctx.lineWidth=3;
+      bctx.beginPath();bctx.moveTo(px,py);bctx.lineTo(px,py-24);bctx.stroke();
+      bctx.fillStyle='#ffe066';bctx.beginPath();bctx.arc(px,py-29,6,0,7);bctx.fill();
+      if(!dia){bctx.globalAlpha=.3;bctx.beginPath();bctx.arc(px,py-29,12,0,7);
+        bctx.fill();bctx.globalAlpha=1}
+    });
+    /* caixas e barril esperando no píer */
+    bctx.fillStyle='#8a5a2b';bctx.fillRect(52,py-16,18,16);bctx.fillRect(58,py-30,14,14);
+    bctx.strokeStyle='#6e451f';bctx.strokeRect(52,py-16,18,16);
+    bctx.fillStyle='#7c4a21';bctx.beginPath();bctx.ellipse(258,py-9,9,11,0,0,7);bctx.fill();
+    bctx.strokeStyle='#5a3a14';bctx.beginPath();
+    bctx.moveTo(249,py-14);bctx.lineTo(267,py-14);bctx.moveTo(249,py-5);bctx.lineTo(267,py-5);bctx.stroke();
+    if(chegada){
+      /* bandeirinhas de festa do porto */
+      bctx.strokeStyle='#5a3a14';bctx.lineWidth=2.5;
+      bctx.beginPath();bctx.moveTo(30,py-24);
+      bctx.quadraticCurveTo(160,py+2,290,py-24);bctx.stroke();
+      const cores=['#e2543e','#f5c542','#37c8d9','#5de28c','#ff7aa8'];
+      for(let i=0;i<9;i++){const u=(i+.5)/9,fx=30+u*260,
+        fy=py-24+Math.sin(u*Math.PI)*20;
+        bctx.fillStyle=cores[i%5];bctx.beginPath();
+        bctx.moveTo(fx-8,fy);bctx.lineTo(fx+8,fy);bctx.lineTo(fx,fy+13);
+        bctx.closePath();bctx.fill()}
+    }
+  };
+  if(boatDist<30)desenhaPier(300+boatDist*2.6,false);
+  if(boatDist>548)desenhaPier(-64+(boatDist-548)/52*252,true);
   /* barco */
   const bx=barcoX,by=262,bal=Math.sin((t||0)/300)*2;
   bctx.save();bctx.translate(bx,by+bal);bctx.rotate(barcoDir*0.06);
@@ -87,7 +126,7 @@ function boatLoop(t,gen){
   }
   if(boatInv>0)boatInv-=dt;
   boatSpawn-=dt;
-  if(boatSpawn<=0){
+  if(boatSpawn<=0&&boatDist<552){ /* reta final livre até o píer do porto */
     boatSpawn=Math.max(0.55,1.15-boatDist/220);
     if(Math.random()<0.72)pedras.push({x:52+Math.random()*216,y:-26,r:15+Math.random()*13});
     else moedas.push({x:52+Math.random()*216,y:-20});

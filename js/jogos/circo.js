@@ -59,14 +59,31 @@ function drawCir(t){
     c.beginPath();c.arc(x,372-pula,11,0,7);c.fill();
     c.beginPath();c.ellipse(x,398-pula,15,13,0,Math.PI,0);c.fill();
   }
-  /* plataformas que passam a cada travessia */
-  const passo=(cirDist%40)/40;
-  [0,1].forEach(k=>{
-    const x=330-((passo+k)*330);
-    if(x<-50||x>370)return;
-    c.fillStyle='#8a5a2b';c.fillRect(x-24,238,48,10);
-    c.fillStyle='#6e451f';c.fillRect(x-4,248,8,72);
-    c.fillStyle='#e2543e';c.beginPath();c.moveTo(x,238);c.lineTo(x,206);c.lineTo(x+24,214);c.lineTo(x,222);c.closePath();c.fill();
+  /* plataformas de partida e de chegada: ela sai de uma e pisa na outra
+     ao completar cada travessia (8px por metro, 40m por travessia) */
+  const naTravessia=cirDist%40,platIdx=Math.floor(cirDist/40);
+  [[160-naTravessia*8,platIdx],[160+(40-naTravessia)*8,platIdx+1]].forEach(([x,idx])=>{
+    if(x<-60||x>380)return;
+    const chegada=idx>0; /* toda plataforma depois da primeira é chegada */
+    /* torre de apoio com escadinha */
+    c.fillStyle='#6e451f';c.fillRect(x-5,248,10,74);
+    c.strokeStyle='#8a5a2b';c.lineWidth=3;
+    for(let dgr=0;dgr<4;dgr++){c.beginPath();
+      c.moveTo(x-14,262+dgr*16);c.lineTo(x+14,262+dgr*16);c.stroke()}
+    c.beginPath();c.moveTo(x-14,254);c.lineTo(x-14,322);
+    c.moveTo(x+14,254);c.lineTo(x+14,322);c.stroke();
+    /* tampo da plataforma, na altura da corda */
+    c.fillStyle='#a06a35';c.fillRect(x-30,238,60,10);
+    c.fillStyle='#c98f5a';c.fillRect(x-30,238,60,4);
+    c.strokeStyle='#6e451f';c.lineWidth=2;c.strokeRect(x-30,238,60,10);
+    /* bandeirinha: vermelha na partida, dourada na chegada */
+    c.strokeStyle='#5a3a14';c.lineWidth=3;
+    c.beginPath();c.moveTo(x+24,238);c.lineTo(x+24,204);c.stroke();
+    c.fillStyle=chegada?'#f5c542':'#e2543e';
+    c.beginPath();c.moveTo(x+24,204);c.lineTo(x+48,212);c.lineTo(x+24,220);
+    c.closePath();c.fill();
+    if(chegada){c.fillStyle='#ffe066';
+      c.beginPath();c.arc(x+24,201,4,0,7);c.fill()}
   });
   /* corda bamba, vergando sob os pés */
   const verga=Math.sin(now/240)*1.5+Math.abs(cirAng)*7;
