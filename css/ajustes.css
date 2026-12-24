@@ -366,9 +366,16 @@ body.dia .rodape a{color:#8a5a00}
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
 body.dia .privacidade a{color:#8a5a00}
+@media(max-width:640px){.privacidade .card>h2{font-size:min(1.3rem,5.6vw);white-space:nowrap}}
 .privacidade-voltar{margin-top:26px}
-.privacidade-voltar a{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none}
-.privacidade-voltar a:hover,.privacidade-voltar a:focus-visible{text-decoration:underline}
+/* Voltar = mesmo botão Jogar dos cards: amarelo, play escuro, mesmo hover */
+.privacidade-voltar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-weight:800;
+  font-size:1rem;padding:8px 14px;border:2px solid transparent;border-radius:999px;
+  box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;transition:border-color .18s ease}
+body.dia .privacidade-voltar-btn{color:#26200a}
+.privacidade-voltar-btn:hover,.privacidade-voltar-btn:focus-visible{border-color:#8a5a00;text-decoration:none}
+.privacidade-voltar-btn:active{transform:translateY(1px)}
 
 /* AdSense preparado e DESLIGADO (sem cadastro/aprovacao ainda):
    espacos reservados e invisiveis, nenhum script do Google.
