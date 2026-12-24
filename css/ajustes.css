@@ -326,3 +326,15 @@ table.placar .medalha{width:16px;height:16px;margin-left:4px}
  table.placar td:last-child{font-size:.76rem}
  table.placar th{font-size:.62rem}
 }
+
+/* Carrosséis no mobile: botões/setas com metade da largura
+   (car-btn 64->32px, tabs-btn 44->22px, faixas de degradê idem).
+   Desktop intacto; altura total mantém o toque fácil e a setinha
+   continua centralizada. Vale seleção, biblioteca, placar,
+   em breve e perfil (todos usam .car-btn/.tabs-btn). */
+@media(max-width:640px){
+ .car-btn{width:32px}
+ .tabs-btn{width:22px}
+ .car-wrap::before,.car-wrap::after{width:22px}
+ .tabs-wrap::before,.tabs-wrap::after{width:22px}
+}

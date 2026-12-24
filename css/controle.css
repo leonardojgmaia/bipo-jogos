@@ -307,3 +307,11 @@ body.dia .avatar-rotulo{color:#8a5a00}
 .topo-avatar{display:inline-flex;flex:none}
 .topo-avatar svg{width:22px;height:22px;border-radius:50%;overflow:hidden;display:block}
 @media(max-width:640px){.ic-avatar-salvo svg{width:18px;height:18px}.topo-avatar svg{width:20px;height:20px}}
+
+/* Abas do controle no mobile: faixa/seta com metade da largura
+   (44->22px), desktop intacto. */
+@media(max-width:640px){
+ .abas-wrap::before,.abas-wrap::after{width:22px}
+ .abas-wrap::after{padding-right:3px}
+ .abas-wrap::before{padding-left:3px}
+}
