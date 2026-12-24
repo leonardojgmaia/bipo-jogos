@@ -32,8 +32,10 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-20 | [Foguete](docs/foguete/README.md) | Arraste para pilotar entre asteroides, pegue estrelas e tanques |
 | 2026-12-21 | [Farol](docs/farol/README.md) | Gire o feixe de luz e guie os barcos até o porto |
 | 2026-12-22 | [Circo](docs/circo/README.md) | Equilibre-se na corda bamba contra o vento e atravesse a tenda |
+| 2026-12-23 | [Ponte](docs/ponte/README.md) | Segure para a tábua crescer, solte e atravesse o rio de pilar em pilar |
+| 2026-12-24 | [Moinho](docs/moinho/README.md) | Arraste em círculo, gire as pás na faixa verde e moa os sacos de trigo |
 
-Em breve: Ponte (próximo), Moinho e Vulcão.
+Em breve: Vulcão (próximo), Tesouro e Colmeia.
 
 ## Estrutura
 

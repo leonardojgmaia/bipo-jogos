@@ -69,6 +69,10 @@ const pausaDefs={
     pausar:()=>{ponPaused=true},
     continuar:()=>{ponPaused=false;ponLast=performance.now();
       const gen=ponGen;requestAnimationFrame(t=>ponLoop(t,gen))}},
+  moinho:{start:'moiStart',tema:'moinho',rodando:()=>moiOn&&!moiPaused,
+    pausar:()=>{moiPaused=true;moiArrastando=false},
+    continuar:()=>{moiPaused=false;moiLast=performance.now();
+      const gen=moiGen;requestAnimationFrame(t=>moiLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

@@ -44,11 +44,11 @@ const abasEl=document.querySelector('.abas'),abasWrap=document.querySelector('.a
 function atualizarSetas(){abasWrap.classList.toggle('can-left',abasEl.scrollLeft>4);abasWrap.classList.toggle('at-end',abasEl.scrollLeft+abasEl.clientWidth>=abasEl.scrollWidth-4)}
 abasEl.addEventListener('scroll',atualizarSetas);window.addEventListener('resize',atualizarSetas);atualizarSetas();
 let mensagens=[],ranking=[],usuarios=[],editandoId=null,removendoId=null;
-const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
+const NOMES={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte','moinho':'Moinho'};
 /* ícones ao lado dos nomes: jogo usa os mesmos ICONES do perfil
    (símbolos em controle.html); usuário/jogador usa o avatar, com
    fundo roxo escuro à noite e azul clarinho de dia (via CSS) */
-const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte'};
+const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho'};
 const icJogo=g=>ICONES[g]?'<svg class="ic-jogo" aria-hidden="true"><use href="#'+ICONES[g]+'"/></svg>':'';
 const nomeJogo=g=>'<span class="nome-ic">'+icJogo(g)+'<span>'+esc(NOMES[g]||g)+'</span></span>';
 const nomePessoa=(n,avatarId)=>{

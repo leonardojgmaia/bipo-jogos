@@ -80,13 +80,13 @@ function renderScores(){
   rec('snakeBest','cobrinha-neon');rec('memBest','memoria-cosmica');
   rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
   rec('hoseBest','mangueira');rec('towerBest','torres');
-  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');rec('pesBest','pesca');rec('tirBest','tirolesa');rec('balBest','balao');rec('fogBest','foguete');rec('farBest','farol');rec('cirBest','circo');rec('ponBest','ponte');
+  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');rec('pesBest','pesca');rec('tirBest','tirolesa');rec('balBest','balao');rec('fogBest','foguete');rec('farBest','farol');rec('cirBest','circo');rec('ponBest','ponte');rec('moiBest','moinho');
   document.querySelectorAll('[data-recorde]').forEach(el=>{
     let lider='',maior=0;
     Object.entries(all).forEach(([n,g])=>{const v=g[el.dataset.recorde]||0;
       if(v>maior){maior=v;lider=n}});
     el.innerHTML=maior?('<button type="button" class="perfil-link bib-lider" data-perfil-nome="'+esc(lider)+'">'+icAvatarJogador(lider)+esc(lider)+'</button> · '+maior):'0'});
-  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte'};
+  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte','moinho':'Moinho'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
   const tbl=(head,rows)=>'<table class="placar"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+
