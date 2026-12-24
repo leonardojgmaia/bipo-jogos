@@ -9,10 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/base.css?v=20261224e">
-<link rel="stylesheet" href="css/cards.css?v=20261224e">
-<link rel="stylesheet" href="css/tema-dia.css?v=20261224e">
-<link rel="stylesheet" href="css/ajustes.css?v=20261224e">
+<link rel="stylesheet" href="css/base.css?v=20261224f">
+<link rel="stylesheet" href="css/cards.css?v=20261224f">
+<link rel="stylesheet" href="css/jogos.css?v=20261224f">
+<link rel="stylesheet" href="css/partidas.css?v=20261224f">
+<link rel="stylesheet" href="css/placar.css?v=20261224f">
+<link rel="stylesheet" href="css/carrosseis.css?v=20261224f">
+<link rel="stylesheet" href="css/tema-dia.css?v=20261224f">
+<link rel="stylesheet" href="css/ajustes.css?v=20261224f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,6 +24,7 @@
 <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a"/></symbol>
 <symbol id="i-info" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="20" r="5" fill="currentColor"/><path d="M32 30v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
 <symbol id="i-seta" viewBox="0 0 64 64"><path d="M14 32h32M36 18l14 14-14 14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-anonimo" viewBox="0 0 64 64"><circle cx="32" cy="38" r="17" fill="#f2c49b"/><path d="M15 38a17 17 0 0 0 34 0z" fill="#f2c49b"/><path d="M20 26a12 10 0 0 1 24 0z" fill="#3a2a4a"/><rect x="8" y="24" width="48" height="6" rx="3" fill="#241743"/><rect x="20" y="20" width="24" height="5" fill="#7b2ff7"/><g fill="#14101f"><rect x="16" y="34" width="13" height="9" rx="3"/><rect x="35" y="34" width="13" height="9" rx="3"/><rect x="28" y="36" width="8" height="3"/></g><path d="M26 50a8 6 0 0 0 12 0" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header>
   <a class="logo privacidade-logo" href="index.html" aria-label="Guilda de Jogos — voltar aos jogos"><img class="logo-img" src="favicon.svg" alt="" aria-hidden="true"> Guilda de Jogos</a>
@@ -27,35 +32,35 @@
 </header>
 <main class="privacidade">
   <section class="card">
-    <h1><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Política de Privacidade</h1>
+    <h2 class="privacidade-titulo"><svg class="ic" aria-hidden="true"><use href="#i-anonimo"/></svg> Política de Privacidade</h2>
     <p>Esta página explica, em linguagem simples, quais dados a <strong>Guilda de Jogos</strong> coleta, para que eles servem e quais são os seus direitos. A Guilda é um site gratuito de jogos criado e mantido por <strong>Leonardo Maia</strong>.</p>
 
-    <h2>O que é coletado</h2>
+    <h3>O que é coletado</h3>
     <p><strong>Cadastro de jogador (opcional):</strong> se você criar uma conta, guardamos seu nome de aventureiro, seu e-mail, o avatar escolhido e a sua senha apenas de forma criptografada (hash) — a senha original nunca é armazenada nem vista por ninguém. O cadastro serve para registrar seus recordes no seu nome.</p>
     <p><strong>Placar:</strong> suas pontuações e recordes em cada jogo, ligados ao seu nome de aventureiro (ou a "Visitante", se você jogar sem entrar). O nome e a pontuação aparecem publicamente no placar do site.</p>
     <p><strong>Mensagens de contato:</strong> se você usar o formulário "Fale com o criador", guardamos o nome, o assunto e a mensagem que você enviar, apenas para leitura e resposta do criador.</p>
     <p>Não coletamos dados de pagamento, localização precisa nem documentos. Jogar não exige cadastro.</p>
 
-    <h2>Armazenamento no seu aparelho</h2>
+    <h3>Armazenamento no seu aparelho</h3>
     <p>O site guarda algumas preferências no armazenamento local do seu navegador (localStorage): o tema dia/noite, a escolha de som ligado/desligado, a sua sessão de jogador (nome, e-mail e avatar — nunca a senha) e os seus recordes locais. Esses dados ficam no seu aparelho e você pode apagá-los a qualquer momento limpando os dados do site no navegador.</p>
 
-    <h2>Cookies e anúncios</h2>
+    <h3>Cookies e anúncios</h3>
     <p>A Guilda de Jogos pode exibir anúncios do <strong>Google AdSense</strong> para ajudar a manter o site gratuito. O Google e seus parceiros usam cookies para exibir anúncios com base nas suas visitas a este e a outros sites (anúncios personalizados) e para medir o desempenho dos anúncios.</p>
     <p>Você pode saber mais sobre como o Google usa esses dados em <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a> e desativar a personalização de anúncios nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>. Também é possível bloquear ou apagar cookies nas configurações do seu navegador; os jogos continuam funcionando sem eles.</p>
 
-    <h2>Apoio via Pix</h2>
+    <h3>Apoio via Pix</h3>
     <p>A seção "Apoie a Guilda" mostra uma chave Pix para apoio voluntário. O pagamento acontece inteiramente no aplicativo do seu banco: o site não recebe, não processa e não guarda nenhum dado bancário seu.</p>
 
-    <h2>Seus direitos</h2>
+    <h3>Seus direitos</h3>
     <p>Você pode pedir a qualquer momento a exclusão da sua conta, dos seus recordes e das suas mensagens, ou a correção dos seus dados. Basta entrar em contato pelo formulário "Fale com o criador" na página principal ou pelo e-mail <a href="mailto:leonardojgmaia@gmail.com">leonardojgmaia@gmail.com</a>. O pedido é atendido sem custo.</p>
 
-    <h2>Contato</h2>
+    <h3>Contato</h3>
     <p>Responsável pelo site: <strong>Leonardo Maia</strong> — telefone <a href="tel:+5521987880507">(21) 98788-0507</a> e e-mail <a href="mailto:leonardojgmaia@gmail.com">leonardojgmaia@gmail.com</a> (os mesmos publicados na seção "Sobre o criador").</p>
 
-    <p class="privacidade-voltar"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg> Voltar para os jogos</a></p>
+    <p class="privacidade-voltar"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-anonimo"/></svg> Voltar para os jogos</a></p>
   </section>
 </main>
 <footer class="rodape"><a href="index.html">Guilda de Jogos</a> · <a href="privacidade.html">Política de Privacidade</a></footer>
-<script src="js/privacidade.js?v=20261224e"></script>
+<script src="js/privacidade.js?v=20261224f"></script>
 </body>
 </html>
