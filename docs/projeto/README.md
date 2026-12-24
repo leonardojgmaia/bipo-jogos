@@ -28,7 +28,7 @@ js/
   hub.js            abas, navegação, tela cheia por jogo, anti-zoom
   pausa.js          pausa ao trocar de jogo/sair; botão play/pause
   contato.js        formulário de contato (via porteiro)
-  apoie.js          modal Apoie a Guilda (QR Code + chave Pix pra copiar)
+  apoie.js          copiar a chave Pix da seção Apoie a Guilda
   tema.js           dia/noite: troca capas -dia e redesenha canvas
   inicio.js         olhinho de informações e carregamento inicial
   controle.js       lógica do /controle
@@ -62,8 +62,9 @@ aparecem para os usuários — só aqui na documentação e no README.
 
 Botão coração no topo, ao lado do Sobre (ordem: Perfil/Sair quando logado,
 Sobre, Apoie, Administrador, Som, Dia/Noite; some na tela cheia junto com
-Sobre/Administrador), abre modal no padrão `.auth-modal` com QR Code Pix
+Sobre/Administrador) rola até a seção `#apoie`, logo após o Sobre o
+criador, no padrão das seções `.card`, com QR Code Pix
 (payload copia-e-cola BR Code embutido como SVG inline no `index.html`, sem
 valor fixo), chave Pix aleatória pública
 `f7cea708-d667-436d-9422-b99d083763f6` em caixa tracejada e botão de copiar
-com confirmação. Lógica em `js/apoie.js`; estilos no fim de `css/ajustes.css`.
+com confirmação. Copiar em `js/apoie.js`; estilos no fim de `css/ajustes.css`.

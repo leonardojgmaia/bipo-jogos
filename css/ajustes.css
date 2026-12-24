@@ -341,9 +341,12 @@ table.placar .medalha{width:16px;height:16px;margin-left:4px}
  .tabs-wrap::before,.tabs-wrap::after{width:22px}
 }
 
-/* Apoie a Guilda: botão coração no topo (ao lado do Sobre) e modal Pix
-   no padrão .auth-modal; QR branco nos dois temas pra escanear bem. */
-.apoie-modal{text-align:center}
+/* Apoie a Guilda: botão coração no topo (ao lado do Sobre) rola até a
+   seção #apoie, depois do Sobre o criador, no padrão das seções .card;
+   QR branco nos dois temas pra escanear bem. */
+#apoie{scroll-margin-top:118px;text-align:center}
+.apoie-texto{max-width:520px;margin-left:auto;margin-right:auto}
+.apoie-chave{max-width:520px;margin-left:auto;margin-right:auto}
 .apoie-coracao{width:72px;height:72px;display:block;margin:2px auto 4px}
 .apoie-texto{line-height:1.55;margin:0 0 14px}
 .apoie-qr{width:min(64vw,230px);height:auto;display:block;margin:0 auto 14px;border-radius:12px}

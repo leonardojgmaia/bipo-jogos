@@ -1,21 +1,10 @@
-/* Apoie a Guilda — botão coração no topo abre o modal com QR Code e
-   chave Pix pra copiar. Modal no padrão dos demais: só o X fecha,
-   fundo travado (body.modal-aberto), dia/noite pelo .auth-modal. */
+/* Apoie a Guilda — seção #apoie depois do Sobre o criador (o botão
+   coração do topo rola até ela); aqui fica só o copiar da chave Pix. */
 (function(){
-  const btn=$('apoieBtn'),modal=$('apoieModal');
-  if(!btn||!modal)return;
+  const copiar=$('apoieCopiar');
+  if(!copiar)return;
   const chave=$('apoieChave').textContent.trim();
-  btn.addEventListener('click',()=>{
-    $('apoieOk').textContent='';
-    document.body.classList.add('modal-aberto');
-    modal.showModal();
-  });
-  modal.addEventListener('close',()=>{
-    if(!document.querySelector('dialog[open]'))document.body.classList.remove('modal-aberto');
-  });
-  modal.addEventListener('cancel',e=>e.preventDefault());
-  $('apoieFechar').addEventListener('click',()=>modal.close());
-  $('apoieCopiar').addEventListener('click',async ()=>{
+  copiar.addEventListener('click',async ()=>{
     let copiou=false;
     try{await navigator.clipboard.writeText(chave);copiou=true}catch(e){}
     if(!copiou){
