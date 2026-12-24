@@ -1,6 +1,6 @@
 const {origemOk,limite,sb,configOk,AVATAR_PADRAO,avatarValido}=require('./_lib');
 const TETOS={'cobrinha-neon':10000,'memoria-cosmica':200,'acerte-o-alvo':500,
-  'pega-a-estrela':3000,'mangueira':600,'torres':10000,'masmorra':2000,'barco':5000,'mago':3000,'forja':500,'pipa':3000,'dado':600,'boliche':800,'pesca':1000,'tirolesa':3000,'balao':6000,'foguete':6000,'farol':6000,'circo':8000,'ponte':8000,'moinho':3000};
+  'pega-a-estrela':3000,'mangueira':600,'torres':10000,'masmorra':2000,'barco':5000,'mago':3000,'forja':500,'pipa':3000,'dado':600,'boliche':800,'pesca':1000,'tirolesa':3000,'balao':6000,'foguete':6000,'farol':6000,'circo':8000,'ponte':8000,'moinho':3000,'natal':1500};
 module.exports=async(req,res)=>{
   if(!configOk(res))return;
   if(req.method==='GET'){

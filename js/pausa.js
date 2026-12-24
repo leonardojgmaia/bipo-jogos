@@ -73,6 +73,10 @@ const pausaDefs={
     pausar:()=>{moiPaused=true;moiArrastando=false},
     continuar:()=>{moiPaused=false;moiLast=performance.now();
       const gen=moiGen;requestAnimationFrame(t=>moiLoop(t,gen))}},
+  natal:{start:'natStart',tema:'natal',rodando:()=>natOn&&!natPaused,
+    pausar:()=>{natPaused=true},
+    continuar:()=>{natPaused=false;natLast=performance.now();
+      const gen=natGen;requestAnimationFrame(t=>natLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();
