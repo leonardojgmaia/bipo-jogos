@@ -362,7 +362,6 @@ body.dia .rodape a{color:#8a5a00}
 
 /* Página de Política de Privacidade (privacidade.html) */
 .privacidade-logo{color:var(--ink);text-decoration:none;font-family:Cinzel,Georgia,serif}
-.privacidade-titulo{margin-top:0;display:flex;align-items:center;gap:8px}
 .privacidade h3{font-size:1.15rem;margin:22px 0 6px}
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
