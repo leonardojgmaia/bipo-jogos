@@ -366,14 +366,14 @@ body.dia .rodape a{color:#8a5a00}
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
 body.dia .privacidade a{color:#8a5a00}
-@media(max-width:640px){.privacidade .card>h2{font-size:min(1.3rem,5.6vw);white-space:nowrap}}
+@media(max-width:640px){.privacidade .card>h2{font-size:min(1.3rem,4.3vw);white-space:nowrap}.privacidade .card>h2 .ic{width:1.1em;height:1.1em}}
 .privacidade-voltar{margin-top:26px}
 /* Voltar = mesmo botão Jogar dos cards: amarelo, play escuro, mesmo hover */
-.privacidade-voltar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-weight:800;
+.privacidade a.privacidade-voltar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,#ffe066,var(--gold));color:#1a1405;font-weight:800;
   font-size:1rem;padding:8px 14px;border:2px solid transparent;border-radius:999px;
   box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;transition:border-color .18s ease}
-body.dia .privacidade-voltar-btn{color:#26200a}
+body.dia .privacidade a.privacidade-voltar-btn{color:#1a1405}
 .privacidade-voltar-btn:hover,.privacidade-voltar-btn:focus-visible{border-color:#8a5a00;text-decoration:none}
 .privacidade-voltar-btn:active{transform:translateY(1px)}
 
