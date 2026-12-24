@@ -3,11 +3,12 @@ const cirCv=$('cirCanvas'),cirCtx=cirCv.getContext('2d');
 let cirPts=0,cirDist=0,cirVidas=3,cirOn=false,cirPaused=false,cirGen=0,cirLast=0;
 let cirAng=0,cirVel=0,cirVento=0,cirVentoT=0,cirInput=0,cirTeclas={};
 let cirMetro=0,cirTravessia=0,cirArgolas=[],cirProxArgola=10,cirFx=[],cirCaindo=0,cirMsg='',cirMsgT=0;
-const CIR_LIMITE=0.66;
+const CIR_LIMITE=0.66,CIR_TRAVESSIAS=3; /* 3 travessias de 40m = final com vitória */
 function cirHud(){
   $('cirPoints').textContent=cirPts;
   $('cirDist').textContent=Math.floor(cirDist)+'m';
   $('cirLives').textContent=cirVidas;
+  $('cirTrav').textContent=Math.min(CIR_TRAVESSIAS,cirTravessia+1)+'/'+CIR_TRAVESSIAS;
 }
 function drawCir(t){
   const dia=window.temaDia,now=t||0,c=cirCtx;
@@ -138,10 +139,11 @@ function drawCir(t){
     c.fillText(cirMsg,160,30);
   }
 }
-function cirFim(){
+function cirFim(vitoria){
   cirOn=false;
   const r=store.saveScore('circo',cirPts);
-  showEnd('A rede salvou!',cirPts,r,()=>$('cirStart').click(),
+  showEnd(vitoria?'Travessia completa!':'A rede salvou!',cirPts,r,()=>$('cirStart').click(),
+    vitoria?'Você completou as 3 travessias da tenda!':
     'Você andou '+Math.floor(cirDist)+' metros na corda bamba.','circo');
   drawCir(performance.now());
 }
@@ -196,6 +198,7 @@ function cirLoop(t,gen){
     cirTravessia=trav;cirPts+=100;som.fx('perfeito');
     cirFx.push({at:performance.now(),txt:'Travessia +100',x:160,y:120});
     cirMsg='Travessia completa!';cirMsgT=1.6;
+    if(cirTravessia>=CIR_TRAVESSIAS){cirHud();cirFim(true);return}
   }
   cirHud();
   if(Math.abs(cirAng)>=CIR_LIMITE){

@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Pirata+One&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/base.css?v=20261224s">
-<link rel="stylesheet" href="css/cards.css?v=20261224s">
-<link rel="stylesheet" href="css/jogos.css?v=20261224s">
-<link rel="stylesheet" href="css/partidas.css?v=20261224s">
-<link rel="stylesheet" href="css/placar.css?v=20261224s">
-<link rel="stylesheet" href="css/carrosseis.css?v=20261224s">
-<link rel="stylesheet" href="css/tema-dia.css?v=20261224s">
-<link rel="stylesheet" href="css/ajustes.css?v=20261224s">
+<link rel="stylesheet" href="css/base.css?v=20261224t">
+<link rel="stylesheet" href="css/cards.css?v=20261224t">
+<link rel="stylesheet" href="css/jogos.css?v=20261224t">
+<link rel="stylesheet" href="css/partidas.css?v=20261224t">
+<link rel="stylesheet" href="css/placar.css?v=20261224t">
+<link rel="stylesheet" href="css/carrosseis.css?v=20261224t">
+<link rel="stylesheet" href="css/tema-dia.css?v=20261224t">
+<link rel="stylesheet" href="css/ajustes.css?v=20261224t">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -977,10 +977,11 @@
 
   <section class="card panel" data-panel="circo">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-circo"/></svg> Circo</h2> <button class="fs-btn" type="button" aria-label="Tela cheia do jogo"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button> <button class="pause-btn" type="button" data-pause="circo" aria-label="Começar, pausar ou continuar o jogo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button> <button class="eye" type="button" aria-label="Mostrar ou esconder informações do jogo Circo" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
-    <div class="desc oculta"><p class="story">O circo da guilda chegou à cidade e a equilibrista vai atravessar a corda bamba bem no alto da tenda, com a plateia prendendo a respiração. O vento não ajuda — e a vara de equilíbrio é a melhor amiga dela!</p><p class="muted"><strong>Arraste</strong> para a esquerda ou para a direita para inclinar e compensar o vento. Cada metro vale 2 pontos, passar bem equilibrada pela argola dourada vale +20 e completar a travessia vale +100. Se inclinar demais, ela cai na rede: você tem 3 vidas!</p></div>
+    <div class="desc oculta"><p class="story">O circo da guilda chegou à cidade e a equilibrista vai atravessar a corda bamba bem no alto da tenda, com a plateia prendendo a respiração. O vento não ajuda — e a vara de equilíbrio é a melhor amiga dela!</p><p class="muted"><strong>Arraste</strong> para a esquerda ou para a direita para inclinar e compensar o vento. Cada metro vale 2 pontos, passar bem equilibrada pela argola dourada vale +20 e completar a travessia vale +100. Complete as 3 travessias para vencer! Se inclinar demais, ela cai na rede: você tem 3 vidas!</p></div>
     <div class="row">
       <span class="score" aria-label="Pontos"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> <span id="cirPoints">0</span></span>
       <span class="score" aria-label="Distância"><svg class="ic" aria-hidden="true"><use href="#i-regua"/></svg> <span id="cirDist">0m</span></span>
+      <span class="score" aria-label="Travessia"><svg class="ic" aria-hidden="true"><use href="#i-circo"/></svg> <span id="cirTrav">1/3</span></span>
       <span class="score" aria-label="Vidas"><svg class="ic" aria-hidden="true"><use href="#i-coracao"/></svg> <span id="cirLives">3</span></span>
       <span class="score" aria-label="Recorde"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span id="cirBest">0</span></span></div>
     <div class="stage grande" data-stage="circo">
@@ -1146,37 +1147,37 @@
     </div>
   </div>
 </div></template>
-<script src="js/avatares.js?v=20261224s"></script>
-<script src="js/placar.js?v=20261224s"></script>
-<script src="js/som.js?v=20261224s"></script>
-<script src="js/fim-de-partida.js?v=20261224s"></script>
-<script src="js/jogos/draquinho.js?v=20261224s"></script>
-<script src="js/jogos/runas.js?v=20261224s"></script>
-<script src="js/jogos/arqueira.js?v=20261224s"></script>
-<script src="js/jogos/estrela.js?v=20261224s"></script>
-<script src="js/jogos/mangueira.js?v=20261224s"></script>
-<script src="js/jogos/torres.js?v=20261224s"></script>
-<script src="js/jogos/masmorra.js?v=20261224s"></script>
-<script src="js/jogos/barco.js?v=20261224s"></script>
-<script src="js/jogos/mago.js?v=20261224s"></script>
-<script src="js/jogos/forja.js?v=20261224s"></script>
-<script src="js/jogos/pipa.js?v=20261224s"></script>
-<script src="js/jogos/dado.js?v=20261224s"></script>
-<script src="js/jogos/boliche.js?v=20261224s"></script>
-<script src="js/jogos/pesca.js?v=20261224s"></script>
-<script src="js/jogos/tirolesa.js?v=20261224s"></script>
-<script src="js/jogos/balao.js?v=20261224s"></script>
-<script src="js/jogos/foguete.js?v=20261224s"></script>
-<script src="js/jogos/farol.js?v=20261224s"></script>
-<script src="js/jogos/circo.js?v=20261224s"></script>
-<script src="js/jogos/ponte.js?v=20261224s"></script>
-<script src="js/jogos/moinho.js?v=20261224s"></script>
-<script src="js/jogos/natal.js?v=20261224s"></script>
-<script src="js/hub.js?v=20261224s"></script>
-<script src="js/pausa.js?v=20261224s"></script>
-<script src="js/contato.js?v=20261224s"></script>
-<script src="js/tema.js?v=20261224s"></script>
-<script src="js/inicio.js?v=20261224s"></script>
+<script src="js/avatares.js?v=20261224t"></script>
+<script src="js/placar.js?v=20261224t"></script>
+<script src="js/som.js?v=20261224t"></script>
+<script src="js/fim-de-partida.js?v=20261224t"></script>
+<script src="js/jogos/draquinho.js?v=20261224t"></script>
+<script src="js/jogos/runas.js?v=20261224t"></script>
+<script src="js/jogos/arqueira.js?v=20261224t"></script>
+<script src="js/jogos/estrela.js?v=20261224t"></script>
+<script src="js/jogos/mangueira.js?v=20261224t"></script>
+<script src="js/jogos/torres.js?v=20261224t"></script>
+<script src="js/jogos/masmorra.js?v=20261224t"></script>
+<script src="js/jogos/barco.js?v=20261224t"></script>
+<script src="js/jogos/mago.js?v=20261224t"></script>
+<script src="js/jogos/forja.js?v=20261224t"></script>
+<script src="js/jogos/pipa.js?v=20261224t"></script>
+<script src="js/jogos/dado.js?v=20261224t"></script>
+<script src="js/jogos/boliche.js?v=20261224t"></script>
+<script src="js/jogos/pesca.js?v=20261224t"></script>
+<script src="js/jogos/tirolesa.js?v=20261224t"></script>
+<script src="js/jogos/balao.js?v=20261224t"></script>
+<script src="js/jogos/foguete.js?v=20261224t"></script>
+<script src="js/jogos/farol.js?v=20261224t"></script>
+<script src="js/jogos/circo.js?v=20261224t"></script>
+<script src="js/jogos/ponte.js?v=20261224t"></script>
+<script src="js/jogos/moinho.js?v=20261224t"></script>
+<script src="js/jogos/natal.js?v=20261224t"></script>
+<script src="js/hub.js?v=20261224t"></script>
+<script src="js/pausa.js?v=20261224t"></script>
+<script src="js/contato.js?v=20261224t"></script>
+<script src="js/tema.js?v=20261224t"></script>
+<script src="js/inicio.js?v=20261224t"></script>
 <dialog id="perfilModal" aria-labelledby="perfilNome">
 <button id="perfilFechar" class="auth-fechar" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-fechar"/></svg></button>
 <div class="perfil-cab"><div id="perfilAvatar" class="perfil-avatar" aria-hidden="true"></div><h2 id="perfilNome"></h2></div>
@@ -1221,9 +1222,9 @@
 <button class="auth-enviar" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Salvar alterações</button>
 </form>
 </dialog>
-<script src="js/perfil.js?v=20261224s"></script>
-<script src="js/auth.js?v=20261224s"></script>
-<script src="js/filtros.js?v=20261224s"></script>
-<script src="js/apoie.js?v=20261224s"></script>
+<script src="js/perfil.js?v=20261224t"></script>
+<script src="js/auth.js?v=20261224t"></script>
+<script src="js/filtros.js?v=20261224t"></script>
+<script src="js/apoie.js?v=20261224t"></script>
 </body>
 </html>
