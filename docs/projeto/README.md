@@ -9,6 +9,7 @@ arte sempre em SVG (cenas completas, nunca emoticons como arte).
 ```
 index.html          página dos jogos (hub, painéis, capas SVG, biblioteca, placar)
 controle.html       página administrativa /controle (sem link no index, noindex)
+privacidade.html    Política de Privacidade (link no rodapé do index)
 favicon.svg         escudo da guilda (logo e favicon)
 vercel.json         cleanUrls (serve /controle a partir de controle.html)
 css/
@@ -29,6 +30,7 @@ js/
   pausa.js          pausa ao trocar de jogo/sair; botão play/pause
   contato.js        formulário de contato (via porteiro)
   apoie.js          copiar a chave Pix da seção Apoie a Guilda
+  privacidade.js    dia/noite da página de Política de Privacidade
   tema.js           dia/noite: troca capas -dia e redesenha canvas
   inicio.js         olhinho de informações e carregamento inicial
   controle.js       lógica do /controle
@@ -68,3 +70,11 @@ criador, no padrão das seções `.card`, com QR Code Pix
 valor fixo), chave Pix aleatória pública
 `f7cea708-d667-436d-9422-b99d083763f6` em caixa tracejada e botão de copiar
 com confirmação. Copiar em `js/apoie.js`; estilos no fim de `css/ajustes.css`.
+
+## AdSense (preparado, desligado)
+
+Política de Privacidade publicada e espaços de anúncio reservados e
+invisíveis (laterais 160×600 no desktop largo, um espaço entre Biblioteca
+e Placar no mobile, nunca dentro do jogo), sem script do Google e sem
+`ads.txt` — Leonardo ainda não criou domínio nem cadastro. Passo a passo
+de ativação em [adsense.md](adsense.md).

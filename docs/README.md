@@ -38,6 +38,7 @@ vizinhos.
 - [Arquitetura e estrutura](projeto/README.md)
 - [Controle administrativo](projeto/controle.md)
 - [Usuários e perfis](projeto/usuarios.md)
+- [AdSense: preparação e ativação](projeto/adsense.md)
 - [Avatares de perfil](projeto/avatares.md)
 - [Ranking e placar](projeto/ranking.md)
 - [Mensagens e contato](projeto/mensagens.md)

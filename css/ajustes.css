@@ -353,3 +353,41 @@ body.dia .apoie-chave{border-color:rgba(138,90,0,.6);background:rgba(255,255,255
 .apoie-ok{text-align:center;margin:10px 0 0;font-weight:800;color:#3ddc84}
 .apoie-ok:empty{display:none}
 body.dia .apoie-ok{color:#0a7a3d}
+
+/* Rodapé com link da Política de Privacidade (preparação AdSense) */
+.rodape{text-align:center;padding:6px 12px 28px;color:var(--muted);font-size:.92rem}
+.rodape a{color:var(--gold);text-decoration:none;font-weight:700}
+.rodape a:hover,.rodape a:focus-visible{text-decoration:underline}
+body.dia .rodape a{color:#8a5a00}
+
+/* Página de Política de Privacidade (privacidade.html) */
+.privacidade-logo{color:var(--ink);text-decoration:none;font-family:Cinzel,Georgia,serif}
+.privacidade h1,.privacidade h2{font-family:Cinzel,Georgia,serif}
+.privacidade h1{font-size:1.6rem;margin-top:0;display:flex;align-items:center;gap:10px}
+.privacidade h2{font-size:1.15rem;margin:22px 0 6px}
+.privacidade p{line-height:1.55}
+.privacidade a{color:var(--gold)}
+body.dia .privacidade a{color:#8a5a00}
+.privacidade-voltar{margin-top:26px}
+.privacidade-voltar a{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none}
+.privacidade-voltar a:hover,.privacidade-voltar a:focus-visible{text-decoration:underline}
+
+/* AdSense preparado e DESLIGADO (sem cadastro/aprovacao ainda):
+   espacos reservados e invisiveis, nenhum script do Google.
+   Desktop largo: duas laterais fixas 160x600 fora da coluna central
+   (main de ate 1100px), acompanhando a rolagem sem apertar o jogo.
+   Mobile: um espaco entre Biblioteca e Placar.
+   PARA ATIVAR apos aprovacao: colar os blocos <ins class="adsbygoogle">
+   dentro dos elementos .ad-lateral/.ad-mobile no index.html, incluir o
+   script do AdSense e trocar o display:none abaixo por display:block
+   (laterais so a partir de 1280px; mobile so abaixo disso). */
+.ad-lateral,.ad-mobile{display:none}
+@media(min-width:1280px){
+ .ad-lateral{position:fixed;top:110px;width:160px;height:600px;z-index:40}
+ .ad-esq{left:calc(50% - 550px - 176px)}
+ .ad-dir{right:calc(50% - 550px - 176px)}
+}
+@media(max-width:1279px){
+ .ad-mobile{max-width:100%;min-height:100px;margin:18px 0;text-align:center}
+}
+body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
