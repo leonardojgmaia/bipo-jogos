@@ -178,7 +178,7 @@ function cirLoop(t,gen){
   cirAng+=cirVel*dt;
   const vel=2.3+cirTravessia*0.22;
   cirDist+=vel*dt;
-  while(Math.floor(cirDist)>cirMetro){cirMetro++;cirPts+=2}
+  while(Math.floor(cirDist)>cirMetro){cirMetro++;cirPts+=20}
   if(cirDist>=cirProxArgola){
     cirArgolas.push({dist:cirDist+7});
     cirProxArgola=cirDist+9+Math.random()*5;
@@ -186,8 +186,8 @@ function cirLoop(t,gen){
   cirArgolas=cirArgolas.filter(a=>{
     if(a.dist>cirDist)return true;
     if(Math.abs(cirAng)<0.2){
-      cirPts+=20;som.fx('gema');
-      cirFx.push({at:performance.now(),txt:'+20',x:160,y:140});
+      cirPts+=200;som.fx('gema');
+      cirFx.push({at:performance.now(),txt:'+200',x:160,y:140});
     }else{
       cirFx.push({at:performance.now(),txt:'Passou!',x:160,y:140,cor:'#e2543e'});
     }
@@ -195,8 +195,8 @@ function cirLoop(t,gen){
   });
   const trav=Math.floor(cirDist/40);
   if(trav>cirTravessia){
-    cirTravessia=trav;cirPts+=100;som.fx('perfeito');
-    cirFx.push({at:performance.now(),txt:'Travessia +100',x:160,y:120});
+    cirTravessia=trav;cirPts+=1000;som.fx('perfeito');
+    cirFx.push({at:performance.now(),txt:'Travessia +1000',x:160,y:120});
     cirMsg='Travessia completa!';cirMsgT=1.6;
     if(cirTravessia>=CIR_TRAVESSIAS){cirHud();cirFim(true);return}
   }

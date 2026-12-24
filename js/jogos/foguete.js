@@ -5,7 +5,7 @@ let fogX=160,fogY=300,fogAlvoX=null,fogAlvoY=null,fogInvuln=0,fogTempo=0,fogMsg=
 let fogAst=[],fogItens=[],fogFx=[],fogSpawn=0,fogTeclas={};
 function fogHud(){
   $('fogPoints').textContent=fogPts;
-  $('fogStars').textContent=fogEstrelas+'/30';
+  $('fogStars').textContent=fogEstrelas+'/35';
   $('fogFuel').textContent=Math.max(0,Math.ceil(fogComb))+'%';
   $('fogLives').textContent=fogVidas;
 }
@@ -40,7 +40,7 @@ function drawFog(t){
     c.fillStyle='#7b2ff7';c.beginPath();c.arc(272,54,24,0,7);c.fill();
     c.beginPath();c.ellipse(272,54,40,10,-0.28,0,Math.PI);c.stroke();
   }
-  /* itens: estrela (+30) e tanque de combustivel */
+  /* itens: estrela (+100) e tanque de combustivel */
   fogItens.forEach(it=>{
     if(it.pego)return;
     c.save();c.translate(it.x,it.y+Math.sin(now/360+it.fase)*3);
@@ -177,9 +177,9 @@ function fogLoop(t,gen){
     if(Math.abs(it.x-fogX)<42&&Math.abs(it.y-fogY)<56){
       it.pego=true;
       if(it.tipo==='estrela'){
-        if(fogEstrelas>=30)return;
-        fogEstrelas++;fogPts=fogEstrelas*30;som.fx('gema');
-        fogFx.push({at:performance.now(),txt:'+30',x:it.x,y:it.y});
+        if(fogEstrelas>=35)return;
+        fogEstrelas++;fogPts=fogEstrelas*100;som.fx('gema');
+        fogFx.push({at:performance.now(),txt:'+100',x:it.x,y:it.y});
       }else{
         fogComb=Math.min(100,fogComb+38);som.fx('gema');
         fogFx.push({at:performance.now(),txt:'+combustível',x:it.x,y:it.y,cor:'#5da244'});
@@ -187,8 +187,8 @@ function fogLoop(t,gen){
       fogHud();
     }
   });
-  if(fogEstrelas>=30){ /* 30 estrelas: chegou às estrelas */
-    fogHud();fogFim('Chegou às estrelas!','Você pegou as 30 estrelas do caminho.');return;
+  if(fogEstrelas>=35){ /* 35 estrelas: chegou às estrelas */
+    fogHud();fogFim('Chegou às estrelas!','Você pegou as 35 estrelas do caminho.');return;
   }
   for(const a of fogAst){
     if(a.bateu||fogInvuln>0)continue;

@@ -123,7 +123,7 @@ function soltaPedra(){
   towerFx={x:novo.x+novo.w/2,y:y+TBH/2,at:performance.now(),txt:perfeito?'Perfeito! +30':'+10'};
   for(let i=0;i<12;i++)poeira.push({x:novo.x+Math.random()*novo.w,y:y+TBH,vx:(Math.random()-.5)*90,vy:-20-Math.random()*46,r:2+Math.random()*3.4,vida:.8});
   towerCamAlvo=Math.max(0,(tower.length-8)*TBH);
-  if(tower.length-2>=20){ /* 20 andares: torre pronta, sem nova pedra */
+  if(tower.length-2>=32){ /* 32 andares: torre pronta, sem nova pedra */
     pedra=null;const gen=towerGen;
     setTimeout(()=>{if(gen===towerGen&&towerOn)towerFim()},650);
     return;

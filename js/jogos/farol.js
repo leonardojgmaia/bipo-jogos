@@ -165,7 +165,7 @@ function farLoop(t,gen){
         b.progresso+=dt/(b.ouro?1.45:1.1);
         if(b.progresso>=1){
           b.guiado=true;b.dir*=-1;farGuiados++;
-          const valor=b.ouro?100:50;farPts+=valor;som.fx('gema');
+          const valor=b.ouro?500:250;farPts+=valor;som.fx('gema');
           farFx.push({at:performance.now(),txt:'+'+valor,x:b.x,y:b.y-52});
           farHud();
           if(farGuiados>=20){ /* 20 barcos: porto seguro */
