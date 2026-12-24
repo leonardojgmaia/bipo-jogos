@@ -6,7 +6,7 @@ let farBarcos=[],farFx=[],farSpawn=0,farTeclas={};
 const FAR_LAMP={x:160,y:166};
 function farHud(){
   $('farPoints').textContent=farPts;
-  $('farBoats').textContent=farGuiados;
+  $('farBoats').textContent=farGuiados+'/20';
   $('farLives').textContent=farVidas;
 }
 function farDif(a,b){let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d}
@@ -168,6 +168,9 @@ function farLoop(t,gen){
           const valor=b.ouro?100:50;farPts+=valor;som.fx('gema');
           farFx.push({at:performance.now(),txt:'+'+valor,x:b.x,y:b.y-52});
           farHud();
+          if(farGuiados>=20){ /* 20 barcos: porto seguro */
+            farFim('Porto seguro!','Você guiou os 20 barcos até o porto.');return;
+          }
         }
       }else{
         b.progresso=Math.max(0,b.progresso-dt*0.22);

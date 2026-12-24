@@ -68,10 +68,11 @@ function boatHud(){
   $('boatLives').textContent=boatVidas;
   $('boatDist').textContent=Math.floor(boatDist)+'m';
 }
-function boatFim(){
+function boatFim(vitoria){
   boatOn=false;
   const r=store.saveScore('barco',boatPts);
-  showEnd('O barco afundou!',boatPts,r,()=>$('boatStart').click(),
+  showEnd(vitoria?'Chegou ao porto!':'O barco afundou!',boatPts,r,()=>$('boatStart').click(),
+    vitoria?'Você navegou os 600m e chegou ao porto da guilda!':
     'Você navegou '+Math.floor(boatDist)+'m pelo rio da guilda.','barco');
   drawBoat(performance.now());
 }
@@ -81,6 +82,9 @@ function boatLoop(t,gen){
   const vel=120+boatDist*1.1;
   barcoX=Math.max(52,Math.min(268,barcoX+barcoDir*230*dt));
   boatDist+=dt*6;boatPts=Math.floor(boatDist)+boatMoedas*10;
+  if(boatDist>=600){ /* 600m: chegou ao porto */
+    boatDist=600;boatPts=600+boatMoedas*10;boatHud();boatFim(true);return;
+  }
   if(boatInv>0)boatInv-=dt;
   boatSpawn-=dt;
   if(boatSpawn<=0){

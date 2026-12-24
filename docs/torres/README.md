@@ -2,12 +2,12 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `torres`
-- **Teto no porteiro:** 10000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 1000 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/torres.js (canvas)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica
 
-Empilhe pedras que balançam penduradas numa corda: toque para soltar. A sobra da beirada cai e a torre estreita; encaixe perfeito +30, cada andar vale pontos e a altura aparece com símbolo de régua. Sol de dia (sem estrelas), lua e estrelas de noite.
+Empilhe pedras que balançam penduradas numa corda: toque para soltar. A sobra da beirada cai e a torre estreita; encaixe perfeito +30, cada andar vale 10 pontos e a altura aparece com símbolo de régua. Ao completar 20 andares a torre fica pronta e a partida termina com vitória (sem gerar nova pedra); se a pedra cair inteira, a obra acaba. Máximo teórico: 600 pontos (20 andares × 30). Sol de dia (sem estrelas), lua e estrelas de noite.
 
 ## Controles
 

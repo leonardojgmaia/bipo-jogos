@@ -5,6 +5,7 @@ let fogX=160,fogY=300,fogAlvoX=null,fogAlvoY=null,fogInvuln=0,fogTempo=0,fogMsg=
 let fogAst=[],fogItens=[],fogFx=[],fogSpawn=0,fogTeclas={};
 function fogHud(){
   $('fogPoints').textContent=fogPts;
+  $('fogStars').textContent=fogEstrelas+'/30';
   $('fogFuel').textContent=Math.max(0,Math.ceil(fogComb))+'%';
   $('fogLives').textContent=fogVidas;
 }
@@ -176,6 +177,7 @@ function fogLoop(t,gen){
     if(Math.abs(it.x-fogX)<42&&Math.abs(it.y-fogY)<56){
       it.pego=true;
       if(it.tipo==='estrela'){
+        if(fogEstrelas>=30)return;
         fogEstrelas++;fogPts=fogEstrelas*30;som.fx('gema');
         fogFx.push({at:performance.now(),txt:'+30',x:it.x,y:it.y});
       }else{
@@ -185,6 +187,9 @@ function fogLoop(t,gen){
       fogHud();
     }
   });
+  if(fogEstrelas>=30){ /* 30 estrelas: chegou às estrelas */
+    fogHud();fogFim('Chegou às estrelas!','Você pegou as 30 estrelas do caminho.');return;
+  }
   for(const a of fogAst){
     if(a.bateu||fogInvuln>0)continue;
     if(Math.abs(a.x-fogX)<a.r+20&&Math.abs(a.y-fogY)<a.r+34){

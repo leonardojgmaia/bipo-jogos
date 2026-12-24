@@ -34,18 +34,24 @@ function drawSnake(){
   [1,-1].forEach(side=>{ctx.beginPath();ctx.arc(hx+px2*side*4+dir.x*3,hy+py2*side*4+dir.y*3,2,0,7);ctx.fill()});
   if(gemFx){const age=(performance.now()-gemFx.at)/450;if(age<1){ctx.strokeStyle='rgba(245,197,66,'+(1-age)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(gemFx.x,gemFx.y,6+age*26,0,7);ctx.stroke()}else gemFx=null}
 }
-function newFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
+function newFood(){
+  if(snake.length>=N*N)return; /* tabuleiro cheio: sem casa livre para a gema */
+  do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
   while(snake.some(s=>s.x===food.x&&s.y===food.y))}
+function snakeFim(titulo,extra){
+  clearInterval(snakeTimer);snakeTimer=null;
+  const r=store.saveScore('cobrinha-neon',snakePts);
+  showEnd(titulo,snakePts,r,()=>$('snakeStart').click(),extra,'cobrinha');
+}
 function stepSnake(){
   const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
   if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){
-    clearInterval(snakeTimer);snakeTimer=null;
-    const r=store.saveScore('cobrinha-neon',snakePts);
-    
-    showEnd('Fim da missão!',snakePts,r,()=>$('snakeStart').click(),'','cobrinha');return;
+    snakeFim('Fim da missão!','');return;
   }
   snake.unshift(head);
-  if(head.x===food.x&&head.y===food.y){gemFx={x:food.x*C+C/2,y:food.y*C+C/2,at:performance.now()};som.fx('gema');snakePts+=10;$('snakePoints').textContent=snakePts;newFood()}
+  if(head.x===food.x&&head.y===food.y){gemFx={x:food.x*C+C/2,y:food.y*C+C/2,at:performance.now()};som.fx('gema');snakePts+=10;$('snakePoints').textContent=snakePts;
+    if(snake.length>=N*N){drawSnake();snakeFim('Tabuleiro completo!','O Draquinho preencheu todo o tabuleiro!');return}
+    newFood()}
   else snake.pop();
   drawSnake();
 }

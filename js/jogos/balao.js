@@ -6,6 +6,7 @@ let balVento=0,balVentoT=0,balMsg='',balMsgT=0,balTempo=0,balAlvoX=null,balTecla
 let balGemas=[],balNuvens=[],balFx=[],balSpawn=0;
 function balHud(){
   $('balPoints').textContent=balPts;
+  $('balGems').textContent=balGemasPegas+'/30';
   $('balLives').textContent=balVidas;
 }
 function drawBal(t){
@@ -196,12 +197,15 @@ function balLoop(t,gen){
   balNuvens=balNuvens.filter(n=>n.x>-70&&n.x<390);
   balGemas.forEach(gm=>{
     if(gm.pega)return;
-    if(Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
+    if(balGemasPegas<30&&Math.abs(gm.x-balX)<46&&Math.abs(gm.y-(balY-8))<62){
       gm.pega=true;balGemasPegas++;som.fx('gema');
       balFx.push({at:performance.now(),txt:'+20',x:gm.x,y:gm.y});
       balPts=balGemasPegas*20;
     }
   });
+  if(balGemasPegas>=30){ /* 30 gemas: voo completo */
+    balHud();balFim('Voo completo!','Você pegou as 30 gemas do céu da guilda.');return;
+  }
   for(const n of balNuvens){
     if(n.bateu||balInvuln>0)continue;
     if(Math.abs(n.x-balX)<44&&Math.abs(n.y-(balY-6))<50){

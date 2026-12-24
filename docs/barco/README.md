@@ -2,12 +2,12 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `barco`
-- **Teto no porteiro:** 5000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 2000 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/barco.js (canvas 320×320)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica
 
-Desvie das pedras do rio e pegue moedas de ouro. Pontuação inteira: 1 ponto por metro + 10 por moeda. A correnteza acelera; 3 vidas, com invencibilidade breve ao bater.
+Desvie das pedras do rio e pegue moedas de ouro. Pontuação inteira: 1 ponto por metro + 10 por moeda. A correnteza acelera; 3 vidas, com invencibilidade breve ao bater. Ao navegar 600 metros o barco chega ao porto e a partida termina com vitória. Máximo: 600 pontos de distância mais as moedas do caminho (spawn limitado, abaixo de 1000).
 
 ## Controles
 
