@@ -1,13 +1,29 @@
-/* Moinho — arraste em círculo para girar as pás e mantenha a velocidade na
+/* Moinho — empurre as pás para girar e mantenha a velocidade na
    faixa verde para moer sacos de trigo em 60 segundos; o vento ajuda e atrapalha. */
 const moiCv=$('moiCanvas'),moiCtx=moiCv.getContext('2d');
-const MOI_CX=160,MOI_CY=148,MOI_MIN=2.2,MOI_MAX=4.4,MOI_TEMPO=60;
+const MOI_CX=160,MOI_CY=148,MOI_TEMPO=60;
 let moiPts=0,moiSacos=0,moiTempo=MOI_TEMPO,moiOn=false,moiPaused=false,moiGen=0,moiLast=0;
 let moiAng=0.4,moiVel=0,moiProgresso=0,moiVento=0,moiVentoT=0,moiFx=[],moiMsg='',moiMsgT=0;
 let moiArrastando=false,moiUltAng=null,moiUltT=0,moiGraos=[];
+/* faixa verde do medidor: começa 2.2-4.4 e se move a cada saco moído,
+   deslizando suave até a nova posição (alvo) */
+let moiFaixaMin=2.2,moiFaixaMax=4.4,moiAlvoMin=2.2,moiAlvoMax=4.4,moiFaixaDir=1;
+function moiMoverFaixa(){
+  const largura=Math.max(1.4,2.2-moiSacos*0.08);
+  moiFaixaDir*=-1;
+  let centro=(moiAlvoMin+moiAlvoMax)/2+moiFaixaDir*(0.5+Math.random()*0.4);
+  centro=Math.max(1.0+largura/2,Math.min(7.0-largura/2,centro));
+  /* se bateu no limite e quase não andou, inverte o sentido */
+  if(Math.abs(centro-(moiAlvoMin+moiAlvoMax)/2)<0.35){
+    moiFaixaDir*=-1;
+    centro=(moiAlvoMin+moiAlvoMax)/2+moiFaixaDir*(0.5+Math.random()*0.4);
+    centro=Math.max(1.0+largura/2,Math.min(7.0-largura/2,centro));
+  }
+  moiAlvoMin=centro-largura/2;moiAlvoMax=centro+largura/2;
+}
 function moiHud(){$('moiPoints').textContent=moiPts;$('moiSacos').textContent=moiSacos;
   $('moiTempo').textContent=Math.max(0,Math.ceil(moiTempo))}
-function moiNaFaixa(){return moiVel>=MOI_MIN&&moiVel<=MOI_MAX}
+function moiNaFaixa(){return moiVel>=moiFaixaMin&&moiVel<=moiFaixaMax}
 function drawMoi(t){
   const dia=window.temaDia,now=t||0,c=moiCtx;
   const g=c.createLinearGradient(0,0,0,403);
@@ -86,7 +102,7 @@ function drawMoi(t){
   c.fillStyle=dia?'rgba(58,42,8,.28)':'rgba(255,243,196,.28)';
   c.beginPath();c.roundRect(gx,gy,gw,13,6);c.fill();
   c.fillStyle='#57a64b';
-  c.beginPath();c.roundRect(gx+gw*MOI_MIN/8,gy,gw*(MOI_MAX-MOI_MIN)/8,13,6);c.fill();
+  c.beginPath();c.roundRect(gx+gw*moiFaixaMin/8,gy,gw*(moiFaixaMax-moiFaixaMin)/8,13,6);c.fill();
   const vx=gx+gw*Math.max(0,Math.min(8,moiVel))/8;
   c.fillStyle=moiNaFaixa()?'#2e7d46':(dia?'#3a2a08':'#fff3c4');
   c.beginPath();c.arc(vx,gy+6.5,10,0,7);c.fill();
@@ -123,6 +139,10 @@ function moiLoop(t,gen){
   moiVel-=moiVel*dt*0.34;
   moiVel=Math.max(-1.6,Math.min(8.4,moiVel));
   moiAng+=moiVel*dt;
+  /* faixa desliza suave até a nova posição */
+  const desl=Math.min(1,dt*2.4);
+  moiFaixaMin+=(moiAlvoMin-moiFaixaMin)*desl;
+  moiFaixaMax+=(moiAlvoMax-moiFaixaMax)*desl;
   if(moiNaFaixa()){
     moiProgresso+=dt/3.4;
     if(Math.random()<dt*22)moiGraos.push({x:196+Math.random()*16,y:300+Math.random()*10,
@@ -133,6 +153,7 @@ function moiLoop(t,gen){
       moiPts+=ganho;
       som.fx(dourado?'perfeito':'gema');
       moiFx.push({at:performance.now(),txt:(dourado?'Dourado +100':'+50'),x:230,y:286});
+      moiMoverFaixa();moiMsg='A faixa mudou!';moiMsgT=1.4;
       moiHud();
     }
   }else if(moiVel>6.2&&moiMsgT<=0){moiMsg='Rápido demais!';moiMsgT=0.9}
@@ -146,7 +167,8 @@ function startMoi(){
   moiPts=0;moiSacos=0;moiTempo=MOI_TEMPO;moiOn=true;moiPaused=false;
   moiAng=0.4;moiVel=0;moiProgresso=0;moiVento=0.3;moiVentoT=2.6;
   moiFx=[];moiGraos=[];moiArrastando=false;moiUltAng=null;
-  moiMsg='Arraste em círculo!';moiMsgT=2.2;
+  moiFaixaMin=moiAlvoMin=2.2;moiFaixaMax=moiAlvoMax=4.4;moiFaixaDir=1;
+  moiMsg='Empurre as pás!';moiMsgT=2.2;
   $('moiOverlay').classList.add('hide');
   moiHud();moiLast=performance.now();
   const gen=++moiGen;
@@ -154,7 +176,7 @@ function startMoi(){
 }
 moiHud();drawMoi(0);
 $('moiStart').addEventListener('click',startMoi);
-/* arrastar em círculo ao redor do eixo gira as pás (sentido horário moe) */
+/* empurrar as pás ao redor do eixo gira o moinho (sentido horário moe) */
 function moiAnguloDoToque(e){
   const r=moiCv.getBoundingClientRect();
   const x=(e.clientX-r.left)*320/r.width,y=(e.clientY-r.top)*403/r.height;
