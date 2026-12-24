@@ -366,7 +366,11 @@ body.dia .rodape a{color:#8a5a00}
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
 body.dia .privacidade a{color:#8a5a00}
-@media(max-width:640px){.privacidade .card>h2{font-size:min(1.3rem,4.3vw);white-space:nowrap}.privacidade .card>h2 .ic{width:1.1em;height:1.1em}}
+/* Ícone anônimo grande e centralizado no topo do card, título abaixo
+   ocupando a linha toda (centralizado, uma linha, dentro da borda) */
+.privacidade-icone{display:block;width:88px;height:88px;margin:2px auto 8px}
+.privacidade-titulo{text-align:center;white-space:nowrap;font-size:1.9rem;margin:0 0 16px}
+@media(max-width:640px){.privacidade-titulo{font-size:min(1.6rem,5vw)}}
 .privacidade-voltar{margin-top:26px}
 /* Voltar = mesmo botão Jogar dos cards: amarelo, play escuro, mesmo hover */
 .privacidade a.privacidade-voltar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
