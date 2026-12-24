@@ -362,12 +362,14 @@ body.dia .rodape a{color:#8a5a00}
 
 /* Página de Política de Privacidade (privacidade.html) */
 .privacidade-logo{color:var(--ink);text-decoration:none;font-family:Cinzel,Georgia,serif}
-/* Todos os títulos em uma linha, à esquerda; o título principal no
-   mesmo tamanho dos subtítulos (1.15rem) */
+/* Títulos em uma linha, à esquerda; o principal no mesmo tamanho dos
+   subtítulos (1.15rem). Exceção: "Armazenamento no seu aparelho" pode
+   quebrar a linha */
 .privacidade h2,.privacidade h3{font-size:1.15rem;white-space:nowrap;text-align:left}
 .privacidade h3{margin:22px 0 6px}
+.privacidade h3.privacidade-quebra{white-space:normal}
 @media(max-width:640px){
-  .privacidade h2,.privacidade h3{font-size:min(1.15rem,4.6vw)}
+  .privacidade h2,.privacidade h3{font-size:min(1.15rem,5.2vw)}
 }
 .privacidade p{line-height:1.55}
 .privacidade a{color:var(--gold)}
