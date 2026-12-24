@@ -350,5 +350,6 @@ table.placar .medalha{width:16px;height:16px;margin-left:4px}
   font-size:.82rem;word-break:break-all;max-width:520px;margin:0 auto 14px;text-align:center;background:rgba(0,0,0,.22)}
 body.dia .apoie-chave{border-color:rgba(138,90,0,.6);background:rgba(255,255,255,.55)}
 .apoie-copiar{display:flex;width:fit-content;margin:0 auto}
-.apoie-ok{text-align:center;min-height:1.3em;margin:10px 0 0;font-weight:800;color:#3ddc84}
+.apoie-ok{text-align:center;margin:10px 0 0;font-weight:800;color:#3ddc84}
+.apoie-ok:empty{display:none}
 body.dia .apoie-ok{color:#0a7a3d}
