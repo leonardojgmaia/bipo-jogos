@@ -24,11 +24,12 @@ function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
 }
-/* Link direto do jogo: ?jogo=<nome> abre a página já no jogo indicado
-   (nome sem acento/caixa ou chave interna do painel); inválido ignora. */
+/* Link direto do jogo: ?<nome> (ex. ?vulcao) abre a página já no jogo
+   indicado; ?jogo=<nome> continua funcionando. Inválido ignora. */
 const slugJogo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const jogoDoParametro=(()=>{
-  const pedido=new URLSearchParams(location.search).get('jogo');
+  const params=new URLSearchParams(location.search);
+  const pedido=params.get('jogo')||[...params.keys()][0];
   if(!pedido)return null;
   const alvo=slugJogo(pedido);
   for(const painel of document.querySelectorAll('[data-panel]')){
@@ -127,9 +128,12 @@ document.querySelectorAll('[data-panel]').forEach(painel=>{
   if(ancora)ancora.after(botao);else painel.appendChild(botao);
   botao.addEventListener('click',async()=>{
     const recorde=parseInt((bib?.querySelector('[data-recorde]')?.textContent||'0').replace(/\D/g,''),10)||0;
-    const texto='⚔️ Desafio na Guilda de Jogos: '+nome.toUpperCase()+'! '+desc
-      +(recorde>0?' O recorde é '+recorde.toLocaleString('pt-BR')+' — você consegue bater?':' Você consegue?')
-      +' Jogue grátis: https://guildadejogos.vercel.app/?jogo='+slugJogo(nome);
+    /* Texto curto (≤200, limite do story/status do Telegram sem Premium) */
+    const fim=(recorde>0?' Recorde: '+recorde.toLocaleString('pt-BR')+'. Bate?':' Você consegue?')
+      +' guildadejogos.vercel.app/?'+slugJogo(nome);
+    let inicio='⚔️ '+nome.toUpperCase()+' na Guilda! '+desc.split('. ')[0]+'.';
+    if((inicio+fim).length>200)inicio=inicio.slice(0,200-fim.length-1).replace(/\s+\S*$/,'')+'…';
+    const texto=inicio+fim;
     const rotulo=botao.querySelector('span');
     try{await navigator.clipboard.writeText(texto)}catch(e){}
     if(navigator.share){
