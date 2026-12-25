@@ -50,10 +50,14 @@
       +(nome===eu?'<span>Esse é você!</span>':'<span>Você ('+esc(eu)+') tem <strong>'+meusPontos+'</strong>'+(minhaPos>=0?', em '+(minhaPos+1)+'º':'')+'</span>'
         +'<span>'+(pontos>meusPontos?'Faltam <strong>'+(pontos-meusPontos)+'</strong> para alcançar '+esc(nome):pontos<meusPontos?'Você está <strong>'+(meusPontos-pontos)+'</strong> na frente de '+esc(nome)+'!':'Vocês estão empatados!')+'</span>');
     const medalha=p=>p<=3?'<svg class="medalha medalha-'+['ouro','prata','bronze'][p-1]+'" aria-label="'+['Ouro','Prata','Bronze'][p-1]+'"><use href="#i-medalha"/></svg>':'';
+    /* Contador de medalhas: pódios (1º/2º/3º) nos placares por jogo;
+       o placar geral não entra. Zero aparece apagado em todo perfil. */
+    const contagem=[0,0,0];
     car.innerHTML=Object.keys(NOMES).sort((a,b)=>NOMES[a].localeCompare(NOMES[b])).map(k=>{
       const rec=Math.max(0,...Object.values(all).map(g=>g[k]||0));
       const lider=Object.entries(all).find(([,g])=>(g[k]||0)===rec&&rec>0);
       const posJogo=Object.entries(all).filter(([,g])=>(g[k]||0)>(dele[k]||0)).length+1;
+      if((dele[k]||0)>0&&posJogo<=3)contagem[posJogo-1]++;
       return '<article class="perfil-card"><svg class="perfil-icone" aria-hidden="true"><use href="#'+ICONES[k]+'"/></svg><h3>'+NOMES[k]+'</h3>'
         +'<p class="perfil-num">'+(dele[k]||0)+'</p>'
         +((dele[k]||0)>0?'<p class="perfil-pos">'+medalha(posJogo)+posJogo+'º lugar</p>':'<p class="perfil-pos">Sem registro ainda</p>')
@@ -61,6 +65,9 @@
         +'<p class="muted"><svg class="ic" aria-label="Recorde"><use href="#i-trophy"/></svg> '+esc(lider?lider[0]:'—')+' · '+rec+'</p>'
         +'<button type="button" class="perfil-jogar" data-perfil-jogar="'+(ABRIR[k]||k)+'" aria-label="Jogar '+NOMES[k]+'"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Jogar</button></article>';
     }).join('');
+    const elMedalhas=$('perfilMedalhas');
+    elMedalhas.setAttribute('aria-label',contagem[0]+' medalhas de ouro, '+contagem[1]+' de prata, '+contagem[2]+' de bronze');
+    elMedalhas.innerHTML=['ouro','prata','bronze'].map((tipo,i)=>'<span aria-hidden="true"><svg class="medalha medalha-'+tipo+(contagem[i]?'':' apagada')+'"><use href="#i-medalha"/></svg>× '+contagem[i]+'</span>').join('');
     document.body.classList.add('modal-aberto');
     if(!modal.open)modal.showModal();
     car.scrollLeft=0;atualizarSetas();

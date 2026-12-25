@@ -79,6 +79,11 @@ body.dia .perfil-voce.perdendo{color:#c40000}
 @media(max-width:759px){#perfilResumo{font-size:.88rem}}
 .bib-recorde{font-size:.92rem;white-space:nowrap}
 #perfilResumo strong{white-space:nowrap}
+.perfil-medalhas{display:flex;justify-content:center;align-items:center;gap:22px;width:fit-content;max-width:100%;margin:-6px auto 14px;padding:7px 20px;border:2px solid rgba(245,197,66,.45);border-radius:999px;background:rgba(245,197,66,.14);font-weight:900;font-size:1.05rem}
+body.dia .perfil-medalhas{background:rgba(255,255,255,.55);border-color:rgba(138,90,0,.4)}
+.perfil-medalhas span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.perfil-medalhas .medalha{width:26px;height:26px;margin:0}
+.perfil-medalhas .medalha.apagada{opacity:.4;filter:grayscale(.75)}
 
 /* Cadastro e login do jogador (ao lado do Salvar) */
 .player-row{flex-wrap:wrap}
