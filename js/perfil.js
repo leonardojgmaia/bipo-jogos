@@ -16,7 +16,7 @@
     caixa.hidden=!aberta;
     olho.setAttribute('aria-expanded',aberta);
     olho.setAttribute('aria-label',aberta?'Ocultar menção especial':'Mostrar menção especial');
-    olho.dataset.tip=aberta?'Ocultar menção especial':'Exibir menção especial';
+    olho.title=aberta?'Ocultar menção especial':'Exibir menção especial';
     olho.querySelector('use').setAttribute('href',aberta?'#i-eye':'#i-eyeoff');
   }
   function renderizarAvatarPerfil(){

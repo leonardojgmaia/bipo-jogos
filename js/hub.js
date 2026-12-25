@@ -6,13 +6,13 @@ function alternarTelaCheia(){
   const el=document.documentElement;
   if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
 }
-document.querySelectorAll('.fs-btn').forEach(b=>{b.dataset.tip='Tela cheia';b.addEventListener('click',alternarTelaCheia)});
-/* Tooltip (desktop) dos botões só com ícone: Fechar e D-pad */
-document.querySelectorAll('.auth-fechar,#perfilFechar').forEach(b=>b.dataset.tip='Fechar');
+document.querySelectorAll('.fs-btn').forEach(b=>{b.title='Tela cheia';b.addEventListener('click',alternarTelaCheia)});
+/* Dica nativa (title) dos botões só com ícone: Fechar e D-pad */
+document.querySelectorAll('.auth-fechar,#perfilFechar').forEach(b=>b.title='Fechar');
 document.querySelectorAll('.dpad button').forEach(b=>{
   const v=b.dataset.dir||b.dataset.hdir||b.dataset.ddir||b.dataset.bdir||'';
   const rotulo={'0,-1':'Cima','0,1':'Baixo','-1,0':'Esquerda','1,0':'Direita','-1':'Esquerda','1':'Direita'}[v];
-  if(rotulo){b.dataset.tip=rotulo;if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',rotulo)}
+  if(rotulo){b.title=rotulo;if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',rotulo)}
 });
 document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement)document.body.classList.remove('pseudo-fs')});
@@ -145,7 +145,7 @@ document.querySelectorAll('[data-panel]').forEach(painel=>{
   const desc=bib?.querySelector('p.muted')?.textContent.trim()||'';
   const botao=document.createElement('button');
   botao.type='button';botao.className='compartilhar-jogo';
-  botao.setAttribute('aria-label','Compartilhar o jogo '+nome);botao.dataset.tip='Compartilhar';
+  botao.setAttribute('aria-label','Compartilhar o jogo '+nome);botao.title='Compartilhar';
   botao.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8l6.9-4.4M8.3 13.2l6.9 4.4"/></svg><span>Compartilhar</span>';
   const fs=painel.querySelector('.fs-btn');
   if(fs)fs.before(botao);else painel.appendChild(botao);

@@ -629,15 +629,3 @@ body.dia .panel .compartilhar-jogo{color:#8a5a00}
 .panel .compartilhar-jogo.copiado span{display:block;position:absolute;top:42px;right:0;white-space:nowrap;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35)}
 .panel h2{padding-right:166px}
 
-/* Tooltip dos botões só com ícone: no desktop (mouse), parar o
-   mouse mostra pra que o botão serve; no mobile não aparece. */
-@media (hover:hover) and (pointer:fine){
-  [data-tip]{position:relative}
-  [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);
-    transform:translate(-50%,-4px);background:#2b1a5e;color:#ffe9a8;border:1px solid rgba(255,210,63,.55);
-    font-family:Cinzel,Georgia,serif;font-size:.78rem;font-weight:700;letter-spacing:.02em;
-    padding:5px 11px;border-radius:999px;white-space:nowrap;pointer-events:none;z-index:60;
-    opacity:0;transition:opacity .18s ease .35s,transform .18s ease .35s;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  body.dia [data-tip]::after{background:#fff6dd;color:#6f4700;border-color:rgba(138,90,0,.5)}
-  [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-}
