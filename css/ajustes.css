@@ -587,3 +587,29 @@ body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
   header nav a,header nav #infoBtn,header nav #apoieBtn,header nav #agradBtn{
     min-width:0;padding:5px 6px;font-size:.72rem}
 }
+
+/* Página de Atualizações (atualizacoes.html): linha do tempo dourada,
+   mais recente primeiro; jogo novo em pílula com ícone, recurso com
+   ícone + título. Rodapé numa linha só, também no mobile. */
+.rodape{white-space:nowrap}
+@media(max-width:640px){.rodape{font-size:min(.92rem,4vw)}}
+.atu-linha{position:relative;margin:18px 0 0 8px;padding-left:22px;border-left:3px solid rgba(255,210,63,.45)}
+body.dia .atu-linha{border-left-color:rgba(138,90,0,.45)}
+.atu-dia{position:relative;padding-bottom:8px}
+.atu-dia::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+body.dia .atu-dia::before{background:#8a5a00;box-shadow:0 0 0 3px rgba(138,90,0,.2)}
+.atualizacoes .atu-dia h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.atu-versao{font-family:Cinzel,Georgia,serif;font-size:.78rem;font-weight:800;color:#1a1405;background:linear-gradient(180deg,#ffe066,var(--gold));border-radius:999px;padding:2px 10px;white-space:nowrap}
+.atu-dia ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.atu-dia li{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.atu-pilula{display:inline-flex;align-items:center;gap:7px;flex:none;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:.92rem;color:var(--gold);border:1.5px solid rgba(255,210,63,.55);border-radius:999px;padding:3px 12px 3px 8px}
+body.dia .atu-pilula{color:#6f4700;border-color:rgba(138,90,0,.55)}
+.atu-pilula svg{width:22px;height:22px;flex:none}
+.atu-recurso>svg{width:24px;height:24px;flex:none;margin-top:1px}
+.atu-avatares{display:inline-flex;gap:4px;flex:none}
+.atu-avatares svg{width:34px;height:34px;border-radius:50%}
+@media(max-width:640px){
+  .atu-linha{margin-left:4px;padding-left:18px}
+  .atu-dia::before{left:-26px}
+  .atu-dia li{flex-wrap:wrap}
+}

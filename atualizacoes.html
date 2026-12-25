@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atualizações — Guilda de Jogos</title>
+<meta name="description" content="Atualizações da Guilda de Jogos dia a dia: jogos novos e novidades para os aventureiros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/base.css?v=20261225q">
+<link rel="stylesheet" href="css/cards.css?v=20261225q">
+<link rel="stylesheet" href="css/jogos.css?v=20261225q">
+<link rel="stylesheet" href="css/partidas.css?v=20261225q">
+<link rel="stylesheet" href="css/placar.css?v=20261225q">
+<link rel="stylesheet" href="css/carrosseis.css?v=20261225q">
+<link rel="stylesheet" href="css/tema-dia.css?v=20261225q">
+<link rel="stylesheet" href="css/ajustes.css?v=20261225q">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#5b4a8a"/></symbol>
+<symbol id="i-play-escuro" viewBox="0 0 120 120"><path d="M36 20 L96 60 L36 100 Z" fill="currentColor"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 120 120"><path d="M28 22h58a10 10 0 0 1 0 20H38v48h48a10 10 0 0 1 0 20H28z" fill="#f3e5c3" stroke="#c9a86a" stroke-width="4"/><path d="M42 56h44M42 70h34M42 84h40" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="88" r="10" fill="#c0392b"/><path d="M82 96l-4 14 8-6 8 6-4-14" fill="#ff7aa8"/></symbol>
+<symbol id="i-dragon" viewBox="0 0 120 120"><path d="M18 92c14-26 30-8 44-26 9-12 24-16 34-8" fill="none" stroke="#1f8a5b" stroke-width="15" stroke-linecap="round"/><path d="M18 92c14-26 30-8 44-26" fill="none" stroke="#7ee8c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M62 52L38 22c16-2 30 6 36 20z" fill="#9d5cff" stroke="#581c87" stroke-width="3"/><path d="M74 44l-8-26c12 6 18 16 18 28z" fill="#c084fc" stroke="#581c87" stroke-width="3"/><circle cx="98" cy="56" r="15" fill="#f5c542"/><path d="M93 45Q88 40 89 34Q95 35 98 42Z" fill="#e08a1e"/><path d="M104 44Q105 37 109 34Q111 40 108 46Z" fill="#e08a1e"/><circle cx="103" cy="52" r="3.4" fill="#17102b"/><circle cx="104.4" cy="50.6" r="1.2" fill="#fff"/><path d="M108 62c4 2 8 1 11-2" stroke="#0b3520" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 96l-9 10 15-2z" fill="#f5c542"/></symbol>
+<symbol id="i-rune" viewBox="0 0 120 120"><rect x="26" y="14" width="68" height="92" rx="10" fill="#3a2766" stroke="#f5c542" stroke-width="4"/><rect x="36" y="24" width="48" height="72" rx="7" fill="#241743"/><path d="M60 34v52M60 46l16-12M60 62L44 50" stroke="#7ee8c7" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="5" fill="#f5c542"/><path d="M40 92h40" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-target" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#f8fafc"/><circle cx="32" cy="32" r="20" fill="#1e293b"/><circle cx="32" cy="32" r="14" fill="#38bdf8"/><circle cx="32" cy="32" r="8" fill="#ef4444"/><circle cx="32" cy="32" r="3.5" fill="#ffd23f"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 4l8.5 17.5L60 24l-14 13.5L49.5 57 32 47.5 14.5 57 18 37.5 4 24l19.5-2.5z" fill="#ffd23f" stroke="#e8a400" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="30" r="2.4" fill="#7a5a00"/><circle cx="37" cy="30" r="2.4" fill="#7a5a00"/><path d="M27 37c3 3 7 3 10 0" stroke="#7a5a00" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-hose" viewBox="0 0 120 120"><path d="M14 104Q44 92 52 66" stroke="#e2543e" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="rotate(-38 62 58)"><rect x="42" y="46" width="42" height="24" rx="8" fill="#c9a227"/><rect x="78" y="50" width="22" height="16" rx="5" fill="#8a6d1a"/></g><path d="M92 34Q104 20 114 26M88 46Q102 38 112 44" stroke="#37c8d9" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-torre" viewBox="0 0 120 120"><path d="M38 112V34h10v-9h10v9h10v-9h10v9h4v78z" fill="#8d99c9" stroke="#3a2766" stroke-width="4"/><path d="M38 52h44M38 74h44M50 34v18M70 52v22M54 74v38" stroke="#5b6aa8" stroke-width="4"/><path d="M60 25V6l20 6-20 7" fill="#ff7aa8"/><rect x="53" y="58" width="14" height="20" rx="7" fill="#ffe9a8"/><path d="M50 112V96a10 10 0 0 1 20 0v16z" fill="#3a2766"/><path d="M14 112h92" stroke="#f5c542" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="i-masmorra" viewBox="0 0 120 120"><path d="M22 112V52a38 38 0 0 1 76 0v60z" fill="#8d99c9" stroke="#3a2766" stroke-width="5"/><path d="M38 112V60a22 22 0 0 1 44 0v52z" fill="#6e451f" stroke="#4a3319" stroke-width="4"/><path d="M60 40v72M38 76h44" stroke="#4a3319" stroke-width="4"/><circle cx="74" cy="84" r="5" fill="#f5c542"/></symbol>
+<symbol id="i-barco" viewBox="0 0 120 120"><path d="M14 88h92l-14 22H30z" fill="#8a5a2b"/><rect x="57" y="14" width="6" height="74" fill="#6e451f"/><path d="M66 18l34 52H66z" fill="#f3e5c3"/><path d="M54 28L26 70h28z" fill="#e2c98f"/><path d="M63 14l22 6-22 7z" fill="#e2543e"/></symbol>
+<symbol id="i-mago" viewBox="0 0 120 120"><path d="M60 6l26 62H34z" fill="#5b3a8f" stroke="#3a2766" stroke-width="4"/><ellipse cx="60" cy="78" rx="46" ry="12" fill="#3a2766"/><rect x="40" y="60" width="40" height="9" fill="#f5c542"/><path d="M60 26l3.5 8 8.5 1-6 6 1.5 8.5L60 45l-7.5 4.5L54 41l-6-6 8.5-1z" fill="#ffe066"/></symbol>
+<symbol id="i-forja" viewBox="0 0 120 120"><path d="M14 44h92l-16 18H66v22h18v14H36V84h18V62H30z" fill="#8d99c9" stroke="#5b6aa8" stroke-width="4"/><path d="M60 8q12 14 0 26-12-12 0-26z" fill="#f59e42"/></symbol>
+<symbol id="i-pipa" viewBox="0 0 120 120"><path d="M60 6l34 38-34 34-34-34z" fill="#e2543e"/><path d="M60 6l34 38H60z" fill="#f5c542"/><path d="M60 78l-34-34h34z" fill="#37c8d9"/><path d="M60 78q12 16-4 28" fill="none" stroke="#8a5a2b" stroke-width="5"/></symbol>
+<symbol id="i-dado" viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="20" fill="#fff6dd" stroke="#b8860b" stroke-width="6"/><g fill="#3a2a6e"><circle cx="36" cy="36" r="11"/><circle cx="84" cy="36" r="11"/><circle cx="60" cy="60" r="11"/><circle cx="36" cy="84" r="11"/><circle cx="84" cy="84" r="11"/></g></symbol>
+<symbol id="i-boliche" viewBox="0 0 120 120"><circle cx="42" cy="78" r="34" fill="#3a2a6e"/><circle cx="32" cy="66" r="10" fill="#7b2ff7"/><g fill="#1d1140"><circle cx="50" cy="72" r="5"/><circle cx="60" cy="84" r="5"/><circle cx="46" cy="88" r="5"/></g><path d="M88 14c8 10 10 20 6 32l4 34c1 12-4 20-10 20s-11-8-10-20l4-34c-4-12-2-22 6-32z" fill="#fff6dd"/><path d="M80 44h16l1 10H79z" fill="#e2543e"/></symbol>
+<symbol id="i-pesca" viewBox="0 0 120 120"><path d="M14 106Q50 30 104 12" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M104 12v44" stroke="#fff6dd" stroke-width="3"/><circle cx="104" cy="66" r="11" fill="#e2543e"/><path d="M93 66h22a11 11 0 0 1-22 0z" fill="#fff6dd"/><path d="M18 96c14-12 34-12 46 0-12 12-32 12-46 0z" fill="#37c8d9"/><path d="M18 96l-10-10v20z" fill="#37c8d9"/></symbol>
+<symbol id="i-tirolesa" viewBox="0 0 120 120"><path d="M4 22L116 58" stroke="#f5c542" stroke-width="6" stroke-linecap="round"/><circle cx="62" cy="41" r="10" fill="#8d99c9"/><path d="M62 51v20" stroke="#fff6dd" stroke-width="6"/><circle cx="62" cy="84" r="13" fill="#f2c49b"/><path d="M48 80a14 14 0 0 1 28 0z" fill="#e2543e"/><path d="M48 98q14 12 30 2l-4 14H52z" fill="#37c8d9"/></symbol>
+<symbol id="i-balao" viewBox="0 0 120 120"><ellipse cx="60" cy="42" rx="34" ry="38" fill="#e2543e"/><path d="M60 4c13 15 13 61 0 76-13-15-13-61 0-76z" fill="#f5c542"/><path d="M38 68l10 22M82 68L72 90" stroke="#8a5a2b" stroke-width="5"/><rect x="44" y="88" width="32" height="20" rx="4" fill="#8a5a2b"/></symbol>
+<symbol id="i-foguete" viewBox="0 0 120 120"><path d="M60 4c16 16 20 42 15 66H45C40 46 44 20 60 4z" fill="#fff6dd" stroke="#b8860b" stroke-width="4"/><circle cx="60" cy="42" r="12" fill="#37c8d9" stroke="#b8860b" stroke-width="4"/><path d="M46 58L26 88l22-6M74 58l20 30-22-6" fill="#e2543e"/><path d="M50 74h20l-10 34z" fill="#f5c542"/></symbol>
+<symbol id="i-farol" viewBox="0 0 120 120"><path d="M46 112l6-62h16l6 62z" fill="#fff6dd" stroke="#b8860b" stroke-width="4"/><path d="M50 84h20l2 14H48zM54 58h12l1 12H53z" fill="#e2543e"/><rect x="48" y="30" width="24" height="20" rx="4" fill="#3a2766"/><circle cx="60" cy="40" r="8" fill="#ffe066"/><path d="M42 32l18-18 18 18z" fill="#e2543e"/><path d="M72 36l38-12v24zM48 36L10 24v24z" fill="#ffe066" opacity=".55"/></symbol>
+<symbol id="i-circo" viewBox="0 0 120 120"><path d="M60 26L10 104h100z" fill="#e2543e"/><path d="M60 26L38 104h22zM60 26l22 78H60z" fill="#fff6dd"/><path d="M60 26V8" stroke="#f5c542" stroke-width="5"/><path d="M60 8l24 7-24 7z" fill="#f5c542"/><path d="M48 104c0-16 5-24 12-24s12 8 12 24z" fill="#241743"/></symbol>
+<symbol id="i-ponte" viewBox="0 0 120 120"><rect x="8" y="34" width="12" height="62" fill="#7c4f22"/><rect x="100" y="34" width="12" height="62" fill="#7c4f22"/><path d="M14 40Q60 86 106 40" fill="none" stroke="#a06a35" stroke-width="7"/><path d="M6 78h108" stroke="#8a5a2b" stroke-width="9"/><g stroke="#f5c542" stroke-width="4"><path d="M34 58v20M60 66v12M86 58v20"/></g><path d="M4 104q14-8 28 0t28 0 28 0 28 0" fill="none" stroke="#37c8d9" stroke-width="6"/></symbol>
+<symbol id="i-moinho" viewBox="0 0 120 120"><path d="M44 112l6-52h20l6 52z" fill="#e8dcc3" stroke="#8a6d1f" stroke-width="4"/><path d="M48 88h24l2 12H46z" fill="#7b2ff7"/><g fill="#fff6dd" stroke="#b8860b" stroke-width="3"><path d="M60 44L34 14l18-4 12 26z"/><path d="M60 44l30-26 4 18-26 12z"/><path d="M60 44l-30 24-4-18 26-12z"/><path d="M60 44l26 30-18 4-12-26z"/></g><circle cx="60" cy="44" r="8" fill="#f5c542"/></symbol>
+<symbol id="i-natal" viewBox="0 0 120 120"><rect x="24" y="46" width="72" height="62" rx="6" fill="#c23a2e" stroke="#8f1d1d" stroke-width="4"/><rect x="18" y="34" width="84" height="18" rx="6" fill="#e2543e" stroke="#8f1d1d" stroke-width="4"/><rect x="52" y="34" width="16" height="74" fill="#f5c542"/><path d="M60 34c-16 2-24-6-20-16 3-8 16-6 20 8 4-14 17-16 20-8 4 10-4 18-20 16z" fill="none" stroke="#f5c542" stroke-width="7"/></symbol>
+<symbol id="i-louros" viewBox="0 0 120 120"><g fill="#3f9e4d" stroke="#256b32" stroke-width="2.5"><ellipse cx="30" cy="88" rx="13" ry="6" transform="rotate(-38 30 88)"/><ellipse cx="20" cy="68" rx="13" ry="6" transform="rotate(-62 20 68)"/><ellipse cx="18" cy="46" rx="13" ry="6" transform="rotate(-86 18 46)"/><ellipse cx="24" cy="26" rx="12" ry="6" transform="rotate(-112 24 26)"/><ellipse cx="90" cy="88" rx="13" ry="6" transform="rotate(38 90 88)"/><ellipse cx="100" cy="68" rx="13" ry="6" transform="rotate(62 100 68)"/><ellipse cx="102" cy="46" rx="13" ry="6" transform="rotate(86 102 46)"/><ellipse cx="96" cy="26" rx="12" ry="6" transform="rotate(112 96 26)"/></g><path d="M34 100Q60 112 86 100" fill="none" stroke="#256b32" stroke-width="4" stroke-linecap="round"/><polygon points="60,30 68,52 91,53 73,67 79,90 60,77 41,90 47,67 29,53 52,52" fill="#f5c542" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="i-coracao" viewBox="0 0 120 120"><path d="M60 104C28 78 16 58 16 40a24 24 0 0 1 44-12 24 24 0 0 1 44 12c0 18-12 38-44 64z" fill="#e2543e" stroke="#a83a28" stroke-width="4"/><ellipse cx="42" cy="42" rx="10" ry="7" fill="#ff9a9a" transform="rotate(-24 42 42)"/></symbol>
+<symbol id="i-medalha" viewBox="0 0 24 24"><path d="M8 3l4 6 4-6" fill="none" stroke="#7b2ff7" stroke-width="2.4"/><circle cx="12" cy="15" r="6" fill="currentColor" stroke="rgba(0,0,0,.25)"/><path d="M12 11.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="rgba(255,255,255,.75)"/></symbol>
+<symbol id="i-info" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="20" r="5" fill="currentColor"/><path d="M32 30v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="i-avatar" viewBox="0 0 120 120"><defs><clipPath id="avatarClip"><circle cx="60" cy="60" r="56"/></clipPath></defs><g clip-path="url(#avatarClip)"><rect width="120" height="120" fill="currentColor"/><path d="M14 120c4-32 22-46 46-46s42 14 46 46z" fill="#7b2ff7"/><rect x="52" y="64" width="16" height="14" rx="4" fill="#ffd9a0"/><circle cx="60" cy="48" r="22" fill="#ffd9a0"/><circle cx="52" cy="47" r="3.5" fill="#241457"/><circle cx="68" cy="47" r="3.5" fill="#241457"/><path d="M51 58q9 7 18 0" fill="none" stroke="#241457" stroke-width="3.5" stroke-linecap="round"/><path d="M46 88l14 16 14-16" fill="none" stroke="#f5c542" stroke-width="5" stroke-linejoin="round"/></g><circle cx="60" cy="60" r="56" fill="none" stroke="#f5c542" stroke-width="4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 120 120"><path d="M8 60Q34 24 60 24Q86 24 112 60Q86 96 60 96Q34 96 8 60Z" fill="none" stroke="#f5c542" stroke-width="7"/><circle cx="60" cy="60" r="16" fill="#f5c542"/><circle cx="60" cy="60" r="7" fill="#17102b"/></symbol>
+<symbol id="i-som" viewBox="0 0 64 64"><path d="M8 26h10l16-14v40L18 38H8Z" fill="currentColor"/><path d="M42 22q8 10 0 20M48 16q12 16 0 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 120 120"><rect x="30" y="22" width="20" height="76" rx="6" fill="#f5c542"/><rect x="70" y="22" width="20" height="76" rx="6" fill="#f5c542"/></symbol>
+<symbol id="i-full" viewBox="0 0 64 64"><path d="M10 24V10h14M40 10h14v14M54 40v14H40M24 54H10V40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 64 64"><path d="M18 8h28v14c0 10-6 16-14 16S18 32 18 22z" fill="#ffd23f"/><path d="M18 13H8c0 10 5 15 12 16M46 13h10c0 10-5 15-12 16" fill="none" stroke="#e8a400" stroke-width="5"/><path d="M32 38v9M20 56h24M26 47h12l2 9H24z" fill="#e8a400"/></symbol>
+<symbol id="i-shield" viewBox="0 0 120 120"><path d="M60 8l42 14v34c0 28-18 46-42 56C36 102 18 84 18 56V22z" fill="#4a7fb5" stroke="#f5c542" stroke-width="5"/><path d="M60 8v104M18 40h84" stroke="#f5c542" stroke-width="5"/><circle cx="60" cy="58" r="13" fill="#f5c542"/><path d="M60 49l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#8a5a00"/></symbol>
+<symbol id="i-book" viewBox="0 0 64 64"><path d="M32 14C26 8 16 7 8 10v42c8-3 18-2 24 4 6-6 16-7 24-4V10c-8-3-18-2-24 4z" fill="#7cc7ff"/><path d="M32 14v42" stroke="#10162e" stroke-width="4"/></symbol>
+<symbol id="i-cadeado" viewBox="0 0 120 120"><rect x="24" y="52" width="72" height="56" rx="10" fill="#8a5a2b"/><path d="M38 52V36a22 22 0 0 1 44 0v16" fill="none" stroke="#5c3a14" stroke-width="10"/><circle cx="60" cy="78" r="9" fill="#ffd94d"/></symbol>
+</defs></svg>
+<header>
+  <a class="logo privacidade-logo" href="index.html" aria-label="Guilda de Jogos — voltar aos jogos"><img class="logo-img" src="favicon.svg" alt="" aria-hidden="true"> Guilda de Jogos</a>
+  <div class="top-actions"><button id="temaBtn" type="button" aria-label="Alternar dia e noite"><svg class="ic" aria-hidden="true"><use id="temaUse" href="#i-sol"/></svg> <span class="btn-txt" id="temaTxt">Dia</span></button></div>
+</header>
+<main class="privacidade atualizacoes">
+  <section class="card">
+    <svg class="privacidade-icone" aria-hidden="true"><use href="#i-scroll"/></svg>
+    <h2>Atualizações</h2>
+    <p>A crônica da Guilda, dia a dia: os jogos novos e as novidades que chegaram para os aventureiros. Versão atual: <strong>v0.33.2</strong>.</p>
+    <div class="atu-linha">
+<section class="atu-dia"><h3>25 de dezembro de 2026 <span class="atu-versao">v0.33.2 · Atual</span></h3><ul>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-louros"/></svg><span><strong>Agradecimentos com avatar</strong> — cada aventureiro aparece com seu avatar; tocar no avatar ou no nome abre o perfil já com a menção de agradecimento.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-scroll"/></svg><span><strong>Menções personalizadas</strong> — cada jogador ganhou uma menção própria na crônica da Guilda, e quem chega agora recebe as boas-vindas.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>24 de dezembro de 2026 <span class="atu-versao">v0.32.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-moinho"/></svg>Moinho</span><span>empurre as pás, fique na faixa verde e moa os sacos de trigo em 60 segundos — a faixa muda a cada saco.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-natal"/></svg>Natal</span><span>jogo extra de Natal: solte os presentes do trenó e acerte as chaminés, com o vento empurrando a queda.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-coracao"/></svg><span><strong>Apoie a Guilda</strong> — seção com QR Code Pix para apoiar o site; quem apoia e avisa ganha o selo de apoiador no perfil.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-louros"/></svg><span><strong>Agradecimentos</strong> — nova seção reconhecendo todos os jogadores da Guilda pelo nome.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-medalha"/></svg><span><strong>Medalhas no perfil</strong> — contador de medalhas de ouro, prata e bronze dos pódios de cada jogo.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span><strong>Finais naturais</strong> — Circo, Torres, Barco, Balão, Foguete e Farol ganharam chegada e fim de partida: plataforma a plataforma, telhado na torre, píer a píer, pouso no alvo, chegada ao planeta e amanhecer no porto.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-cadeado"/></svg><span><strong>Página de Privacidade</strong> — explica em linguagem simples quais dados o site guarda e os direitos de cada jogador.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>23 de dezembro de 2026 <span class="atu-versao">v0.25.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-ponte"/></svg>Ponte</span><span>segure para crescer a tábua encantada e atravesse os vãos sem cair no rio.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-avatar"/></svg><span><strong>Cadastro e login de jogador</strong> — crie sua conta para registrar os recordes no seu nome; sem entrar, você joga como Visitante.</span></li>
+<li class="atu-recurso"><span class="atu-avatares"><svg aria-hidden="true"><use href="svg/avatares.svg#avatar-mago-mulher-noite"/></svg><svg aria-hidden="true"><use href="svg/avatares.svg#avatar-barbaro-homem-dia"/></svg></span><span><strong>Avatares de perfil</strong> — 12 classes de aventureiro, homem e mulher, com versão de dia e de noite, aparecendo no placar, no perfil e nos agradecimentos.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-book"/></svg><span><strong>Busca na Biblioteca e no Placar</strong> — encontre um jogo ou um aventureiro digitando o nome, sem se preocupar com acento.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-avatar"/></svg><span><strong>Editar meu usuário</strong> — troque nome, e-mail, senha e avatar direto no seu perfil.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>22 de dezembro de 2026 <span class="atu-versao">v0.20.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-circo"/></svg>Circo</span><span>equilibre a equilibrista na corda bamba contra as rajadas de vento, de plataforma a plataforma.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-avatar"/></svg><span><strong>Perfil do jogador</strong> — tocar no nome de um aventureiro no placar abre o perfil, com posição, pontos e recordes por jogo.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>21 de dezembro de 2026 <span class="atu-versao">v0.18.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-farol"/></svg>Farol</span><span>gire o feixe de luz e guie os barcos ao porto no escuro, fugindo das pedras.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-star"/></svg><span><strong>Carrosséis com setas</strong> — seleção de jogos, biblioteca, placar e próximos jogos navegam com setas e arrastando.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>20 de dezembro de 2026 <span class="atu-versao">v0.16.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-tirolesa"/></svg>Tirolesa</span><span>segure para frear e subir, solte para voar, pegue as gemas e desvie dos morcegos.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-balao"/></svg>Balão</span><span>segure para aquecer e subir, solte para descer, pegando as gemas que o vento traz.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-foguete"/></svg>Foguete</span><span>desvie dos asteroides, pegue as estrelas e reabasteça até chegar ao planeta.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>19 de dezembro de 2026 <span class="atu-versao">v0.13.0</span></h3><ul>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-torre"/></svg>Torres</span><span>solte as pedras da grua e empilhe a torre andar por andar.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-masmorra"/></svg>Masmorra</span><span>explore o labirinto, pegue as gemas e a chave e fuja do fantasma.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-barco"/></svg>Barco</span><span>desça o rio desviando das pedras e pegando as moedas.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-mago"/></svg>Mago</span><span>responda ao quiz do grimório: 10 perguntas, 15 segundos cada.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-forja"/></svg>Forja</span><span>martele a espada em brasa no ritmo certo.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-pipa"/></svg>Pipa</span><span>guie a pipa pelo vento, colete estrelas e desvie das nuvens pesadas.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-dado"/></svg>Dado</span><span>role os dados da taverna e monte a melhor mão: par, sequência ou trinca.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-boliche"/></svg>Boliche</span><span>mire no momento certo e derrube os pinos.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-pesca"/></svg>Pesca</span><span>jogue a isca, espere o sinal e fisgue os peixes do lago.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-sol"/></svg><span><strong>Dia e noite</strong> — o site inteiro alterna entre dia e noite, e a escolha fica salva.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-pause"/></svg><span><strong>Pausa automática</strong> — trocar de jogo ou sair da aba pausa a partida; ao voltar, é só continuar.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-full"/></svg><span><strong>Tela cheia</strong> — cada jogo pode ocupar a tela inteira.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-info"/></svg><span><strong>Sobre o criador</strong> — seção com a história da Guilda e formulário para falar com o criador.</span></li>
+</ul></section>
+<section class="atu-dia"><h3>18 de dezembro de 2026 <span class="atu-versao">v0.0.1</span></h3><ul>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Nasce a Guilda de Jogos</strong> — um jogo novo todo dia, com placar e recordes dos aventureiros.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-dragon"/></svg>Draquinho</span><span>guie o pequeno dragão e coma as gemas sem bater nas paredes.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-rune"/></svg>Runas</span><span>ache os 8 pares de runas com o menor número de jogadas.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-target"/></svg>Arqueira</span><span>acerte o centro do alvo que não para de se mover.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-star"/></svg>Estrela</span><span>toque na estrela fugitiva o máximo de vezes em 30 segundos.</span></li>
+<li class="atu-jogo"><span class="atu-pilula"><svg aria-hidden="true"><use href="#i-hose"/></svg>Mangueira</span><span>mire o canhão de água e fuja dos cachorros que querem pegar o jato.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span><strong>Placar geral e por jogo</strong> — recordes de todos os aventureiros, com medalhas para os três primeiros.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-eye"/></svg><span><strong>História de cada jogo</strong> — o olhinho no canto do jogo conta a história e explica como jogar.</span></li>
+<li class="atu-recurso"><svg aria-hidden="true"><use href="#i-som"/></svg><span><strong>Música própria por jogo</strong> — cada missão tem seu tema, com efeitos sonoros.</span></li>
+</ul></section>
+    </div>
+    <p class="privacidade-voltar"><a class="privacidade-voltar-btn" href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-play-escuro"/></svg> Voltar para os jogos</a></p>
+  </section>
+</main>
+<footer class="rodape"><a href="index.html">Guilda de Jogos</a> · <a href="atualizacoes.html" aria-label="Atualizações da Guilda">v0.33.2</a> · <a href="privacidade.html">Política de Privacidade</a></footer>
+<script src="js/atualizacoes.js?v=20261225q"></script>
+</body>
+</html>
