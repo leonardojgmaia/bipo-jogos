@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.34.7',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zd'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225ze'],
 dias:[
 {data:'25/12/2026',versao:'v0.34.7',atual:true,itens:[
+['publicidade','Aba Publicidade sem a frase "Vídeos e textos dos status, por jogo" e sem o nome do arquivo nos cards (ex. status-vulcao.mp4), a pedido do Leonardo; tamanho e duração continuam no cabeçalho do card. Sem subida de versão (interno); cache 20261225ze; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['publicidade','Vídeo de status do Vulcão atualizado a pedido do Leonardo: gameplay refeita fiel à v0.34.7 (2 ou 3 caminhos por degrau, plataformas espaçadas 48–60px, lava rápida a 27 px/s acelerando, cristais sempre na frente das plataformas), mantendo abertura cinematográfica, narração e texto; cópia comprimida e poster substituídos na aba Publicidade. Sem subida de versão (vídeo interno); cache 20261225zd; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.6: Vulcão — cristal não aparece mais atrás da plataforma: os cristais passaram a ser desenhados depois de todas as saliências, sempre na frente e visíveis no arco do pulo. Entrada só nesta aba — página pública sem correções. Cache 20261225zb; Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.5: Vulcão — lava ainda mais rápida a pedido do Leonardo (21 px/s no início, acelerando +0,32 por saliência até ~34 px/s perto do topo; antes 15→~26 px/s), ainda jogável subindo uma saliência por segundo. Entrada só nesta aba — página pública sem correções. Cache 20261225za; Privacidade revisada sem mudança de dados.'],

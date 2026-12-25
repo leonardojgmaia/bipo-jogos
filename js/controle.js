@@ -446,7 +446,7 @@ function renderPublicidade(){
     +'<p class="pub-texto">'+esc(p.texto)+'</p>'
     +'<div class="pub-acoes"><button type="button" class="pub-copiar" data-texto="'+esc(p.texto)+'">Copiar texto</button>'
     +'<button type="button" class="ghost pub-baixar" data-video="'+esc(p.arquivo)+'" data-nome="'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'">Baixar</button></div>'
-    +'<small class="pub-arquivo">'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'</small></article>';
+    +'</article>';
   }).join('');
   $('pubGrade').querySelectorAll('.pub-poster').forEach(img=>{
     pubBlobUrl(img.dataset.poster,'image/jpeg').then(u=>{img.src=u}).catch(()=>{});
