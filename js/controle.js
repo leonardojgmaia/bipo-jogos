@@ -388,7 +388,7 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 function aba(qual){
-  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios']]
+  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade']]
   .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
 }
 $('abaDashboard').addEventListener('click',()=>aba('dashboard'));
@@ -397,6 +397,7 @@ $('abaRanking').addEventListener('click',()=>aba('ranking'));
 $('abaJogos').addEventListener('click',()=>aba('jogos'));
 $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
+$('abaPublicidade').addEventListener('click',()=>aba('publicidade'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');sessionStorage.removeItem('guilda-controle-avatar');location.reload()});
@@ -413,7 +414,68 @@ $('logoTopo').addEventListener('click',()=>{
     abasEl.scrollTo({left:0,behavior:comportamento});
   }
   scrollTo({top:0,behavior:comportamento});
-  document.querySelectorAll('.rolagem,.dash-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
+  document.querySelectorAll('.rolagem,.dash-grade,.pub-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
 });
+
+
+/* Publicidade: cards com vídeo e texto do status de cada jogo
+   (lista em js/publicidade.js, mais recente primeiro). */
+/* Vídeos/posters ficam em base64 (.b64) no repositório — o push do
+   GitHub só aceita texto. Poster decodifica ao renderizar; vídeo só
+   ao clicar em play ou baixar. */
+const pubBlobs={};
+async function pubBlobUrl(caminho,tipo){
+  if(pubBlobs[caminho])return pubBlobs[caminho];
+  const txt=await (await fetch(caminho)).text();
+  const bin=atob(txt.replace(/\s/g,''));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return pubBlobs[caminho]=URL.createObjectURL(new Blob([bytes],{type:tipo}));
+}
+function renderPublicidade(){
+  const termo=($('pubBusca').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  $('pubLimpar').classList.toggle('oculto',!termo);
+  const lista=(window.PUBLICIDADE||[]).filter(p=>!termo||p.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(termo));
+  $('pubVazio').classList.toggle('oculto',lista.length>0);
+  $('pubGrade').innerHTML=lista.map(p=>{
+    const meta=[p.tamanho,p.duracao].filter(Boolean).join(' · ');
+    return '<article class="pub-card"><div class="pub-cab"><span class="nome-ic"><svg class="ic-jogo" aria-hidden="true"><use href="#'+esc(p.icone)+'"/></svg><span>'+esc(p.nome)+'</span></span>'+(meta?'<small>'+esc(meta)+'</small>':'')+'</div>'
+    +'<div class="pub-midia"><img class="pub-poster" data-poster="'+esc(p.poster)+'" alt="Capa do vídeo de '+esc(p.nome)+'">'
+    +'<button type="button" class="pub-play" data-video="'+esc(p.arquivo)+'" aria-label="Assistir vídeo de '+esc(p.nome)+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>'
+    +'<p class="pub-texto">'+esc(p.texto)+'</p>'
+    +'<div class="pub-acoes"><button type="button" class="pub-copiar" data-texto="'+esc(p.texto)+'">Copiar texto</button>'
+    +'<button type="button" class="ghost pub-baixar" data-video="'+esc(p.arquivo)+'" data-nome="'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'">Baixar</button></div>'
+    +'<small class="pub-arquivo">'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'</small></article>';
+  }).join('');
+  $('pubGrade').querySelectorAll('.pub-poster').forEach(img=>{
+    pubBlobUrl(img.dataset.poster,'image/jpeg').then(u=>{img.src=u}).catch(()=>{});
+  });
+  $('pubGrade').querySelectorAll('.pub-play').forEach(b=>b.addEventListener('click',async()=>{
+    b.disabled=true;
+    try{
+      const url=await pubBlobUrl(b.dataset.video,'video/mp4');
+      const v=document.createElement('video');
+      v.className='pub-video';v.controls=true;v.autoplay=true;v.playsInline=true;v.src=url;
+      b.closest('.pub-midia').replaceWith(v);
+    }catch(e){b.disabled=false}
+  }));
+  $('pubGrade').querySelectorAll('.pub-baixar').forEach(b=>b.addEventListener('click',async()=>{
+    b.disabled=true;
+    try{
+      const url=await pubBlobUrl(b.dataset.video,'video/mp4');
+      const a=document.createElement('a');a.href=url;a.download=b.dataset.nome;a.click();
+    }catch(e){}
+    b.disabled=false;
+  }));
+  $('pubGrade').querySelectorAll('.pub-copiar').forEach(b=>b.addEventListener('click',async()=>{
+    const original='Copiar texto';
+    try{await navigator.clipboard.writeText(b.dataset.texto)}
+    catch(e){const t=document.createElement('textarea');t.value=b.dataset.texto;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+    b.textContent='Copiado!';setTimeout(()=>{b.textContent=original},1800);
+  }));
+}
+$('pubBusca').addEventListener('input',renderPublicidade);
+$('pubLimpar').addEventListener('click',()=>{$('pubBusca').value='';renderPublicidade();$('pubBusca').focus()});
+renderPublicidade();
 
 window.__controlePronto=true;

@@ -323,3 +323,47 @@ body.dia .avatar-rotulo{color:#8a5a00}
  .abas-wrap::after{padding-right:3px}
  .abas-wrap::before{padding-left:3px}
 }
+
+/* Publicidade: grade de cards com vídeo e texto do status por jogo.
+   Desktop 3 por linha rolando por dentro (página sem scroll, como
+   Painel/tabelas); mobile 1 por linha e a página rola. */
+.pub-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pub-topo h2{margin:0}
+.pub-sub{margin:4px 0 0;color:#d8c9ff}
+body.dia .pub-sub{color:#6b5518}
+.pub-busca{position:relative;width:min(340px,100%)}
+.pub-busca input{padding-right:44px}
+.pub-busca input::-webkit-search-cancel-button{display:none}
+.pub-limpar{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:none;box-shadow:none;color:#f5c542}
+body.dia .pub-limpar{color:#6b5510}
+.pub-grade{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.pub-card{background:rgba(255,255,255,.05);border:1px solid rgba(245,197,66,.4);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+body.dia .pub-card{background:rgba(255,255,255,.55);border-color:rgba(122,92,20,.45)}
+.pub-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Cinzel,Georgia,serif;font-weight:900;font-size:1.15rem}
+.pub-cab .ic-jogo{width:30px;height:30px}
+.pub-cab small{font-family:Georgia,serif;font-weight:normal;white-space:nowrap}
+.pub-video{width:min(210px,72%);aspect-ratio:9/16;object-fit:cover;align-self:center;background:#120a2a;border:1px solid rgba(245,197,66,.45);border-radius:12px}
+.pub-texto{margin:0;flex:1;background:rgba(18,10,42,.55);border:1px solid rgba(245,197,66,.3);border-radius:12px;padding:12px 14px;line-height:1.5;overflow-wrap:anywhere}
+body.dia .pub-texto{background:rgba(255,253,244,.8);border-color:rgba(122,92,20,.35)}
+.pub-acoes{display:flex;gap:10px}
+.pub-copiar{flex:1}
+.pub-baixar{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;font-family:Cinzel,Georgia,serif;font-weight:800;text-decoration:none;border:2px solid transparent;transition:border-color .18s ease}
+.pub-baixar:hover,.pub-baixar:focus-visible{border-color:#f5c542}
+body.dia .pub-baixar:hover,body.dia .pub-baixar:focus-visible{border-color:#8a5a00}
+.pub-arquivo{text-align:center}
+.pub-vazio{white-space:nowrap}
+@media(min-width:641px){
+.pub-grade{grid-template-columns:repeat(3,1fr);flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(245,197,66,.55) transparent}
+.pub-grade::-webkit-scrollbar{width:8px}
+.pub-grade::-webkit-scrollbar-thumb{background:rgba(245,197,66,.45);border-radius:999px}
+}
+@media(max-width:640px){
+.pub-topo{flex-direction:column}
+.pub-busca{width:100%}
+.pub-video{width:min(240px,76%)}
+}
+.pub-midia{position:relative;width:min(210px,72%);aspect-ratio:9/16;align-self:center}
+.pub-poster{width:100%;height:100%;object-fit:cover;display:block;background:#120a2a;border:1px solid rgba(245,197,66,.45);border-radius:12px;box-sizing:border-box}
+.pub-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;padding:0;background:rgba(18,10,42,.72);color:#ffe066;border:2px solid #ffe066}
+.pub-play:hover,.pub-play:focus-visible{border-color:#fff7e6}
+@media(max-width:640px){.pub-midia{width:min(240px,76%)}}
