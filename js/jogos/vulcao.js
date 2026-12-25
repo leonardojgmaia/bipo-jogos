@@ -361,7 +361,7 @@ function vulLoop(t,gen){
   /* a lava sobe continuamente e rápido; pular NÃO empurra ela para
      baixo e ser alcançado NÃO faz ela descer/reiniciar */
   if(vulDegrau<VUL_META){
-    vulLava+=(15+vulDegrau*0.28)*dt;
+    vulLava+=(21+vulDegrau*0.32)*dt;
     if(vulLava>=vulPy-4&&!vulPulo){
       vulPerderVida('A lava te alcançou!');
       if(!vulOn)return;

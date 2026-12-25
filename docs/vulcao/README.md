@@ -14,8 +14,8 @@ fincar a bandeira roxa da guilda na cratera fumegante. São 40 saliências
 dos três arcos de pulo (esquerda, meio ou direita, mostrados pontilhados)
 e coletado por proximidade durante o voo; chegar ao topo rende +250
 (máximo de 1.100 pontos). A lava enche a base desde o início e sobe
-continuamente atrás do aventureiro (15 px/s no início, acelerando até
-~26 px/s perto do topo) — pular não empurra a lava para baixo — e brasas alongadas com rastro de
+continuamente atrás do aventureiro (21 px/s no início, acelerando até
+~34 px/s perto do topo) — pular não empurra a lava para baixo — e brasas alongadas com rastro de
 fagulhas caem da cratera, com a sombra avisando onde vão cair; ser
 alcançado pela lava ou levar uma brasa tira 1 de 3 vidas (com breve
 invencibilidade) e o aventureiro pula automaticamente para a próxima
