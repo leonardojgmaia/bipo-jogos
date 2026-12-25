@@ -505,7 +505,8 @@ function renderAtualizacoes(){
   }).join('');
   $('atuVazio').classList.toggle('oculto',achou>0);
   $('atuEstado').innerHTML=d.estado.map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
-    +s.linhas.map(l=>'<p>'+esc(l)+'</p>').join('')+'</div>').join('');
+    +(s.pares?'<div class="atu-pares'+(s.compacto?' compacto':'')+'">'+s.pares.map(([k,v])=>'<div class="atu-par"><span class="atu-rotulo">'+esc(k)+'</span><span class="atu-valor">'+esc(v)+'</span></div>').join('')+'</div>'
+             :(s.linhas||[]).map(l=>'<p>'+esc(l)+'</p>').join(''))+'</div>').join('');
 }
 $('atuBusca').addEventListener('input',renderAtualizacoes);
 $('atuCategoria').addEventListener('input',renderAtualizacoes);

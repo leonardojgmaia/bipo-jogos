@@ -5,11 +5,11 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.34.0',
+versao:'v0.34.1',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225t'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225u'],
 dias:[
-{data:'25/12/2026',versao:'v0.34.0',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.1',atual:true,itens:[
 ['jogos','Vulcão (jogo do dia): pular entre 3 colunas de saliências tocando à esquerda/direita/meio (setas/espaço no teclado), 40 saliências do acampamento à cratera, saliência +10, cristal +50 a cada 4 degraus, chegada +250, máximo 1.100, lava subindo atrás e brasas caindo com sombra de aviso, 3 vidas, teto do porteiro 2.000. Natal perdeu o Novo e voltou ao lugar alfabético; Geleira entrou por último nos Em breve (fila: Tesouro, Colmeia, Geleira).'],
 ['publico','Agradecimentos com avatar de cada jogador (32px, dia/noite) no lugar do bullet; clicar no avatar ou no nome abre o perfil com a menção já aberta.'],
 ['publico','Menções personalizadas de todos os aventureiros (js/mencoes.js), sem números e sem fecho repetitivo; Mavis é a desbravadora; boas-vindas a quem chegar.'],
@@ -22,7 +22,9 @@ dias:[
 ['controle','Painel: barras acumuladas de crescimento de registros de recorde (contagem de registros vigentes por updated_at, não pontos), jogadores, jogos, usuários e mensagens; Preferência antes dos crescimentos.'],
 ['publicidade','Aba Publicidade no /controle: 22 vídeos de status (19 retrô + Ponte + Moinho + Natal) comprimidos de 89 MB para ~20 MB (720×1280, H.264 CRF 32, teto 320 kbps, AAC 48 kbps), posters, textos exatos, Copiar texto e Baixar, busca por jogo.'],
 ['publicidade','Vídeos e posters salvos em base64 (.b64, ~27 MB em texto) em publicidade/ e decodificados no navegador, porque o push do GitHub só aceita texto UTF-8; manifest das publicações diárias sem os .b64 antigos.'],
-['estrutura','Página pública /atualizacoes (atualizacoes.html + js/atualizacoes.js): linha do tempo dia a dia só com funcionalidades públicas, versão por data.'],
+['estrutura','Lançamento da página pública de Atualizações (/atualizacoes, atualizacoes.html + js/atualizacoes.js): linha do tempo dia a dia só com funcionalidades públicas do modo jogo, versão por data e versão atual no rodapé como link.'],
+['estrutura','v0.34.1: Estado técnico atual legível no mobile (linhas rotuladas empilhadas, sem corte horizontal); frases da página pública com maiúscula inicial; Vulcão incluído nos tetos e regras do estado técnico.'],
+['estrutura','Regra permanente (pedido do Leonardo em 2026-12-25): toda atualização do site revisa as duas partes de Atualizações (pública e /controle) e a Privacidade antes de publicar; vídeo novo sempre entra na aba Publicidade. Registrado na proteção da rotina e nos crons das 8h30/8h45, sem rotina duplicada.'],
 ['estrutura','Controle de versão x.x.x desde v0.0.1 (18/12): número do meio +1 por jogo ou recurso público novo (zera o último), último +1 por correção publicada, primeiro só em marco grande; ajustes internos não mudam a versão.'],
 ['estrutura','Aba Atualizações no /controle com o histórico técnico completo e painel de estado técnico atual, na mesma versão da página pública.'],
 ['estrutura','Política de Privacidade atualizada: perfil e agradecimentos, selo apoiador, AdSense desligado, direitos ampliados; título "Cookies" com os "o" sobrepostos mantido por decisão do Leonardo.']]},
@@ -91,36 +93,52 @@ dias:[
 ['estrutura','Repositório no GitHub só com projetos da Bipo; um jogo de mecânica realmente diferente por dia seguindo a fila dos "Em breve", com commit, publicação e aviso.']]}
 ],
 estado:[
-{titulo:'Tetos do porteiro (js/api/placar.js, padrão 20.000)',linhas:[
-'Draquinho 10.000 · Runas 200 · Arqueira 500 · Estrela 3.000 · Mangueira 600 · Torres 1.400',
-'Masmorra 2.000 · Barco 2.000 · Mago 3.000 · Forja 500 · Pipa 3.000 · Dado 600',
-'Boliche 800 · Pesca 1.000 · Tirolesa 3.000 · Balão 1.400 · Foguete 4.500 · Farol 12.000',
-'Circo 10.000 · Ponte 8.000 · Moinho 3.000 · Natal 1.500']},
-{titulo:'Regras e máximos por jogo',linhas:[
-'Draquinho: gema 10, fim ao bater ou encher o tabuleiro, máx. 2.530. Runas: 8 pares, max(10, 200 − jogadas×10), máx. 120.',
-'Arqueira: 10 flechas, alvo menor contínuo acelerando, máx. 500. Estrela: 30s, toque 10.',
-'Mangueira: 60s, +10/s sem cachorro pegar, máx. 600. Torres: 32 andares, andar 10/perfeito 30, máx. 960.',
-'Masmorra: 11×11, 5 gemas +50, chave +100, bônus 5/s, 90s, 3 vidas, máx. 800.',
-'Barco: 600m píer a píer, 1/m + moeda 10, 3 vidas, máx. ~950. Mago: 10 de 20 perguntas, 15s, acerto 100 + 5/s restante, máx. 1.750.',
-'Forja: 10 marteladas, 50/25/10, máx. 500. Pipa: 60s, estrela +20, nuvem −15, máx. ~1.420.',
-'Dado: 8 rodadas/3 rolagens, par +15, sequência +30, trinca +50, máx. 544. Boliche: 5 jogadas, pino 10, strike +50, máx. 750.',
-'Pesca: 10 peixes de 40–100, verde 3×, máx. 1.000. Tirolesa: 3 descidas, gema +20, máx. 1.170.',
-'Balão: 50 gemas × 20 = 1.000, 3 vidas. Foguete: 35 estrelas × 100 = 3.500, 3 vidas.',
-'Farol: 20 barcos, 250/dourado 500, 3 vidas, máx. prático ~5.750. Circo: 3×40m, 20/m, argola +200, travessia +1.000, máx. 7.800.',
-'Ponte: 10 travessias, +50/+80/+250, 3 vidas, máx. 970. Moinho: 60s, saco +50, 5º +100. Natal: 12 presentes, +50/+100, máx. 700.']},
-{titulo:'Validações e limites do porteiro',linhas:[
-'Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.',
-'Anti-spam: placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.',
-'Senhas só hash PBKDF2-SHA256, 210.000 iterações, salt de 16 bytes; token do controle HMAC-SHA256, validade de 12h.',
-'Variáveis na Vercel (nomes, nunca valores): SUPABASE_SECRET_KEY, CONTROLE_EMAIL, CONTROLE_SENHA_HASH, CONTROLE_SECRET, CONTROLE_NOME.']},
-{titulo:'Banco (Supabase bipo-jogos-1)',linhas:[
-'scores: chave jogador+jogo, points inteiro 0–100.000, updated_at; guarda só o recorde atual, sem histórico.',
-'mensagens: contato do Sobre o criador, coluna visto; sem e-mail de aviso.',
-'usuarios: nome, e-mail único, senha_hash, perfil Administrador/Jogador, ativo, avatar com check dos 24 ids, criado_em.',
-'RLS ligado nas três; grant só service_role; navegador acessa só pelo porteiro na Vercel.']},
-{titulo:'Estrutura',linhas:[
-'index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação; CSS segmentado em css/, JS em js/ e js/jogos/ (um por jogo).',
-'Porteiro em js/api/ (placar, contato, controle, jogador, _lib) com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.',
-'Cache ?v=20261225s nas quatro páginas, sobe a cada publicação. Publicidade em publicidade/ (.b64), lista em js/publicidade.js.',
-'Versão atual v0.34.0 — mesma na página pública, no rodapé e nesta aba. Rotina: jogo do dia 8h30, status 8h45.']}
+{titulo:'Tetos do porteiro (js/api/placar.js)',compacto:true,pares:[
+['Padrão','20.000'],['Draquinho','10.000'],['Runas','200'],['Arqueira','500'],['Estrela','3.000'],
+['Mangueira','600'],['Torres','1.400'],['Masmorra','2.000'],['Barco','2.000'],['Mago','3.000'],
+['Forja','500'],['Pipa','3.000'],['Dado','600'],['Boliche','800'],['Pesca','1.000'],
+['Tirolesa','3.000'],['Balão','1.400'],['Foguete','4.500'],['Farol','12.000'],['Circo','10.000'],
+['Ponte','8.000'],['Moinho','3.000'],['Natal','1.500'],['Vulcão','2.000']]},
+{titulo:'Regras e máximos por jogo',pares:[
+['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
+['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
+['Arqueira','10 flechas; alvo menor contínuo acelerando; máx. 500.'],
+['Estrela','30s; toque vale 10.'],
+['Mangueira','60s; +10/s sem cachorro pegar; máx. 600.'],
+['Torres','32 andares; andar 10, perfeito 30; máx. 960.'],
+['Masmorra','11×11; 5 gemas +50, chave +100, bônus 5/s; 90s; 3 vidas; máx. 800.'],
+['Barco','600m píer a píer; 1/m + moeda 10; 3 vidas; máx. ~950.'],
+['Mago','10 de 20 perguntas; 15s cada; acerto 100 + 5/s restante; máx. 1.750.'],
+['Forja','10 marteladas; perfeito 50, bom 25, perto 10; máx. 500.'],
+['Pipa','60s; estrela +20, nuvem −15; máx. ~1.420.'],
+['Dado','8 rodadas, 3 rolagens; par +15, sequência +30, trinca +50; máx. 544.'],
+['Boliche','5 jogadas; pino 10, strike +50; máx. 750.'],
+['Pesca','10 peixes de 40–100; verde 3×; máx. 1.000.'],
+['Tirolesa','3 descidas; gema +20; máx. 1.170.'],
+['Balão','50 gemas × 20 = 1.000; 3 vidas.'],
+['Foguete','35 estrelas × 100 = 3.500; 3 vidas.'],
+['Farol','20 barcos; 250, dourado 500; 3 vidas; máx. prático ~5.750.'],
+['Circo','3 travessias de 40m; 20/m, argola +200, travessia +1.000; máx. 7.800.'],
+['Ponte','10 travessias; +50/+80/+250; 3 vidas; máx. 970.'],
+['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita.'],
+['Natal','12 presentes; +50, dourado +100; máx. 700.'],
+['Vulcão','40 saliências; +10 cada, cristal +50, chegada +250; 3 vidas; máx. 1.100.']]},
+{titulo:'Validações e limites do porteiro',pares:[
+['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
+['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
+['Senhas','Só hash PBKDF2-SHA256, 210.000 iterações, salt de 16 bytes.'],
+['Token do controle','HMAC-SHA256, validade de 12h.'],
+['Variáveis na Vercel','Nomes, nunca valores: SUPABASE_SECRET_KEY, CONTROLE_EMAIL, CONTROLE_SENHA_HASH, CONTROLE_SECRET, CONTROLE_NOME.']]},
+{titulo:'Banco (Supabase bipo-jogos-1)',pares:[
+['scores','Chave jogador+jogo; points inteiro 0–100.000; updated_at; guarda só o recorde atual, sem histórico.'],
+['mensagens','Contato do Sobre o criador; coluna visto; sem e-mail de aviso.'],
+['usuarios','Nome, e-mail único, senha_hash, perfil Administrador/Jogador, ativo, avatar com check dos 24 ids, criado_em.'],
+['Acesso','RLS ligado nas três tabelas; grant só service_role; navegador acessa só pelo porteiro na Vercel.']]},
+{titulo:'Estrutura',pares:[
+['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
+['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
+['Cache','?v=20261225u nas quatro páginas; sobe a cada publicação.'],
+['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
+['Versão','Atual v0.34.1 — mesma na página pública, no rodapé e nesta aba.'],
+['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}
 ]};

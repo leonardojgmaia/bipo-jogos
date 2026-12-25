@@ -396,6 +396,15 @@ body.dia .atu-estado{background:rgba(255,253,244,.8);border-color:rgba(122,92,20
 .atu-estado h3{margin:0 0 6px}
 .atu-bloco h4{margin:14px 0 4px}
 .atu-bloco p{margin:4px 0;line-height:1.5;overflow-wrap:anywhere}
+.atu-par{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed rgba(245,197,66,.22)}
+.atu-par:last-child{border-bottom:0}
+body.dia .atu-par{border-bottom-color:rgba(122,92,20,.28)}
+.atu-rotulo{flex:0 0 104px;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:.82rem;color:#f5c542;overflow-wrap:anywhere}
+body.dia .atu-rotulo{color:#6b5510}
+.atu-valor{flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.atu-pares.compacto .atu-par{gap:8px}
+.atu-pares.compacto .atu-rotulo{flex-basis:88px}
+.atu-pares.compacto .atu-valor{text-align:right;font-weight:700}
 @media(min-width:641px){
 .atu-grade{grid-template-columns:minmax(0,1fr) 380px;flex:1;min-height:0}
 .atu-tempo,.atu-estado{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(245,197,66,.55) transparent}
@@ -406,4 +415,19 @@ body.dia .atu-estado{background:rgba(255,253,244,.8);border-color:rgba(122,92,20
 .atu-topo{flex-direction:column}
 .atu-filtros{width:100%}
 .atu-filtros .pub-busca{flex:1}
+.atu-estado{padding:16px 14px;font-size:1rem}
+.atu-estado h3{font-size:1.15rem;margin-bottom:2px}
+.atu-bloco h4{margin:20px 0 6px;padding-top:14px;border-top:1px solid rgba(245,197,66,.35);font-size:1rem;line-height:1.35}
+.atu-bloco:first-child h4{margin-top:10px;padding-top:0;border-top:0}
+body.dia .atu-bloco h4{border-top-color:rgba(122,92,20,.4)}
+.atu-par{display:block;padding:9px 0}
+.atu-rotulo{display:block;flex:none;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.atu-valor{display:block;line-height:1.6}
+.atu-pares.compacto{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.atu-pares.compacto .atu-par{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0}
+.atu-pares.compacto .atu-rotulo{display:inline;margin:0;text-transform:none;letter-spacing:0;font-size:.9rem}
+.atu-pares.compacto .atu-valor{display:inline}
+.atu-dia{padding:14px}
+.atu-dia ul{padding-left:16px;line-height:1.65}
+.atu-dia li{margin:9px 0}
 }
