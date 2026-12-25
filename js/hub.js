@@ -41,10 +41,25 @@ const jogoDoParametro=(()=>{
 })();
 if(jogoDoParametro){
   openGame(jogoDoParametro);
-  requestAnimationFrame(()=>{
-    document.querySelector('[data-tab="'+jogoDoParametro+'"]')?.scrollIntoView({block:'nearest',inline:'center'});
-    document.querySelector('[data-panel="'+jogoDoParametro+'"]')?.scrollIntoView({block:'start'});
-  });
+  /* Centraliza o jogo na tela descontando o topo fixo (no desktop ele
+     tem duas linhas e o scrollIntoView comum deixava o jogo embaixo
+     dele/fora do centro). Repete ao assentar o layout (fontes e os
+     botões que o auth reposiciona mudam a altura do topo). */
+  const centralizarJogo=()=>{
+    const painel=document.querySelector('[data-panel="'+jogoDoParametro+'"]');
+    const aba=document.querySelector('[data-tab="'+jogoDoParametro+'"]');
+    const trilho=document.querySelector('.tabs');
+    if(aba&&trilho)trilho.scrollLeft=aba.offsetLeft+aba.offsetWidth/2-trilho.clientWidth/2;
+    if(!painel)return;
+    const topo=document.querySelector('header')?.getBoundingClientRect().height||0;
+    const livre=innerHeight-topo;
+    const respiro=Math.max(8,(livre-painel.offsetHeight)/2);
+    scrollTo({top:painel.getBoundingClientRect().top+scrollY-topo-respiro,behavior:'auto'});
+  };
+  requestAnimationFrame(centralizarJogo);
+  addEventListener('load',centralizarJogo);
+  document.fonts?.ready.then(centralizarJogo);
+  setTimeout(centralizarJogo,350);
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.tab);
