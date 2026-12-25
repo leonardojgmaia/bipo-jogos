@@ -535,7 +535,6 @@ function renderAtualizacoes(){
   const sel=$('atuCategoria');
   if(sel.options.length<2)Object.entries(d.categorias).forEach(([k,v])=>{
     const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o)});
-  $('atuChips').innerHTML=d.chips.map(c=>'<span class="atu-chip">'+esc(c)+'</span>').join('');
   const termo=atuNorm($('atuBusca').value).trim(),cat=sel.value;
   $('atuLimpar').classList.toggle('oculto',!termo);
   let achou=0;
