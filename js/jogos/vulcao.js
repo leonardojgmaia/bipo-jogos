@@ -155,6 +155,10 @@ function drawVul(t){
     c.beginPath();c.ellipse(p.x-hw*0.55,sy-2.5,10,3.4,0,0,7);c.fill();
     c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1.8;
     c.beginPath();c.moveTo(p.x+hw*0.3,sy+3);c.lineTo(p.x+hw*0.18,sy+11);c.stroke();
+  });
+  /* cristais por último, sempre na frente das saliências: o cristal
+     fica no arco de chegada e nenhuma plataforma pode cobri-lo */
+  vulPlats.forEach((p,i)=>{
     /* cristal no arco de chegada a esta saliência */
     const cr=vulCristais[i];
     if(cr&&!cr.pego&&i>vulDegrau-1){
