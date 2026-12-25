@@ -250,7 +250,7 @@ nav a:hover,nav a:focus-visible,
 .pause-card .ghost:hover,.pause-card .ghost:focus-visible,
 #memGrid button:hover,#memGrid button:focus-visible,
 .eye:hover,.eye:focus-visible,.pause-btn:hover,.pause-btn:focus-visible,
-.fs-btn:hover,.fs-btn:focus-visible,
+.fs-btn:hover,.fs-btn:focus-visible,.compartilhar-jogo:hover,.compartilhar-jogo:focus-visible,
 .auth-fechar:hover,.auth-fechar:focus-visible,
 .perfil-mencao-olho:hover,.perfil-mencao-olho:focus-visible,
 .auth-olho:hover,.auth-olho:focus-visible,
@@ -265,7 +265,7 @@ body.dia .pause-card .ghost:hover,body.dia .pause-card .ghost:focus-visible,
 body.dia #memGrid button:hover,body.dia #memGrid button:focus-visible,
 body.dia .eye:hover,body.dia .eye:focus-visible,
 body.dia .pause-btn:hover,body.dia .pause-btn:focus-visible,
-body.dia .fs-btn:hover,body.dia .fs-btn:focus-visible,
+body.dia .fs-btn:hover,body.dia .fs-btn:focus-visible,body.dia .compartilhar-jogo:hover,body.dia .compartilhar-jogo:focus-visible,
 body.dia .auth-fechar:hover,body.dia .auth-fechar:focus-visible,
 body.dia .perfil-mencao-olho:hover,body.dia .perfil-mencao-olho:focus-visible,
 body.dia .auth-olho:hover,body.dia .auth-olho:focus-visible,
@@ -621,12 +621,10 @@ body.dia .atu-pilula{color:#6f4700;border-color:rgba(138,90,0,.55)}
   .atu-dia li{flex-wrap:wrap}
 }
 
-/* Compartilhar do jogo: menor, igual ao da Publicidade, centrado.
-   Em tela cheia vira ícone compacto na linha do título do jogo, ao
-   lado de tela cheia/pausa/olhinho, sem roubar área nem criar scroll. */
-.compartilhar-jogo{display:flex;align-items:center;justify-content:center;gap:8px;width:min(320px,100%);margin:12px auto 2px;font-size:1.05rem}
-body.pseudo-fs .panel.active .compartilhar-jogo{position:absolute;top:17px;right:128px;z-index:6;width:38px;height:38px;margin:0;padding:2px;border-radius:999px;background:none;box-shadow:none;color:#f5c542}
-body.dia.pseudo-fs .panel.active .compartilhar-jogo{color:#8a5a00}
-body.pseudo-fs .panel.active .compartilhar-jogo span{display:none}
-body.pseudo-fs .panel.active .compartilhar-jogo.copiado span{display:block;position:absolute;top:42px;right:0;white-space:nowrap;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35)}
-body.pseudo-fs .panel.active h2{padding-right:166px}
+/* Compartilhar do jogo: só ícone ao lado do botão de tela cheia,
+   dentro e fora da tela cheia, na linha do título do jogo. */
+.panel .compartilhar-jogo{position:absolute;top:17px;right:128px;z-index:6;width:38px;height:38px;margin:0;padding:2px;border-radius:999px;background:none;box-shadow:none;color:#f5c542;display:flex;align-items:center;justify-content:center}
+body.dia .panel .compartilhar-jogo{color:#8a5a00}
+.panel .compartilhar-jogo span{display:none}
+.panel .compartilhar-jogo.copiado span{display:block;position:absolute;top:42px;right:0;white-space:nowrap;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35)}
+.panel h2{padding-right:166px}

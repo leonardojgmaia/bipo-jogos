@@ -112,10 +112,10 @@ document.getElementById('logoTopo')?.addEventListener('click',()=>{
   scrollTo({top:0,behavior:suave?'smooth':'auto'});
 });
 
-/* Botão Compartilhar em cada jogo: abre a folha do aparelho com o
-   desafio (nome, descrição, recorde geral) + link; texto copiado antes
-   e fallback copiar sem compartilhamento nativo. Em tela cheia vira
-   ícone compacto na linha do título (css/ajustes.css). */
+/* Botão Compartilhar em cada jogo: só ícone ao lado do botão de tela
+   cheia (dentro e fora dela); abre a folha do aparelho com o desafio
+   (nome, descrição, recorde geral) + link https (clicável no iPhone);
+   texto copiado antes e fallback copiar sem compartilhamento nativo. */
 document.querySelectorAll('[data-panel]').forEach(painel=>{
   const chave=painel.dataset.panel;
   const bib=document.querySelector('[data-open="'+chave+'"]')?.closest('article');
@@ -125,13 +125,13 @@ document.querySelectorAll('[data-panel]').forEach(painel=>{
   botao.type='button';botao.className='compartilhar-jogo';
   botao.setAttribute('aria-label','Compartilhar o jogo '+nome);
   botao.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8l6.9-4.4M8.3 13.2l6.9 4.4"/></svg><span>Compartilhar</span>';
-  const ancora=painel.querySelector('.dpad')||painel.querySelector('.stage');
-  if(ancora)ancora.after(botao);else painel.appendChild(botao);
+  const fs=painel.querySelector('.fs-btn');
+  if(fs)fs.before(botao);else painel.appendChild(botao);
   botao.addEventListener('click',async()=>{
     const recorde=parseInt((bib?.querySelector('[data-recorde]')?.textContent||'0').replace(/\D/g,''),10)||0;
     /* Texto curto (≤200, limite do story/status do Telegram sem Premium) */
     const fim=(recorde>0?' Recorde: '+recorde.toLocaleString('pt-BR')+'. Bate?':' Você consegue?')
-      +' guildadejogos.vercel.app/?'+slugJogo(nome);
+      +' https://guildadejogos.vercel.app/?'+slugJogo(nome);
     let inicio='⚔️ '+nome.toUpperCase()+' na Guilda! '+desc.split('. ')[0]+'.';
     if((inicio+fim).length>200)inicio=inicio.slice(0,200-fim.length-1).replace(/\s+\S*$/,'')+'…';
     const texto=inicio+fim;

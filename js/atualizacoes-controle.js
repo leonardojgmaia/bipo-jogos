@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.36.2',
+versao:'v0.36.3',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zx'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zy'],
 dias:[
-{data:'25/12/2026',versao:'v0.36.2',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.36.3',atual:true,itens:[
+['publico','v0.36.3: link compartilhado clicável no iPhone a pedido do Leonardo — textos do Compartilhar do modo jogo e dos 23 vídeos da Publicidade passaram a https://guildadejogos.vercel.app/?<jogo> (sem https não virava link no iPhone), mantendo o limite de 200 caracteres do story/status do Telegram (maior texto da Publicidade: 177). Botão Compartilhar do jogo agora é só ícone ao lado do botão de tela cheia, dentro e fora da tela cheia (removido o botão grande abaixo da área/D-pad); título com respiro pra não ficar embaixo dos ícones. Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zy; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','Link direto do jogo a pedido do Leonardo: parâmetro ?jogo=<nome> na URL (nome sem acento/caixa ou chave interna do painel; inválido é ignorado) abre a página já no jogo indicado, com a aba posicionada. O Compartilhar do modo jogo e os textos dos 23 vídeos da Publicidade passaram a usar o link direto de cada jogo (ex. guildadejogos.vercel.app/?jogo=vulcao), então copiar/compartilhar já levam ao jogo. Novidade pública v0.36.0; cache 20261225zv; revisões obrigatórias: entrada na Atualizações pública, esta entrada no controle, Estado revisado (cache/versão) e Privacidade sem mudança de dados — o parâmetro só escolhe o jogo exibido, nada é guardado.'],
 ['publico','Dimensões dos jogos no desktop reduzidas a pedido do Leonardo (screenshot do Vulcão sem Compartilhar/status visíveis): área de 620px para no máximo 540px e limitada pela altura da janela (mínimo 380px), proporcional sem distorcer canvas, D-pad acompanhando; mobile e tela cheia intactos. Versão v0.35.1; cache 20261225zu; revisões obrigatórias: Atualizações pública só versão (sem correção), Atualizações do controle com esta entrada, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publicidade','Botões Copiar texto e Baixar dos cards da Publicidade corrigidos no desktop a pedido do Leonardo (screenshot: Copiar texto em duas linhas em oval grande e Baixar menor desalinhado) — os dois agora dividem a linha em metades iguais (flex:1 1 0, min-width:0), texto numa linha só (white-space:nowrap), mesma altura e proporções padrão; mobile conferido na mesma regra. Sem subida de versão (interno); cache 20261225zt; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -162,8 +163,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zx nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zy nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.36.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.36.3 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};
