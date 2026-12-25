@@ -452,7 +452,12 @@ async function pubCopiarTexto(texto){
 function renderPublicidade(){
   const termo=($('pubBusca').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   $('pubLimpar').classList.toggle('oculto',!termo);
-  const lista=(window.PUBLICIDADE||[]).filter(p=>!termo||p.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(termo));
+  const ordem=$('pubOrdem').value;
+  const lista=(window.PUBLICIDADE||[]).filter(p=>!termo||p.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(termo))
+    .slice().sort((a,b)=>ordem==='nome'?a.nome.localeCompare(b.nome,'pt-BR')
+      :ordem==='nome-desc'?b.nome.localeCompare(a.nome,'pt-BR')
+      :ordem==='antigas'?String(a.data||'').localeCompare(String(b.data||''))
+      :String(b.data||'').localeCompare(String(a.data||'')));
   $('pubVazio').classList.toggle('oculto',lista.length>0);
   $('pubGrade').innerHTML=lista.map(p=>{
     const meta=[p.tamanho,p.duracao].filter(Boolean).join(' · ');
@@ -523,6 +528,7 @@ function renderPublicidade(){
   });
 }
 $('pubBusca').addEventListener('input',renderPublicidade);
+$('pubOrdem').addEventListener('change',renderPublicidade);
 $('pubLimpar').addEventListener('click',()=>{$('pubBusca').value='';renderPublicidade();$('pubBusca').focus()});
 renderPublicidade();
 
