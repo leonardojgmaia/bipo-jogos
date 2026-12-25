@@ -180,7 +180,10 @@ function renderDashboard(){
     }else aba(destino);
   }));
   const porJogo={};ranking.forEach(x=>porJogo[x.game]=(porJogo[x.game]||0)+1);
-  barras($('dashJogos'),Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v,icone:icJogo(g)})).sort((a,b)=>b.valor-a.valor));
+  const preferencias=Object.entries(porJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v,icone:icJogo(g)})).sort((a,b)=>b.valor-a.valor);
+  const preferenciaItens=preferencias.slice(0,7);
+  if(preferencias.length>7)preferenciaItens.push({nome:'Outros',valor:preferencias.slice(7).reduce((a,i)=>a+i.valor,0)});
+  pizza($('dashJogos'),preferenciaItens);
   const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
   const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v,icone:icAvatar((usuarios.find(u=>u.nome===n)||{}).avatar)})).sort((a,b)=>b.valor-a.valor);
   const pizzaItens=top.slice(0,5);
