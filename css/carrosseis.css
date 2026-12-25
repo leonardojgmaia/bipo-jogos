@@ -36,7 +36,7 @@
   .contato-form label{display:grid;gap:6px;font-weight:700}
   .contato-form input,.contato-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;
     border:2px solid rgba(245,197,66,.45);background:#17102b;color:#fff;font:inherit}
-  .contato-form button{justify-self:start}
+  .contato-form button{justify-self:center}
   #contatoStatus{margin:0}
   #contatoStatus:empty{display:none}
 
