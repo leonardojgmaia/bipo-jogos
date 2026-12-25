@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.34.7',
+versao:'v0.34.8',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zk'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zl'],
 dias:[
-{data:'25/12/2026',versao:'v0.34.7',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.8',atual:true,itens:[
+['publico','v0.34.8: topo desktop como no screenshot do Leonardo ("Vamos colocar assim") — linha de cima com os botões amarelos à direita (Visitante/Cadastre-se/Entrar ou perfil/Sair, Administrador, Som, Dia/Noite) e segunda linha com a nav translúcida alinhada à ESQUERDA (Jogar, Biblioteca, Placar, Em breve, Sobre, Apoie, Agradecimentos), alongada no estilo Em breve. Corrigidas sobreposição e corte em larguras desktop intermediárias (nav ocupa a linha inteira, grupo à esquerda sem clip, faixa até 1150px mais estreita pra caber em 1024px); mobile intacto. Entrada só nesta aba — página pública sem correções; cache 20261225zl; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['controle','Informações da aba Estado em ordem alfabética a pedido do Leonardo: blocos (Banco, Estrutura, Regras e máximos por jogo, Tetos do porteiro, Validações e limites do porteiro) e itens dentro de cada bloco — jogos nos tetos/regras inclusive — ordenados em pt-BR sem diferenciar acento/caixa na renderização, então entradas futuras já nascem ordenadas. Sem subida de versão (interno); cache 20261225zk; revisões obrigatórias feitas: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (ordem e cache) e Privacidade sem mudança de dados.'],
 ['controle','Frase "Estado técnico atual · versão" removida do topo da aba Estado a pedido do Leonardo — fica só o título Estado (chips de resumo mantidos). Sem subida de versão (interno); cache 20261225zj; revisões obrigatórias feitas: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado e Privacidade sem mudança de dados.'],
 ['controle','Chips de resumo (23 jogos · teto padrão 20.000 · 3 tabelas no banco · cache) removidos da aba Atualizações a pedido do Leonardo — ficam só na aba Estado. Regra permanente registrada: modificações podem afetar a aba Estado também, então a revisão obrigatória a cada publicação passa a ser Atualizações pública + Atualizações do controle + Estado + Privacidade (+ Publicidade quando houver vídeo), na proteção da rotina e nos crons das 8h30/8h45. Sem subida de versão (interno); cache 20261225zi; Atualizações pública revisada sem novidade, Estado revisado (chips e cache) e Privacidade revisada sem mudança de dados.'],
@@ -27,7 +28,7 @@ dias:[
 ['publico','Agradecimentos com avatar de cada jogador (32px, dia/noite) no lugar do bullet; clicar no avatar ou no nome abre o perfil com a menção já aberta.'],
 ['publico','Menções personalizadas de todos os aventureiros (js/mencoes.js), sem números e sem fecho repetitivo; Mavis é a desbravadora; boas-vindas a quem chegar.'],
 ['publico','Nomes dos Agradecimentos todos dourados, grade de 4 colunas no desktop e 2 no mobile; usuários de teste (Visitante, Leonardo, Maia, cookie, Vamos) fora da lista.'],
-['publico','Topo desktop em duas linhas: linha de cima só com os botões amarelos na ordem original; segunda linha com os 7 botões alongados no estilo Em breve, grupo inteiro alinhado à direita (Jogar, Biblioteca, Placar, Em breve, Sobre, Apoie, Agradecimentos).'],
+['publico','Topo desktop em duas linhas: linha de cima só com os botões amarelos na ordem original; segunda linha com os 7 botões alongados no estilo Em breve, grupo inteiro alinhado à direita (Jogar, Biblioteca, Placar, Em breve, Sobre, Apoie, Agradecimentos) — depois ajustado pra esquerda na v0.34.8.'],
 ['publico','Botões do topo mobile redondos de novo, numa linha só; Perfil e Sair mantêm o formato pílula original no mobile, desktop e controle.'],
 ['publico','Medalhas do perfil mantêm as cores mesmo com zero (ouro, prata e bronze).'],
 ['publico','Rodapé com a versão v0.33.3 (só a versão, link para /atualizacoes) ao lado de Política de Privacidade; no mobile, Privacidade em segunda linha.'],
@@ -152,8 +153,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zk nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zl nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.34.7 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.34.8 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

@@ -532,15 +532,18 @@ body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
   #adminBtn,#somBtn,#temaBtn{min-width:38px;padding:4px 6px}
 }
 
-/* Nav desktop alongada à direita (aprovado em 2026-12-25, prévia
-   previa-topo-desktop-3): os 7 botões da segunda linha alongados no
-   estilo translúcido do Em breve, conteúdo centrado, grupo inteiro
-   alinhado à direita; intermediário encolhe proporcionalmente sem
-   quebrar a linha. Linha de cima, mobile e fullscreen inalterados. */
+/* Nav desktop alongada à esquerda (screenshot do Leonardo em
+   2026-12-25, "Vamos colocar assim"): os 7 botões da segunda linha
+   alongados no estilo translúcido do Em breve, conteúdo centrado,
+   grupo inteiro alinhado à ESQUERDA; intermediário encolhe
+   proporcionalmente sem quebrar nem cortar. A nav ocupa a linha
+   inteira (flex-basis 100%) pra nunca sobrepor a linha de cima.
+   Linha de cima (amarelos à direita), mobile e fullscreen intactos. */
 @media(min-width:641px){
-  header nav{justify-content:flex-end;gap:8px}
+  header nav{justify-content:flex-start;gap:8px;flex:1 0 100%;min-width:0}
+  header .logo,header .player-row,header .top-actions{flex:none;min-width:0}
   header nav a,header nav #infoBtn,header nav #apoieBtn,header nav #agradBtn{
-    display:inline-flex;align-items:center;justify-content:center;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
     min-height:42px;padding:5px 12px}
   header nav a[href="#jogar"]{min-width:130px}
   header nav a[href="#biblioteca"]{min-width:165px}
@@ -552,10 +555,10 @@ body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
 }
 @media(min-width:641px) and (max-width:1150px){
   header nav a[href="#jogar"],header nav a[href="#placar"],
-  header nav #infoBtn,header nav #apoieBtn{min-width:118px}
-  header nav a[href="#biblioteca"]{min-width:150px}
-  header nav a[href="#em-breve"]{min-width:136px}
-  header nav #agradBtn{min-width:196px}
+  header nav #infoBtn,header nav #apoieBtn{min-width:110px}
+  header nav a[href="#biblioteca"]{min-width:140px}
+  header nav a[href="#em-breve"]{min-width:128px}
+  header nav #agradBtn{min-width:184px}
 }
 @media(min-width:641px) and (max-width:1000px){
   header nav a[href="#jogar"],header nav a[href="#placar"],
