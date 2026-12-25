@@ -5,11 +5,11 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.34.7',
+versao:'v0.34.6',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zc'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zb'],
 dias:[
-{data:'25/12/2026',versao:'v0.34.7',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.6',atual:true,itens:[
 ['jogos','v0.34.6: Vulcão — cristal não aparece mais atrás da plataforma: os cristais passaram a ser desenhados depois de todas as saliências, sempre na frente e visíveis no arco do pulo. Entrada só nesta aba — página pública sem correções. Cache 20261225zb; Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.5: Vulcão — lava ainda mais rápida a pedido do Leonardo (21 px/s no início, acelerando +0,32 por saliência até ~34 px/s perto do topo; antes 15→~26 px/s), ainda jogável subindo uma saliência por segundo. Entrada só nesta aba — página pública sem correções. Cache 20261225za; Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.4: Vulcão — lava mais rápida (15 px/s no início, acelerando +0,28 por saliência até ~26 px/s perto do topo; antes ~9 px/s) e, ao alcançar o jogador (ou brasa acertar), ele perde 1 vida e pula automaticamente para a próxima saliência (pelo arco do cristal, se houver), com a lava continuando a subir de onde está, sem reiniciar nem descer (antes a lava recuava 105px). Entrada só nesta aba — página pública sem correções. Cache 20261225z; Privacidade revisada sem mudança de dados.'],
@@ -129,7 +129,7 @@ estado:[
 ['Ponte','10 travessias; +50/+80/+250; 3 vidas; máx. 970.'],
 ['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita.'],
 ['Natal','12 presentes; +50, dourado +100; máx. 700.'],
-['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.']]},
+['Vulcão','40 saliências; +10 cada, cristal +50, chegada +250; 3 vidas; máx. 1.100.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -144,8 +144,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zc nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zb nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.34.7 — mesma na página pública, no rodapé e nesta aba.'],
+['Versão','Atual v0.34.6 — mesma na página pública, no rodapé e nesta aba.'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}
 ]};
