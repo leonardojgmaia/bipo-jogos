@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.36.10',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zzh'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zzi'],
 dias:[
 {data:'25/12/2026',versao:'v0.36.10',atual:true,itens:[
+['publico','Marcação Apoiador no Alonso Von a pedido do Leonardo: Alonso Von entrou em APOIADORES de js/mencoes.js com o rótulo Apoiador (tag dourada moeda+coração no perfil e nos Agradecimentos, ao lado da Fabi Maia, Apoiadora). Sem subida de versão; cache 20261225zzi; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (selo de apoiador já previsto).'],
 ['controle','Gráfico Engajamento de jogadores do Painel com 7 jogadores a pedido do Leonardo: top 7 + Outros (antes top 5 + Outros), no padrão das outras pizzas (Recorde por jogo e Preferência de jogos). Sem subida de versão (interno); cache 20261225zzh; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publico','v0.36.10: mensagens de fim de jogo revisadas a pedido do Leonardo (screenshot do Farol com "PORTO SEGURO!" cortado à esquerda no mobile) — causa: o respiro do título do painel (.panel h2, padding-right de 166px pros ícones) vazava pro título do fim de partida e, com white-space:nowrap/overflow:hidden, cortava e descentralizava. Título do fim agora sem esse respiro, largura total, centrado, quebrando em linhas quando longo, fonte ajustável; texto de comparação e botão Tentar novamente limitados à largura da caixa; título Pausado com o mesmo cuidado. Revisados os títulos dos 23 jogos (incl. variantes vitória/derrota). Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzg; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','v0.36.9: últimas correções do dia a pedido do Leonardo — ESC no teclado pausa o jogo que estiver rodando no desktop (com modal aberto ou digitando num campo, o ESC continua sendo deles; em tela cheia nativa o navegador reserva o ESC pra sair dela, então a saída da tela cheia também pausa, cobrindo esse caminho) e, ao sair da tela cheia, a página retorna com a tela do jogo focada: painel ativo centralizado na área livre descontando o topo fixo e com o foco nele, pronto pro teclado (vale também na saída só pseudo, sem tela cheia nativa). Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzf; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
@@ -169,7 +170,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zzh nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zzi nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Versão','Atual v0.36.10 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}

@@ -10,7 +10,7 @@
    nos Agradecimentos. Nos Agradecimentos todos os nomes aparecem
    dourados. */
 (function(){
-  const APOIADORES={'Fabi Maia':'Apoiadora'};
+  const APOIADORES={'Fabi Maia':'Apoiadora','Alonso Von':'Apoiador'};
   const MENCOES={
     'Fabi Maia':'Minha amada esposa, obrigado por todo o apoio dentro e fora do jogo e por acreditar nas missões!',
     'Gianluca':'Os recordes dele quebravam o ranking e inspiraram os novos limites dos jogos. Obrigado por jogar tão bem que a Guilda precisou se reinventar!',
