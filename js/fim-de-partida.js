@@ -17,6 +17,6 @@ function showEnd(title,points,result,retryFn,extra,stageKey){
   ov.querySelector('.end-compare').textContent=(extra?extra+' ':'')+msg;
   ov.querySelector('.end-retry').onclick=()=>{ov.classList.remove('show');retryFn()};
   ov.classList.add('show');
-  if(typeof iconePausa==='function')iconePausa(stageKey,true);
+  if(typeof iconePausa==='function')iconePausa(stageKey,true,'Começar');
 }
 

@@ -3,6 +3,7 @@ document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
   if(!btn||!desc)return;
   const key='bipo-desc-'+panel.dataset.panel;
   const apply=show=>{desc.classList.toggle('oculta',!show);btn.setAttribute('aria-pressed',show);
+    btn.dataset.tip=show?'Ocultar história':'Exibir história';
     btn.querySelector('use').setAttribute('href',show?'#i-eye':'#i-eyeoff')};
   apply(localStorage.getItem(key)==='1');
   btn.addEventListener('click',()=>{const show=desc.classList.contains('oculta');

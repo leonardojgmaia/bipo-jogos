@@ -103,10 +103,15 @@ function overlayPausa(key){
   }
   return ov;
 }
-function iconePausa(key,pausado){
-  const b=document.querySelector('[data-pause="'+key+'"] use');
+function iconePausa(key,pausado,rotulo){
+  const btn=document.querySelector('[data-pause="'+key+'"]');
+  const b=btn&&btn.querySelector('use');
   if(b)b.setAttribute('href',pausado?'#i-play':'#i-pause');
+  if(btn){const txt=rotulo||(pausado?'Continuar':'Pausar');
+    btn.dataset.tip=txt;btn.setAttribute('aria-label',txt+' o jogo')}
 }
+document.querySelectorAll('[data-pause]').forEach(b=>{
+  b.dataset.tip='Começar';b.setAttribute('aria-label','Começar o jogo')});
 function pausarJogo(key){
   const def=pausaDefs[key];if(!def||!def.rodando())return;
   const stage=document.querySelector('[data-stage="'+key+'"]');
