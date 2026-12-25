@@ -620,3 +620,7 @@ body.dia .atu-pilula{color:#6f4700;border-color:rgba(138,90,0,.55)}
   .atu-dia::before{left:-26px}
   .atu-dia li{flex-wrap:wrap}
 }
+
+/* Compartilhar do jogo: menor, igual ao da Publicidade, centrado */
+.compartilhar-jogo{display:flex;align-items:center;justify-content:center;gap:8px;width:min(320px,100%);margin:12px auto 2px;font-size:1.05rem}
+body.pseudo-fs .compartilhar-jogo{display:none!important}

@@ -89,3 +89,33 @@ document.getElementById('logoTopo')?.addEventListener('click',()=>{
   const suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   scrollTo({top:0,behavior:suave?'smooth':'auto'});
 });
+
+/* Botão Compartilhar em cada jogo: abre a folha do aparelho com o
+   desafio (nome, descrição, recorde geral) + link; texto copiado antes
+   e fallback copiar sem compartilhamento nativo. Oculto em tela cheia. */
+document.querySelectorAll('[data-panel]').forEach(painel=>{
+  const chave=painel.dataset.panel;
+  const bib=document.querySelector('[data-open="'+chave+'"]')?.closest('article');
+  const nome=bib?.querySelector('h3')?.textContent.trim()||painel.querySelector('h2')?.textContent.trim()||chave;
+  const desc=bib?.querySelector('p.muted')?.textContent.trim()||'';
+  const botao=document.createElement('button');
+  botao.type='button';botao.className='compartilhar-jogo';
+  botao.setAttribute('aria-label','Compartilhar o jogo '+nome);
+  botao.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8l6.9-4.4M8.3 13.2l6.9 4.4"/></svg><span>Compartilhar</span>';
+  const ancora=painel.querySelector('.dpad')||painel.querySelector('.stage');
+  if(ancora)ancora.after(botao);else painel.appendChild(botao);
+  botao.addEventListener('click',async()=>{
+    const recorde=parseInt((bib?.querySelector('[data-recorde]')?.textContent||'0').replace(/\D/g,''),10)||0;
+    const texto='⚔️ Desafio na Guilda de Jogos: '+nome.toUpperCase()+'! '+desc
+      +(recorde>0?' O recorde é '+recorde.toLocaleString('pt-BR')+' — você consegue bater?':' Você consegue?')
+      +' Jogue grátis: https://guildadejogos.vercel.app/';
+    const rotulo=botao.querySelector('span');
+    try{await navigator.clipboard.writeText(texto)}catch(e){}
+    if(navigator.share){
+      try{await navigator.share({title:'Guilda de Jogos — '+nome,text:texto});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    rotulo.textContent='Texto copiado!';
+    setTimeout(()=>{rotulo.textContent='Compartilhar'},2200);
+  });
+});
