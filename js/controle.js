@@ -186,8 +186,8 @@ function renderDashboard(){
   pizza($('dashJogos'),preferenciaItens);
   const porJogador={};ranking.forEach(x=>porJogador[x.player]=(porJogador[x.player]||0)+1);
   const top=Object.entries(porJogador).map(([n,v])=>({nome:n,valor:v,icone:icAvatar((usuarios.find(u=>u.nome===n)||{}).avatar)})).sort((a,b)=>b.valor-a.valor);
-  const pizzaItens=top.slice(0,5);
-  if(top.length>5)pizzaItens.push({nome:'Outros',valor:top.slice(5).reduce((a,i)=>a+i.valor,0)});
+  const pizzaItens=top.slice(0,7);
+  if(top.length>7)pizzaItens.push({nome:'Outros',valor:top.slice(7).reduce((a,i)=>a+i.valor,0)});
   pizza($('dashJogadores'),pizzaItens);
   /* recorde por jogo: maior recorde atual de cada jogo, top 7 + Outros */
   const recordeJogo={};ranking.forEach(x=>{if(x.points>(recordeJogo[x.game]||0))recordeJogo[x.game]=x.points});
