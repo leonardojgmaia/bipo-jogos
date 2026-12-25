@@ -476,3 +476,55 @@ body.dia .privacidade a.privacidade-voltar-btn{color:#1a1405}
  .ad-mobile{max-width:100%;min-height:100px;margin:18px 0;text-align:center}
 }
 body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
+
+/* Topo desktop (aprovado em 2026-12-25): linha de cima só com os
+   amarelos — logado: perfil/Sair/Administrador/Som/Dia-Noite;
+   deslogado: Visitante/Cadastre-se/Entrar/Administrador/Som/
+   Dia-Noite — e a nav em linha própria logo abaixo, com Sobre/
+   Apoie/Agradecimentos ao lado do Em breve, no mesmo estilo
+   translúcido dele (js/auth.js move os três pra nav no desktop e
+   devolve aos botões redondos no mobile, que fica inalterado). */
+@media(min-width:641px){
+  header{row-gap:6px}
+  header .logo{order:1}
+  header .player-row{order:2}
+  header .top-actions{order:3}
+  header nav{order:4;width:100%}
+  header nav #infoBtn,header nav #apoieBtn,header nav #agradBtn{
+    min-width:0;height:auto;padding:5px 9px;font-size:.85rem;font-weight:700;
+    color:var(--muted);background:rgba(255,255,255,.06);box-shadow:none;
+    border:2px solid transparent;border-radius:999px}
+  body.dia header nav #infoBtn,body.dia header nav #apoieBtn,
+  body.dia header nav #agradBtn{background:rgba(58,42,8,.08)}
+  header nav #infoBtn:hover,header nav #infoBtn:focus-visible,
+  header nav #apoieBtn:hover,header nav #apoieBtn:focus-visible,
+  header nav #agradBtn:hover,header nav #agradBtn:focus-visible{border-color:#f5c542}
+  body.dia header nav #infoBtn:hover,body.dia header nav #infoBtn:focus-visible,
+  body.dia header nav #apoieBtn:hover,body.dia header nav #apoieBtn:focus-visible,
+  body.dia header nav #agradBtn:hover,body.dia header nav #agradBtn:focus-visible{border-color:#8a5a00}
+}
+@media(min-width:641px) and (max-width:1350px){
+  header nav #infoBtn,header nav #apoieBtn,header nav #agradBtn{padding:5px 7px;font-size:.8rem}
+}
+/* Desktop intermediário: compacta a linha de cima e a nav pra nada
+   quebrar nem sobrepor; abaixo de 820px Administrador/Som/Dia-Noite
+   ficam só com o ícone (aria-label mantém o nome) e a nav encolhe. */
+@media(min-width:641px) and (max-width:1100px){
+  header{gap:5px}
+  header .logo{font-size:.92rem;gap:6px}
+  header .logo-img{width:26px;height:26px}
+  header .player-nome{font-size:.92rem}
+  header .player-acoes button{padding:4px 9px;font-size:.8rem}
+  .top-actions{gap:4px}
+  #adminBtn,#somBtn,#temaBtn{padding:4px 9px;font-size:.8rem}
+}
+@media(min-width:641px) and (max-width:860px){
+  header nav{gap:4px}
+  header nav a,header nav #infoBtn,header nav #apoieBtn,header nav #agradBtn{
+    padding:5px 6px;font-size:.76rem;gap:4px}
+  header nav a .ic{width:14px;height:14px}
+}
+@media(min-width:641px) and (max-width:820px){
+  #adminBtn .btn-txt,#somBtn .btn-txt,#temaBtn .btn-txt{display:none}
+  #adminBtn,#somBtn,#temaBtn{min-width:38px;padding:4px 6px}
+}

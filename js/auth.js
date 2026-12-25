@@ -14,21 +14,28 @@
   const playerLinha=document.querySelector('.player-linha');
   const hero=document.querySelector('.hero');
   const topo=document.querySelector('header .top-actions');
-  const perfilBtn=$('perfilBtn'),sairBtn=$('sairBtn'),infoBtn=$('infoBtn');
+  const nav=document.querySelector('header nav');
+  const perfilBtn=$('perfilBtn'),sairBtn=$('sairBtn'),adminBtn=$('adminBtn');
+  /* Sobre/Apoie/Agradecimentos: no desktop moram na nav, ao lado do
+     Em breve e no mesmo estilo dele; no mobile continuam botões
+     redondos amarelos no topo, como sempre. */
+  const botoesNav=[$('infoBtn'),$('apoieBtn'),$('agradBtn')];
   const desktop=window.matchMedia('(min-width:641px)');
   function posicionarAventureiro(){
     if(desktop.matches){
       if(playerRow.parentElement!==topo.parentElement)topo.parentElement.insertBefore(playerRow,topo);
       if(perfilBtn.parentElement!==topo){
-        topo.insertBefore(perfilBtn,infoBtn);
-        topo.insertBefore(sairBtn,infoBtn);
+        topo.insertBefore(perfilBtn,adminBtn);
+        topo.insertBefore(sairBtn,adminBtn);
       }
+      botoesNav.forEach(b=>{if(b.parentElement!==nav)nav.appendChild(b)});
     }else{
       if(playerRow.parentElement!==hero)hero.insertBefore(playerRow,$('visitanteAviso'));
       if(perfilBtn.parentElement!==playerLinha){
         playerLinha.appendChild(perfilBtn);
         playerLinha.appendChild(sairBtn);
       }
+      botoesNav.forEach(b=>{if(b.parentElement!==topo)topo.insertBefore(b,adminBtn)});
     }
   }
   posicionarAventureiro();
