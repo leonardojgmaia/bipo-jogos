@@ -383,10 +383,13 @@ body.dia .apoie-ok{color:#0a7a3d}
 .agrad-nomes li{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
 .agrad-avatar{display:inline-flex;flex:none}
 .agrad-avatar svg{width:32px;height:32px;border-radius:50%;overflow:hidden;display:block}
-.agrad-nome{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;
+.agrad-nome{display:inline-flex;align-items:center;gap:7px;min-width:0;
+  background:none;border:none;color:#f5c542;font:inherit;font-weight:800;
   cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none}
 body.dia .agrad-nome{color:#6f4700}
 .agrad-nome:hover,.agrad-nome:focus-visible{color:#ffd23f}
+.agrad-nome:hover .agrad-avatar svg,.agrad-nome:focus-visible .agrad-avatar svg{
+  box-shadow:0 0 0 2px currentColor}
 body.dia .agrad-nome:hover,body.dia .agrad-nome:focus-visible{color:#4d3000}
 .tag-apoiador{display:inline-flex;align-items:center;gap:4px;flex:none;
   background:linear-gradient(180deg,#ffe066,#f5c542);color:#5a3d00;

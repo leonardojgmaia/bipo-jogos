@@ -22,10 +22,10 @@
   function render(nomes){
     nomesAtuais=[...new Set(nomes.filter(n=>n&&!EXCLUIDOS.has(n.toLowerCase())))]
       .sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
-    lista.innerHTML=nomesAtuais.map(nome=>'<li>'+avatar(nome)
+    lista.innerHTML=nomesAtuais.map(nome=>'<li>'
       +'<button type="button" class="agrad-nome" data-mencao-nome="'+esc(nome)
-      +'" aria-label="Menção de '+esc(nome)+'">'
-      +esc(nome)+'</button>'+GM.tagApoiador(nome)+'</li>').join('');
+      +'" aria-label="Menção de '+esc(nome)+'">'+avatar(nome)
+      +'<span>'+esc(nome)+'</span></button>'+GM.tagApoiador(nome)+'</li>').join('');
   }
   /* avatares mudam com o tema dia/noite */
   window.atualizarAgradecimentos=()=>render(nomesAtuais);
