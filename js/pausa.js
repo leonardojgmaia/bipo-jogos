@@ -77,6 +77,10 @@ const pausaDefs={
     pausar:()=>{natPaused=true},
     continuar:()=>{natPaused=false;natLast=performance.now();
       const gen=natGen;requestAnimationFrame(t=>natLoop(t,gen))}},
+  vulcao:{start:'vulStart',tema:'vulcao',rodando:()=>vulOn&&!vulPaused,
+    pausar:()=>{vulPaused=true},
+    continuar:()=>{vulPaused=false;vulLast=performance.now();
+      const gen=vulGen;requestAnimationFrame(t=>vulLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

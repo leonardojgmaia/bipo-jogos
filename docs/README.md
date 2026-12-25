@@ -30,9 +30,10 @@ demais ficam em ordem alfabética.
 | Ponte | 2026-12-23 | [ponte](ponte/README.md) |
 | Moinho | 2026-12-24 | [moinho](moinho/README.md) |
 | Natal (extra de Natal) | 2026-12-24 | [natal](natal/README.md) |
+| Vulcão | 2026-12-25 | [vulcao](vulcao/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Vulcão (próximo),
-Tesouro, Colmeia — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Tesouro (próximo),
+Colmeia, Geleira — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto

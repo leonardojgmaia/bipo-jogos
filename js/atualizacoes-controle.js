@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.33.3',
+versao:'v0.34.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['22 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225s'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225t'],
 dias:[
-{data:'25/12/2026',versao:'v0.33.3',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.0',atual:true,itens:[
+['jogos','Vulcão (jogo do dia): pular entre 3 colunas de saliências tocando à esquerda/direita/meio (setas/espaço no teclado), 40 saliências do acampamento à cratera, saliência +10, cristal +50 a cada 4 degraus, chegada +250, máximo 1.100, lava subindo atrás e brasas caindo com sombra de aviso, 3 vidas, teto do porteiro 2.000. Natal perdeu o Novo e voltou ao lugar alfabético; Geleira entrou por último nos Em breve (fila: Tesouro, Colmeia, Geleira).'],
 ['publico','Agradecimentos com avatar de cada jogador (32px, dia/noite) no lugar do bullet; clicar no avatar ou no nome abre o perfil com a menção já aberta.'],
 ['publico','Menções personalizadas de todos os aventureiros (js/mencoes.js), sem números e sem fecho repetitivo; Mavis é a desbravadora; boas-vindas a quem chegar.'],
 ['publico','Nomes dos Agradecimentos todos dourados, grade de 4 colunas no desktop e 2 no mobile; usuários de teste (Visitante, Leonardo, Maia, cookie, Vamos) fora da lista.'],
@@ -121,5 +122,5 @@ estado:[
 'index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação; CSS segmentado em css/, JS em js/ e js/jogos/ (um por jogo).',
 'Porteiro em js/api/ (placar, contato, controle, jogador, _lib) com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.',
 'Cache ?v=20261225s nas quatro páginas, sobe a cada publicação. Publicidade em publicidade/ (.b64), lista em js/publicidade.js.',
-'Versão atual v0.33.3 — mesma na página pública, no rodapé e nesta aba. Rotina: jogo do dia 8h30, status 8h45.']}
+'Versão atual v0.34.0 — mesma na página pública, no rodapé e nesta aba. Rotina: jogo do dia 8h30, status 8h45.']}
 ]};
