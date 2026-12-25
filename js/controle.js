@@ -388,7 +388,7 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 function aba(qual){
-  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade']]
+  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade'],['abaAtualizacoes','vistaAtualizacoes','atualizacoes']]
   .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
 }
 $('abaDashboard').addEventListener('click',()=>aba('dashboard'));
@@ -398,6 +398,7 @@ $('abaJogos').addEventListener('click',()=>aba('jogos'));
 $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 $('abaPublicidade').addEventListener('click',()=>aba('publicidade'));
+$('abaAtualizacoes').addEventListener('click',()=>aba('atualizacoes'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');sessionStorage.removeItem('guilda-controle-avatar');location.reload()});
@@ -414,7 +415,7 @@ $('logoTopo').addEventListener('click',()=>{
     abasEl.scrollTo({left:0,behavior:comportamento});
   }
   scrollTo({top:0,behavior:comportamento});
-  document.querySelectorAll('.rolagem,.dash-grade,.pub-grade,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
+  document.querySelectorAll('.rolagem,.dash-grade,.pub-grade,.atu-tempo,.atu-estado,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
 });
 
 
@@ -479,3 +480,34 @@ $('pubLimpar').addEventListener('click',()=>{$('pubBusca').value='';renderPublic
 renderPublicidade();
 
 window.__controlePronto=true;
+
+/* Atualizações: histórico técnico completo dia a dia (dados em
+   js/atualizacoes-controle.js), mesma versão da página pública. */
+const atuNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function renderAtualizacoes(){
+  const d=window.ATUALIZACOES_CONTROLE;if(!d)return;
+  $('atuVersao').textContent=d.versao;
+  const sel=$('atuCategoria');
+  if(sel.options.length<2)Object.entries(d.categorias).forEach(([k,v])=>{
+    const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o)});
+  $('atuChips').innerHTML=d.chips.map(c=>'<span class="atu-chip">'+esc(c)+'</span>').join('');
+  const termo=atuNorm($('atuBusca').value).trim(),cat=sel.value;
+  $('atuLimpar').classList.toggle('oculto',!termo);
+  let achou=0;
+  $('atuTempo').innerHTML=d.dias.map(dia=>{
+    const itens=dia.itens.filter(([c,t])=>(!cat||c===cat)&&(!termo||atuNorm(t+' '+d.categorias[c]+' '+dia.data+' '+dia.versao).includes(termo)));
+    if(!itens.length)return '';
+    achou+=itens.length;
+    return '<article class="atu-dia"><div class="atu-cab"><h3>'+esc(dia.data)+'</h3>'
+      +'<span class="atu-versao">'+esc(dia.versao)+(dia.atual?' · Atual':'')+'</span></div><ul>'
+      +itens.map(([c,t])=>'<li><span class="atu-cat">'+esc(d.categorias[c])+'</span>'+esc(t)+'</li>').join('')
+      +'</ul></article>';
+  }).join('');
+  $('atuVazio').classList.toggle('oculto',achou>0);
+  $('atuEstado').innerHTML=d.estado.map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
+    +s.linhas.map(l=>'<p>'+esc(l)+'</p>').join('')+'</div>').join('');
+}
+$('atuBusca').addEventListener('input',renderAtualizacoes);
+$('atuCategoria').addEventListener('input',renderAtualizacoes);
+$('atuLimpar').addEventListener('click',()=>{$('atuBusca').value='';renderAtualizacoes();$('atuBusca').focus()});
+renderAtualizacoes();
