@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.34.9',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zr'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zs'],
 dias:[
 {data:'25/12/2026',versao:'v0.34.9',atual:true,itens:[
+['publicidade','Botões Copiar texto e Baixar dos cards da Publicidade corrigidos no desktop a pedido do Leonardo (screenshot: Copiar texto em duas linhas em oval grande e Baixar menor desalinhado) — os dois agora dividem a linha em metades iguais (flex:1 1 0, min-width:0), texto numa linha só (white-space:nowrap), mesma altura e proporções padrão; mobile conferido na mesma regra. Sem subida de versão (interno); cache 20261225zs; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publicidade','Ordenação na aba Publicidade a pedido do Leonardo: select no padrão dos filtros das outras abas com Nome (A-Z), Nome (Z-A), Mais recente (padrão) e Mais antigo, funcionando junto com a busca por jogo (nome em pt-BR, data de lançamento do vídeo; empates mantêm a ordem da lista). Sem subida de versão (interno); cache 20261225zr; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['controle','Aba Estado com leitura compacta a pedido do Leonardo (screenshot dos tetos): o valor não fica mais na extrema direita, longe do rótulo — fica junto dele, em todos os blocos do Estado (tetos inclusive, desktop e mobile). Sem subida de versão (interno); cache 20261225zq; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (leitura compacta e cache) e Privacidade sem mudança de dados.'],
 ['publicidade','Cards da aba Publicidade com a data de lançamento do vídeo (formato pt-BR, ex. 25 de dezembro de 2026) a pedido do Leonardo, lida do campo data já existente em js/publicidade.js. Publicidade desktop corrigida: o scroll não funcionava e os cartões saíam da área porque a regra genérica #painel .card>*{flex:none} vencia o flex:1 da grade (especificidade) — grade agora com #painel .pub-grade{flex:1;min-height:0}, colunas minmax(0,1fr), align-content:start e cards min-width:0, rolando por dentro sem scroll de página; mobile intacto. Aba Estado em uma coluna só de informações a pedido do Leonardo (tiradas as duas colunas do desktop). Sem subida de versão (interno); cache 20261225zp; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (uma coluna e cache) e Privacidade sem mudança de dados.'],
@@ -159,7 +160,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zr nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zs nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Versão','Atual v0.34.9 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
