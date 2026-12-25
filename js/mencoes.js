@@ -1,10 +1,14 @@
 /* Menções e selo de apoiador — dados compartilhados entre o perfil
    (js/perfil.js) e os Agradecimentos (js/agradecimentos.js), sem
    duplicar. Quem apoiou com dinheiro entra em APOIADORES com o
-   rótulo do selo (Apoiador/Apoiadora). Todo jogador tem menção:
-   texto próprio em MENCOES ou, para quem ainda não tem, o texto
-   padrão de boas-vindas. Nos Agradecimentos todos os nomes
-   aparecem dourados. */
+   rótulo do selo (Apoiador/Apoiadora). O olhinho/menção do perfil
+   é só para quem está na lista de Agradecimentos (texto próprio em
+   MENCOES ou registro no placar, fora os excluídos da lista) e,
+   por exceção do Leonardo, para o próprio Leonardo. Quem não está
+   na lista não tem olho nem menção; jogador novo só ganha a menção
+   (texto padrão de boas-vindas, até ganhar a própria) quando entra
+   nos Agradecimentos. Nos Agradecimentos todos os nomes aparecem
+   dourados. */
 (function(){
   const APOIADORES={'Fabi Maia':'Apoiadora'};
   const MENCOES={
@@ -26,9 +30,21 @@
     'Mavis':'Desbravadora por excelência, Mavis percorreu todos os caminhos da Guilda, do mais antigo ao mais recente, abrindo trilhas para aqueles que vieram depois. Nem mesmo os dados ousaram contrariar sua sorte, pois também neles conquistou posição de destaque.',
     'TonLoiro18':'Pescador paciente e observador atento, TonLoiro18 aguardou o momento exato para lançar sua isca nas águas tranquilas do lago da Guilda. Sua serenidade diante da espera revela a virtude dos grandes aventureiros.'
   };
+  /* fora da lista de Agradecimentos (teste/Visitante); o Leonardo
+     é a exceção: fora da lista, mas mantém a menção dele */
+  const EXCLUIDOS_AGRADECIMENTOS=new Set(['visitante','leonardo','maia','cookie','vamos']);
   const MENCAO_PADRAO='Seja bem-vindo à Guilda, nobre aventureiro. Que sua chegada marque o início de uma jornada repleta de coragem, amizade e grandes conquistas.';
   const mencaoDe=nome=>MENCOES[nome]||MENCAO_PADRAO;
+  /* temRegistro: jogador já aparece no placar (logo, nos
+     Agradecimentos). Sem registro e sem texto próprio, sem menção. */
+  const temMencao=(nome,temRegistro)=>{
+    if(!nome)return false;
+    const chave=nome.toLowerCase();
+    if(chave==='leonardo')return true;
+    if(EXCLUIDOS_AGRADECIMENTOS.has(chave))return false;
+    return !!MENCOES[nome]||!!temRegistro;
+  };
   const tagRotulo=rotulo=>'<span class="tag-apoiador"><svg aria-hidden="true"><use href="#i-apoiador"/></svg><span class="tag-apoiador-txt">'+esc(rotulo)+'</span></span>';
   const tagApoiador=nome=>APOIADORES[nome]?tagRotulo(APOIADORES[nome]):'';
-  window.GuildaMencoes={APOIADORES,MENCOES,MENCAO_PADRAO,mencaoDe,tagApoiador,tagRotulo};
+  window.GuildaMencoes={APOIADORES,MENCOES,MENCAO_PADRAO,EXCLUIDOS_AGRADECIMENTOS,mencaoDe,temMencao,tagApoiador,tagRotulo};
 })();

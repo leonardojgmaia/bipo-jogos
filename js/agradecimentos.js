@@ -8,7 +8,7 @@
    seção (placar e perfil continuam como estão). */
 (function(){
   const GM=window.GuildaMencoes||{APOIADORES:{},MENCOES:{},tagApoiador:()=>''};
-  const EXCLUIDOS=new Set(['visitante','leonardo','maia','cookie','vamos']);
+  const EXCLUIDOS=GM.EXCLUIDOS_AGRADECIMENTOS||new Set(['visitante','leonardo','maia','cookie','vamos']);
   const lista=$('agradNomes');
   if(!lista)return;
   let nomesAtuais=[];
