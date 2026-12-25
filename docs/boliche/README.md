@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `boliche`
-- **Teto no porteiro:** 800 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 750 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/boliche.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

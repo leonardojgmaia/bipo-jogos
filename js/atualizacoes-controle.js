@@ -7,10 +7,11 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.34.7',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225ze'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zf'],
 dias:[
 {data:'25/12/2026',versao:'v0.34.7',atual:true,itens:[
-['publicidade','Aba Publicidade sem a frase "Vídeos e textos dos status, por jogo" e sem o nome do arquivo nos cards (ex. status-vulcao.mp4), a pedido do Leonardo; tamanho e duração continuam no cabeçalho do card. Sem subida de versão (interno); cache 20261225ze; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
+['porteiro','Tetos do porteiro mais justos a pedido do Leonardo (exemplo dele: Draquinho máx. 2.530 → teto 2.600, não 10.000): cada teto recalculado pelo máximo teórico/prático do código e conferido contra o recorde atual, um pouco acima do máximo e nunca abaixo do recorde — Draquinho 2.600, Runas 150, Arqueira 500, Estrela 1.500, Mangueira 600, Torres 1.000, Masmorra 800, Barco 1.000, Mago 1.800, Forja 500, Pipa 1.500, Dado 550, Boliche 750, Pesca 1.000, Tirolesa 1.200, Balão 1.000, Foguete 3.500, Farol 10.000, Circo 8.000, Ponte 1.000, Moinho 1.000, Natal 700, Vulcão 1.100. Sem subida de versão (interno/segurança); cache 20261225zf; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
+['publicidade','Aba Publicidade sem a frase "Vídeos e textos dos status, por jogo" e sem o nome do arquivo nos cards (ex. status-vulcao.mp4), a pedido do Leonardo; tamanho e duração continuam no cabeçalho do card. Sem subida de versão (interno); cache 20261225zf; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['publicidade','Vídeo de status do Vulcão atualizado a pedido do Leonardo: gameplay refeita fiel à v0.34.7 (2 ou 3 caminhos por degrau, plataformas espaçadas 48–60px, lava rápida a 27 px/s acelerando, cristais sempre na frente das plataformas), mantendo abertura cinematográfica, narração e texto; cópia comprimida e poster substituídos na aba Publicidade. Sem subida de versão (vídeo interno); cache 20261225zd; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.6: Vulcão — cristal não aparece mais atrás da plataforma: os cristais passaram a ser desenhados depois de todas as saliências, sempre na frente e visíveis no arco do pulo. Entrada só nesta aba — página pública sem correções. Cache 20261225zb; Privacidade revisada sem mudança de dados.'],
 ['jogos','v0.34.5: Vulcão — lava ainda mais rápida a pedido do Leonardo (21 px/s no início, acelerando +0,32 por saliência até ~34 px/s perto do topo; antes 15→~26 px/s), ainda jogável subindo uma saliência por segundo. Entrada só nesta aba — página pública sem correções. Cache 20261225za; Privacidade revisada sem mudança de dados.'],
@@ -103,16 +104,16 @@ dias:[
 ],
 estado:[
 {titulo:'Tetos do porteiro (js/api/placar.js)',compacto:true,pares:[
-['Padrão','20.000'],['Draquinho','10.000'],['Runas','200'],['Arqueira','500'],['Estrela','3.000'],
-['Mangueira','600'],['Torres','1.400'],['Masmorra','2.000'],['Barco','2.000'],['Mago','3.000'],
-['Forja','500'],['Pipa','3.000'],['Dado','600'],['Boliche','800'],['Pesca','1.000'],
-['Tirolesa','3.000'],['Balão','1.400'],['Foguete','4.500'],['Farol','12.000'],['Circo','10.000'],
-['Ponte','8.000'],['Moinho','3.000'],['Natal','1.500'],['Vulcão','2.000']]},
+['Padrão','20.000'],['Draquinho','2.600'],['Runas','150'],['Arqueira','500'],['Estrela','1.500'],
+['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
+['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
+['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
 ['Arqueira','10 flechas; alvo menor contínuo acelerando; máx. 500.'],
-['Estrela','30s; toque vale 10.'],
+['Estrela','30s; toque vale 10; máx. prático ~1.400.'],
 ['Mangueira','60s; +10/s sem cachorro pegar; máx. 600.'],
 ['Torres','32 andares; andar 10, perfeito 30; máx. 960.'],
 ['Masmorra','11×11; 5 gemas +50, chave +100, bônus 5/s; 90s; 3 vidas; máx. 800.'],
@@ -126,10 +127,10 @@ estado:[
 ['Tirolesa','3 descidas; gema +20; máx. 1.170.'],
 ['Balão','50 gemas × 20 = 1.000; 3 vidas.'],
 ['Foguete','35 estrelas × 100 = 3.500; 3 vidas.'],
-['Farol','20 barcos; 250, dourado 500; 3 vidas; máx. prático ~5.750.'],
+['Farol','20 barcos; 250, dourado 500 (15% de chance); 3 vidas; máx. prático ~5.750, teórico 10.000.'],
 ['Circo','3 travessias de 40m; 20/m, argola +200, travessia +1.000; máx. 7.800.'],
 ['Ponte','10 travessias; +50/+80/+250; 3 vidas; máx. 970.'],
-['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita.'],
+['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita; máx. 1.000 (17 sacos).'],
 ['Natal','12 presentes; +50, dourado +100; máx. 700.'],
 ['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.']]},
 {titulo:'Validações e limites do porteiro',pares:[
@@ -146,7 +147,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zc nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zf nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Versão','Atual v0.34.7 — mesma na página pública, no rodapé e nesta aba.'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}

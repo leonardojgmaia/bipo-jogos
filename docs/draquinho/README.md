@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-18
 - **Chave de pontuação:** `cobrinha-neon`
-- **Teto no porteiro:** 10000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 2600 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/draquinho.js (canvas)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

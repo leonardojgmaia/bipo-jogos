@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `torres`
-- **Teto no porteiro:** 1400 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 1000 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/torres.js (canvas)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

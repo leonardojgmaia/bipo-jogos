@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `dado`
-- **Teto no porteiro:** 600 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 550 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/dado.js (DOM/SVG)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

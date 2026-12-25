@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `mago`
-- **Teto no porteiro:** 3000 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 1800 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/mago.js (DOM)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

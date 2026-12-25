@@ -1,7 +1,7 @@
 # Vulcão
 
 - **Chave de pontuação:** `vulcao` (não mudar — preserva os recordes)
-- **Teto no porteiro:** 2000 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 1100 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/vulcao.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

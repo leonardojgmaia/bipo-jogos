@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-20
 - **Chave de pontuação:** `foguete` (não mudar — preserva os recordes)
-- **Teto no porteiro:** 4500 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 3500 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/foguete.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

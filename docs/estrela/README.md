@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-18
 - **Chave de pontuação:** `pega-a-estrela`
-- **Teto no porteiro:** 1500 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 1500 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/estrela.js (DOM)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

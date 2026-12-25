@@ -1,7 +1,7 @@
 # Moinho
 
 - **Chave de pontuação:** `moinho` (não mudar — preserva os recordes)
-- **Teto no porteiro:** 3000 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 1000 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/moinho.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

@@ -4,7 +4,7 @@ Jogo extra de data comemorativa (Natal), fora da fila dos "Em breve": em
 feriado ou data comemorativa sai um jogo temático extra, sem consumir a fila.
 
 - **Chave de pontuação:** `natal` (não mudar — preserva os recordes)
-- **Teto no porteiro:** 1500 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 700 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/natal.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

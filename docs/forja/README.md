@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-19
 - **Chave de pontuação:** `forja`
-- **Teto no porteiro:** 500 pontos (`TETOS` em `js/api/placar.js`) (não mudar — preserva os recordes)
+- **Teto no porteiro:** 500 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/forja.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica

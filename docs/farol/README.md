@@ -2,7 +2,7 @@
 
 - **Estreia:** 2026-12-21
 - **Chave de pontuação:** `farol` (não mudar — preserva os recordes)
-- **Teto no porteiro:** 12000 pontos (`TETOS` em `js/api/placar.js`)
+- **Teto no porteiro:** 10000 pontos (`TETOS` em `js/api/placar.js`)
 - **Código:** `js/jogos/farol.js (canvas 320×403)`; painel, aba, capa dia/noite e card da biblioteca em `index.html`
 
 ## Mecânica
