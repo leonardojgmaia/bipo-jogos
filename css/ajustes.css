@@ -303,6 +303,7 @@ body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
    fundo/sombra removidos, só a borda de hover reservada (2px
    transparente) no padrão dos demais botões, sem deslocar layout. */
 header .logo{background:none;color:inherit;box-shadow:none;padding:2px 6px 2px 2px;border:2px solid transparent;border-radius:999px;cursor:pointer}
+@media(max-width:640px){header .logo{padding:2px}}
 header .logo:hover,header .logo:focus-visible{border-color:#f5c542}
 body.dia header .logo:hover,body.dia header .logo:focus-visible{border-color:#8a5a00}
 
