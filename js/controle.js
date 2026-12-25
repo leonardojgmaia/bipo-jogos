@@ -424,14 +424,29 @@ $('logoTopo').addEventListener('click',()=>{
 /* Vídeos/posters ficam em base64 (.b64) no repositório — o push do
    GitHub só aceita texto. Poster decodifica ao renderizar; vídeo só
    ao clicar em play ou baixar. */
-const pubBlobs={};
-async function pubBlobUrl(caminho,tipo){
-  if(pubBlobs[caminho])return pubBlobs[caminho];
+const pubBlobs={},pubBytes={},pubArquivos={};
+async function pubDecodificar(caminho){
+  if(pubBytes[caminho])return pubBytes[caminho];
   const txt=await (await fetch(caminho)).text();
   const bin=atob(txt.replace(/\s/g,''));
   const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return pubBlobs[caminho]=URL.createObjectURL(new Blob([bytes],{type:tipo}));
+  return pubBytes[caminho]=bytes;
+}
+async function pubBlobUrl(caminho,tipo){
+  if(pubBlobs[caminho])return pubBlobs[caminho];
+  return pubBlobs[caminho]=URL.createObjectURL(new Blob([await pubDecodificar(caminho)],{type:tipo}));
+}
+/* Arquivo pronto para compartilhar, guardado por card: preparar no
+   primeiro toque/hover evita perder o gesto do usuário ao abrir a
+   folha de compartilhamento do aparelho. */
+async function pubArquivo(caminho,nome){
+  if(pubArquivos[caminho])return pubArquivos[caminho];
+  return pubArquivos[caminho]=new File([await pubDecodificar(caminho)],nome,{type:'video/mp4'});
+}
+async function pubCopiarTexto(texto){
+  try{await navigator.clipboard.writeText(texto)}
+  catch(e){const t=document.createElement('textarea');t.value=texto;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
 }
 function renderPublicidade(){
   const termo=($('pubBusca').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -444,6 +459,7 @@ function renderPublicidade(){
     +'<div class="pub-midia"><img class="pub-poster" data-poster="'+esc(p.poster)+'" alt="Capa do vídeo de '+esc(p.nome)+'">'
     +'<button type="button" class="pub-play" data-video="'+esc(p.arquivo)+'" aria-label="Assistir vídeo de '+esc(p.nome)+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>'
     +'<p class="pub-texto">'+esc(p.texto)+'</p>'
+    +'<button type="button" class="pub-compartilhar" data-video="'+esc(p.arquivo)+'" data-nome="'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'" data-texto="'+esc(p.texto)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8l6.9-4.4M8.3 13.2l6.9 4.4"/></svg><span>Compartilhar</span></button>'
     +'<div class="pub-acoes"><button type="button" class="pub-copiar" data-texto="'+esc(p.texto)+'">Copiar texto</button>'
     +'<button type="button" class="ghost pub-baixar" data-video="'+esc(p.arquivo)+'" data-nome="'+esc(p.arquivo.split('/').pop().replace(/\.b64$/,''))+'">Baixar</button></div>'
     +'</article>';
@@ -469,11 +485,39 @@ function renderPublicidade(){
     b.disabled=false;
   }));
   $('pubGrade').querySelectorAll('.pub-copiar').forEach(b=>b.addEventListener('click',async()=>{
-    const original='Copiar texto';
-    try{await navigator.clipboard.writeText(b.dataset.texto)}
-    catch(e){const t=document.createElement('textarea');t.value=b.dataset.texto;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
-    b.textContent='Copiado!';setTimeout(()=>{b.textContent=original},1800);
+    await pubCopiarTexto(b.dataset.texto);
+    b.textContent='Copiado!';setTimeout(()=>{b.textContent='Copiar texto'},1800);
   }));
+  $('pubGrade').querySelectorAll('.pub-compartilhar').forEach(b=>{
+    const preparar=()=>{pubArquivo(b.dataset.video,b.dataset.nome).catch(()=>{})};
+    b.addEventListener('pointerenter',preparar);
+    b.addEventListener('focus',preparar);
+    b.addEventListener('touchstart',preparar,{passive:true});
+    b.addEventListener('click',async()=>{
+      const rotulo=b.querySelector('span');
+      /* Texto copiado antes: se o WhatsApp descartar a legenda, é só colar. */
+      await pubCopiarTexto(b.dataset.texto);
+      b.disabled=true;
+      try{
+        if(!pubArquivos[b.dataset.video])rotulo.textContent='Preparando…';
+        const arquivo=await pubArquivo(b.dataset.video,b.dataset.nome);
+        if(navigator.canShare&&navigator.canShare({files:[arquivo]})){
+          rotulo.textContent='Compartilhar';
+          await navigator.share({files:[arquivo],text:b.dataset.texto});
+        }else{
+          /* Sem suporte a compartilhar arquivo (desktop): baixa + texto já copiado. */
+          const url=await pubBlobUrl(b.dataset.video,'video/mp4');
+          const a=document.createElement('a');a.href=url;a.download=b.dataset.nome;a.click();
+          rotulo.textContent='Baixado e copiado!';
+          setTimeout(()=>{rotulo.textContent='Compartilhar'},2200);
+        }
+      }catch(e){
+        /* Cancelar a folha do aparelho não é erro. */
+        rotulo.textContent='Compartilhar';
+      }
+      b.disabled=false;
+    });
+  });
 }
 $('pubBusca').addEventListener('input',renderPublicidade);
 $('pubLimpar').addEventListener('click',()=>{$('pubBusca').value='';renderPublicidade();$('pubBusca').focus()});

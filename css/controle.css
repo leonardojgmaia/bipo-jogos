@@ -343,6 +343,7 @@ body.dia .pub-card{background:rgba(255,255,255,.55);border-color:rgba(122,92,20,
 .pub-video{width:min(210px,72%);aspect-ratio:9/16;object-fit:cover;align-self:center;background:#120a2a;border:1px solid rgba(245,197,66,.45);border-radius:12px}
 .pub-texto{margin:0;flex:1;background:rgba(18,10,42,.55);border:1px solid rgba(245,197,66,.3);border-radius:12px;padding:12px 14px;line-height:1.5;overflow-wrap:anywhere}
 body.dia .pub-texto{background:rgba(255,253,244,.8);border-color:rgba(122,92,20,.35)}
+.pub-compartilhar{width:100%;font-size:1.05rem}
 .pub-acoes{display:flex;gap:10px}
 .pub-copiar{flex:1}
 .pub-baixar{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;font-family:Cinzel,Georgia,serif;font-weight:800;text-decoration:none;border:2px solid transparent;transition:border-color .18s ease}
