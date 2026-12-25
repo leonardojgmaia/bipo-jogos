@@ -5,10 +5,11 @@
   const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho','natal':'i-natal'};
   const modal=$('perfilModal'),car=$('perfilCarrossel');
   let perfilAtual='',mencaoAbertaAtual=false;
-  const GM=()=>window.GuildaMencoes||{APOIADORES:{},MENCOES:{},tagApoiador:()=>''};
-  /* Menção especial: olhinho no canto esquerdo do modal; fechada não
-     mostra nada além do olho, aberta mostra a caixa com o texto.
-     Sem menção, sem olho. Selo de apoiador sempre abaixo do nome. */
+  const GM=()=>window.GuildaMencoes||{APOIADORES:{},MENCOES:{},mencaoDe:()=>'',tagApoiador:()=>''};
+  /* Menção: olhinho no canto esquerdo do modal; fechada não mostra
+     nada além do olho, aberta mostra a caixa com o texto. Todo
+     jogador tem menção (própria ou padrão). Selo de apoiador
+     sempre abaixo do nome. */
   function aplicarMencao(aberta){
     mencaoAbertaAtual=aberta;
     const olho=$('perfilMencaoOlho'),caixa=$('perfilMencao');
@@ -39,10 +40,11 @@
     perfilAtual=nome;renderizarAvatarPerfil();
     $('perfilNome').textContent=nome;
     $('perfilTag').innerHTML=GM().tagApoiador(nome);
-    const temMencao=!!GM().MENCOES[nome];
-    $('perfilMencaoOlho').hidden=!temMencao;
-    if(temMencao)$('perfilMencaoTexto').textContent=GM().MENCOES[nome];
-    aplicarMencao(temMencao&&!!mencaoAberta);
+    /* todo jogador tem menção: texto próprio ou o padrão de
+       boas-vindas; olhinho sempre presente no perfil */
+    $('perfilMencaoOlho').hidden=false;
+    $('perfilMencaoTexto').textContent=GM().mencaoDe(nome);
+    aplicarMencao(!!mencaoAberta);
     /* Editar meu usuário: só no perfil do próprio jogador logado */
     const sessao=(typeof sessaoJogador==='function')?sessaoJogador():null;
     $('perfilEditarBtn').hidden=!(sessao&&nome===sessao.nome);

@@ -11,6 +11,7 @@ function aplicarTema(){
   if(window.renderizarAvataresJogo)renderizarAvataresJogo();
   if(window.atualizarAvatarTopo)atualizarAvatarTopo();
   if(window.atualizarAvatarPerfil)atualizarAvatarPerfil();
+  if(window.atualizarAgradecimentos)atualizarAgradecimentos();
 }
 $('temaBtn').onclick=()=>{window.temaDia=!window.temaDia;localStorage.setItem('bipo-tema',window.temaDia?'dia':'noite');aplicarTema();som.fx('clique')};
 aplicarTema();
