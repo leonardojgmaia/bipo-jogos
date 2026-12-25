@@ -590,9 +590,13 @@ body.pseudo-fs .ad-lateral,body.pseudo-fs .ad-mobile{display:none!important}
 
 /* Página de Atualizações (atualizacoes.html): linha do tempo dourada,
    mais recente primeiro; jogo novo em pílula com ícone, recurso com
-   ícone + título. Rodapé numa linha só, também no mobile. */
+   ícone + título. Rodapé numa linha no desktop; no mobile, Privacidade na segunda linha. */
 .rodape{white-space:nowrap}
-@media(max-width:640px){.rodape{font-size:min(.92rem,4vw)}}
+@media(max-width:640px){
+ .rodape{font-size:.92rem;line-height:1.7}
+ .rodape-sep{display:none}
+ .rodape-privacidade{display:block}
+}
 .atu-linha{position:relative;margin:18px 0 0 8px;padding-left:22px;border-left:3px solid rgba(255,210,63,.45)}
 body.dia .atu-linha{border-left-color:rgba(138,90,0,.45)}
 .atu-dia{position:relative;padding-bottom:8px}
