@@ -174,7 +174,7 @@ body.dia .filtro-limpar{color:#6b5510}
   header{gap:6px}
   header nav a{padding:5px 7px;font-size:.8rem}
   header .player-acoes button{padding:6px 9px}
-  #somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:6px 9px;min-width:0}
+  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:6px 9px;min-width:0}
   .top-actions{gap:4px}
 }
 
@@ -224,7 +224,7 @@ body.dia .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gol
    Exceções: .perfil-link (nome clicável, sem borda/sombra por decisão
    anterior, mantém o hover de cor), .placar-titulo-jogo (título do
    jogo no ranking, mesmo padrão) e #star (alvo do jogo Estrela). */
-button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,.perfil-mencao-olho,
+button,nav a,#infoBtn,#apoieBtn,#agradBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,.perfil-mencao-olho,
 .auth-olho,.filtro-limpar,.car-btn,.tabs-btn,.dado-dado{
   border:2px solid transparent;transition:border-color .18s ease}
 .car-btn{transition:opacity .25s,border-color .18s ease}
@@ -238,6 +238,7 @@ button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,.
 nav a:hover,nav a:focus-visible,
 #infoBtn:hover,#infoBtn:focus-visible,
 #apoieBtn:hover,#apoieBtn:focus-visible,
+#agradBtn:hover,#agradBtn:focus-visible,
 #adminBtn:hover,#adminBtn:focus-visible{border-color:#8a5a00}
 .tabs button:not(:disabled):hover,.tabs button:not(:disabled):focus-visible,
 .end-actions .ghost:hover,.end-actions .ghost:focus-visible,
@@ -275,20 +276,21 @@ body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
    com os mesmos IDs; o padding compensa os 2px para o tamanho externo
    continuar o mesmo, e o hover/foco mostra a borda marrom dourada
    sobre o fundo dourado nos dois temas, sem deslocar nada. */
-#fs,#somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{
+#fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{
   border:2px solid transparent;padding:4px 10px}
 #fs:hover,#fs:focus-visible,
 #somBtn:hover,#somBtn:focus-visible,
 #infoBtn:hover,#infoBtn:focus-visible,
 #apoieBtn:hover,#apoieBtn:focus-visible,
+#agradBtn:hover,#agradBtn:focus-visible,
 #temaBtn:hover,#temaBtn:focus-visible,
 #adminBtn:hover,#adminBtn:focus-visible,
 #perfilBtn:hover,#perfilBtn:focus-visible,
 #sairBtn:hover,#sairBtn:focus-visible{border-color:#8a5a00}
 @media(min-width:641px) and (max-width:1350px){
-  #somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:4px 7px}}
+  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:4px 7px}}
 @media(max-width:640px){
-  #fs,#somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:0}
+  #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:0}
   .player-linha #perfilBtn,.player-linha #sairBtn{padding:4px 6px}}
 
 /* Logo clicável: volta ao topo da tela. Botão sem caixa estranha —

@@ -9,7 +9,7 @@
   .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .end-actions .ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;
     border:1px solid rgba(255,255,255,.25)}
-  #fs,#somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;box-sizing:border-box}
+  #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{font-size:.85rem;padding:6px 12px;white-space:nowrap;flex-shrink:0;min-width:54px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:none;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);text-decoration:none;box-sizing:border-box}
   .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
   #perfilBtn[hidden],#sairBtn[hidden]{display:none}
   @media (max-width:640px){
@@ -18,11 +18,11 @@
     .top-actions{order:2}
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
-    #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#apoieBtn .btn-txt,#temaBtn .btn-txt,#adminBtn .btn-txt,#perfilBtn .btn-txt,#sairBtn .btn-txt{display:none}
-    #fs,#somBtn,#infoBtn,#apoieBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:28px;width:28px;height:30px;padding:0}
+    #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#apoieBtn .btn-txt,#agradBtn .btn-txt,#temaBtn .btn-txt,#adminBtn .btn-txt,#perfilBtn .btn-txt,#sairBtn .btn-txt{display:none}
+    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:26px;width:26px;height:30px;padding:0}
     .top-actions{gap:2px;flex-wrap:nowrap}
     header{padding:8px}
-    header .logo{font-size:.8rem;gap:5px;flex-shrink:0}
+    header .logo{font-size:.76rem;gap:4px;flex-shrink:0}
     header .logo-img{width:22px;height:22px}
   }
   .player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
