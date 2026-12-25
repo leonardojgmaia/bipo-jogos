@@ -553,7 +553,6 @@ function renderAtualizacoes(){
    banco e estrutura), em aba própria a pedido do Leonardo. */
 function renderEstado(){
   const d=window.ATUALIZACOES_CONTROLE;if(!d)return;
-  $('estVersao').textContent=d.versao;
   $('estChips').innerHTML=d.chips.map(c=>'<span class="atu-chip">'+esc(c)+'</span>').join('');
   $('atuEstado').innerHTML=d.estado.map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
     +(s.pares?'<div class="atu-pares'+(s.compacto?' compacto':'')+'">'+s.pares.map(([k,v])=>'<div class="atu-par"><span class="atu-rotulo">'+esc(k)+'</span><span class="atu-valor">'+esc(v)+'</span></div>').join('')+'</div>'
