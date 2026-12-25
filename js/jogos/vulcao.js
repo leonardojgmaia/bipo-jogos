@@ -1,8 +1,9 @@
 /* Vulcão — suba a encosta pulando de saliência em saliência, fugindo
    da lava que enche a base e sobe sem parar e das brasas que caem,
    pegando os cristais no arco do pulo até fincar a bandeira na cratera.
-   Toque à esquerda, no meio ou à direita para escolher o arco do pulo:
-   o cristal fica num dos três arcos e é coletado por proximidade no voo. */
+   Cada degrau tem 2 ou 3 saliências alternativas bem espaçadas:
+   toque à esquerda, no meio ou à direita para escolher o caminho.
+   O cristal fica no arco de uma das rotas e é coletado por proximidade. */
 const vulCv=$('vulCanvas'),vulCtx=vulCv.getContext('2d');
 const VUL_META=40,VUL_BASE_Y=310;
 let vulPts=0,vulDegrau=0,vulVidas=3,vulOn=false,vulPaused=false;
@@ -13,23 +14,33 @@ let vulPlats=[],vulCristais={},vulLava=-85,vulCam=0,vulPx=160,vulPy=0;
 function vulRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function vulGerar(){
   const rnd=vulRand((Math.random()*1e9)|0);
-  vulPlats=[{x:160,y:0,w:96}];vulCristais={};
-  let x=160,y=0;
+  /* vulPlats[i] = lista de saliências alternativas do degrau i */
+  vulPlats=[[{x:160,y:0,w:104}]];vulCristais={};
+  let y=0;
   for(let i=1;i<=VUL_META;i++){
-    y+=34+rnd()*10;                       /* alturas variadas: 34 a 44 */
-    x=Math.max(58,Math.min(262,x+(rnd()*130-65)));
-    vulPlats.push({x,y,w:i===VUL_META?150:56+rnd()*32});
-    if(i%4===0&&i<VUL_META)               /* cristal a cada 4 saliências */
-      vulCristais[i]={lane:Math.floor(rnd()*3)-1,pego:false};
+    y+=48+rnd()*12;                       /* degraus bem espaçados: 48 a 60 */
+    if(i===VUL_META){vulPlats.push([{x:160,y,w:170}]);break}
+    /* 2 ou 3 caminhos por degrau, um em cada faixa da tela e bem
+       separados entre si; a combinação de faixas muda a cada degrau */
+    const padroes=[[-1,0,1],[-1,1],[-1,0],[0,1],[-1,0,1],[-1,1]];
+    const faixas=padroes[Math.floor(rnd()*padroes.length)];
+    const centros={ '-1':58+rnd()*34, '0':146+rnd()*28, '1':228+rnd()*34 };
+    const opcoes=faixas.map(f=>({
+      x:centros[f],y:y+(rnd()*10-5),       /* alturas levemente diferentes */
+      w:faixas.length===3?50+rnd()*14:58+rnd()*18}));
+    vulPlats.push(opcoes);
+    if(i%4===0)                            /* cristal numa das rotas */
+      vulCristais[i]={alvo:Math.floor(rnd()*opcoes.length),pego:false};
   }
 }
 function vulHud(){$('vulPoints').textContent=vulPts;
   $('vulAltura').textContent=vulDegrau;$('vulVidas').textContent=vulVidas}
 function vulTelaY(wy){return VUL_BASE_Y-(wy-vulCam)}
-/* posição do cristal no arco entre a saliência i-1 e a i */
+/* posição do cristal: sobre a saliência da rota premiada do degrau i,
+   no arco de chegada a ela vindo de qualquer caminho anterior */
 function vulCristalPos(i){
-  const a=vulPlats[i-1],b=vulPlats[i],lane=vulCristais[i].lane;
-  return{x:(a.x+b.x)/2+lane*36,y:(a.y+b.y)/2+44};
+  const b=vulPlats[i][vulCristais[i].alvo];
+  return{x:b.x,y:b.y+46};
 }
 function vulPontoPulo(p,t){
   const u=1-t;
@@ -59,7 +70,7 @@ function drawVul(t){
     c.beginPath();c.moveTo(bx,403);c.lineTo(bx+58,238+(i%2)*26);
     c.lineTo(bx+118,403);c.closePath();c.fill()}
   /* cone do vulcão: a cratera desce na tela conforme o jogador sobe */
-  const topo=vulPlats[VUL_META],crateraY=vulTelaY(topo.y+34);
+  const topo=vulPlats[VUL_META][0],crateraY=vulTelaY(topo.y+34);
   const coneTopo=Math.max(-70,crateraY),largTopo=74;
   const largBase=largTopo+(403-coneTopo)*0.62;
   c.fillStyle=dia?'#7d86b8':'#453058';
@@ -128,17 +139,16 @@ function drawVul(t){
     c.fillStyle='#8f2d1d';
     c.beginPath();c.moveTo(114,by-26);c.lineTo(132,by);c.lineTo(114,by);
     c.closePath();c.fill()}
-  /* arcos pontilhados do próximo pulo (esquerda, meio, direita) */
+  /* arcos pontilhados para cada caminho do próximo degrau */
   if(vulOn&&!vulPulo&&vulDegrau<VUL_META){
-    const a=vulPlats[vulDegrau],b=vulPlats[vulDegrau+1];
-    [-1,0,1].forEach(lane=>{
-      const alvo=vulAlvo(lane);
-      const p=vulArco(vulPx,vulPy,alvo.x,b.y,vulDegrau+1,lane);
+    vulPlats[vulDegrau+1].forEach((alvo,idx)=>{
+      const p=vulArco(vulPx,vulPy,alvo.x,alvo.y,vulDegrau+1,idx);
       c.fillStyle=dia?'rgba(58,42,106,.45)':'rgba(255,243,196,.5)';
       for(let k=1;k<7;k++){const q=vulPontoPulo(p,k/7);
         c.beginPath();c.arc(q.x,vulTelaY(q.y),2.1,0,7);c.fill()}})}
-  /* saliências de pedra variadas seguindo a encosta */
-  vulPlats.forEach((p,i)=>{
+  /* saliências de pedra variadas seguindo a encosta; as do próximo
+     degrau ganham borda dourada para mostrar os caminhos possíveis */
+  vulPlats.forEach((opcoes,i)=>opcoes.forEach(p=>{
     const sy=vulTelaY(p.y);
     if(sy<-24||sy>430)return;
     const hw=p.w/2;
@@ -155,11 +165,14 @@ function drawVul(t){
     c.beginPath();c.ellipse(p.x-hw*0.55,sy-2.5,10,3.4,0,0,7);c.fill();
     c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1.8;
     c.beginPath();c.moveTo(p.x+hw*0.3,sy+3);c.lineTo(p.x+hw*0.18,sy+11);c.stroke();
-  });
+    if(vulOn&&i===vulDegrau+1){
+      c.strokeStyle='#f5c542';c.lineWidth=2.6;
+      c.beginPath();c.ellipse(p.x,sy,hw,6.5,0,0,7);c.stroke()}
+  }));
   /* cristais por último, sempre na frente das saliências: o cristal
      fica no arco de chegada e nenhuma plataforma pode cobri-lo */
-  vulPlats.forEach((p,i)=>{
-    /* cristal no arco de chegada a esta saliência */
+  vulPlats.forEach((opcoes,i)=>{
+    /* cristal no arco de chegada à rota premiada deste degrau */
     const cr=vulCristais[i];
     if(cr&&!cr.pego&&i>vulDegrau-1){
       const pos=vulCristalPos(i),cy=vulTelaY(pos.y);
@@ -288,16 +301,20 @@ function drawVul(t){
     c.font='900 16px Cinzel,Georgia,serif';c.textAlign='center';
     c.fillText(vulMsg,160,26)}
 }
-/* onde o pulo pousa na próxima saliência, conforme o lado tocado */
+/* caminho escolhido pelo lado tocado: a saliência do próximo degrau
+   mais perto da faixa tocada (esquerda, meio ou direita) */
 function vulAlvo(lane){
-  const b=vulPlats[vulDegrau+1];
-  return{x:b.x+lane*Math.max(0,b.w/2-13),y:b.y};
+  const opcoes=vulPlats[vulDegrau+1],centro=160+lane*107;
+  let idx=0;
+  opcoes.forEach((o,k)=>{
+    if(Math.abs(o.x-centro)<Math.abs(opcoes[idx].x-centro))idx=k});
+  return{idx,x:opcoes[idx].x,y:opcoes[idx].y};
 }
-/* arco do pulo; se o cristal está neste arco, o voo passa por ele */
-function vulArco(x0,y0,x1,y1,passo,lane){
-  let cx=(x0+x1)/2,cy=Math.max(y0,y1)+58;
+/* arco do pulo; se o cristal está nesta rota, o voo passa por ele */
+function vulArco(x0,y0,x1,y1,passo,idx){
+  let cx=(x0+x1)/2,cy=Math.max(y0,y1)+66;
   const cr=vulCristais[passo];
-  if(cr&&!cr.pego&&cr.lane===lane){
+  if(cr&&!cr.pego&&cr.alvo===idx){
     const pos=vulCristalPos(passo);
     cx=2*pos.x-(x0+x1)/2;cy=2*pos.y-(y0+y1)/2;
   }
@@ -321,13 +338,16 @@ function vulPerderVida(motivo){
      continua subindo de onde está — nunca reinicia nem desce */
   if(!vulPulo&&vulDegrau<VUL_META){
     const cr=vulCristais[vulDegrau+1];
-    vulPular(cr&&!cr.pego?cr.lane:0);
+    if(cr&&!cr.pego){
+      const tx=vulPlats[vulDegrau+1][cr.alvo].x;
+      vulPular(tx<107?-1:(tx>213?1:0));
+    }else vulPular(0);
   }
 }
 function vulPular(lane){
   if(!vulOn||vulPaused||vulPulo||vulDegrau>=VUL_META)return;
   const passo=vulDegrau+1,alvo=vulAlvo(lane);
-  vulPulo=Object.assign(vulArco(vulPx,vulPy,alvo.x,alvo.y,passo,lane),
+  vulPulo=Object.assign(vulArco(vulPx,vulPy,alvo.x,alvo.y,passo,alvo.idx),
     {prog:0,passo});
   som.fx('virar');
 }
@@ -365,7 +385,7 @@ function vulLoop(t,gen){
   /* a lava sobe continuamente e rápido; pular NÃO empurra ela para
      baixo e ser alcançado NÃO faz ela descer/reiniciar */
   if(vulDegrau<VUL_META){
-    vulLava+=(21+vulDegrau*0.32)*dt;
+    vulLava+=(27+vulDegrau*0.45)*dt;
     if(vulLava>=vulPy-4&&!vulPulo){
       vulPerderVida('A lava te alcançou!');
       if(!vulOn)return;
@@ -394,7 +414,7 @@ function vulLoop(t,gen){
   });
   if(!vulOn)return;
   /* câmera acompanha a subida com suavidade */
-  const alvoCam=Math.max(0,vulPlats[vulDegrau].y);
+  const alvoCam=Math.max(0,vulPy);
   vulCam+=(alvoCam-vulCam)*Math.min(1,dt*5);
   drawVul(t);
   requestAnimationFrame(tt=>vulLoop(tt,gen));
@@ -402,7 +422,7 @@ function vulLoop(t,gen){
 function startVul(){
   vulGerar();
   vulPts=0;vulDegrau=0;vulVidas=3;vulOn=true;vulPaused=false;
-  vulPx=vulPlats[0].x;vulPy=vulPlats[0].y;vulCam=0;vulLava=-85;
+  vulPx=vulPlats[0][0].x;vulPy=vulPlats[0][0].y;vulCam=0;vulLava=-85;
   vulInvuln=0;vulBrasas=[];vulBrasaT=2.4;vulFx=[];vulPulo=null;vulFimT=0;
   vulMsg='Suba a encosta!';vulMsgT=2;
   $('vulOverlay').classList.add('hide');
@@ -410,7 +430,7 @@ function startVul(){
   const gen=++vulGen;
   requestAnimationFrame(t=>vulLoop(t,gen));
 }
-vulGerar();vulPx=vulPlats[0].x;vulPy=vulPlats[0].y;
+vulGerar();vulPx=vulPlats[0][0].x;vulPy=vulPlats[0][0].y;
 vulHud();drawVul(0);
 $('vulStart').addEventListener('click',startVul);
 /* tocar à esquerda/direita escolhe aquele arco; no meio, o arco central */
