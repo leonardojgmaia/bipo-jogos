@@ -69,7 +69,7 @@
     }).join('');
     const elMedalhas=$('perfilMedalhas');
     elMedalhas.setAttribute('aria-label',contagem[0]+' medalhas de ouro, '+contagem[1]+' de prata, '+contagem[2]+' de bronze');
-    elMedalhas.innerHTML=['ouro','prata','bronze'].map((tipo,i)=>'<span aria-hidden="true"><svg class="medalha medalha-'+tipo+(contagem[i]?'':' apagada')+'"><use href="#i-medalha"/></svg>× '+contagem[i]+'</span>').join('');
+    elMedalhas.innerHTML=['ouro','prata','bronze'].map((tipo,i)=>'<span aria-hidden="true"><svg class="medalha medalha-'+tipo+'"><use href="#i-medalha"/></svg>× '+contagem[i]+'</span>').join('');
     document.body.classList.add('modal-aberto');
     if(!modal.open)modal.showModal();
     car.scrollLeft=0;atualizarSetas();
