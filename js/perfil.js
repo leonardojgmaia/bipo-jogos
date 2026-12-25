@@ -4,7 +4,19 @@
   const ABRIR={'cobrinha-neon':'cobrinha','memoria-cosmica':'memoria','acerte-o-alvo':'alvo','pega-a-estrela':'estrela'};
   const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho','natal':'i-natal'};
   const modal=$('perfilModal'),car=$('perfilCarrossel');
-  let perfilAtual='';
+  let perfilAtual='',mencaoAbertaAtual=false;
+  const GM=()=>window.GuildaMencoes||{APOIADORES:{},MENCOES:{},tagApoiador:()=>''};
+  /* Menção especial: olhinho no canto esquerdo do modal; fechada não
+     mostra nada além do olho, aberta mostra a caixa com o texto.
+     Sem menção, sem olho. Selo de apoiador sempre abaixo do nome. */
+  function aplicarMencao(aberta){
+    mencaoAbertaAtual=aberta;
+    const olho=$('perfilMencaoOlho'),caixa=$('perfilMencao');
+    caixa.hidden=!aberta;
+    olho.setAttribute('aria-expanded',aberta);
+    olho.setAttribute('aria-label',aberta?'Ocultar menção especial':'Mostrar menção especial');
+    olho.querySelector('use').setAttribute('href',aberta?'#i-eye':'#i-eyeoff');
+  }
   function renderizarAvatarPerfil(){
     const el=$('perfilAvatar');if(!el||typeof Avatares==='undefined')return;
     const av=(typeof avatarDoJogador==='function')?avatarDoJogador(perfilAtual):Avatares.padrao;
@@ -18,7 +30,7 @@
     return all;
   }
   function fechar(){modal.close()}
-  function abrirPerfil(nome){
+  function abrirPerfil(nome,mencaoAberta){
     const all=todos(),eu=store.player||'Visitante';
     const dele=all[nome]||{},meu=all[eu]||{};
     const geral=Object.entries(all).map(([n,g])=>[n,Object.values(g).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]);
@@ -26,6 +38,11 @@
     const pontos=pos>=0?geral[pos][1]:0,meusPontos=minhaPos>=0?geral[minhaPos][1]:0;
     perfilAtual=nome;renderizarAvatarPerfil();
     $('perfilNome').textContent=nome;
+    $('perfilTag').innerHTML=GM().tagApoiador(nome);
+    const temMencao=!!GM().MENCOES[nome];
+    $('perfilMencaoOlho').hidden=!temMencao;
+    if(temMencao)$('perfilMencaoTexto').textContent=GM().MENCOES[nome];
+    aplicarMencao(temMencao&&!!mencaoAberta);
     /* Editar meu usuário: só no perfil do próprio jogador logado */
     const sessao=(typeof sessaoJogador==='function')?sessaoJogador():null;
     $('perfilEditarBtn').hidden=!(sessao&&nome===sessao.nome);
@@ -80,6 +97,8 @@
     const b=e.target.closest('[data-perfil-nome]');
     if(b)abrirPerfil(b.dataset.perfilNome);
   });
+  $('perfilMencaoOlho').addEventListener('click',()=>aplicarMencao(!mencaoAbertaAtual));
+  $('perfilMencaoOlho').addEventListener('pointerdown',e=>{e.stopPropagation()});
   $('perfilFechar').addEventListener('click',fechar);
   $('perfilFechar').addEventListener('pointerdown',e=>{e.stopPropagation()});
   modal.addEventListener('cancel',e=>e.preventDefault());

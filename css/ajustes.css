@@ -224,11 +224,11 @@ body.dia .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gol
    Exceções: .perfil-link (nome clicável, sem borda/sombra por decisão
    anterior, mantém o hover de cor), .placar-titulo-jogo (título do
    jogo no ranking, mesmo padrão) e #star (alvo do jogo Estrela). */
-button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,
+button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,.perfil-mencao-olho,
 .auth-olho,.filtro-limpar,.car-btn,.tabs-btn,.dado-dado{
   border:2px solid transparent;transition:border-color .18s ease}
 .car-btn{transition:opacity .25s,border-color .18s ease}
-.eye,.pause-btn,.fs-btn,.auth-fechar{border-radius:999px;padding:2px}
+.eye,.pause-btn,.fs-btn,.auth-fechar,.perfil-mencao-olho{border-radius:999px;padding:2px}
 .auth-olho{border-radius:50%;padding:6px}
 .auth-olho .olho-fechado{left:6px;top:6px}
 .filtro-limpar{border-radius:50%;padding:4px}
@@ -246,6 +246,7 @@ nav a:hover,nav a:focus-visible,
 .eye:hover,.eye:focus-visible,.pause-btn:hover,.pause-btn:focus-visible,
 .fs-btn:hover,.fs-btn:focus-visible,
 .auth-fechar:hover,.auth-fechar:focus-visible,
+.perfil-mencao-olho:hover,.perfil-mencao-olho:focus-visible,
 .auth-olho:hover,.auth-olho:focus-visible,
 .filtro-limpar:hover,.filtro-limpar:focus-visible,
 .car-btn:hover,.car-btn:focus-visible,
@@ -260,6 +261,7 @@ body.dia .eye:hover,body.dia .eye:focus-visible,
 body.dia .pause-btn:hover,body.dia .pause-btn:focus-visible,
 body.dia .fs-btn:hover,body.dia .fs-btn:focus-visible,
 body.dia .auth-fechar:hover,body.dia .auth-fechar:focus-visible,
+body.dia .perfil-mencao-olho:hover,body.dia .perfil-mencao-olho:focus-visible,
 body.dia .auth-olho:hover,body.dia .auth-olho:focus-visible,
 body.dia .filtro-limpar:hover,body.dia .filtro-limpar:focus-visible,
 body.dia .car-btn:hover,body.dia .car-btn:focus-visible,
@@ -364,7 +366,7 @@ body.dia .apoie-ok{color:#0a7a3d}
 
 /* Agradecimentos: seção depois do Apoie com todos os jogadores do
    placar em grade (3 colunas, 2 no mobile); nome dourado clicável
-   abre o modal da menção especial (mesmo padrão do nome clicável,
+   abre o perfil com a menção especial já aberta (nome clicável,
    sem borda/sombra); tag de quem apoiou com dinheiro ao lado do
    nome — no mobile, na grade, só a moeda. */
 .agrad-nomes{list-style:none;margin:14px 0;padding:0;display:grid;
@@ -385,9 +387,23 @@ body.dia .agrad-mencao:hover,body.dia .agrad-mencao:focus-visible{color:#4d3000}
 .tag-apoiador svg{width:17px;height:17px;flex:none}
 .agrad-dica{color:#f5c542;font-weight:700;margin:12px 0 0}
 body.dia .agrad-dica{color:#6f4700}
-.mencao-modal .perfil-cab{gap:6px}
-.mencao-modal h2{margin:2px 0 0}
-.mencao-texto{text-align:center;line-height:1.55;margin:14px 4px 4px}
+/* Menção especial no perfil normal: olhinho no canto esquerdo do
+   modal (X no direito); fechada não mostra nada além do olho,
+   aberta mostra a caixa entre o resumo e os cards. Sem menção,
+   sem olho. Selo de apoiador sempre abaixo do nome. */
+.perfil-mencao-olho{position:absolute;top:10px;left:12px;background:none;
+  cursor:pointer;box-shadow:none}
+.perfil-mencao-olho .ic{width:26px;height:26px}
+.perfil-mencao-olho[hidden]{display:none}
+#perfilTag:empty{display:none}
+.perfil-mencao{border:2px solid rgba(245,197,66,.5);border-radius:14px;
+  background:rgba(245,197,66,.12);padding:12px 16px;margin:0 0 14px;text-align:center}
+body.dia .perfil-mencao{background:rgba(255,255,255,.55);border-color:rgba(138,90,0,.45)}
+.perfil-mencao h3{font-family:Cinzel,serif;margin:0 0 6px;color:#f5c542}
+body.dia .perfil-mencao h3{color:#6f4700}
+.perfil-mencao p{margin:0;line-height:1.55}
+.apoie-selo{text-align:center;font-weight:700;margin:0 0 14px}
+.apoie-selo .tag-apoiador{vertical-align:-4px;margin-left:4px}
 @media(max-width:640px){
  .agrad-nomes{grid-template-columns:repeat(2,1fr);gap:7px 12px;font-size:.94rem}
  .agrad-nomes .tag-apoiador{padding:1px;background:none;border:none}
