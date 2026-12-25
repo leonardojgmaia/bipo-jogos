@@ -186,6 +186,17 @@ function renderDashboard(){
   const pizzaItens=top.slice(0,5);
   if(top.length>5)pizzaItens.push({nome:'Outros',valor:top.slice(5).reduce((a,i)=>a+i.valor,0)});
   pizza($('dashJogadores'),pizzaItens);
+  /* recorde por jogo: maior recorde atual de cada jogo, top 7 + Outros */
+  const recordeJogo={};ranking.forEach(x=>{if(x.points>(recordeJogo[x.game]||0))recordeJogo[x.game]=x.points});
+  const recordes=Object.entries(recordeJogo).map(([g,v])=>({nome:NOMES[g]||g,valor:v,icone:icJogo(g)})).sort((a,b)=>b.valor-a.valor);
+  const recordeItens=recordes.slice(0,7);
+  if(recordes.length>7)recordeItens.push({nome:'Outros',valor:recordes.slice(7).reduce((a,i)=>a+i.valor,0)});
+  pizza($('dashRecordeJogo'),recordeItens);
+  /* crescimento de registros de recorde: quantidade de registros vigentes
+     acumulada por dia da última atualização (updated_at), não pontos */
+  const registroDia={};
+  ranking.forEach((x,i)=>{const d=dataLocal(x.updated_at);if(d)registroDia[i]=d});
+  barras($('dashCrescRegistros'),crescimento(registroDia));
   const primeiroJogador={},primeiroJogo={};
   ranking.forEach(x=>{const d=dataLocal(x.updated_at);
     if(!primeiroJogador[x.player]||d<primeiroJogador[x.player])primeiroJogador[x.player]=d;
