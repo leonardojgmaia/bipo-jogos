@@ -132,7 +132,8 @@ body.dia .hero .visitante-aviso{color:#b83a48}
 .auth-olho:active{transform:translateY(-50%)}
 
 /* Editar meu usuário (só no perfil do próprio logado) */
-.perfil-editar-linha{text-align:center;margin:0 0 12px}
+.perfil-editar-linha{text-align:center;margin:0}
+.perfil-editar-linha:has(>.perfil-editar[hidden]){display:none}
 .perfil-editar{height:42px;border-radius:999px;padding:0 20px;font-weight:800}
 .perfil-editar[hidden]{display:none}
 
