@@ -29,8 +29,9 @@ body.dia .perfil-link:hover,body.dia .perfil-link:focus-visible{color:#6f4700}
 .placar-titulo-jogo:hover,.placar-titulo-jogo:focus-visible{color:#ffd23f}
 body.dia .placar-titulo-jogo{color:#6f4700}
 body.dia .placar-titulo-jogo:hover,body.dia .placar-titulo-jogo:focus-visible{color:#4d3000}
-#perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,560px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
+#perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:0;width:min(94vw,560px);max-height:92dvh;overflow:hidden;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
 #perfilModal::backdrop{background:rgba(10,6,24,.72)}
+.perfil-conteudo{padding:22px;max-height:calc(92dvh - 4px);overflow-y:auto;overflow-x:hidden}
 body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
 /* X de fechar do Perfil usa .auth-fechar, igual ao Entrar/Cadastre-se */
 #perfilNome{font-family:Cinzel,serif;margin:4px 0}
@@ -57,7 +58,6 @@ body.dia .perfil-voce{color:#b0005e}
 .perfil-icone{width:40px;height:40px}
 .perfil-avatar{width:104px;height:104px;color:#2b1a5e}
 body.dia .perfil-avatar{color:#bfe3ff}
-#perfilModal{overflow:hidden}
 #perfilResumo{margin:6px 0 10px;text-align:center}
 .perfil-card{padding:10px}
 .perfil-card p{margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -399,11 +399,17 @@ body.dia .agrad-dica{color:#6f4700}
 .perfil-mencao{border:2px solid rgba(245,197,66,.5);border-radius:14px;
   background:rgba(245,197,66,.12);padding:12px 16px;margin:0 0 14px;text-align:center}
 body.dia .perfil-mencao{background:rgba(255,255,255,.55);border-color:rgba(138,90,0,.45)}
-.perfil-mencao h3{font-family:Cinzel,serif;margin:0 0 6px;color:#f5c542}
-body.dia .perfil-mencao h3{color:#6f4700}
 .perfil-mencao p{margin:0;line-height:1.55}
 .apoie-selo{text-align:center;font-weight:700;margin:0 0 14px}
 .apoie-selo .tag-apoiador{vertical-align:-4px;margin-left:4px}
+@media(max-width:759px){
+ #perfilModal{width:min(96vw,560px)}
+ .perfil-conteudo{padding:16px 14px}
+ .perfil-avatar,.perfil-avatar svg{width:84px;height:84px}
+ #perfilResumo{margin:8px 0 12px}
+ .perfil-mencao{padding:10px 12px;margin-bottom:12px}
+ .perfil-card{padding:12px 10px}
+}
 @media(max-width:640px){
  .agrad-nomes{grid-template-columns:repeat(2,1fr);gap:7px 12px;font-size:.94rem}
  .agrad-nomes .tag-apoiador{padding:1px;background:none;border:none}
