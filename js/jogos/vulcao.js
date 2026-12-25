@@ -313,6 +313,12 @@ function vulPerderVida(motivo){
   vulVidas--;vulHud();som.fx('erro');
   if(vulVidas<=0){vulFim(false);return}
   vulInvuln=1.7;vulMsg=motivo;vulMsgT=1.5;
+  /* atingido: pula automaticamente para a próxima saliência e a lava
+     continua subindo de onde está — nunca reinicia nem desce */
+  if(!vulPulo&&vulDegrau<VUL_META){
+    const cr=vulCristais[vulDegrau+1];
+    vulPular(cr&&!cr.pego?cr.lane:0);
+  }
 }
 function vulPular(lane){
   if(!vulOn||vulPaused||vulPulo||vulDegrau>=VUL_META)return;
@@ -352,11 +358,11 @@ function vulLoop(t,gen){
     }
     if(vulPulo.prog>=1)vulPousar();
   }
-  /* a lava sobe continuamente; pular NÃO empurra ela para baixo */
+  /* a lava sobe continuamente e rápido; pular NÃO empurra ela para
+     baixo e ser alcançado NÃO faz ela descer/reiniciar */
   if(vulDegrau<VUL_META){
-    vulLava+=(9+vulDegrau*0.16)*dt;
+    vulLava+=(15+vulDegrau*0.28)*dt;
     if(vulLava>=vulPy-4&&!vulPulo){
-      vulLava=vulPy-105;
       vulPerderVida('A lava te alcançou!');
       if(!vulOn)return;
     }

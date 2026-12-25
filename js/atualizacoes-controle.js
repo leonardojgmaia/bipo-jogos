@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.34.3',
+versao:'v0.34.4',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225y'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225z'],
 dias:[
-{data:'25/12/2026',versao:'v0.34.3',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.4',atual:true,itens:[
+['jogos','v0.34.4: Vulcão — lava mais rápida (15 px/s no início, acelerando +0,28 por saliência até ~26 px/s perto do topo; antes ~9 px/s) e, ao alcançar o jogador (ou brasa acertar), ele perde 1 vida e pula automaticamente para a próxima saliência (pelo arco do cristal, se houver), com a lava continuando a subir de onde está, sem reiniciar nem descer (antes a lava recuava 105px). Entrada só nesta aba — página pública sem correções. Cache 20261225z; Privacidade revisada sem mudança de dados.'],
 ['estrutura','Regra das Atualizações (reforço do Leonardo em 2026-12-25): a página pública /atualizacoes mostra SOMENTE novidades e lançamentos — nenhuma correção é listada nela (entradas "Vulcão refeito" e "Correção do Vulcão" removidas da pública; o histórico completo das correções continua nesta aba). O esquema de versão não muda: último número continua subindo por correção pública percebida, só não é listada na página. Cache 20261225y; Privacidade revisada sem mudança de dados.'],
 ['estrutura','Regra das Atualizações: a página pública só mostra novidades e correções que o jogador percebe no jogo; meta-correções da própria página (ex. maiúsculas dos textos) ficam só nesta aba do controle — entrada "Ajustes de leitura" removida da pública. Estado técnico atual mobile com fonte menor (.88rem valores, .82rem grade de tetos, números sem quebra de linha). Sem subida de versão: nada percebido no jogo; Privacidade revisada sem mudança.'],
 ['jogos','Vulcão (jogo do dia): pular entre 3 colunas de saliências tocando à esquerda/direita/meio (setas/espaço no teclado), 40 saliências do acampamento à cratera, saliência +10, cristal +50 a cada 4 degraus, chegada +250, máximo 1.100, lava subindo atrás e brasas caindo com sombra de aviso, 3 vidas, teto do porteiro 2.000. Natal perdeu o Novo e voltou ao lugar alfabético; Geleira entrou por último nos Em breve (fila: Tesouro, Colmeia, Geleira).'],
@@ -143,6 +144,6 @@ estado:[
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
 ['Cache','?v=20261225u nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.34.3 — mesma na página pública, no rodapé e nesta aba.'],
+['Versão','Atual v0.34.4 — mesma na página pública, no rodapé e nesta aba.'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}
 ]};
