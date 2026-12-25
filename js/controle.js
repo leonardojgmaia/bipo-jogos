@@ -456,7 +456,9 @@ function renderPublicidade(){
   $('pubVazio').classList.toggle('oculto',lista.length>0);
   $('pubGrade').innerHTML=lista.map(p=>{
     const meta=[p.tamanho,p.duracao].filter(Boolean).join(' · ');
+    const data=p.data?new Date(p.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
     return '<article class="pub-card"><div class="pub-cab"><span class="nome-ic"><svg class="ic-jogo" aria-hidden="true"><use href="#'+esc(p.icone)+'"/></svg><span>'+esc(p.nome)+'</span></span>'+(meta?'<small>'+esc(meta)+'</small>':'')+'</div>'
+    +(data?'<small class="pub-data">'+esc(data)+'</small>':'')
     +'<div class="pub-midia"><img class="pub-poster" data-poster="'+esc(p.poster)+'" alt="Capa do vídeo de '+esc(p.nome)+'">'
     +'<button type="button" class="pub-play" data-video="'+esc(p.arquivo)+'" aria-label="Assistir vídeo de '+esc(p.nome)+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>'
     +'<p class="pub-texto">'+esc(p.texto)+'</p>'
