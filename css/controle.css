@@ -53,7 +53,7 @@ header.topo h1{margin:0;font-size:1rem;font-weight:900;white-space:nowrap}
 .topo-linha svg{width:20px;height:20px}
 #nomeUsuario{font-size:.95rem;white-space:nowrap}
 body.dia header.topo{background:rgba(255,246,221,.88)}
-@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-linha button,.topo-linha a{min-width:34px;width:34px;height:30px;padding:0}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
+@media(max-width:640px){header.topo{padding:8px;row-gap:6px}header.topo h1{font-size:.8rem}header.topo img{width:22px;height:22px}.topo-acoes{gap:3px}.topo-linha button,.topo-linha a{min-width:30px;width:30px;height:30px;padding:0;border-radius:50%}#nomeUsuario{font-size:.8rem}.abas{order:3;width:100%;margin:0}}
 .so-desktop{display:none}
 @media(min-width:641px){.so-desktop{display:inline}}
 body.dia{background:linear-gradient(180deg,#b7e3a8,#eef7dc);color:#3a2a08}
@@ -175,7 +175,7 @@ body.dia #nomeUsuario .perfil-ic{color:#bfe3ff}
 #nomeUsuario:focus-visible{outline:2px solid #f5c542;outline-offset:2px}
 @media(max-width:640px){
 /* mobile: só o ícone, mesmo tamanho/cor dos botões vizinhos (Sair etc.) */
-.topo-linha #nomeUsuario{width:34px;min-width:34px;height:30px;padding:0;gap:0}
+.topo-linha #nomeUsuario{width:30px;min-width:30px;height:30px;padding:0;gap:0;border-radius:50%}
 #nomeUsuario .perfil-ic{width:20px;height:20px}
 #nomeUsuarioTexto{display:none}
 }

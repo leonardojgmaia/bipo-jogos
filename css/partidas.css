@@ -19,7 +19,7 @@
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
     #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#apoieBtn .btn-txt,#agradBtn .btn-txt,#temaBtn .btn-txt,#adminBtn .btn-txt,#perfilBtn .btn-txt,#sairBtn .btn-txt{display:none}
-    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:26px;width:26px;height:30px;padding:0}
+    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:28px;width:28px;height:28px;padding:0;border-radius:50%}
     .top-actions{gap:2px;flex-wrap:nowrap}
     header{padding:8px}
     header .logo{font-size:.76rem;gap:4px;flex-shrink:0}
