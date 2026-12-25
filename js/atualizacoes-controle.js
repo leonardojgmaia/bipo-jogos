@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.35.1',
+versao:'v0.36.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zu'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zv'],
 dias:[
-{data:'25/12/2026',versao:'v0.35.1',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.36.0',atual:true,itens:[
+['publico','Link direto do jogo a pedido do Leonardo: parâmetro ?jogo=<nome> na URL (nome sem acento/caixa ou chave interna do painel; inválido é ignorado) abre a página já no jogo indicado, com a aba posicionada. O Compartilhar do modo jogo e os textos dos 23 vídeos da Publicidade passaram a usar o link direto de cada jogo (ex. guildadejogos.vercel.app/?jogo=vulcao), então copiar/compartilhar já levam ao jogo. Novidade pública v0.36.0; cache 20261225zv; revisões obrigatórias: entrada na Atualizações pública, esta entrada no controle, Estado revisado (cache/versão) e Privacidade sem mudança de dados — o parâmetro só escolhe o jogo exibido, nada é guardado.'],
 ['publico','Dimensões dos jogos no desktop reduzidas a pedido do Leonardo (screenshot do Vulcão sem Compartilhar/status visíveis): área de 620px para no máximo 540px e limitada pela altura da janela (mínimo 380px), proporcional sem distorcer canvas, D-pad acompanhando; mobile e tela cheia intactos. Versão v0.35.1; cache 20261225zu; revisões obrigatórias: Atualizações pública só versão (sem correção), Atualizações do controle com esta entrada, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publicidade','Botões Copiar texto e Baixar dos cards da Publicidade corrigidos no desktop a pedido do Leonardo (screenshot: Copiar texto em duas linhas em oval grande e Baixar menor desalinhado) — os dois agora dividem a linha em metades iguais (flex:1 1 0, min-width:0), texto numa linha só (white-space:nowrap), mesma altura e proporções padrão; mobile conferido na mesma regra. Sem subida de versão (interno); cache 20261225zt; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publicidade','Ordenação na aba Publicidade a pedido do Leonardo: select no padrão dos filtros das outras abas com Nome (A-Z), Nome (Z-A), Mais recente (padrão) e Mais antigo, funcionando junto com a busca por jogo (nome em pt-BR, data de lançamento do vídeo; empates mantêm a ordem da lista). Sem subida de versão (interno); cache 20261225zr; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -161,8 +162,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zu nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zv nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.35.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.36.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};
