@@ -376,17 +376,19 @@ body.dia .apoie-ok{color:#0a7a3d}
    os jogadores do placar em grade (4 colunas no desktop, 2 no
    mobile); todo nome é clicável, dourado, e abre o perfil com a
    menção já aberta (sem borda/sombra); tag de quem apoiou com
-   dinheiro embaixo do nome, alinhada ao início dele — ao lado,
-   ela estourava a coluna e desalinhava/invadia a vizinha. Em
-   tela estreita, na grade, só a moeda. */
+   dinheiro ao lado do nome — fonte, avatar, tag e margens um
+   pouco menores pra caber alinhado na coluna sem invadir a
+   vizinha. Em tela estreita, na grade, só a moeda. */
 .agrad-nomes{list-style:none;margin:14px 0;padding:0;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 18px;align-items:start}
-.agrad-nomes li{display:flex;flex-direction:column;align-items:flex-start;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px;
+  align-items:center;font-size:.9rem}
+.agrad-nomes li{display:flex;align-items:center;gap:6px;
   min-width:0;white-space:nowrap}
-.agrad-nomes .tag-apoiador{margin:2px 0 0 39px}
+.agrad-nomes .tag-apoiador{font-size:.66rem;padding:1px 7px 1px 2px}
+.agrad-nomes .tag-apoiador svg{width:14px;height:14px}
 .agrad-avatar{display:inline-flex;flex:none}
-.agrad-avatar svg{width:32px;height:32px;border-radius:50%;overflow:hidden;display:block}
-.agrad-nome{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;
+.agrad-avatar svg{width:30px;height:30px;border-radius:50%;overflow:hidden;display:block}
+.agrad-nome{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;
   background:none;border:none;color:#f5c542;font:inherit;font-weight:800;
   cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none}
 body.dia .agrad-nome{color:#6f4700}
@@ -426,14 +428,13 @@ body.dia .perfil-mencao{background:rgba(255,255,255,.55);border-color:rgba(138,9
  .agrad-nomes{grid-template-columns:repeat(3,minmax(0,1fr))}
  .agrad-nomes .tag-apoiador{padding:1px;background:none;border:none}
  .agrad-nomes .tag-apoiador-txt{display:none}
- .agrad-nomes .tag-apoiador svg{width:20px;height:20px}
+ .agrad-nomes .tag-apoiador svg{width:18px;height:18px}
 }
 @media(max-width:640px){
- .agrad-nomes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;
-  font-size:clamp(.78rem,3.8vw,.94rem)}
- .agrad-avatar svg{width:30px;height:30px}
- .agrad-nome{gap:6px}
- .agrad-nomes .tag-apoiador{margin-left:36px}
+ .agrad-nomes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;
+  font-size:clamp(.76rem,3.6vw,.88rem)}
+ .agrad-avatar svg{width:28px;height:28px}
+ .agrad-nome{gap:5px}
 }
 
 /* Rodapé com link da Política de Privacidade (preparação AdSense) */
