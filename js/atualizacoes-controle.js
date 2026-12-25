@@ -10,6 +10,7 @@ categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'B
 chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225w'],
 dias:[
 {data:'25/12/2026',versao:'v0.34.3',atual:true,itens:[
+['estrutura','Regra das Atualizações: a página pública só mostra novidades e correções que o jogador percebe no jogo; meta-correções da própria página (ex. maiúsculas dos textos) ficam só nesta aba do controle — entrada "Ajustes de leitura" removida da pública. Estado técnico atual mobile com fonte menor (.88rem valores, .82rem grade de tetos, números sem quebra de linha). Sem subida de versão: nada percebido no jogo; Privacidade revisada sem mudança.'],
 ['jogos','Vulcão (jogo do dia): pular entre 3 colunas de saliências tocando à esquerda/direita/meio (setas/espaço no teclado), 40 saliências do acampamento à cratera, saliência +10, cristal +50 a cada 4 degraus, chegada +250, máximo 1.100, lava subindo atrás e brasas caindo com sombra de aviso, 3 vidas, teto do porteiro 2.000. Natal perdeu o Novo e voltou ao lugar alfabético; Geleira entrou por último nos Em breve (fila: Tesouro, Colmeia, Geleira).'],
 ['publico','Agradecimentos com avatar de cada jogador (32px, dia/noite) no lugar do bullet; clicar no avatar ou no nome abre o perfil com a menção já aberta.'],
 ['publico','Menções personalizadas de todos os aventureiros (js/mencoes.js), sem números e sem fecho repetitivo; Mavis é a desbravadora; boas-vindas a quem chegar.'],
