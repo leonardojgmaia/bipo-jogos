@@ -373,24 +373,21 @@ body.dia .apoie-chave{border-color:rgba(138,90,0,.6);background:rgba(255,255,255
 body.dia .apoie-ok{color:#0a7a3d}
 
 /* Agradecimentos: seção depois do Apoie com avatar e nome de todos
-   os jogadores do placar em grade (3 colunas, 2 no mobile); todo
-   nome é clicável e abre o perfil com a menção já aberta (sem
-   borda/sombra), dourado só nas menções especiais originais; tag
-   de quem apoiou com dinheiro ao lado do nome — no mobile, na
-   grade, só a moeda. */
+   os jogadores do placar em grade (4 colunas no desktop, 2 no
+   mobile); todo nome é clicável, dourado, e abre o perfil com a
+   menção já aberta (sem borda/sombra); tag de quem apoiou com
+   dinheiro ao lado do nome — em tela estreita, na grade, só a
+   moeda, pra não invadir a coluna vizinha. */
 .agrad-nomes{list-style:none;margin:14px 0;padding:0;display:grid;
-  grid-template-columns:repeat(3,1fr);gap:7px 18px}
+  grid-template-columns:repeat(4,1fr);gap:7px 18px}
 .agrad-nomes li{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
 .agrad-avatar{display:inline-flex;flex:none}
 .agrad-avatar svg{width:32px;height:32px;border-radius:50%;overflow:hidden;display:block}
-.agrad-nome{background:none;border:none;color:inherit;font:inherit;
+.agrad-nome{background:none;border:none;color:#f5c542;font:inherit;font-weight:800;
   cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none}
+body.dia .agrad-nome{color:#6f4700}
 .agrad-nome:hover,.agrad-nome:focus-visible{color:#ffd23f}
 body.dia .agrad-nome:hover,body.dia .agrad-nome:focus-visible{color:#4d3000}
-.agrad-nome.agrad-destaque{color:#f5c542;font-weight:800}
-body.dia .agrad-nome.agrad-destaque{color:#6f4700}
-.agrad-nome.agrad-destaque:hover,.agrad-nome.agrad-destaque:focus-visible{color:#ffd23f}
-body.dia .agrad-nome.agrad-destaque:hover,body.dia .agrad-nome.agrad-destaque:focus-visible{color:#4d3000}
 .tag-apoiador{display:inline-flex;align-items:center;gap:4px;flex:none;
   background:linear-gradient(180deg,#ffe066,#f5c542);color:#5a3d00;
   border:1px solid #b8860b;border-radius:999px;padding:1px 9px 1px 3px;
@@ -419,11 +416,13 @@ body.dia .perfil-mencao{background:rgba(255,255,255,.55);border-color:rgba(138,9
  .perfil-mencao{padding:10px 12px;margin-bottom:12px}
  .perfil-card{padding:12px 10px}
 }
-@media(max-width:640px){
- .agrad-nomes{grid-template-columns:repeat(2,1fr);gap:7px 12px;font-size:.94rem}
+@media(max-width:900px){
  .agrad-nomes .tag-apoiador{padding:1px;background:none;border:none}
  .agrad-nomes .tag-apoiador-txt{display:none}
  .agrad-nomes .tag-apoiador svg{width:20px;height:20px}
+}
+@media(max-width:640px){
+ .agrad-nomes{grid-template-columns:repeat(2,1fr);gap:7px 12px;font-size:.94rem}
 }
 
 /* Rodapé com link da Política de Privacidade (preparação AdSense) */

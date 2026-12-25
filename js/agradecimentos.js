@@ -1,13 +1,13 @@
 /* Agradecimentos — seção depois do Apoie com o avatar e o nome de
    todos os jogadores do placar (fonte do porteiro /api/placar, sem
    o Visitante; jogador novo entra sozinho). Todo nome é clicável e
-   abre o perfil normal já com a menção aberta; dourado só nas
-   menções especiais originais (Fabi Maia e Gianluca). Quem apoiou
+   abre o perfil normal já com a menção aberta, todos os nomes
+   dourados. Quem apoiou
    com dinheiro ganha o selo de apoiador ao lado do nome. Dados em
    js/mencoes.js. Usuários de teste do Leonardo ficam fora só desta
    seção (placar e perfil continuam como estão). */
 (function(){
-  const GM=window.GuildaMencoes||{APOIADORES:{},MENCOES:{},DESTAQUES:new Set(),tagApoiador:()=>''};
+  const GM=window.GuildaMencoes||{APOIADORES:{},MENCOES:{},tagApoiador:()=>''};
   const EXCLUIDOS=new Set(['visitante','leonardo','maia','cookie','vamos']);
   const lista=$('agradNomes');
   if(!lista)return;
@@ -23,8 +23,8 @@
     nomesAtuais=[...new Set(nomes.filter(n=>n&&!EXCLUIDOS.has(n.toLowerCase())))]
       .sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
     lista.innerHTML=nomesAtuais.map(nome=>'<li>'+avatar(nome)
-      +'<button type="button" class="agrad-nome'+(GM.DESTAQUES.has(nome)?' agrad-destaque':'')
-      +'" data-mencao-nome="'+esc(nome)+'" aria-label="Menção de '+esc(nome)+'">'
+      +'<button type="button" class="agrad-nome" data-mencao-nome="'+esc(nome)
+      +'" aria-label="Menção de '+esc(nome)+'">'
       +esc(nome)+'</button>'+GM.tagApoiador(nome)+'</li>').join('');
   }
   /* avatares mudam com o tema dia/noite */

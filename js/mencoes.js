@@ -3,11 +3,10 @@
    duplicar. Quem apoiou com dinheiro entra em APOIADORES com o
    rótulo do selo (Apoiador/Apoiadora). Todo jogador tem menção:
    texto próprio em MENCOES ou, para quem ainda não tem, o texto
-   padrão de boas-vindas. DESTAQUES são as menções especiais
-   originais, com nome dourado nos Agradecimentos. */
+   padrão de boas-vindas. Nos Agradecimentos todos os nomes
+   aparecem dourados. */
 (function(){
   const APOIADORES={'Fabi Maia':'Apoiadora'};
-  const DESTAQUES=new Set(['Fabi Maia','Gianluca']);
   const MENCOES={
     'Fabi Maia':'Minha amada esposa, obrigado por todo o apoio dentro e fora do jogo e por acreditar nas missões!',
     'Gianluca':'Os recordes dele quebravam o ranking e inspiraram os novos limites dos jogos. Obrigado por jogar tão bem que a Guilda precisou se reinventar!',
@@ -31,5 +30,5 @@
   const mencaoDe=nome=>MENCOES[nome]||MENCAO_PADRAO;
   const tagRotulo=rotulo=>'<span class="tag-apoiador"><svg aria-hidden="true"><use href="#i-apoiador"/></svg><span class="tag-apoiador-txt">'+esc(rotulo)+'</span></span>';
   const tagApoiador=nome=>APOIADORES[nome]?tagRotulo(APOIADORES[nome]):'';
-  window.GuildaMencoes={APOIADORES,MENCOES,DESTAQUES,MENCAO_PADRAO,mencaoDe,tagApoiador,tagRotulo};
+  window.GuildaMencoes={APOIADORES,MENCOES,MENCAO_PADRAO,mencaoDe,tagApoiador,tagRotulo};
 })();
