@@ -553,10 +553,13 @@ function renderAtualizacoes(){
    banco e estrutura), em aba própria a pedido do Leonardo. */
 function renderEstado(){
   const d=window.ATUALIZACOES_CONTROLE;if(!d)return;
+  /* Ordem alfabética (pt-BR, sem diferenciar acento/caixa) dos blocos
+     e dos itens dentro de cada bloco, a pedido do Leonardo. */
+  const alfa=(a,b)=>String(a).localeCompare(String(b),'pt-BR',{sensitivity:'base'});
   $('estChips').innerHTML=d.chips.map(c=>'<span class="atu-chip">'+esc(c)+'</span>').join('');
-  $('atuEstado').innerHTML=d.estado.map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
-    +(s.pares?'<div class="atu-pares'+(s.compacto?' compacto':'')+'">'+s.pares.map(([k,v])=>'<div class="atu-par"><span class="atu-rotulo">'+esc(k)+'</span><span class="atu-valor">'+esc(v)+'</span></div>').join('')+'</div>'
-             :(s.linhas||[]).map(l=>'<p>'+esc(l)+'</p>').join(''))+'</div>').join('');
+  $('atuEstado').innerHTML=[...d.estado].sort((a,b)=>alfa(a.titulo,b.titulo)).map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
+    +(s.pares?'<div class="atu-pares'+(s.compacto?' compacto':'')+'">'+[...s.pares].sort((a,b)=>alfa(a[0],b[0])).map(([k,v])=>'<div class="atu-par"><span class="atu-rotulo">'+esc(k)+'</span><span class="atu-valor">'+esc(v)+'</span></div>').join('')+'</div>'
+             :[...(s.linhas||[])].sort(alfa).map(l=>'<p>'+esc(l)+'</p>').join(''))+'</div>').join('');
 }
 $('atuBusca').addEventListener('input',renderAtualizacoes);
 $('atuCategoria').addEventListener('input',renderAtualizacoes);
