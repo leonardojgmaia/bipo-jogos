@@ -24,7 +24,8 @@
   body.dia .contato-form input::placeholder,body.dia .contato-form textarea::placeholder{color:#a08c5a}
   body.dia .contato-linha a{color:#9a6a00}
 
-  body.dia table.placar th,body.dia #scores h3{color:#8a5a00}
+  body.dia table.placar th{color:#8a5a00}
+  body.dia #scores h3{color:#6f4700}
   body.dia table.placar td:last-child,body.dia table.placar th:last-child{color:#8a5a00}
   body.dia table.placar th,body.dia table.placar td{border-bottom-color:rgba(122,92,20,.25)}
   body.dia .tabs-wrap::after,body.dia .car-next{background:linear-gradient(90deg,transparent,rgba(255,246,221,.85) 65%)}

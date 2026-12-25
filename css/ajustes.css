@@ -27,7 +27,8 @@ body.dia .perfil-link:hover,body.dia .perfil-link:focus-visible{color:#6f4700}
 .placar-titulo-jogo{background:none;border:none;color:var(--gold);font:inherit;cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none;display:inline-flex;align-items:center;gap:8px}
 .placar-icone-jogo{width:26px;height:26px;flex:none}
 .placar-titulo-jogo:hover,.placar-titulo-jogo:focus-visible{color:#ffd23f}
-body.dia .placar-titulo-jogo:hover,body.dia .placar-titulo-jogo:focus-visible{color:#6f4700}
+body.dia .placar-titulo-jogo{color:#6f4700}
+body.dia .placar-titulo-jogo:hover,body.dia .placar-titulo-jogo:focus-visible{color:#4d3000}
 #perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,560px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
 #perfilModal::backdrop{background:rgba(10,6,24,.72)}
 body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
