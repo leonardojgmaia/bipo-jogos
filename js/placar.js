@@ -87,6 +87,10 @@ function renderScores(){
       if(v>maior){maior=v;lider=n}});
     el.innerHTML=maior?('<button type="button" class="perfil-link bib-lider" data-perfil-nome="'+esc(lider)+'">'+icAvatarJogador(lider)+esc(lider)+'</button> · '+maior):'0'});
   const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte','moinho':'Moinho','natal':'Natal'};
+  /* título do ranking: ícone do jogo + nome clicáveis, abre o jogo
+     (mesmos ICONES/ABRIR do perfil; jogo novo entra nos três mapas) */
+  const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho','natal':'i-natal'};
+  const ABRIR={'cobrinha-neon':'cobrinha','memoria-cosmica':'memoria','acerte-o-alvo':'alvo','pega-a-estrela':'estrela'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}
   const tbl=(head,rows)=>'<table class="placar"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+
@@ -98,7 +102,16 @@ function renderScores(){
   Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b])).forEach(k=>{
     const rows=players.filter(([,g])=>g[k]!=null).map(([n,g])=>[n,g[k]])
       .sort((a,b)=>b[1]-a[1]).slice(0,10).map((r,i)=>['<button type="button" class="perfil-link" data-perfil-nome="'+esc(r[0])+'">'+icAvatarJogador(r[0])+esc(r[0])+'</button>'+medalha(i),r[1]]);
-    if(rows.length)html+='<div class="placar-item"><h3>'+names[k]+'</h3>'+tbl(['Aventureiro','Recorde'],rows)+'</div>';
+    if(rows.length)html+='<div class="placar-item"><h3><button type="button" class="placar-titulo-jogo" data-placar-jogo="'+(ABRIR[k]||k)+'" aria-label="Jogar '+names[k]+'"><svg class="placar-icone-jogo" aria-hidden="true"><use href="#'+ICONES[k]+'"/></svg><span>'+names[k]+'</span></button></h3>'+tbl(['Aventureiro','Recorde'],rows)+'</div>';
   });
   $('scores').innerHTML=html;
 }
+/* clique no título/ícone do jogo no ranking abre o jogo, igual ao
+   Jogar da biblioteca; o arrastar do carrossel já bloqueia o clique
+   ao soltar (captura em js/hub.js), então não dispara sem querer */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-placar-jogo]');
+  if(!b)return;
+  const alvo=document.querySelector('[data-open="'+b.dataset.placarJogo+'"]');
+  if(alvo)alvo.click();
+});

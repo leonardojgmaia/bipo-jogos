@@ -22,6 +22,12 @@
 body.dia .perfil-link{color:#8a5a00}
 .perfil-link:hover,.perfil-link:focus-visible{color:#ffd23f}
 body.dia .perfil-link:hover,body.dia .perfil-link:focus-visible{color:#6f4700}
+/* título de cada jogo no ranking: ícone + nome clicáveis, abre o jogo;
+   mesmo padrão do nome clicável (sem pontilhado/sombra/borda) */
+.placar-titulo-jogo{background:none;border:none;color:var(--gold);font:inherit;cursor:pointer;padding:0;text-decoration:none;box-shadow:none;text-shadow:none;display:inline-flex;align-items:center;gap:8px}
+.placar-icone-jogo{width:26px;height:26px;flex:none}
+.placar-titulo-jogo:hover,.placar-titulo-jogo:focus-visible{color:#ffd23f}
+body.dia .placar-titulo-jogo:hover,body.dia .placar-titulo-jogo:focus-visible{color:#6f4700}
 #perfilModal{border:2px solid rgba(245,197,66,.6);border-radius:20px;padding:22px;width:min(94vw,560px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#3a2766,#241457);color:#fff7e6}
 #perfilModal::backdrop{background:rgba(10,6,24,.72)}
 body.dia #perfilModal{background:linear-gradient(180deg,#fff8e1,#ffefc4);color:#3a2a08}
@@ -215,7 +221,8 @@ body.dia .tabs button.active{background:linear-gradient(180deg,#ffe066,var(--gol
    dourada (visível sobre o dourado nos dois temas); botões escuros,
    ghost, abas e ícones ganham borda dourada à noite e marrom de dia.
    Exceções: .perfil-link (nome clicável, sem borda/sombra por decisão
-   anterior, mantém o hover de cor) e #star (alvo do jogo Estrela). */
+   anterior, mantém o hover de cor), .placar-titulo-jogo (título do
+   jogo no ranking, mesmo padrão) e #star (alvo do jogo Estrela). */
 button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,
 .auth-olho,.filtro-limpar,.car-btn,.tabs-btn,.dado-dado{
   border:2px solid transparent;transition:border-color .18s ease}
@@ -225,8 +232,8 @@ button,nav a,#infoBtn,#apoieBtn,#adminBtn,.fs-btn,.pause-btn,.eye,.auth-fechar,
 .auth-olho .olho-fechado{left:6px;top:6px}
 .filtro-limpar{border-radius:50%;padding:4px}
 .dado-dado{border-radius:20px}
-:where(button:not(:disabled):not(.perfil-link):not(#star)):hover,
-:where(button:not(:disabled):not(.perfil-link):not(#star)):focus-visible,
+:where(button:not(:disabled):not(.perfil-link):not(.placar-titulo-jogo):not(#star)):hover,
+:where(button:not(:disabled):not(.perfil-link):not(.placar-titulo-jogo):not(#star)):focus-visible,
 nav a:hover,nav a:focus-visible,
 #infoBtn:hover,#infoBtn:focus-visible,
 #apoieBtn:hover,#apoieBtn:focus-visible,
