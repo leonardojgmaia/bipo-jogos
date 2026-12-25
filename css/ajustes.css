@@ -385,8 +385,6 @@ body.dia .agrad-mencao:hover,body.dia .agrad-mencao:focus-visible{color:#4d3000}
   border:1px solid #b8860b;border-radius:999px;padding:1px 9px 1px 3px;
   font-size:.72rem;font-weight:900;letter-spacing:.02em}
 .tag-apoiador svg{width:17px;height:17px;flex:none}
-.agrad-dica{color:#f5c542;font-weight:700;margin:12px 0 0}
-body.dia .agrad-dica{color:#6f4700}
 /* Menção especial no perfil normal: olhinho no canto esquerdo do
    modal (X no direito); fechada não mostra nada além do olho,
    aberta mostra a caixa entre o resumo e os cards. Sem menção,
