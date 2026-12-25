@@ -7,19 +7,24 @@
 ## Mecânica
 
 O vulcão da guilda acordou e a lava desce pelas encostas. O aventureiro
-parte do acampamento na base e sobe saliência por saliência — três colunas
-de pedra — até fincar a bandeira roxa da guilda na cratera. São 40
-saliências (+10 cada), com um cristal azul (+50) numa das colunas a cada
-4 degraus, e chegar ao topo rende +250 (máximo de 1.100 pontos). A lava
-sobe sem parar por baixo, mais rápido perto do topo, e brasas caem da
-cratera com a sombra avisando a coluna; ser alcançado pela lava ou levar
-uma brasa tira 1 de 3 vidas (com breve invencibilidade). Noite roxa com
-lua e estrelas sobre a encosta; dia azul-claro com sol e nuvens.
+parte do acampamento na base e sobe saliência por saliência pela encosta
+inclinada — plataformas de pedra de larguras e alturas variadas — até
+fincar a bandeira roxa da guilda na cratera fumegante. São 40 saliências
+(+10 cada), com um cristal azul (+50) a cada 4 degraus posicionado num
+dos três arcos de pulo (esquerda, meio ou direita, mostrados pontilhados)
+e coletado por proximidade durante o voo; chegar ao topo rende +250
+(máximo de 1.100 pontos). A lava enche a base desde o início e sobe
+continuamente atrás do aventureiro, mais rápido perto do topo — pular
+não empurra a lava para baixo — e brasas alongadas com rastro de
+fagulhas caem da cratera, com a sombra avisando onde vão cair; ser
+alcançado pela lava ou levar uma brasa tira 1 de 3 vidas (com breve
+invencibilidade). Noite roxa com lua e estrelas sobre o cone; dia
+azul-claro com sol e nuvens.
 
 ## Controles
 
-Toque à esquerda ou à direita para pular para aquela saliência, ou no
-meio para subir reto. No teclado, setas esquerda/direita sobem na diagonal
-e seta para cima/espaço sobe reto.
+Toque à esquerda, no meio ou à direita para escolher o arco do pulo e
+passar pelo cristal. No teclado, setas esquerda/direita e seta para
+cima/espaço escolhem o arco correspondente.
 
 Segue os [Padrões da Guilda](../projeto/padroes.md).

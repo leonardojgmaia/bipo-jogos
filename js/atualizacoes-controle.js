@@ -5,11 +5,11 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.34.2',
+versao:'v0.34.3',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225u'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225w'],
 dias:[
-{data:'25/12/2026',versao:'v0.34.2',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.34.3',atual:true,itens:[
 ['jogos','Vulcão (jogo do dia): pular entre 3 colunas de saliências tocando à esquerda/direita/meio (setas/espaço no teclado), 40 saliências do acampamento à cratera, saliência +10, cristal +50 a cada 4 degraus, chegada +250, máximo 1.100, lava subindo atrás e brasas caindo com sombra de aviso, 3 vidas, teto do porteiro 2.000. Natal perdeu o Novo e voltou ao lugar alfabético; Geleira entrou por último nos Em breve (fila: Tesouro, Colmeia, Geleira).'],
 ['publico','Agradecimentos com avatar de cada jogador (32px, dia/noite) no lugar do bullet; clicar no avatar ou no nome abre o perfil com a menção já aberta.'],
 ['publico','Menções personalizadas de todos os aventureiros (js/mencoes.js), sem números e sem fecho repetitivo; Mavis é a desbravadora; boas-vindas a quem chegar.'],
@@ -23,6 +23,7 @@ dias:[
 ['publicidade','Aba Publicidade no /controle: 22 vídeos de status (19 retrô + Ponte + Moinho + Natal) comprimidos de 89 MB para ~20 MB (720×1280, H.264 CRF 32, teto 320 kbps, AAC 48 kbps), posters, textos exatos, Copiar texto e Baixar, busca por jogo.'],
 ['publicidade','Vídeos e posters salvos em base64 (.b64, ~27 MB em texto) em publicidade/ e decodificados no navegador, porque o push do GitHub só aceita texto UTF-8; manifest das publicações diárias sem os .b64 antigos.'],
 ['estrutura','Lançamento da página pública de Atualizações (/atualizacoes, atualizacoes.html + js/atualizacoes.js): linha do tempo dia a dia só com funcionalidades públicas do modo jogo, versão por data e versão atual no rodapé como link.'],
+['jogos','v0.34.3: Vulcão refeito após reprovação do Leonardo — cone inclinado dia/noite com cratera fumegante e rios de lava, uma saliência principal por degrau (centros variados na encosta, larguras 56–88px, espaçamentos 34–44px), arcos pontilhados esquerda/meio/direita, cristal a cada 4 saliências posicionado num dos arcos e coletado por proximidade no voo, lava enchendo a base e subindo continuamente (~9px/s acelerando, pulo não empurra para baixo), brasas alongadas com rastro de fagulhas e sombra; regras iguais (40, +10, cristal +50, chegada +250, 3 vidas, máx. 1.100, teto 2.000); cache 20261225w; Privacidade revisada sem mudança de dados.'],
 ['estrutura','v0.34.2: correção urgente — js/jogos/vulcao.js não estava incluído no index.html (scripts terminavam no Natal), Começar não respondia; script incluído, cache 20261225v, revisão das duas Atualizações e da Privacidade (sem mudança de dados).'],
 ['estrutura','v0.34.1: Estado técnico atual legível no mobile (linhas rotuladas empilhadas, sem corte horizontal); frases da página pública com maiúscula inicial; Vulcão incluído nos tetos e regras do estado técnico.'],
 ['estrutura','Regra permanente (pedido do Leonardo em 2026-12-25): toda atualização do site revisa as duas partes de Atualizações (pública e /controle) e a Privacidade antes de publicar; vídeo novo sempre entra na aba Publicidade. Registrado na proteção da rotina e nos crons das 8h30/8h45, sem rotina duplicada.'],
@@ -140,6 +141,6 @@ estado:[
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
 ['Cache','?v=20261225u nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.34.2 — mesma na página pública, no rodapé e nesta aba.'],
+['Versão','Atual v0.34.3 — mesma na página pública, no rodapé e nesta aba.'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}
 ]};
