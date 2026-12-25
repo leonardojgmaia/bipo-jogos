@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.36.8',
+versao:'v0.36.9',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zze'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zzf'],
 dias:[
-{data:'25/12/2026',versao:'v0.36.8',atual:true,itens:[
+{data:'25/12/2026',versao:'v0.36.9',atual:true,itens:[
+['publico','v0.36.9: últimas correções do dia a pedido do Leonardo — ESC no teclado pausa o jogo que estiver rodando no desktop (com modal aberto ou digitando num campo, o ESC continua sendo deles; em tela cheia nativa o navegador reserva o ESC pra sair dela, então a saída da tela cheia também pausa, cobrindo esse caminho) e, ao sair da tela cheia, a página retorna com a tela do jogo focada: painel ativo centralizado na área livre descontando o topo fixo e com o foco nele, pronto pro teclado (vale também na saída só pseudo, sem tela cheia nativa). Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzf; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','v0.36.8: história em tela cheia como modal a pedido do Leonardo — ele gostou da caixa sobre o jogo, mas agora o fundo fica travado (fundo escurecido, nada embaixo recebe toque/clique/tecla; Esc fecha) e a caixa tem botão Fechar dentro dela (title nativo Fechar, foco nele ao abrir). Fora da tela cheia nada muda: história em linha, sem Fechar. Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zze; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','v0.36.6: dicas dos botões só com ícone refeitas a pedido do Leonardo — tooltip customizado removido (ele movia os botões de lugar pelo position:relative e cortava textos); agora é a função normal do HTML (title nativo) em Compartilhar, Pausar/Começar/Continuar conforme o estado, Tela cheia, Exibir/Ocultar história, Exibir/Ocultar menção especial, Fechar e Cima/Baixo/Direita/Esquerda do D-pad, com os botões de volta exatamente nos lugares. Mantido o Confirmar do Dado da v0.36.5 (3 dados fixados escondem Rolar e Confirmar fecha a rodada). Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzc; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','Correções na página pública de Atualizações a pedido do Leonardo: entrada "Link direto do jogo" removida da pública (para ele é correção, não novidade — fica registrada só nesta aba) e varredura das demais entradas sem outras correções disfarçadas. Ícones das entradas públicas corrigidos pra corresponder ao conteúdo: Compartilhar o jogo louros→ícone de compartilhar (três nós), Agradecimentos com avatar louros→avatar, Menções personalizadas pergaminho→olhinho, Finais naturais troféu→bandeira de chegada, Busca livro→lupa, Carrosséis estrela→setas; novos símbolos i-compartilhar/i-busca/i-carrossel/i-bandeira em atualizacoes.html. Sem subida de versão (meta); cache 20261225zz; revisões obrigatórias: Atualizações pública corrigida, Estado revisado (cache), Privacidade sem mudança de dados.'],
@@ -166,8 +167,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zze nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zzf nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.36.8 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.36.9 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

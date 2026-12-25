@@ -647,3 +647,4 @@ body.pseudo-fs .panel.active .desc:not(.oculta) .desc-fechar .ic{width:26px;heig
 body.dia .historia-fundo{background:rgba(58,42,8,.45)}
 body.historia-modal .panel.active{z-index:98}
 body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
+.panel:focus{outline:none}

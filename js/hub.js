@@ -1,6 +1,21 @@
+/* Ao sair da tela cheia, volta com a tela do jogo focada: painel
+   ativo centralizado na área livre (descontando o topo fixo) e com
+   o foco nele, pronto pro teclado. */
+function focarJogoAtivo(){
+  const painel=document.querySelector('.panel.active');
+  if(!painel)return;
+  const topo=document.querySelector('header')?.getBoundingClientRect().height||0;
+  const livre=innerHeight-topo;
+  const respiro=Math.max(8,(livre-painel.offsetHeight)/2);
+  scrollTo({top:painel.getBoundingClientRect().top+scrollY-topo-respiro,behavior:'auto'});
+  painel.tabIndex=-1;painel.focus({preventScroll:true});
+}
 function alternarTelaCheia(){
-  const sair=()=>{document.body.classList.remove('pseudo-fs');
-    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+  const sair=()=>{const soPseudo=!document.fullscreenElement;
+    document.body.classList.remove('pseudo-fs');
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    /* sem tela cheia nativa, o fullscreenchange não dispara: foca aqui */
+    if(soPseudo)requestAnimationFrame(focarJogoAtivo)};
   if(document.body.classList.contains('pseudo-fs')||document.fullscreenElement){sair();return}
   document.body.classList.add('pseudo-fs');
   const el=document.documentElement;
@@ -14,7 +29,12 @@ document.querySelectorAll('.dpad button').forEach(b=>{
   if(rotulo){b.title=rotulo;if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',rotulo)}
 });
 document.addEventListener('fullscreenchange',()=>{
-  if(!document.fullscreenElement)document.body.classList.remove('pseudo-fs')});
+  if(document.fullscreenElement)return;
+  document.body.classList.remove('pseudo-fs');
+  /* layout assenta depois da saída (topo volta, painel muda de
+     tamanho): centraliza já e de novo no quadro seguinte */
+  requestAnimationFrame(()=>{focarJogoAtivo();requestAnimationFrame(focarJogoAtivo)});
+  setTimeout(focarJogoAtivo,120)});
 /* iPhone: sem zoom no toque duplo nem no gesto de pinca */
 addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});

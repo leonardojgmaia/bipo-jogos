@@ -148,3 +148,24 @@ document.addEventListener('visibilitychange',()=>{
     if(atual)pausarJogo(atual.dataset.panel);
   }
 });
+/* ESC no teclado pausa o jogo que estiver rodando (desktop). Com
+   modal aberto (história/perfil/cadastro) ou digitando num campo,
+   o ESC é deles. Em tela cheia nativa o navegador reserva o ESC
+   pra sair dela e não entrega a tecla à página — por isso a saída
+   da tela cheia também pausa (abaixo), cobrindo esse caminho. */
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.repeat)return;
+  if(document.body.classList.contains('historia-modal'))return;
+  if(document.querySelector('dialog[open]'))return;
+  if(e.target.closest?.('input,textarea,select'))return;
+  const atual=document.querySelector('.panel.active');
+  if(atual)pausarJogo(atual.dataset.panel);
+});
+let estavaEmTelaCheia=false;
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement){estavaEmTelaCheia=true;return}
+  if(!estavaEmTelaCheia)return;
+  estavaEmTelaCheia=false;
+  const atual=document.querySelector('.panel.active');
+  if(atual)pausarJogo(atual.dataset.panel);
+});
