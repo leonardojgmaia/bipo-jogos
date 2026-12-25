@@ -206,8 +206,9 @@ function renderDashboard(){
   const cadastroUsuario={};
   usuarios.forEach((u,i)=>{const d=dataLocal(u.criado_em);if(d)cadastroUsuario[i]=d});
   barras($('dashCrescUsuarios'),crescimento(cadastroUsuario));
-  const msgDia={};mensagens.forEach(m=>{const d=dataLocal(m.criado_em);msgDia[d]=(msgDia[d]||0)+1});
-  barras($('dashMensagens'),Object.keys(msgDia).sort().map(d=>({nome:d.split('-').reverse().join('/'),valor:msgDia[d]})));
+  const cadastroMensagem={};
+  mensagens.forEach((m,i)=>{const d=dataLocal(m.criado_em);if(d)cadastroMensagem[i]=d});
+  barras($('dashMensagens'),crescimento(cadastroMensagem));
 }
 function renderJogos(){
   const q=$('jogosBusca').value.trim().toLowerCase(),ordem=$('jogosOrdem').value;
