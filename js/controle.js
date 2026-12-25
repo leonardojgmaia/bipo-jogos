@@ -388,7 +388,7 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 function aba(qual){
-  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade'],['abaAtualizacoes','vistaAtualizacoes','atualizacoes']]
+  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade'],['abaAtualizacoes','vistaAtualizacoes','atualizacoes'],['abaEstado','vistaEstado','estado']]
   .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
 }
 $('abaDashboard').addEventListener('click',()=>aba('dashboard'));
@@ -399,6 +399,7 @@ $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 $('abaPublicidade').addEventListener('click',()=>aba('publicidade'));
 $('abaAtualizacoes').addEventListener('click',()=>aba('atualizacoes'));
+$('abaEstado').addEventListener('click',()=>aba('estado'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');sessionStorage.removeItem('guilda-controle-avatar');location.reload()});
@@ -548,6 +549,13 @@ function renderAtualizacoes(){
       +'</ul></article>';
   }).join('');
   $('atuVazio').classList.toggle('oculto',achou>0);
+}
+/* Estado: estado técnico atual completo (tetos, regras, validações,
+   banco e estrutura), em aba própria a pedido do Leonardo. */
+function renderEstado(){
+  const d=window.ATUALIZACOES_CONTROLE;if(!d)return;
+  $('estVersao').textContent=d.versao;
+  $('estChips').innerHTML=d.chips.map(c=>'<span class="atu-chip">'+esc(c)+'</span>').join('');
   $('atuEstado').innerHTML=d.estado.map(s=>'<div class="atu-bloco"><h4>'+esc(s.titulo)+'</h4>'
     +(s.pares?'<div class="atu-pares'+(s.compacto?' compacto':'')+'">'+s.pares.map(([k,v])=>'<div class="atu-par"><span class="atu-rotulo">'+esc(k)+'</span><span class="atu-valor">'+esc(v)+'</span></div>').join('')+'</div>'
              :(s.linhas||[]).map(l=>'<p>'+esc(l)+'</p>').join(''))+'</div>').join('');
@@ -556,3 +564,4 @@ $('atuBusca').addEventListener('input',renderAtualizacoes);
 $('atuCategoria').addEventListener('input',renderAtualizacoes);
 $('atuLimpar').addEventListener('click',()=>{$('atuBusca').value='';renderAtualizacoes();$('atuBusca').focus()});
 renderAtualizacoes();
+renderEstado();

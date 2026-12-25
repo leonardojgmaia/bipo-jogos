@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.34.7',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zg'],
+chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zh'],
 dias:[
 {data:'25/12/2026',versao:'v0.34.7',atual:true,itens:[
+['controle','Nova aba Estado no /controle, a pedido do Leonardo: o Estado técnico atual (tetos do porteiro, regras/máximos dos jogos, validações e limites, banco e estrutura) saiu da aba Atualizações e ganhou aba própria no menu, depois de Atualizações, com ícone de medidor, amarelo quando selecionada e carrossel de abas no mobile; conteúdo completo em duas colunas no desktop e legível no mobile, dia e noite. A aba Atualizações ficou só com a linha do tempo, ocupando a largura toda. Sem subida de versão (interno); cache 20261225zh; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['publicidade','Botão Compartilhar em largura total nos cards da aba Publicidade, acima de Copiar texto/Baixar, a pedido do Leonardo: abre a folha de compartilhamento do aparelho (Web Share API, navigator.share com files+text) com o vídeo status-<jogo>.mp4 decodificado do .b64 e guardado em cache por card (preparado no primeiro toque/hover/foco, "Preparando…" se preciso) e o texto do status, para escolher WhatsApp → Meu status ou outra ferramenta; o texto também é copiado antes, caso a legenda seja descartada. Sem suporte a compartilhar arquivo (desktop), o botão baixa o vídeo e copia o texto num toque só ("Baixado e copiado!"); cancelar a folha não mostra erro. Sem subida de versão (interno); cache 20261225zg; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados — o compartilhamento é do aparelho, nada sai pelo site.'],
 ['porteiro','Tetos do porteiro mais justos a pedido do Leonardo (exemplo dele: Draquinho máx. 2.530 → teto 2.600, não 10.000): cada teto recalculado pelo máximo teórico/prático do código e conferido contra o recorde atual, um pouco acima do máximo e nunca abaixo do recorde — Draquinho 2.600, Runas 150, Arqueira 500, Estrela 1.500, Mangueira 600, Torres 1.000, Masmorra 800, Barco 1.000, Mago 1.800, Forja 500, Pipa 1.500, Dado 550, Boliche 750, Pesca 1.000, Tirolesa 1.200, Balão 1.000, Foguete 3.500, Farol 10.000, Circo 8.000, Ponte 1.000, Moinho 1.000, Natal 700, Vulcão 1.100. Sem subida de versão (interno/segurança); cache 20261225zf; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
 ['publicidade','Aba Publicidade sem a frase "Vídeos e textos dos status, por jogo" e sem o nome do arquivo nos cards (ex. status-vulcao.mp4), a pedido do Leonardo; tamanho e duração continuam no cabeçalho do card. Sem subida de versão (interno); cache 20261225zf; Atualizações pública revisada sem novidade e Privacidade revisada sem mudança de dados.'],
@@ -148,8 +149,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zg nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261225zh nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.34.7 — mesma na página pública, no rodapé e nesta aba.'],
+['Versão','Atual v0.34.7 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle) e Privacidade antes de publicar.']]}
 ]};

@@ -366,7 +366,8 @@ body.dia .pub-baixar:hover,body.dia .pub-baixar:focus-visible{border-color:#8a5a
 .pub-play:hover,.pub-play:focus-visible{border-color:#fff7e6}
 @media(max-width:640px){.pub-midia{width:min(240px,76%)}}
 
-/* Atualizações: linha do tempo técnica + painel de estado atual.
+/* Atualizações: linha do tempo técnica ocupando a largura toda.
+   Estado: estado técnico atual em aba própria.
    Desktop sem scroll de página (tempo e estado rolam por dentro);
    mobile cards em sequência e a página rola. */
 .atu-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -378,7 +379,8 @@ body.dia .atu-sub{color:#6b5518}
 .atu-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .atu-chip{border:1px solid rgba(245,197,66,.5);border-radius:999px;padding:4px 12px;font-size:.85rem;background:rgba(255,255,255,.05)}
 body.dia .atu-chip{border-color:rgba(122,92,20,.5);background:rgba(255,255,255,.55)}
-.atu-grade{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.atu-tempo{margin-top:16px}
+.atu-estado{margin-top:16px}
 .atu-dia{background:rgba(255,255,255,.05);border:1px solid rgba(245,197,66,.4);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 body.dia .atu-dia{background:rgba(255,255,255,.55);border-color:rgba(122,92,20,.45)}
 .atu-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -404,8 +406,8 @@ body.dia .atu-rotulo{color:#6b5510}
 .atu-pares.compacto .atu-rotulo{flex-basis:88px}
 .atu-pares.compacto .atu-valor{text-align:right;font-weight:700}
 @media(min-width:641px){
-.atu-grade{grid-template-columns:minmax(0,1fr) 380px;flex:1;min-height:0}
-.atu-tempo,.atu-estado{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(245,197,66,.55) transparent}
+#painel .atu-tempo,#painel .atu-estado{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(245,197,66,.55) transparent}
+#atuEstado{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;align-items:start}
 .atu-tempo::-webkit-scrollbar,.atu-estado::-webkit-scrollbar{width:8px}
 .atu-tempo::-webkit-scrollbar-thumb,.atu-estado::-webkit-scrollbar-thumb{background:rgba(245,197,66,.45);border-radius:999px}
 }
