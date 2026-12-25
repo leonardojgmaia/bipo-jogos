@@ -7,8 +7,7 @@ function alternarTelaCheia(){
   if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
 }
 document.querySelectorAll('.fs-btn').forEach(b=>{b.title='Tela cheia';b.addEventListener('click',alternarTelaCheia)});
-/* Dica nativa (title) dos botões só com ícone: Fechar e D-pad */
-document.querySelectorAll('.auth-fechar,#perfilFechar').forEach(b=>b.title='Fechar');
+/* Dica nativa (title) do D-pad; Fechar e Perfil vão no HTML (os modais ficam depois deste script) */
 document.querySelectorAll('.dpad button').forEach(b=>{
   const v=b.dataset.dir||b.dataset.hdir||b.dataset.ddir||b.dataset.bdir||'';
   const rotulo={'0,-1':'Cima','0,1':'Baixo','-1,0':'Esquerda','1,0':'Direita','-1':'Esquerda','1':'Direita'}[v];
