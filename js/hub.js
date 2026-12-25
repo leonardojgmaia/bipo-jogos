@@ -114,7 +114,8 @@ document.getElementById('logoTopo')?.addEventListener('click',()=>{
 
 /* Botão Compartilhar em cada jogo: abre a folha do aparelho com o
    desafio (nome, descrição, recorde geral) + link; texto copiado antes
-   e fallback copiar sem compartilhamento nativo. Oculto em tela cheia. */
+   e fallback copiar sem compartilhamento nativo. Em tela cheia vira
+   ícone compacto na linha do título (css/ajustes.css). */
 document.querySelectorAll('[data-panel]').forEach(painel=>{
   const chave=painel.dataset.panel;
   const bib=document.querySelector('[data-open="'+chave+'"]')?.closest('article');
@@ -140,7 +141,7 @@ document.querySelectorAll('[data-panel]').forEach(painel=>{
       try{await navigator.share({title:'Guilda de Jogos — '+nome,text:texto});return}
       catch(e){if(e&&e.name==='AbortError')return}
     }
-    rotulo.textContent='Texto copiado!';
-    setTimeout(()=>{rotulo.textContent='Compartilhar'},2200);
+    rotulo.textContent='Texto copiado!';botao.classList.add('copiado');
+    setTimeout(()=>{rotulo.textContent='Compartilhar';botao.classList.remove('copiado')},2200);
   });
 });

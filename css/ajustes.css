@@ -621,6 +621,12 @@ body.dia .atu-pilula{color:#6f4700;border-color:rgba(138,90,0,.55)}
   .atu-dia li{flex-wrap:wrap}
 }
 
-/* Compartilhar do jogo: menor, igual ao da Publicidade, centrado */
+/* Compartilhar do jogo: menor, igual ao da Publicidade, centrado.
+   Em tela cheia vira ícone compacto na linha do título do jogo, ao
+   lado de tela cheia/pausa/olhinho, sem roubar área nem criar scroll. */
 .compartilhar-jogo{display:flex;align-items:center;justify-content:center;gap:8px;width:min(320px,100%);margin:12px auto 2px;font-size:1.05rem}
-body.pseudo-fs .compartilhar-jogo{display:none!important}
+body.pseudo-fs .panel.active .compartilhar-jogo{position:absolute;top:17px;right:128px;z-index:6;width:38px;height:38px;margin:0;padding:2px;border-radius:999px;background:none;box-shadow:none;color:#f5c542}
+body.dia.pseudo-fs .panel.active .compartilhar-jogo{color:#8a5a00}
+body.pseudo-fs .panel.active .compartilhar-jogo span{display:none}
+body.pseudo-fs .panel.active .compartilhar-jogo.copiado span{display:block;position:absolute;top:42px;right:0;white-space:nowrap;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35)}
+body.pseudo-fs .panel.active h2{padding-right:166px}
