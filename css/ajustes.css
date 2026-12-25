@@ -179,7 +179,7 @@ body.dia .filtro-limpar{color:#6b5510}
   header{gap:6px}
   header nav a{padding:5px 7px;font-size:.8rem}
   header .player-acoes button{padding:6px 9px}
-  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:6px 9px;min-width:0}
+  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn{padding:6px 9px;min-width:0}
   .top-actions{gap:4px}
 }
 
@@ -202,7 +202,7 @@ body.dia .filtro-limpar{color:#6b5510}
   .player-linha #perfilBtn .btn-txt{display:none}
   .player-linha #perfilBtn .btn-nome{display:inline;white-space:nowrap}
   .player-linha #perfilBtn,.player-linha #sairBtn{width:auto;min-width:0;height:38px;
-    padding:6px 8px;font-size:.8rem;gap:4px;flex:none}
+    padding:6px 8px;font-size:.8rem;gap:4px;flex:none;border-radius:999px}
   .player-linha #sairBtn .btn-txt{display:inline}
   .player-linha #perfilBtn .ic,.player-linha #sairBtn .ic{width:15px;height:15px}
 }
@@ -293,7 +293,7 @@ body.dia nav a:hover,body.dia nav a:focus-visible{border-color:#8a5a00}
 #perfilBtn:hover,#perfilBtn:focus-visible,
 #sairBtn:hover,#sairBtn:focus-visible{border-color:#8a5a00}
 @media(min-width:641px) and (max-width:1350px){
-  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:4px 7px}}
+  #somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn{padding:4px 7px}}
 @media(max-width:640px){
   #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{padding:0}
   .player-linha #perfilBtn,.player-linha #sairBtn{padding:4px 6px}}

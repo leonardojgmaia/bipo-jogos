@@ -178,13 +178,13 @@ body.dia #nomeUsuario .perfil-ic{color:#bfe3ff}
 #nomeUsuario:focus-visible{outline:2px solid #f5c542;outline-offset:2px}
 @media(max-width:640px){
 /* mobile: só o ícone, mesmo tamanho/cor dos botões vizinhos (Sair etc.) */
-.topo-linha #nomeUsuario{width:26px;min-width:26px;height:26px;padding:0;gap:0;border-radius:50%}
-#nomeUsuario .perfil-ic{width:18px;height:18px}
+.topo-linha #nomeUsuario,.topo-linha #sair{width:34px;min-width:34px;height:30px;padding:0;gap:0;border-radius:999px}
+#nomeUsuario .perfil-ic{width:20px;height:20px}
+.topo-linha #sair svg{width:20px;height:20px}
 #nomeUsuarioTexto{display:none}
 }
 @media(min-width:360px) and (max-width:640px){
-.topo-linha #nomeUsuario{width:28px;min-width:28px;height:28px}
-#nomeUsuario .perfil-ic{width:20px;height:20px}
+/* nomeUsuario/sair mantêm o formato original também aqui */
 }
 
 /* modais de usuário (adicionar/editar): uma coluna só no desktop,

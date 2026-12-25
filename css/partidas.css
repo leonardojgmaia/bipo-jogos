@@ -24,14 +24,14 @@
     nav{order:3;width:100%}
     nav a{flex:1;text-align:center}
     #fs .btn-txt,#somBtn .btn-txt,#infoBtn .btn-txt,#apoieBtn .btn-txt,#agradBtn .btn-txt,#temaBtn .btn-txt,#adminBtn .btn-txt,#perfilBtn .btn-txt,#sairBtn .btn-txt{display:none}
-    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:24px;width:24px;height:24px;padding:0;border-radius:50%}
+    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn{min-width:24px;width:24px;height:24px;padding:0;border-radius:50%}
     #somBtn .ic,#infoBtn .ic,#apoieBtn .ic,#agradBtn .ic,#temaBtn .ic,#adminBtn .ic{width:15px;height:15px}
   }
   @media (min-width:360px) and (max-width:640px){
     header{column-gap:6px;padding:8px}
     header .logo{font-size:.74rem;gap:4px}
     header .logo-img{width:20px;height:20px}
-    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn,#perfilBtn,#sairBtn{min-width:28px;width:28px;height:28px}
+    #fs,#somBtn,#infoBtn,#apoieBtn,#agradBtn,#temaBtn,#adminBtn{min-width:28px;width:28px;height:28px}
     #somBtn .ic,#infoBtn .ic,#apoieBtn .ic,#agradBtn .ic,#temaBtn .ic,#adminBtn .ic{width:18px;height:18px}
   }
   @media (min-width:400px) and (max-width:640px){
