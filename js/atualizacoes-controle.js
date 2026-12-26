@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.37.1',
+versao:'v0.37.2',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226d'],
+chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226e'],
 dias:[
-{data:'26/12/2026',versao:'v0.37.1',atual:true,itens:[
+{data:'26/12/2026',versao:'v0.37.2',atual:true,itens:[
+['publico','v0.37.2: menu mobile sem scroll lateral a pedido do Leonardo — Jogar/Biblioteca/Placar/Em breve dividem a largura inteira em proporção ao texto (Biblioteca, o mais largo, fica com a maior fatia), com fonte, ícone e margens menores por faixa: até 359px fonte .64rem, ícone 11px, gap 2px e nav gap 3px (em 320px os botões ficam ~58/94/68/79px); 360–399px fonte .7rem, ícone 12px (em 360px ~64/104/76/88px); 400–640px fonte .76rem, ícone 13px (em 412px ~73/119/87/101px); overflow-x:hidden na nav mobile. Sobre/Apoie/Agradecimentos seguem botões redondos no topo mobile; desktop intacto. Entrada só nesta aba — página pública sem correções (só versão); cache 20261226e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Tesouro atualizado para a versão final v0.37.1 (todas as pás utilizáveis): gameplay refeito mostrando achar os 3 tesouros e continuar cavando atrás das 4 moedas até usar as 14 pás (870 pontos, pás 0 no fim) e narração regravada explicando a regra nova; mesmo texto do status (162 caracteres, link direto ?tesouro), abertura com imagem animada mantida (limite de vídeo por IA). Cópia comprimida (0,8 MB) e poster em base64 atualizados na aba Publicidade. Sem subida de versão (vídeo interno); cache 20261226d; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['jogos','v0.37.1: correção do Tesouro a pedido do Leonardo — o jogador tem que poder usar todas as pás. Achar os 3 tesouros não encerra mais a escavação: continua cavando atrás das 4 moedas (a pista quente/frio passa a apontar para a moeda mais próxima) e a partida só acaba quando as 14 pás terminarem ou tudo for desenterrado (3 tesouros + 4 moedas), quando cada pá restante vira bônus de +20. Máximo mantido em 1.010 (750 + 120 + 140 cavando só nos 7 montinhos certos, acima do recorde atual de 880) e teto justo do porteiro mantido em 1.050. Simulação conferida: partida perfeita 1.010, tesouros primeiro não encerra, usar as 14 pás encerra vencendo, perder encerra sem vencer. Entrada só nesta aba — página pública sem correções (só versão); cache 20261226c; revisões obrigatórias: Atualizações pública só versão, Estado revisado (regra do Tesouro, cache e versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Tesouro (rotina das 8h45): abertura com imagem cinematográfica animada (limite semanal de vídeo por IA atingido de novo — abertura pendente de refazer quando o limite renovar, junto das de Boliche, Pesca, Tirolesa, Balão, Foguete, Farol, Circo e Vulcão) + gameplay real fiel ao jogo publicado (grade 5×5, anéis de pista quente/frio, moeda +30, coroa +250, cálice +200, baú +300, bônus de pás +80, 860 pontos) + narração em português; 25s, 720×1280, texto do status com link direto ?tesouro e 162 caracteres. Cópia comprimida (0,8 MB) e poster em base64 na aba Publicidade, entrada no topo da lista. Sem subida de versão (vídeo interno); cache 20261226b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -178,8 +179,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261226d nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261226e nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.37.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.37.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};
