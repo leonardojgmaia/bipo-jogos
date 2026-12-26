@@ -29,7 +29,7 @@ function svg(id,tema){
      em mais de um lugar da tela sem um clip roubar o do outro */
   contador++;
   desenho=desenho.replace(/clip-(?!path)[a-z0-9-]+/g,function(m){return m+'-'+contador});
-  return '<svg viewBox="0 0 120 120" role="img" aria-label="Avatar '+a.rotulo+'">'+desenho+'</svg>';
+  return '<svg class="avatar-svg" viewBox="0 0 120 120" role="img" aria-label="Avatar '+a.rotulo+'">'+desenho+'</svg>';
 }
 function vizinho(id,passo){
   var i=0;

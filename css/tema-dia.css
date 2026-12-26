@@ -42,9 +42,11 @@
   body.dia .story{color:#5a4310}
   body.dia .desc .muted{color:#6b5518}
 
-  body.dia [fill="#0e2a1e"],body.dia [fill="#241743"],body.dia [fill="#2e1a3d"],body.dia [fill="#1a103f"],body.dia [fill="#1d2b4d"],body.dia [fill="#141021"],body.dia [fill="#2a1650"],body.dia [fill="#241016"]{fill:#a8ddff}
-  body.dia [fill="#071a12"],body.dia [fill="#17102b"],body.dia [fill="#120c26"],body.dia [fill="#160a08"]{fill:#4e9e57}
+  /* Recoloracao de cenario dia/noite — fora dos avatares (.avatar-svg):
+     cabelo/roupa escuros do avatar nao sao cenario. */
+  body.dia svg:not(.avatar-svg) [fill="#0e2a1e"],body.dia svg:not(.avatar-svg) [fill="#241743"],body.dia svg:not(.avatar-svg) [fill="#2e1a3d"],body.dia svg:not(.avatar-svg) [fill="#1a103f"],body.dia svg:not(.avatar-svg) [fill="#1d2b4d"],body.dia svg:not(.avatar-svg) [fill="#141021"],body.dia svg:not(.avatar-svg) [fill="#2a1650"],body.dia svg:not(.avatar-svg) [fill="#241016"]{fill:#a8ddff}
+  body.dia svg:not(.avatar-svg) [fill="#071a12"],body.dia svg:not(.avatar-svg) [fill="#17102b"],body.dia svg:not(.avatar-svg) [fill="#120c26"],body.dia svg:not(.avatar-svg) [fill="#160a08"]{fill:#4e9e57}
   body.dia .estrelas{display:none}
-  body:not(.dia) [fill="#8fd0f2"]{fill:#1d2b4d}
-  body:not(.dia) [fill="#3f9e57"]{fill:#1e5c34}
-  body:not(.dia) [fill="#2f7d44"]{fill:#14401f}
+  body:not(.dia) svg:not(.avatar-svg) [fill="#8fd0f2"]{fill:#1d2b4d}
+  body:not(.dia) svg:not(.avatar-svg) [fill="#3f9e57"]{fill:#1e5c34}
+  body:not(.dia) svg:not(.avatar-svg) [fill="#2f7d44"]{fill:#14401f}
