@@ -5,7 +5,7 @@ const tesCv=$('tesCanvas'),tesCtx=tesCv.getContext('2d');
 const TES_PAS=14,TES_COLS=5,TES_ROWS=5;
 const TES_X=22,TES_Y=118,TES_CEL=52,TES_GAP=4;
 let tesPts=0,tesPas=TES_PAS,tesOn=false,tesPaused=false,tesGen=0,tesLast=0;
-let tesCelulas=[],tesAchados=0,tesMsg='',tesMsgT=0,tesFx=[],tesFlutua=[];
+let tesCelulas=[],tesAchados=0,tesMoedas=0,tesMsg='',tesMsgT=0,tesFx=[],tesFlutua=[];
 let tesCursor={c:2,r:2},tesFim=false,tesFimT=0,tesVenceu=false;
 function tesHud(){$('tesPoints').textContent=tesPts;
   $('tesPas').textContent=tesPas;$('tesAchados').textContent=tesAchados+'/3'}
@@ -35,7 +35,8 @@ function tesGerar(){
 }
 function tesDistancia(c,r){
   let menor=99;
-  tesCelulas.forEach(q=>{if(q.valor>=200&&!q.cavado)
+  tesCelulas.forEach(q=>{const alvo=tesAchados<3?q.valor>=200:q.tipo==='moeda';
+    if(alvo&&!q.cavado)
     menor=Math.min(menor,Math.abs(q.c-c)+Math.abs(q.r-r))});
   return menor;
 }
@@ -64,27 +65,33 @@ function tesCavar(c,r){
     som.fx('perfeito');
     tesMsg={bau:'O baú do tesouro! +300',coroa:'A coroa antiga! +250',
       calice:'O cálice de ouro! +200'}[cel.tipo];
-    if(tesAchados>=3){const bonus=tesPas*20;tesPts+=bonus;
-      tesMsg='Todos os tesouros! Bônus de pás: +'+bonus;
-      tesFim=true;tesVenceu=true;tesFimT=1.15}
+    if(tesAchados>=3&&tesMoedas<4)
+      tesMsg='Todos os tesouros! Continue pelas moedas!';
   }else if(cel.tipo==='moeda'){
-    tesPts+=30;tesParticulas(p.x,p.y,'#f5c542',12);
+    tesMoedas++;tesPts+=30;tesParticulas(p.x,p.y,'#f5c542',12);
     tesFlutua.push({x:p.x,y:p.y-16,t:'+30',vida:1});
     som.fx('gema');tesMsg='Moeda de ouro! +30';
   }else{
     const pista=tesPista(tesDistancia(c,r));
     cel.pista=pista.cor;tesMsg=pista.t;som.fx('pedra');
   }
-  tesMsgT=2.2;tesHud();
-  if(!tesFim&&tesPas<=0){tesFim=true;tesVenceu=false;tesFimT=1.15;
+  /* achar os 3 tesouros NÃO encerra: o jogador usa todas as pás
+     atrás das moedas; só acaba sem pás ou com tudo desenterrado */
+  if(tesAchados>=3&&tesMoedas>=4){const bonus=tesPas*20;tesPts+=bonus;
+    tesMsg='Tudo desenterrado! Bônus de pás: +'+bonus;
+    tesFim=true;tesVenceu=true;tesFimT=1.15}
+  else if(tesPas<=0){tesFim=true;tesVenceu=tesAchados>=3;tesFimT=1.15;
     tesMsg='As pás acabaram...'}
+  tesMsgT=2.2;tesHud();
 }
 function tesTerminar(){
   tesOn=false;
   const r=store.saveScore('tesouro',tesPts);
   showEnd(tesVenceu?'Tesouro encontrado!':'Fim das pás!',tesPts,r,
     ()=>$('tesStart').click(),
-    tesVenceu?'Você desenterrou o baú, a coroa e o cálice do monte!'
+    tesAchados>=3&&tesMoedas>=4
+      ?'Você desenterrou os 3 tesouros e as 4 moedas do monte!'
+      :tesVenceu?'Você desenterrou o baú, a coroa e o cálice do monte!'
       :'Você achou '+tesAchados+' de 3 tesouros no monte.','tesouro');
 }
 function tesDesenharPremio(c,tipo,x,y,esc){
@@ -240,7 +247,7 @@ function tesLoop(t,gen){
   requestAnimationFrame(tt=>tesLoop(tt,gen));
 }
 function tesComecar(){
-  tesPts=0;tesPas=TES_PAS;tesAchados=0;tesMsg='Cave um montinho!';
+  tesPts=0;tesPas=TES_PAS;tesAchados=0;tesMoedas=0;tesMsg='Cave um montinho!';
   tesMsgT=2.4;tesFx=[];tesFlutua=[];tesFim=false;tesVenceu=false;
   tesCursor={c:2,r:2};tesGerar();tesHud();
   tesOn=true;tesPaused=false;tesGen++;tesLast=performance.now();
