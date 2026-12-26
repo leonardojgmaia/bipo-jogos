@@ -80,16 +80,16 @@ function renderScores(){
   rec('snakeBest','cobrinha-neon');rec('memBest','memoria-cosmica');
   rec('archBest','acerte-o-alvo');rec('starBest','pega-a-estrela');
   rec('hoseBest','mangueira');rec('towerBest','torres');
-  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');rec('pesBest','pesca');rec('tirBest','tirolesa');rec('balBest','balao');rec('fogBest','foguete');rec('farBest','farol');rec('cirBest','circo');rec('ponBest','ponte');rec('moiBest','moinho');rec('natBest','natal');rec('vulBest','vulcao');
+  rec('dunBest','masmorra');rec('boatBest','barco');rec('magoBest','mago');rec('forjaBest','forja');rec('pipaBest','pipa');rec('dadoBest','dado');rec('bolBest','boliche');rec('pesBest','pesca');rec('tirBest','tirolesa');rec('balBest','balao');rec('fogBest','foguete');rec('farBest','farol');rec('cirBest','circo');rec('ponBest','ponte');rec('moiBest','moinho');rec('natBest','natal');rec('vulBest','vulcao');rec('tesBest','tesouro');
   document.querySelectorAll('[data-recorde]').forEach(el=>{
     let lider='',maior=0;
     Object.entries(all).forEach(([n,g])=>{const v=g[el.dataset.recorde]||0;
       if(v>maior){maior=v;lider=n}});
     el.innerHTML=maior?('<button type="button" class="perfil-link bib-lider" data-perfil-nome="'+esc(lider)+'">'+icAvatarJogador(lider)+esc(lider)+'</button> · '+maior):'0'});
-  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte','moinho':'Moinho','natal':'Natal','vulcao':'Vulcão'};
+  const names={'cobrinha-neon':'Draquinho','memoria-cosmica':'Runas','acerte-o-alvo':'Arqueira','pega-a-estrela':'Estrela','mangueira':'Mangueira','torres':'Torres','masmorra':'Masmorra','barco':'Barco','mago':'Mago','forja':'Forja','pipa':'Pipa','dado':'Dado','boliche':'Boliche','pesca':'Pesca','tirolesa':'Tirolesa','balao':'Balão','foguete':'Foguete','farol':'Farol','circo':'Circo','ponte':'Ponte','moinho':'Moinho','natal':'Natal','vulcao':'Vulcão','tesouro':'Tesouro'};
   /* título do ranking: ícone do jogo + nome clicáveis, abre o jogo
      (mesmos ICONES/ABRIR do perfil; jogo novo entra nos três mapas) */
-  const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho','natal':'i-natal','vulcao':'i-vulcao'};
+  const ICONES={'cobrinha-neon':'i-dragon','memoria-cosmica':'i-rune','acerte-o-alvo':'i-target','pega-a-estrela':'i-star','mangueira':'i-hose','torres':'i-torre','masmorra':'i-masmorra','barco':'i-barco','mago':'i-mago','forja':'i-forja','pipa':'i-pipa','dado':'i-dado','boliche':'i-boliche','pesca':'i-pesca','tirolesa':'i-tirolesa','balao':'i-balao','foguete':'i-foguete','farol':'i-farol','circo':'i-circo','ponte':'i-ponte','moinho':'i-moinho','natal':'i-natal','vulcao':'i-vulcao','tesouro':'i-tesouro'};
   const ABRIR={'cobrinha-neon':'cobrinha','memoria-cosmica':'memoria','acerte-o-alvo':'alvo','pega-a-estrela':'estrela'};
   const players=Object.entries(all);
   if(!players.length){$('scores').innerHTML='<p class="muted">Nenhuma pontuação ainda. Bora jogar!</p>';return}

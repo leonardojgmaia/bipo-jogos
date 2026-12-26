@@ -81,6 +81,10 @@ const pausaDefs={
     pausar:()=>{vulPaused=true},
     continuar:()=>{vulPaused=false;vulLast=performance.now();
       const gen=vulGen;requestAnimationFrame(t=>vulLoop(t,gen))}},
+  tesouro:{start:'tesStart',tema:'tesouro',rodando:()=>tesOn&&!tesPaused,
+    pausar:()=>{tesPaused=true},
+    continuar:()=>{tesPaused=false;tesLast=performance.now();
+      const gen=tesGen;requestAnimationFrame(t=>tesLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

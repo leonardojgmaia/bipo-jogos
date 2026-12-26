@@ -5,11 +5,13 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.36.12',
+versao:'v0.37.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['23 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261225zzk'],
+chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226a'],
 dias:[
-{data:'25/12/2026',versao:'v0.36.12',atual:true,itens:[
+{data:'26/12/2026',versao:'v0.37.0',atual:true,itens:[
+['jogos','Tesouro (jogo do dia, rotina das 8h30 retomada após falha de verificação interna sem nada publicado): cavar nos 25 montinhos de terra do monte (grade 5×5) tocando ou com setas+Enter/espaço; 3 tesouros sorteados com distância mínima entre si — baú +300, coroa +250, cálice +200 — e 4 moedas +30; montinho vazio deixa anel de pista pela distância ao tesouro mais próximo (vermelho quentíssimo, laranja morno, azul frio, azul clarinho gelado); 14 pás, bônus de +20 por pá restante ao achar os 3, máximo 1.010, teto justo do porteiro 1.050; fim natural Tesouro encontrado!/Fim das pás!. Vulcão perdeu o Novo e voltou ao lugar alfabético; Cometa entrou por último nos Em breve (fila: Colmeia, Geleira, Cometa). Registrado em placar/perfil/controle (NOMES/ICONES), pausaDefs, som (tema próprio), redesenharJogos do tema, rec tesBest, doc docs/tesouro/README.md. Símbolo i-vulcao que faltava no controle.html incluído junto do i-tesouro. Versão v0.37.0; cache 20261226a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (24 jogos, teto e regra do Tesouro, cache) e Privacidade revisada sem mudança de dados (só versão no rodapé).']]},
+{data:'25/12/2026',versao:'v0.36.12',itens:[
 ['publico','v0.36.12: tag Apoiador de volta ao lado do nome nos Agradecimentos a pedido do Leonardo — embaixo do nome (v0.36.11) ficou ruim sem necessidade. Pra caber alinhado sem invadir a coluna vizinha: fonte da grade .9rem no desktop, avatar 30px, tag menor (.66rem, moeda 14px) e margens/gaps menores (grade 7px 12px, itens 6px); mobile fonte clamp(.76rem,3.6vw,.88rem), avatar 28px, gaps 7px 10px/5px e só a moeda (18px) na grade estreita. Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzk; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','v0.36.11: nomes dos Agradecimentos alinhados a pedido do Leonardo — depois da marca Apoiador, a tag ao lado do nome estourava a coluna da grade e desalinhava/invadia a vizinha. Tag agora embaixo do nome, alinhada ao início dele (avatar+nome na mesma linha de todos, tag sem empurrar o nome), mobile e desktop; grade com colunas minmax(0,1fr), 3 colunas em tela intermediária (641–900px) e fonte/avatar menores no mobile pra nome inteiro caber sem invadir a coluna ao lado. Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzj; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
 ['publico','Marcação Apoiador no Alonso Von a pedido do Leonardo: Alonso Von entrou em APOIADORES de js/mencoes.js com o rótulo Apoiador (tag dourada moeda+coração no perfil e nos Agradecimentos, ao lado da Fabi Maia, Apoiadora). Sem subida de versão; cache 20261225zzi; revisões obrigatórias: Atualizações pública sem novidade, Atualizações do controle com esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (selo de apoiador já previsto).'],
@@ -133,7 +135,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -157,7 +159,8 @@ estado:[
 ['Ponte','10 travessias; +50/+80/+250; 3 vidas; máx. 970.'],
 ['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita; máx. 1.000 (17 sacos).'],
 ['Natal','12 presentes; +50, dourado +100; máx. 700.'],
-['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.']]},
+['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.'],
+['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás, bônus +20/pá restante; máx. 1.010.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -172,7 +175,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261225zzk nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261226a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Versão','Atual v0.36.12 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
