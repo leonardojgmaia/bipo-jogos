@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.37.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226a'],
+chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226b'],
 dias:[
 {data:'26/12/2026',versao:'v0.37.0',atual:true,itens:[
+['publicidade','Vídeo de status do Tesouro (rotina das 8h45): abertura com imagem cinematográfica animada (limite semanal de vídeo por IA atingido de novo — abertura pendente de refazer quando o limite renovar, junto das de Boliche, Pesca, Tirolesa, Balão, Foguete, Farol, Circo e Vulcão) + gameplay real fiel ao jogo publicado (grade 5×5, anéis de pista quente/frio, moeda +30, coroa +250, cálice +200, baú +300, bônus de pás +80, 860 pontos) + narração em português; 25s, 720×1280, texto do status com link direto ?tesouro e 162 caracteres. Cópia comprimida (0,8 MB) e poster em base64 na aba Publicidade, entrada no topo da lista. Sem subida de versão (vídeo interno); cache 20261226b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['jogos','Tesouro (jogo do dia, rotina das 8h30 retomada após falha de verificação interna sem nada publicado): cavar nos 25 montinhos de terra do monte (grade 5×5) tocando ou com setas+Enter/espaço; 3 tesouros sorteados com distância mínima entre si — baú +300, coroa +250, cálice +200 — e 4 moedas +30; montinho vazio deixa anel de pista pela distância ao tesouro mais próximo (vermelho quentíssimo, laranja morno, azul frio, azul clarinho gelado); 14 pás, bônus de +20 por pá restante ao achar os 3, máximo 1.010, teto justo do porteiro 1.050; fim natural Tesouro encontrado!/Fim das pás!. Vulcão perdeu o Novo e voltou ao lugar alfabético; Cometa entrou por último nos Em breve (fila: Colmeia, Geleira, Cometa). Registrado em placar/perfil/controle (NOMES/ICONES), pausaDefs, som (tema próprio), redesenharJogos do tema, rec tesBest, doc docs/tesouro/README.md. Símbolo i-vulcao que faltava no controle.html incluído junto do i-tesouro. Versão v0.37.0; cache 20261226a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (24 jogos, teto e regra do Tesouro, cache) e Privacidade revisada sem mudança de dados (só versão no rodapé).']]},
 {data:'25/12/2026',versao:'v0.36.12',itens:[
 ['publico','v0.36.12: tag Apoiador de volta ao lado do nome nos Agradecimentos a pedido do Leonardo — embaixo do nome (v0.36.11) ficou ruim sem necessidade. Pra caber alinhado sem invadir a coluna vizinha: fonte da grade .9rem no desktop, avatar 30px, tag menor (.66rem, moeda 14px) e margens/gaps menores (grade 7px 12px, itens 6px); mobile fonte clamp(.76rem,3.6vw,.88rem), avatar 28px, gaps 7px 10px/5px e só a moeda (18px) na grade estreita. Entrada só nesta aba — página pública sem correções (só versão); cache 20261225zzk; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados.'],
@@ -175,7 +176,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261226a nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261226b nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Versão','Atual v0.36.12 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}

@@ -2,6 +2,7 @@
    A rotina das 8h45 acrescenta o jogo novo aqui (mais recente
    primeiro) junto do vídeo comprimido e do poster em publicidade/. */
 window.PUBLICIDADE=[
+{nome:'Tesouro',icone:'i-tesouro',arquivo:'publicidade/status-tesouro.mp4.b64',poster:'publicidade/status-tesouro.jpg.b64',tamanho:'0,8 MB',duracao:'25s',data:'2026-12-26',texto:'⛏️ Jogo novo: TESOURO! Cave os montinhos seguindo quente e frio: baú, coroa e cálice escondidos, só 14 pás. Acha os 3? 🏆 https://guildadejogos.vercel.app/?tesouro'},
 {nome:'Vulcão',icone:'i-vulcao',arquivo:'publicidade/status-vulcao.mp4.b64',poster:'publicidade/status-vulcao.jpg.b64',tamanho:'1,2 MB',duracao:'25s',data:'2026-12-25',texto:'🌋 Jogo novo: VULCÃO! Suba 40 saliências fugindo da lava e das brasas até fincar a bandeira na cratera. 🏆 Conquista o topo? https://guildadejogos.vercel.app/?vulcao'},
 {nome:'Natal',icone:'i-natal',arquivo:'publicidade/status-natal.mp4.b64',poster:'publicidade/status-natal.jpg.b64',tamanho:'1,1 MB',duracao:'26s',data:'2026-12-24',texto:'🎄 Jogo extra: NATAL! Solte os presentes do trenó nas chaminés — o vento empurra a queda! Acerta os 12? 🎅 https://guildadejogos.vercel.app/?natal'},
 {nome:'Moinho',icone:'i-moinho',arquivo:'publicidade/status-moinho.mp4.b64',poster:'publicidade/status-moinho.jpg.b64',tamanho:'1,2 MB',duracao:'27s',data:'2026-12-24',texto:'⚔️ Jogo novo: MOINHO! Empurre as pás, fique na faixa verde e moa os sacos em 60s. A faixa muda a cada saco... quantos você faz? 🏆 https://guildadejogos.vercel.app/?moinho'},
