@@ -683,15 +683,18 @@ body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
 .panel:focus{outline:none}
 
 /* App instalável (PWA): faixa creme dispensável abaixo do menu no
-   mobile e botão amarelo na navegação do desktop; some em tela cheia. */
-.pwa-faixa{display:flex;align-items:center;gap:10px;margin:10px auto 0;width:min(1100px,calc(100% - 24px));box-sizing:border-box;background:#fff6dd;color:#3a2a08;border:2px solid rgba(245,197,66,.8);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+   mobile e botão amarelo na navegação do desktop; some em tela cheia.
+   No mobile são duas linhas (escudo+texto; botões à direita) para o
+   texto não quebrar palavra por linha nem ficar sob os botões. */
+.pwa-faixa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px auto 0;width:min(1100px,calc(100% - 24px));box-sizing:border-box;background:#fff6dd;color:#3a2a08;border:2px solid rgba(245,197,66,.8);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .pwa-faixa img{width:40px;height:40px;flex:none}
-.pwa-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;line-height:1.3}
-.pwa-txt strong{font-family:Cinzel,Georgia,serif}
-.pwa-txt span{font-size:.88rem}
-.pwa-instalar{flex:none;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
-.pwa-agora{flex:none;background:none;border:none;color:#6f4700;font-weight:700;cursor:pointer;padding:8px 4px}
-.pwa-btn{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border:none;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;margin-left:8px}
+.pwa-txt{display:flex;flex-direction:column;gap:2px;flex:1 1 calc(100% - 50px);min-width:0;line-height:1.3}
+.pwa-txt strong{font-family:Cinzel,Georgia,serif;font-size:1rem;white-space:nowrap}
+.pwa-txt span{font-size:.9rem}
+.pwa-instalar{flex:none;margin-left:auto;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:800;white-space:nowrap;cursor:pointer}
+.pwa-agora{flex:none;background:none;box-shadow:none;color:#6f4700;font-size:.9rem;font-weight:700;white-space:nowrap;cursor:pointer;padding:8px 6px}
+.pwa-faixa:not(:has(.pwa-instalar)) .pwa-agora{margin-left:auto}
+.pwa-btn{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;margin-left:8px}
 body.pseudo-fs .pwa-faixa,body.pseudo-fs .pwa-btn{display:none}
 @media(min-width:641px){.pwa-faixa{display:none}}
 @media(max-width:640px){.pwa-btn{display:none}}
