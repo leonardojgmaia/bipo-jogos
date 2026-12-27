@@ -17,6 +17,8 @@ A Guilda pode ser instalada na tela inicial como aplicativo (nome curto
 - `sw.js` (raiz, servido sem cache via `vercel.json`): HTML rede-primeiro
   com cache só de reserva offline — o jogo do dia aparece na hora;
   CSS/JS com `?v=` em cache pela versão; `/api/*` nunca em cache;
+  manifesto sem cache (servidor e service worker rede-primeiro),
+  senão o Chrome lê manifesto/ícones antigos na tela de instalação;
   vídeos da Publicidade fora do cache.
 - `js/pwa.js`: registra o service worker e mostra o convite — faixa
   dispensável no mobile (botão Instalar no Android/Chrome via

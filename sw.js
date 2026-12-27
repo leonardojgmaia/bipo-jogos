@@ -1,6 +1,6 @@
 /* Service worker da Guilda: página rede-primeiro (jogo do dia aparece
    na hora), CSS/JS com ?v= em cache pela versão, /api/* nunca em cache. */
-const CACHE='guilda-v20261227b';
+const CACHE='guilda-v20261227k';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -10,7 +10,8 @@ self.addEventListener('fetch',e=>{
     e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(k=>k.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/'))));
     return;
   }
-  if(u.search.includes('v=')||/\.(css|js|svg|webmanifest)$/.test(u.pathname)){
+  if(u.pathname.endsWith('.webmanifest')){e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>caches.match(e.request)));return;}
+  if(u.search.includes('v=')||/\.(css|js|svg)$/.test(u.pathname)){
     e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const c=resp.clone();caches.open(CACHE).then(k=>k.put(e.request,c));return resp})));
   }
 });
