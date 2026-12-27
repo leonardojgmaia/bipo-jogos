@@ -29,6 +29,15 @@ acessa; **Jogador** é para o futuro login no site principal (ainda não existe)
 5. **Jogadores** — mais/menos engajado; primeiro/último jogo lado a lado e
    primeiro registro.
 6. **Usuários** — ver [usuarios.md](usuarios.md).
+7. **Publicidade** — vídeo e texto do status de cada jogo (compartilhar,
+   copiar, baixar); arquivos em `publicidade/` em base64 (`.b64`).
+8. **Gráfica** — downloads da propaganda impressa e digital (cartão, A4, A3,
+   status vertical, banners animados e código HTML para outros sites);
+   arquivos em `grafica/` em base64 (`.b64`), lista em `js/grafica.js`.
+   Os GIFs são servidos por `api/propaganda.js`
+   (`?banner=728x90` ou `?banner=300x250`) para o código colado em outro
+   site apontar para a própria Guilda.
+9. **Atualizações** — histórico técnico completo; **Estado** — estado atual.
 
 Toda ordenação é simétrica: recente/antigo, A–Z/Z–A, mais/menos pontos,
 mais/menos jogados/engajado. Cards mobile com rótulos aproveitando o espaço e

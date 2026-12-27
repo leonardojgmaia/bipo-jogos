@@ -388,7 +388,7 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 function aba(qual){
-  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade'],['abaAtualizacoes','vistaAtualizacoes','atualizacoes'],['abaEstado','vistaEstado','estado']]
+  [['abaDashboard','vistaDashboard','dashboard'],['abaMensagens','vistaMensagens','mensagens'],['abaRanking','vistaRanking','ranking'],['abaJogos','vistaJogos','jogos'],['abaJogadores','vistaJogadores','jogadores'],['abaUsuarios','vistaUsuarios','usuarios'],['abaPublicidade','vistaPublicidade','publicidade'],['abaGrafica','vistaGrafica','grafica'],['abaAtualizacoes','vistaAtualizacoes','atualizacoes'],['abaEstado','vistaEstado','estado']]
   .forEach(([a,v,n])=>{$(a).setAttribute('aria-selected',qual===n);$(v).classList.toggle('oculto',qual!==n)});
 }
 $('abaDashboard').addEventListener('click',()=>aba('dashboard'));
@@ -398,6 +398,7 @@ $('abaJogos').addEventListener('click',()=>aba('jogos'));
 $('abaJogadores').addEventListener('click',()=>aba('jogadores'));
 $('abaUsuarios').addEventListener('click',()=>aba('usuarios'));
 $('abaPublicidade').addEventListener('click',()=>aba('publicidade'));
+$('abaGrafica').addEventListener('click',()=>aba('grafica'));
 $('abaAtualizacoes').addEventListener('click',()=>aba('atualizacoes'));
 $('abaEstado').addEventListener('click',()=>aba('estado'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
@@ -416,7 +417,7 @@ $('logoTopo').addEventListener('click',()=>{
     abasEl.scrollTo({left:0,behavior:comportamento});
   }
   scrollTo({top:0,behavior:comportamento});
-  document.querySelectorAll('.rolagem,.dash-grade,.pub-grade,.atu-tempo,.atu-estado,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
+  document.querySelectorAll('.rolagem,.dash-grade,.pub-grade,.graf-grade,.atu-tempo,.atu-estado,#loginCard').forEach(el=>el.scrollTo({top:0,behavior:comportamento}));
 });
 
 
@@ -531,6 +532,51 @@ $('pubBusca').addEventListener('input',renderPublicidade);
 $('pubOrdem').addEventListener('change',renderPublicidade);
 $('pubLimpar').addEventListener('click',()=>{$('pubBusca').value='';renderPublicidade();$('pubBusca').focus()});
 renderPublicidade();
+
+/* Gráfica: downloads da propaganda impressa e digital (lista em
+   js/grafica.js, arquivos .b64 em grafica/). Reaproveita a
+   decodificação base64 da Publicidade. */
+function renderGrafica(){
+  const termo=($('grafBusca').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  $('grafLimpar').classList.toggle('oculto',!termo);
+  const tipo=$('grafTipo').value;
+  const lista=(window.GRAFICA||[]).filter(g=>(!tipo||g.tipo===tipo)&&(!termo||(g.nome+' '+g.meta).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(termo)));
+  $('grafTotal').textContent=lista.length+(lista.length===1?' arquivo':' arquivos');
+  $('grafVazio').classList.toggle('oculto',lista.length>0);
+  const icBaixar='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>';
+  $('grafGrade').innerHTML=lista.map(g=>'<article class="pub-card graf-card">'
+    +(g.codigo
+      ?'<div class="graf-midia graf-codigo" aria-hidden="true"><span>&lt;/&gt;</span><small>&lt;a href="…?utm_source=parceiro"&gt;<br>&lt;img src="banner.gif"&gt; &lt;/a&gt;</small></div>'
+      :'<div class="graf-midia"><img class="graf-mini" data-mini="'+esc(g.miniatura)+'" data-mime="'+esc(g.mime==='image/gif'?'image/gif':'image/jpeg')+'" alt="Prévia de '+esc(g.nome)+'"></div>')
+    +'<div class="graf-nome">'+esc(g.nome)+'</div>'
+    +'<small class="graf-meta">'+esc(g.meta)+'</small>'
+    +(g.codigo
+      ?'<button type="button" class="graf-copiar">'+icBaixar+'<span>'+esc(g.botao)+'</span></button>'
+      :'<button type="button" class="graf-baixar" data-arquivo="'+esc(g.arquivo)+'" data-mime="'+esc(g.mime)+'" data-nome="'+esc(g.arquivo.split('/').pop().replace(/\.b64$/,''))+'">'+icBaixar+'<span>'+esc(g.botao)+'</span></button>')
+    +'</article>').join('');
+  $('grafGrade').querySelectorAll('.graf-mini').forEach(img=>{
+    pubBlobUrl(img.dataset.mini,img.dataset.mime).then(u=>{img.src=u}).catch(()=>{});
+  });
+  $('grafGrade').querySelectorAll('.graf-baixar').forEach(b=>b.addEventListener('click',async()=>{
+    const rotulo=b.querySelector('span'),original=rotulo.textContent;
+    b.disabled=true;rotulo.textContent='Preparando…';
+    try{
+      const url=await pubBlobUrl(b.dataset.arquivo,b.dataset.mime);
+      const a=document.createElement('a');a.href=url;a.download=b.dataset.nome;a.click();
+      rotulo.textContent=original;
+    }catch(e){rotulo.textContent='Tentar de novo'}
+    b.disabled=false;
+  }));
+  $('grafGrade').querySelectorAll('.graf-copiar').forEach(b=>b.addEventListener('click',async()=>{
+    await pubCopiarTexto(window.GRAFICA_CODIGO||'');
+    const rotulo=b.querySelector('span');rotulo.textContent='Código copiado!';
+    setTimeout(()=>{rotulo.textContent='Copiar código'},1800);
+  }));
+}
+$('grafBusca').addEventListener('input',renderGrafica);
+$('grafTipo').addEventListener('change',renderGrafica);
+$('grafLimpar').addEventListener('click',()=>{$('grafBusca').value='';renderGrafica();$('grafBusca').focus()});
+renderGrafica();
 
 window.__controlePronto=true;
 
