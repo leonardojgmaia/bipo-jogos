@@ -696,6 +696,8 @@ body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
 .pwa-faixa:not(:has(.pwa-instalar)) .pwa-agora{margin-left:auto}
 .pwa-btn{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;margin-left:8px}
 body.pseudo-fs .pwa-faixa,body.pseudo-fs .pwa-btn,body.pseudo-fs .pwa-rodape{display:none}
-.pwa-rodape{background:none;box-shadow:none;border:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.pwa-rodape{background:none;box-shadow:none;border:none;color:var(--gold);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:0}
+.pwa-rodape:hover,.pwa-rodape:focus-visible{text-decoration:underline}
+body.dia .pwa-rodape{color:#8a5a00}
 @media(min-width:641px){.pwa-faixa{display:none}}
 @media(max-width:640px){.pwa-btn{display:none}}
