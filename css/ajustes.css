@@ -683,7 +683,7 @@ body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
 .panel:focus{outline:none}
 
 /* App instalável (PWA): faixa creme dispensável abaixo do menu no
-   mobile e botão amarelo na navegação do desktop; some em tela cheia.
+   mobile e botão amarelo "Instalar" na linha de cima do desktop, entre Sair e Administrador; some em tela cheia.
    No mobile são duas linhas (escudo+texto; botões à direita) para o
    texto não quebrar palavra por linha nem ficar sob os botões. */
 .pwa-faixa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px auto 0;width:min(1100px,calc(100% - 24px));box-sizing:border-box;background:#fff6dd;color:#3a2a08;border:2px solid rgba(245,197,66,.8);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -694,7 +694,9 @@ body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
 .pwa-instalar{flex:none;margin-left:auto;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:800;white-space:nowrap;cursor:pointer}
 .pwa-agora{flex:none;background:none;box-shadow:none;color:#6f4700;font-size:.9rem;font-weight:700;white-space:nowrap;cursor:pointer;padding:8px 6px}
 .pwa-faixa:not(:has(.pwa-instalar)) .pwa-agora{margin-left:auto}
-.pwa-btn{background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;margin-left:8px}
+.pwa-btn{font-family:Cinzel,Georgia,serif;font-size:.85rem;font-weight:800;padding:6px 12px;white-space:nowrap;flex-shrink:0;height:38px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:2px solid transparent;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);cursor:pointer;box-sizing:border-box}
+.pwa-btn:hover,.pwa-btn:focus-visible{border-color:#8a5a00}
+@media(min-width:641px) and (max-width:1100px){.pwa-btn{padding:4px 9px;font-size:.8rem}}
 body.pseudo-fs .pwa-faixa,body.pseudo-fs .pwa-btn,body.pseudo-fs .pwa-rodape{display:none}
 .pwa-rodape{display:block;margin:2px auto 0;background:none;box-shadow:none;border:none;color:var(--gold);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:0}
 .pwa-rodape:hover,.pwa-rodape:focus-visible{text-decoration:underline}

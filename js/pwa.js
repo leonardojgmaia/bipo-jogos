@@ -1,6 +1,6 @@
 /* App instalável (PWA): registra o service worker e mostra o convite
    de instalar — faixa no mobile (Android com botão, iPhone com dica),
-   botão na navegação no desktop. "Agora não" esconde a faixa só até
+   botão "Instalar" na linha dos botões amarelos do desktop, entre Sair e Administrador. "Agora não" esconde a faixa só até
    o dia seguinte (24h) e, nesse meio-tempo, o link "Instalar a Guilda"
    continua acessível no rodapé. Some quando já está instalado/aberto
    como app e em tela cheia. */
@@ -26,10 +26,10 @@
     if(b)b.addEventListener('click',function(){instalar(d)});
   }
   function botaoDesktop(){
-    var nav=document.querySelector('header nav');if(!nav||document.querySelector('.pwa-btn'))return;
-    var b=document.createElement('button');b.type='button';b.className='pwa-btn';b.textContent='Instalar app';
+    var admin=document.getElementById('adminBtn');if(!admin||!admin.parentNode||document.querySelector('.pwa-btn'))return;
+    var b=document.createElement('button');b.type='button';b.className='pwa-btn';b.textContent='Instalar';
     b.addEventListener('click',function(){instalar(b)});
-    nav.appendChild(b);
+    admin.parentNode.insertBefore(b,admin);
   }
   /* Depois do "Agora não", instalar continua a um toque no rodapé. */
   function botaoRodape(){
