@@ -5,10 +5,15 @@ A Guilda pode ser instalada na tela inicial como aplicativo (nome curto
 
 - `manifest.webmanifest`: nome, `short_name`, `display: standalone`,
   `start_url`/`scope` na raiz (links diretos `?<jogo>` funcionam dentro
-  do app), cores `#17102b`.
+  do app), cores `#2c1f57`.
 - Ícones PNG (192, 512, maskable e apple-touch 180) servidos por
   `api/icone.js` (implementação em `js/api/icone.js`) decodificando
-  base64, porque o push do GitHub só aceita texto UTF-8.
+  base64, porque o push do GitHub só aceita texto UTF-8. O desenho
+  preenche o ícone: fundo roxo até a borda e escudo grande (mesmo
+  escudo/dado/estrela do favicon), maskable em tamanho cheio, sem
+  margem escura — conferido no recorte circular do Android. Ao trocar
+  o desenho, subir o `v=` das URLs dos ícones (manifesto e
+  apple-touch-icon) pra furar o cache.
 - `sw.js` (raiz, servido sem cache via `vercel.json`): HTML rede-primeiro
   com cache só de reserva offline — o jogo do dia aparece na hora;
   CSS/JS com `?v=` em cache pela versão; `/api/*` nunca em cache;
