@@ -9,9 +9,9 @@ A Guilda pode ser instalada na tela inicial como aplicativo (nome curto
 - Ícones PNG (192, 512, maskable e apple-touch 180) servidos por
   `api/icone.js` (implementação em `js/api/icone.js`) decodificando
   base64, porque o push do GitHub só aceita texto UTF-8. O desenho
-  preenche o ícone: fundo roxo até a borda e escudo grande (mesmo
-  escudo/dado/estrela do favicon), maskable em tamanho cheio, sem
-  margem escura — conferido no recorte circular do Android. Ao trocar
+  tem fundo roxo até a borda, sem margem escura, e o desenho
+  (mesmo escudo/dado/estrela do favicon) a 88% do tamanho, pra o
+  brasão não cortar nos recortes do Android. Ao trocar
   o desenho, subir o `v=` das URLs dos ícones (manifesto e
   apple-touch-icon) pra furar o cache.
 - `sw.js` (raiz, servido sem cache via `vercel.json`): HTML rede-primeiro
