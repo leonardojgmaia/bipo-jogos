@@ -5,11 +5,13 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.37.3',
+versao:'v0.38.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['24 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261226f'],
+chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227a'],
 dias:[
-{data:'26/12/2026',versao:'v0.37.3',atual:true,itens:[
+{data:'27/12/2026',versao:'v0.38.0',atual:true,itens:[
+['jogos','Colmeia (jogo do dia, rotina das 8h30): a abelha atira gotas de pólen coloridas (mel, rosa, azul e roxo, cada cor com símbolo próprio no favo) nos 38 favos pendurados no galho (5 fileiras em grade hexagonal 8/7, geradas sem grupo de 3 pronto e com viés de cor vizinha); arrastar mira com guia pontilhado e uma quicada na parede, soltar atira (setas + espaço/Enter no teclado), tocar na florzinha troca a gota pela próxima; juntar 3+ da mesma cor estoura (+10 por favo) e os favos que ficarem soltos caem nas flores (+20 cada); 20 gotas, cor sorteada só entre as presentes na colmeia; limpar rende bônus de +5 por gota restante, perder é acabar as gotas ou os favos descerem até a fileira 9 (linha das flores); fins Colmeia dourada!/Fim das gotas!/Colmeia cheia!. Simulação de 2.000 partidas: jogando bem vence ~43%, média ~640, máximo ~800; máximo teórico ~1.110, teto justo do porteiro 1.150 em TETOS (js/api/placar.js). Tesouro perdeu o Novo e voltou ao lugar alfabético (abas e biblioteca); Deserto entrou por último nos Em breve com capa dia/noite própria (fila: Geleira, Cometa, Deserto). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-colmeia no index, no controle.html e na página de Atualizações), pausaDefs, som (tema próprio), redesenharJogos do tema, rec colBest, doc docs/colmeia/README.md. Versão v0.38.0; cache 20261227a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (25 jogos, teto e regra da Colmeia, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).']]},
+{data:'26/12/2026',versao:'v0.37.3',itens:[
 ['publico','v0.37.3: cores dos avatares na versão do dia corrigidas a pedido do Leonardo — auditoria dos 24 avatares (dia x noite: pele/cabelo/roupa/fundo) mostrou o desenho certo (só o fundo muda: roxo escuro à noite, azul clarinho de dia), mas as regras globais de recoloracao de cenário do tema dia (css/tema-dia.css) atingiam os fills escuros do avatar e pintavam cabelo/roupa de azul clarinho (#a8ddff) e verde (#4e9e57) em 9 avatares: Bruxo homem/mulher, Goblin homem/mulher, Ladino homem, Lobisomem homem/mulher e Vampiro homem/mulher. Correção: regras de cenário escopadas para svg:not(.avatar-svg) e o SVG gerado por Avatares.svg ganhou a classe avatar-svg — cenário/capas seguem recolorindo de dia como antes, avatar mantém as cores do desenho nos dois temas (noite intacta). Entrada só nesta aba — página pública sem correções (só versão); cache 20261226f; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publico','v0.37.2: menu mobile sem scroll lateral a pedido do Leonardo — Jogar/Biblioteca/Placar/Em breve dividem a largura inteira em proporção ao texto (Biblioteca, o mais largo, fica com a maior fatia), com fonte, ícone e margens menores por faixa: até 359px fonte .64rem, ícone 11px, gap 2px e nav gap 3px (em 320px os botões ficam ~58/94/68/79px); 360–399px fonte .7rem, ícone 12px (em 360px ~64/104/76/88px); 400–640px fonte .76rem, ícone 13px (em 412px ~73/119/87/101px); overflow-x:hidden na nav mobile. Sobre/Apoie/Agradecimentos seguem botões redondos no topo mobile; desktop intacto. Entrada só nesta aba — página pública sem correções (só versão); cache 20261226e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Tesouro atualizado para a versão final v0.37.1 (todas as pás utilizáveis): gameplay refeito mostrando achar os 3 tesouros e continuar cavando atrás das 4 moedas até usar as 14 pás (870 pontos, pás 0 no fim) e narração regravada explicando a regra nova; mesmo texto do status (162 caracteres, link direto ?tesouro), abertura com imagem animada mantida (limite de vídeo por IA). Cópia comprimida (0,8 MB) e poster em base64 atualizados na aba Publicidade. Sem subida de versão (vídeo interno); cache 20261226d; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -140,7 +142,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -165,7 +167,8 @@ estado:[
 ['Moinho','60s; saco +50, 5º dourado +100; faixa desliza e estreita; máx. 1.000 (17 sacos).'],
 ['Natal','12 presentes; +50, dourado +100; máx. 700.'],
 ['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.'],
-['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.']]},
+['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.'],
+['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -180,8 +183,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261226f nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261227a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.37.3 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.38.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

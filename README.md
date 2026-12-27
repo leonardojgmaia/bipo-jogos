@@ -34,10 +34,12 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-22 | [Circo](docs/circo/README.md) | Equilibre-se na corda bamba contra o vento e atravesse a tenda |
 | 2026-12-23 | [Ponte](docs/ponte/README.md) | Segure para a tábua crescer, solte e atravesse o rio de pilar em pilar |
 | 2026-12-24 | [Moinho](docs/moinho/README.md) | Arraste em círculo, gire as pás na faixa verde e moa os sacos de trigo |
+| 2026-12-24 | [Natal](docs/natal/README.md) | Jogo extra de Natal: solte os presentes do trenó nas chaminés |
 | 2026-12-25 | [Vulcão](docs/vulcao/README.md) | Pule entre as saliências da encosta, fugindo da lava e das brasas, até a cratera |
 | 2026-12-26 | [Tesouro](docs/tesouro/README.md) | Cave nos montinhos do monte seguindo as pistas de quente e frio |
+| 2026-12-27 | [Colmeia](docs/colmeia/README.md) | Atire gotas de pólen e estoure os favos da mesma cor |
 
-Em breve: Colmeia (próximo), Geleira e Cometa.
+Em breve: Geleira (próximo), Cometa e Deserto.
 
 ## Estrutura
 
