@@ -703,3 +703,11 @@ body.pseudo-fs .pwa-faixa,body.pseudo-fs .pwa-btn,body.pseudo-fs .pwa-rodape{dis
 body.dia .pwa-rodape{color:#8a5a00}
 @media(min-width:641px){.pwa-faixa:not(.pwa-ios){display:none}}
 @media(max-width:640px){.pwa-btn{display:none}}
+
+/* App instalado no iPhone (standalone, status bar translúcida):
+   espaço no topo para câmera/bateria/horário não cobrirem os
+   botões — env(safe-area-inset-top) é 0 fora do entalhe
+   (Android/desktop/navegador), então nada muda lá. */
+header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+body.pseudo-fs #jogar>.tabs-wrap{top:calc(48px + env(safe-area-inset-top,0px))}
+body.pseudo-fs .panel.active{top:calc(112px + env(safe-area-inset-top,0px))}
