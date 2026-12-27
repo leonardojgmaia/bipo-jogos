@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.39.3',
+versao:'v0.39.4',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227g'],
+chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227h'],
 dias:[
-{data:'27/12/2026',versao:'v0.39.3',atual:true,itens:[
+{data:'27/12/2026',versao:'v0.39.4',atual:true,itens:[
+['publico','v0.39.4: link de instalar do rodapé corrigido a pedido do Leonardo — depois do Agora não aparecia um ponto separador junto do link; o separador foi removido, o link fica em linha própria no rodapé, sem sublinhado como os outros links, e o texto mudou de Instalar app para Instalar a Guilda. Entrada só nesta aba — página pública sem correções (só versão); cache 20261227h; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publico','v0.39.3: Instalar app do rodapé sem sublinhado a pedido do Leonardo, igual aos outros links do rodapé (dourado à noite, marrom de dia; sublinhado só no hover/foco, como os demais). Entrada só nesta aba — página pública sem correções (só versão); cache 20261227g; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status da Colmeia corrigido a pedido do Leonardo: tela preta no começo era o fade-in da abertura com imagem animada (primeiro frame preto, ~0,5s até acender). Frames iniciais substituídos pela imagem já acesa com transição suave, mesmo gameplay, narração e texto; cópia comprimida (0,9 MB) e poster atualizados em base64 na Publicidade. Sem subida de versão (segue v0.39.2); cache 20261227f; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publico','v0.39.2: convite de instalar e tradução do Chrome corrigidos a pedido do Leonardo — (1) depois do Agora não a faixa nunca mais aparecia porque dispensar guardava 30 dias em localStorage (guilda-pwa-dispensado); agora esconde só por 24h (volta no dia seguinte) e, nesse meio-tempo, o botão Instalar app continua acessível no rodapé (Android instala direto, iPhone reabre a dica). (2) O site estava sendo traduzido pelo Chrome: o lang=pt-BR já estava certo nas quatro páginas e no manifesto, mas faltava a marcação de não traduzir, então o Chrome decidia pela detecção de idioma/configuração do navegador; adicionados translate=no + class=notranslate no html e meta google=notranslate nas quatro páginas. Entrada só nesta aba — página pública sem correções (só versão); cache 20261227e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],

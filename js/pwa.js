@@ -1,7 +1,7 @@
 /* App instalável (PWA): registra o service worker e mostra o convite
    de instalar — faixa no mobile (Android com botão, iPhone com dica),
    botão na navegação no desktop. "Agora não" esconde a faixa só até
-   o dia seguinte (24h) e, nesse meio-tempo, o botão "Instalar app"
+   o dia seguinte (24h) e, nesse meio-tempo, o link "Instalar a Guilda"
    continua acessível no rodapé. Some quando já está instalado/aberto
    como app e em tela cheia. */
 (function(){
@@ -36,9 +36,9 @@
     var rodape=document.querySelector('footer.rodape');
     if(!rodape||document.querySelector('.pwa-rodape'))return;
     if(!prompt&&!ehIOS)return;
-    var b=document.createElement('button');b.type='button';b.className='pwa-rodape';b.textContent='Instalar app';
+    var b=document.createElement('button');b.type='button';b.className='pwa-rodape';b.textContent='Instalar a Guilda';
     b.addEventListener('click',function(){if(prompt)instalar(b);else faixa(true)});
-    rodape.appendChild(document.createTextNode(' · '));rodape.appendChild(b);
+    rodape.appendChild(b);
   }
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();prompt=e;
