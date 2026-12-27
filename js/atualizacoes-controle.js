@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.39.1',
+versao:'v0.39.2',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227d'],
+chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227e'],
 dias:[
-{data:'27/12/2026',versao:'v0.39.1',atual:true,itens:[
+{data:'27/12/2026',versao:'v0.39.2',atual:true,itens:[
+['publico','v0.39.2: convite de instalar e tradução do Chrome corrigidos a pedido do Leonardo — (1) depois do Agora não a faixa nunca mais aparecia porque dispensar guardava 30 dias em localStorage (guilda-pwa-dispensado); agora esconde só por 24h (volta no dia seguinte) e, nesse meio-tempo, o botão Instalar app continua acessível no rodapé (Android instala direto, iPhone reabre a dica). (2) O site estava sendo traduzido pelo Chrome: o lang=pt-BR já estava certo nas quatro páginas e no manifesto, mas faltava a marcação de não traduzir, então o Chrome decidia pela detecção de idioma/configuração do navegador; adicionados translate=no + class=notranslate no html e meta google=notranslate nas quatro páginas. Entrada só nesta aba — página pública sem correções (só versão); cache 20261227e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publico','v0.39.1: faixa Instalar do app (PWA) corrigida no Android a pedido do Leonardo (screenshot): o texto quebrava palavra por linha e os botões sobrepunham o texto porque escudo, texto, Instalar e Agora não disputavam a mesma linha. Agora a faixa mobile tem duas linhas — escudo+texto (título numa linha) e botões à direita, menores (.9rem, sem quebra) — cabendo em 320/360/412px, dia e noite; a dica do iPhone segue o mesmo desenho (Agora não à direita). Entrada só nesta aba — página pública sem correções (só versão); cache 20261227d; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status da Colmeia (rotina das 8h45): abertura com imagem cinematográfica animada (sem ferramenta de vídeo por IA neste ambiente — abertura pendente de refazer quando o limite renovar, junto das de Boliche, Pesca, Tirolesa, Balão, Foguete, Farol, Circo, Vulcão e Tesouro) + gameplay real fiel ao jogo publicado (38 favos em 5 fileiras, gotas de pólen das 4 cores com símbolo, estouros de 3+ favos e favos soltos caindo nas flores, 490 pontos em 9 gotas com 2 favos restantes) + narração em português contando a história, explicando como joga e desafiando; 25s, 720×1280, texto do status com link direto ?colmeia e 193 caracteres. Cópia comprimida (0,7 MB) e poster em base64 na aba Publicidade, entrada no topo da lista. Sem subida de versão (vídeo interno, segue v0.39.0); cache 20261227c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publico','App instalável (PWA) aprovado pelo Leonardo a partir de prévia: manifest.webmanifest (Guilda de Jogos, short_name Guilda, standalone, start_url/scope na raiz, links diretos ?<jogo> dentro do app, #17102b), ícones PNG 192/512/maskable/apple 180 via api/icone.js + js/api/icone.js em base64 (GitHub só UTF-8), sw.js rede-primeiro HTML, cache CSS/JS por ?v=, /api/* nunca em cache, vercel.json sw sem cache; js/pwa.js faixa mobile dispensável 30 dias (Android botão, iPhone dica), botão desktop, some instalado/fullscreen, /controle fora. Doc docs/projeto/pwa.md. Novidade pública v0.39.0; cache 20261227b; revisões: pública com ícone instalar, esta entrada, Estado cache/versão, Privacidade cache local sem dado novo.'],
@@ -186,8 +187,8 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261227d nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261227e nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
-['Versão','Atual v0.39.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.39.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

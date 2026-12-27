@@ -17,6 +17,6 @@ A Guilda pode ser instalada na tela inicial como aplicativo (nome curto
   dispensável no mobile (botão Instalar no Android/Chrome via
   `beforeinstallprompt`; dica Compartilhar → Adicionar à Tela de Início
   no iPhone/Safari) e botão "Instalar app" na navegação do desktop.
-  Dispensar guarda a escolha por 30 dias; o convite some quando o app
+  "Agora não" esconde a faixa por 24h (volta no dia seguinte) e o botão "Instalar app" fica no rodapé nesse meio-tempo; o convite some quando o app
   já está instalado/aberto como app e em tela cheia. O `/controle`
   fica fora do convite.

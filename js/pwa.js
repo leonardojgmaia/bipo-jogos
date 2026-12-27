@@ -1,16 +1,20 @@
 /* App instalável (PWA): registra o service worker e mostra o convite
    de instalar — faixa no mobile (Android com botão, iPhone com dica),
-   botão na navegação no desktop. Dispensar guarda por 30 dias; some
-   quando já está instalado/aberto como app e em tela cheia. */
+   botão na navegação no desktop. "Agora não" esconde a faixa só até
+   o dia seguinte (24h) e, nesse meio-tempo, o botão "Instalar app"
+   continua acessível no rodapé. Some quando já está instalado/aberto
+   como app e em tela cheia. */
 (function(){
   if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
   var instalado=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(instalado)return;
   var CHAVE='guilda-pwa-dispensado';
-  try{var t=+localStorage.getItem(CHAVE)||0;if(Date.now()-t<30*24*3600*1000)return}catch(e){}
+  var dispensado=false;
+  try{var t=+localStorage.getItem(CHAVE)||0;dispensado=Date.now()-t<24*3600*1000}catch(e){}
   var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
   var prompt=null;
-  function dispensar(el){try{localStorage.setItem(CHAVE,String(Date.now()))}catch(e){} if(el)el.remove()}
+  function dispensar(el){try{localStorage.setItem(CHAVE,String(Date.now()))}catch(e){} dispensado=true;if(el)el.remove();botaoRodape()}
+  function instalar(el){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){prompt=null;if(el)el.remove();var f=document.querySelector('.pwa-faixa');if(f)f.remove();var r=document.querySelector('.pwa-rodape');if(r)r.remove()})}
   function faixa(ios){
     if(document.querySelector('.pwa-faixa'))return;
     var d=document.createElement('div');d.className='pwa-faixa';
@@ -19,18 +23,28 @@
     if(header&&header.parentNode)header.parentNode.insertBefore(d,header.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
     d.querySelector('.pwa-agora').addEventListener('click',function(){dispensar(d)});
     var b=d.querySelector('.pwa-instalar');
-    if(b)b.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){prompt=null;d.remove()})});
+    if(b)b.addEventListener('click',function(){instalar(d)});
   }
   function botaoDesktop(){
     var nav=document.querySelector('header nav');if(!nav||document.querySelector('.pwa-btn'))return;
     var b=document.createElement('button');b.type='button';b.className='pwa-btn';b.textContent='Instalar app';
-    b.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){prompt=null;b.remove()})});
+    b.addEventListener('click',function(){instalar(b)});
     nav.appendChild(b);
+  }
+  /* Depois do "Agora não", instalar continua a um toque no rodapé. */
+  function botaoRodape(){
+    var rodape=document.querySelector('footer.rodape');
+    if(!rodape||document.querySelector('.pwa-rodape'))return;
+    if(!prompt&&!ehIOS)return;
+    var b=document.createElement('button');b.type='button';b.className='pwa-rodape';b.textContent='Instalar app';
+    b.addEventListener('click',function(){if(prompt)instalar(b);else faixa(true)});
+    rodape.appendChild(document.createTextNode(' · '));rodape.appendChild(b);
   }
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();prompt=e;
-    if(window.matchMedia('(max-width:640px)').matches)faixa(false);else botaoDesktop();
+    if(window.matchMedia('(max-width:640px)').matches){if(dispensado)botaoRodape();else faixa(false)}
+    else botaoDesktop();
   });
-  window.addEventListener('appinstalled',function(){var f=document.querySelector('.pwa-faixa');if(f)f.remove();var b=document.querySelector('.pwa-btn');if(b)b.remove()});
-  if(ehIOS&&window.matchMedia('(max-width:640px)').matches)faixa(true);
+  window.addEventListener('appinstalled',function(){var f=document.querySelector('.pwa-faixa');if(f)f.remove();var b=document.querySelector('.pwa-btn');if(b)b.remove();var r=document.querySelector('.pwa-rodape');if(r)r.remove()});
+  if(ehIOS&&window.matchMedia('(max-width:640px)').matches){if(dispensado)botaoRodape();else faixa(true)}
 })();
