@@ -645,7 +645,7 @@ body.dia .atu-dia::before{background:#8a5a00;box-shadow:0 0 0 3px rgba(138,90,0,
 .atu-pilula{display:inline-flex;align-items:center;gap:7px;flex:none;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:.92rem;color:var(--gold);border:1.5px solid rgba(255,210,63,.55);border-radius:999px;padding:3px 12px 3px 8px}
 body.dia .atu-pilula{color:#6f4700;border-color:rgba(138,90,0,.55)}
 .atu-pilula svg{width:22px;height:22px;flex:none}
-.atu-recurso>svg{width:24px;height:24px;flex:none;margin-top:1px}
+.atu-recurso>svg{width:24px;height:24px;flex:none;margin-top:1px;color:#f5c542}
 .atu-avatares{display:inline-flex;gap:4px;flex:none}
 .atu-avatares svg{width:34px;height:34px;border-radius:50%}
 @media(max-width:640px){
@@ -694,7 +694,7 @@ body.historia-modal .panel.active>*:not(.desc){pointer-events:none}
 .pwa-instalar{flex:none;margin-left:auto;background:linear-gradient(180deg,#ffe066,#f5c542);color:#26200a;border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:800;white-space:nowrap;cursor:pointer}
 .pwa-agora{flex:none;background:none;box-shadow:none;color:#6f4700;font-size:.9rem;font-weight:700;white-space:nowrap;cursor:pointer;padding:8px 6px}
 .pwa-faixa:not(:has(.pwa-instalar)) .pwa-agora{margin-left:auto}
-.pwa-btn{font-family:Cinzel,Georgia,serif;font-size:.85rem;font-weight:800;padding:6px 12px;white-space:nowrap;flex-shrink:0;height:38px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:2px solid transparent;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);cursor:pointer;box-sizing:border-box}
+.pwa-btn{gap:6px;font-family:Cinzel,Georgia,serif;font-size:.85rem;font-weight:800;padding:6px 12px;white-space:nowrap;flex-shrink:0;height:38px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe066,var(--gold));color:#26200a;border:2px solid transparent;border-radius:999px;box-shadow:0 4px 14px rgba(255,210,63,.35);cursor:pointer;box-sizing:border-box}
 .pwa-btn:hover,.pwa-btn:focus-visible{border-color:#8a5a00}
 @media(min-width:641px) and (max-width:1100px){.pwa-btn{padding:4px 9px;font-size:.8rem}}
 body.pseudo-fs .pwa-faixa,body.pseudo-fs .pwa-btn,body.pseudo-fs .pwa-rodape{display:none}

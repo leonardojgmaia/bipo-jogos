@@ -23,7 +23,7 @@ A Guilda pode ser instalada na tela inicial como aplicativo (nome curto
 - `js/pwa.js`: registra o service worker e mostra o convite — faixa
   dispensável no mobile (botão Instalar no Android/Chrome via
   `beforeinstallprompt`; dica Compartilhar → Adicionar à Tela de Início
-  no iPhone/Safari) e botão "Instalar" na linha dos botões amarelos do desktop, entre Sair e Administrador.
+  no iPhone/Safari) e botão "Instalar" com ícone SVG (`#i-instalar`) na linha dos botões amarelos do desktop, entre Sair e Administrador.
   "Agora não" esconde a faixa por 24h (volta no dia seguinte) e o link "Instalar a Guilda" fica no rodapé nesse meio-tempo; o convite some quando o app
   já está instalado/aberto como app e em tela cheia. O `/controle`
   fica fora do convite.

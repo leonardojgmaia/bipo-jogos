@@ -27,7 +27,7 @@
   }
   function botaoDesktop(){
     var admin=document.getElementById('adminBtn');if(!admin||!admin.parentNode||document.querySelector('.pwa-btn'))return;
-    var b=document.createElement('button');b.type='button';b.className='pwa-btn';b.textContent='Instalar';
+    var b=document.createElement('button');b.type='button';b.className='pwa-btn';b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-instalar"/></svg> <span class="btn-txt">Instalar</span>';
     b.addEventListener('click',function(){instalar(b)});
     admin.parentNode.insertBefore(b,admin);
   }
