@@ -11,13 +11,14 @@
   var CHAVE='guilda-pwa-dispensado';
   var dispensado=false;
   try{var t=+localStorage.getItem(CHAVE)||0;dispensado=Date.now()-t<24*3600*1000}catch(e){}
-  var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  /* iOS em qualquer navegador (Safari, Chrome/CriOS, Firefox/FxiOS — todos WebKit, Compartilhar funciona) e iPad com UA de Mac (toque). */
+  var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
   var prompt=null;
   function dispensar(el){try{localStorage.setItem(CHAVE,String(Date.now()))}catch(e){} dispensado=true;if(el)el.remove();botaoRodape()}
   function instalar(el){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){prompt=null;if(el)el.remove();var f=document.querySelector('.pwa-faixa');if(f)f.remove();var r=document.querySelector('.pwa-rodape');if(r)r.remove()})}
   function faixa(ios){
     if(document.querySelector('.pwa-faixa'))return;
-    var d=document.createElement('div');d.className='pwa-faixa';
+    var d=document.createElement('div');d.className='pwa-faixa'+(ios?' pwa-ios':'');
     d.innerHTML='<img src="favicon.svg" alt="" aria-hidden="true"><div class="pwa-txt"><strong>Instalar a Guilda</strong><span>'+(ios?'1. Toque em Compartilhar &rarr; 2. Adicionar à Tela de Início':'Jogue como app, direto da tela inicial')+'</span></div>'+(ios?'':'<button type="button" class="pwa-instalar">Instalar</button>')+'<button type="button" class="pwa-agora">Agora não</button>';
     var header=document.querySelector('header');
     if(header&&header.parentNode)header.parentNode.insertBefore(d,header.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
@@ -46,5 +47,5 @@
     else botaoDesktop();
   });
   window.addEventListener('appinstalled',function(){var f=document.querySelector('.pwa-faixa');if(f)f.remove();var b=document.querySelector('.pwa-btn');if(b)b.remove();var r=document.querySelector('.pwa-rodape');if(r)r.remove()});
-  if(ehIOS&&window.matchMedia('(max-width:640px)').matches){if(dispensado)botaoRodape();else faixa(true)}
+  if(ehIOS){if(dispensado)botaoRodape();else faixa(true)}
 })();
