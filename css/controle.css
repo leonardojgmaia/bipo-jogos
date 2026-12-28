@@ -452,3 +452,6 @@ body.dia .graf-codigo{color:#8a5a00}
 
 /* App instalado no iPhone: mesmo espaço de safe-area no topo. */
 header.topo{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+
+/* Login do controle no desktop: card estreito e centrado. */
+@media(min-width:641px){#loginCard{width:min(420px,100%);box-sizing:border-box;align-self:center}}

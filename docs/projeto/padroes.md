@@ -8,7 +8,9 @@ Padrões que valem para todos os jogos (não repetir nos docs de cada jogo):
   troféu e Tentar novamente; persiste ao trocar de jogo e voltar.
 - Contadores só com símbolo SVG + valor, sem label (gema = pontos, troféu =
   recorde, e um símbolo próprio para cada contador).
-- Pontuação sempre inteira.
+- Pontuação sempre inteira. Jogos novos (a partir de 2026-12-28) nascem com
+  pontuação máxima por volta de 2000, com o teto do porteiro justo logo acima
+  do máximo alcançável; jogos já lançados mantêm seus máximos e tetos.
 - Música própria via WebAudio e efeitos sonoros, com a escolha de som salva.
 - Versões dia e noite: capa própria de dia e de noite e cena do jogo nos dois
   temas; capas sempre com fundos diferentes entre si.

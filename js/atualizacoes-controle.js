@@ -7,9 +7,12 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.39.12',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261227q'],
+chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261228a'],
 dias:[
-{data:'27/12/2026',versao:'v0.39.12',atual:true,itens:[
+{data:'28/12/2026',versao:'v0.39.12',atual:true,itens:[
+['controle','Login do /controle mais estreito no desktop a pedido do Leonardo (screenshot): #loginCard com largura de 420px e centrado em telas a partir de 641px (css/controle.css); mobile intacto e dia/noite no mesmo padrão. Interno/controle: sem subida de versão pública (segue v0.39.12); cache 20261228a; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
+]},
+{data:'27/12/2026',versao:'v0.39.12',itens:[
 ['publico','v0.39.12: app instalado no iPhone — botões do topo ficavam embaixo da câmera/bateria/horário (status bar translúcida com viewport-fit=cover). Correção: header com padding-top calc(8px + env(safe-area-inset-top)) em css/ajustes.css (e header.topo em css/controle.css, com viewport-fit=cover também no controle.html); tela cheia simulada desce abas/painel pelo mesmo inset. Fora do entalhe o inset é 0, então Android/desktop/navegador não mudam. Entrada só nesta aba — página pública sem correções (só versão); cache 20261227q; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['controle','Aba Gráfica no /controle, aprovada pelo Leonardo a partir de prévia: downloads da propaganda impressa e digital para ele recuperar quando precisar — cartão frente/verso (90×50 mm), banner A4 (210×297 mm) e A3 (297×420 mm) em PDF CMYK 300 dpi com sangria de 3 mm, status vertical PNG 1080×1920, banners animados GIF 728×90 e 300×250 e card Copiar código (HTML clicável com UTM por parceiro). Arquivos em base64 texto (.b64) em grafica/ (push do GitHub só aceita UTF-8, igual à Publicidade), lista em js/grafica.js, miniaturas JPG pequenas em .b64 pra aba abrir rápido; busca por Arquivo e filtro Todos/Impressos/Digital, grade 4 por linha no desktop rolando por dentro e 1 por linha no mobile. Os GIFs também são servidos por api/propaganda.js + js/api/propaganda.js (?banner=728x90 ou 300x250, image/gif), pra o código colado em outro site apontar pra própria Guilda e nunca quebrar. Chamada principal das peças: ranking, grátis sem baixar nada e missões rápidas; crédito numa linha só (Criado e mantido por Leonardo Maia) e Muitos jogos em vez de número, pra não datar. Interno: sem subida de versão pública (segue v0.39.11); cache 20261227p; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado atualizado (cache, versão e Gráfica) e Privacidade sem mudança de dados (só cache).'],
 ['publico','v0.39.11: área de instalação não aparecia no iPhone do Leonardo — causa: js/pwa.js excluía Chrome/Firefox no iOS (crios|fxios) da detecção e só mostrava a faixa até 640px (css/ajustes.css escondia .pwa-faixa acima disso), então iPhone em navegador não-Safari, deitado ou iPad com UA de Mac ficava sem faixa e sem link no rodapé. Correção: detecção iOS em qualquer navegador (todos WebKit, Compartilhar → Adicionar à Tela de Início funciona) + Macintosh com toque (iPad), faixa .pwa-ios visível em qualquer largura e rodapé Instalar a Guilda idem após o Agora não (24h). Entrada só nesta aba — página pública sem correções (só versão); cache 20261227o; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
@@ -199,7 +202,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261227q nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261228a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
 ['Versão','Atual v0.39.12 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
