@@ -89,6 +89,10 @@ const pausaDefs={
     pausar:()=>{colPaused=true;colMirando=false},
     continuar:()=>{colPaused=false;colLast=performance.now();
       const gen=colGen;requestAnimationFrame(t=>colLoop(t,gen))}},
+  geleira:{start:'gelStart',tema:'geleira',rodando:()=>gelOn&&!gelPaused,
+    pausar:()=>{gelPaused=true;gelToque=null},
+    continuar:()=>{gelPaused=false;gelLast=performance.now();
+      const gen=gelGen;requestAnimationFrame(t=>gelLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

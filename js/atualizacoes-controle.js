@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.39.12',
+versao:'v0.40.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['25 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261228a'],
+chips:['26 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261228b'],
 dias:[
-{data:'28/12/2026',versao:'v0.39.12',atual:true,itens:[
+{data:'28/12/2026',versao:'v0.40.0',atual:true,itens:[
+['jogos','Geleira (jogo do dia, rotina das 8h30): o pinguim de cachecol roxo desliza numa grade de gelo 7×9 (canvas 320×403) — deslizar o dedo/mouse ou setas faz ele escorregar em linha reta até bater num dos 10 blocos de gelo ou na borda, coletando os peixes do caminho (deslizar já encostado não gasta deslize); tabuleiro fixo desenhado à mão, iglu no canto superior direito com bandeirinha da guilda; 12 peixes × 100, chegar ao iglu +500, bônus de +25 por deslize restante, 20 deslizes; fins Chegou ao iglu!/Gelo rachado!. Solver BFS sobre posição+peixes coletados provou a rota perfeita em 8 deslizes (direita, cima, esquerda, cima, direita, baixo, direita, cima), então o máximo real é 1.200 + 500 + 12×25 = 2.000 (regra nova de máximo por volta de 2.000) e o teto justo do porteiro é 2.050 em TETOS (js/api/placar.js). Animação suave do deslize com rastro e spray de gelo, aurora à noite e sol de dia, contadores com símbolos próprios i-peixe e i-deslize. Colmeia perdeu o Novo e voltou ao lugar alfabético (abas e biblioteca); Sino entrou por último nos Em breve com capa dia/noite própria (fila: Cometa, Deserto, Sino). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-geleira no index, no controle.html e na página de Atualizações), pausaDefs, som (tema próprio e efeito gelo), redesenharJogos do tema, rec gelBest, doc docs/geleira/README.md. Versão v0.40.0; cache 20261228b; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (26 jogos, teto e regra da Geleira, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).'],
 ['controle','Login do /controle mais estreito no desktop a pedido do Leonardo (screenshot): #loginCard com largura de 420px e centrado em telas a partir de 641px (css/controle.css); mobile intacto e dia/noite no mesmo padrão. Interno/controle: sem subida de versão pública (segue v0.39.12); cache 20261228a; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
 ]},
 {data:'27/12/2026',versao:'v0.39.12',itens:[
@@ -161,7 +162,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -187,7 +188,8 @@ estado:[
 ['Natal','12 presentes; +50, dourado +100; máx. 700.'],
 ['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.'],
 ['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.'],
-['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.']]},
+['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.'],
+['Geleira','Grade de gelo 7×9 fixa; deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -202,9 +204,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261228a nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261228b nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.39.12 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.40.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

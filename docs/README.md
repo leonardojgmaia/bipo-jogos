@@ -1,6 +1,6 @@
 # Documentação da Guilda de Jogos
 
-## Jogos (25)
+## Jogos (26)
 
 Um jogo novo por dia, mecânica realmente diferente a cada vez. O jogo do dia entra
 primeiro nas abas e na biblioteca com a marca **Novo** e a página abre nele; os
@@ -33,9 +33,10 @@ demais ficam em ordem alfabética.
 | Vulcão | 2026-12-25 | [vulcao](vulcao/README.md) |
 | Tesouro | 2026-12-26 | [tesouro](tesouro/README.md) |
 | Colmeia | 2026-12-27 | [colmeia](colmeia/README.md) |
+| Geleira | 2026-12-28 | [geleira](geleira/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Geleira (próximo),
-Cometa, Deserto — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Cometa (próximo),
+Deserto, Sino — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto

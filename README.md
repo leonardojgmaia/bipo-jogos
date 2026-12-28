@@ -38,8 +38,9 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-25 | [Vulcão](docs/vulcao/README.md) | Pule entre as saliências da encosta, fugindo da lava e das brasas, até a cratera |
 | 2026-12-26 | [Tesouro](docs/tesouro/README.md) | Cave nos montinhos do monte seguindo as pistas de quente e frio |
 | 2026-12-27 | [Colmeia](docs/colmeia/README.md) | Atire gotas de pólen e estoure os favos da mesma cor |
+| 2026-12-28 | [Geleira](docs/geleira/README.md) | Deslize o pinguim pelo gelo, junte os peixes e pare no iglu |
 
-Em breve: Geleira (próximo), Cometa e Deserto.
+Em breve: Cometa (próximo), Deserto e Sino.
 
 ## Estrutura
 
