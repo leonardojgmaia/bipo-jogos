@@ -9,9 +9,9 @@ function hoseTarget(){
 }
 function hoseResetDogs(){
   dogs=[
-    {x:42,y:52,c:'#ffffff',ear:'#d9d9d9',sp:50,sep:52+Math.random()*26,flip:1},
-    {x:278,y:48,c:'#d99a4e',ear:'#a86a28',sp:56,sep:52+Math.random()*26,flip:-1},
-    {x:160,y:40,c:'#c47f35',ear:'#8a5518',sp:62,sep:52+Math.random()*26,flip:1}];
+    {x:36+Math.random()*70,y:42+Math.random()*26,c:'#ffffff',ear:'#d9d9d9',sp:50,sep:52+Math.random()*26,flip:1},
+    {x:220+Math.random()*64,y:40+Math.random()*26,c:'#d99a4e',ear:'#a86a28',sp:56,sep:52+Math.random()*26,flip:-1},
+    {x:120+Math.random()*80,y:36+Math.random()*24,c:'#c47f35',ear:'#8a5518',sp:62,sep:52+Math.random()*26,flip:1}];
 }
 function drawDog(d,t){
   const wag=Math.sin(t/90+d.x)*0.5;

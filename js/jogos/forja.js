@@ -1,6 +1,6 @@
 /* Forja — martele a espada no ritmo certo */
 const fcv=$('forgeCanvas'),fctx=fcv.getContext('2d');
-let forjaPts=0,forjaHits=0,forjaPos=0,forjaDir=1,forjaOn=false,forjaPaused=false,forjaGen=0,forjaLast=0,forjaFx=null,forjaSpark=[];
+let forjaPts=0,forjaHits=0,forjaPos=0,forjaDir=1,forjaAlvo=0.5,forjaOn=false,forjaPaused=false,forjaGen=0,forjaLast=0,forjaFx=null,forjaSpark=[];
 const FORJA_TOTAL=10;
 function drawForge(t){
   const dia=window.temaDia;
@@ -48,8 +48,8 @@ function drawForge(t){
   /* barra do ritmo */
   fctx.fillStyle=dia?'rgba(255,246,221,.9)':'rgba(23,16,43,.85)';
   fctx.beginPath();fctx.roundRect(24,336,272,34,17);fctx.fill();
-  fctx.fillStyle='#f59e42';fctx.fillRect(24+272*0.36,336,272*0.28,34);
-  fctx.fillStyle='#2f9e5f';fctx.fillRect(24+272*0.455,336,272*0.09,34);
+  fctx.fillStyle='#f59e42';fctx.fillRect(24+272*(forjaAlvo-0.14),336,272*0.28,34);
+  fctx.fillStyle='#2f9e5f';fctx.fillRect(24+272*(forjaAlvo-0.045),336,272*0.09,34);
   const mx=24+forjaPos*272;
   fctx.fillStyle='#e2543e';
   fctx.beginPath();fctx.moveTo(mx,328);fctx.lineTo(mx+11,344);fctx.lineTo(mx-11,344);fctx.closePath();fctx.fill();
@@ -93,13 +93,14 @@ function forjaLoop(t,gen){
 }
 function martela(){
   if(!forjaOn||forjaPaused)return;
-  const dist=Math.abs(forjaPos-0.5);
+  const dist=Math.abs(forjaPos-forjaAlvo);
   let ganho,txt;
   if(dist<=0.045){ganho=50;txt='Perfeito! +50';som.fx('perfeito')}
   else if(dist<=0.14){ganho=25;txt='Bom! +25';som.fx('pedra')}
   else if(dist<=0.28){ganho=10;txt='+10';som.fx('pedra')}
   else{ganho=0;txt='Fora do ritmo!';som.fx('erro')}
   forjaPts+=ganho;forjaHits++;
+  forjaAlvo=0.28+Math.random()*0.44; /* zona sorteada a cada martelada */
   forjaFx={at:performance.now(),txt};
   for(let i=0;i<16;i++)forjaSpark.push({x:150+Math.random()*40,y:222,
     vx:(Math.random()-0.5)*260,vy:-60-Math.random()*180,r:1.6+Math.random()*2.6,vida:0.9});
@@ -110,7 +111,7 @@ function martela(){
   }
 }
 function startForja(){
-  forjaPts=0;forjaHits=0;forjaPos=0;forjaDir=1;forjaOn=true;forjaPaused=false;forjaFx=null;forjaSpark=[];
+  forjaPts=0;forjaHits=0;forjaPos=Math.random();forjaDir=Math.random()<.5?-1:1;forjaAlvo=0.28+Math.random()*0.44;forjaOn=true;forjaPaused=false;forjaFx=null;forjaSpark=[];
   $('forjaOverlay').classList.add('hide');
   forjaHud();forjaLast=performance.now();
   const gen=++forjaGen;

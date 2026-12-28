@@ -11,6 +11,10 @@ Padrões que valem para todos os jogos (não repetir nos docs de cada jogo):
 - Pontuação sempre inteira. Jogos novos (a partir de 2026-12-28) nascem com
   pontuação máxima por volta de 2000, com o teto do porteiro justo logo acima
   do máximo alcançável; jogos já lançados mantêm seus máximos e tetos.
+- Fase sorteada a cada partida (regra de 2026-12-28): nenhum jogo pode
+  ser sempre a mesma fase — layout, posições, ordem ou fase inicial mudam
+  a cada Começar, sem mudar pontuação/máximo dos jogos já lançados e
+  sempre com solução garantida quando houver tabuleiro.
 - Música própria via WebAudio e efeitos sonoros, com a escolha de som salva.
 - Versões dia e noite: capa própria de dia e de noite e cena do jogo nos dois
   temas; capas sempre com fundos diferentes entre si.

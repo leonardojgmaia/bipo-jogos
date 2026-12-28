@@ -2,15 +2,19 @@
    direção, ele escorrega em linha reta até bater num bloco de gelo
    ou na borda, coletando os peixes do caminho. São 12 peixes e o
    iglu no canto de cima, com 20 deslizes para chegar em casa.
-   Tabuleiro fixo desenhado à mão; a rota perfeita (12 peixes + iglu)
-   leva 8 deslizes, então o máximo é 1200 + 500 + 12×25 = 2000. */
+   Tabuleiro sorteado a cada partida (blocos e peixes mudam, nunca
+   repete o anterior): o gerador monta uma rota de 8 deslizes e só
+   aceita o tabuleiro se um solver BFS confirmar que a rota perfeita
+   (12 peixes + iglu) leva exatamente 8 deslizes — solução garantida
+   e máximo sempre 1200 + 500 + 12×25 = 2000. */
 const gelCv=$('gelCanvas'),gelCtx=gelCv.getContext('2d');
 const GEL_COLS=7,GEL_ROWS=9,GEL_CEL=38,GEL_X0=27,GEL_Y0=54;
 const GEL_DESLIZES=20,GEL_PEIXE=100,GEL_IGLU=500,GEL_BONUS=25;
 const GEL_INICIO=[0,8],GEL_CASA=[6,0];
-const GEL_BLOCOS=[[5,8],[4,4],[0,5],[1,1],[4,2],[3,7],[2,4],[5,1],[0,2],[2,7]];
-const GEL_PEIXES=[[1,8],[3,8],[4,7],[4,5],[2,5],[1,3],[2,2],[3,4],
+const GEL_BLOCOS_BASE=[[5,8],[4,4],[0,5],[1,1],[4,2],[3,7],[2,4],[5,1],[0,2],[2,7]];
+const GEL_PEIXES_BASE=[[1,8],[3,8],[4,7],[4,5],[2,5],[1,3],[2,2],[3,4],
   [3,6],[5,6],[6,3],[6,1]];
+let GEL_BLOCOS=GEL_BLOCOS_BASE,GEL_PEIXES=GEL_PEIXES_BASE,gelAssinatura='';
 let gelPts=0,gelRestam=GEL_DESLIZES,gelOn=false,gelPaused=false,
   gelGen=0,gelLast=0;
 let gelPos=GEL_INICIO.slice(),gelPx=null,gelPeixes=new Set(),
@@ -22,6 +26,124 @@ const gelCentro=(c,r)=>({x:GEL_X0+c*GEL_CEL+GEL_CEL/2,
   y:GEL_Y0+r*GEL_CEL+GEL_CEL/2});
 const gelBloqueado=(c,r)=>c<0||r<0||c>=GEL_COLS||r>=GEL_ROWS||
   GEL_BLOCOS.some(b=>b[0]===c&&b[1]===r);
+
+/* Gerador de tabuleiro: monta uma rota aleatória de 8 deslizes do
+   início ao iglu, espalha os 12 peixes pelo caminho, põe os blocos
+   que param cada deslize (mais blocos extras fora do caminho) e só
+   aceita se o BFS provar rota perfeita em exatamente 8 deslizes. */
+function gelMinimoPerfeito(blocos,peixes){
+  const conj=new Set(blocos.map(b=>b[0]+','+b[1]));
+  const indice=new Map(peixes.map((p,i)=>[p[0]+','+p[1],i]));
+  const cheio=(1<<peixes.length)-1;
+  /* transições pré-calculadas: destino e peixes de cada deslize */
+  const trans=[];
+  for(let r=0;r<GEL_ROWS;r++)for(let c=0;c<GEL_COLS;c++){
+    const lista=[];
+    for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      let x=c,y=r,m=0,moveu=false;
+      while(true){
+        const nx=x+dc,ny=y+dr;
+        if(nx<0||ny<0||nx>=GEL_COLS||ny>=GEL_ROWS||
+          conj.has(nx+','+ny))break;
+        x=nx;y=ny;moveu=true;
+        const i=indice.get(x+','+y);
+        if(i!==undefined)m|=1<<i;
+        if(x===GEL_CASA[0]&&y===GEL_CASA[1])break;
+      }
+      if(moveu)lista.push([y*GEL_COLS+x,m,
+        x===GEL_CASA[0]&&y===GEL_CASA[1]]);
+    }
+    trans.push(lista);
+  }
+  const inicio=GEL_INICIO[1]*GEL_COLS+GEL_INICIO[0];
+  const fila=[[inicio,0,0]];
+  const vistos=new Set([inicio+',0']);
+  for(let cab=0;cab<fila.length;cab++){
+    const [pos,mask,dist]=fila[cab];
+    if(dist>=8)continue;
+    for(const [dest,m,casa] of trans[pos]){
+      const nm=mask|m;
+      if(casa){if(nm===cheio)return dist+1;continue}
+      const chave=dest+','+nm;
+      if(!vistos.has(chave)){vistos.add(chave);
+        fila.push([dest,nm,dist+1])}
+    }
+  }
+  return -1;
+}
+function gelSortearTabuleiro(){
+  const embaralha=a=>{for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  for(let tentativa=0;tentativa<4000;tentativa++){
+    let pos=GEL_INICIO.slice(),prev=null;
+    const paradas=[],caminho=[];
+    let ok=true;
+    for(let i=0;i<7&&ok;i++){
+      const opcoes=[];
+      for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
+        if(prev&&(d[0]===-prev[0]&&d[1]===-prev[1]))continue;
+        if(prev&&d[0]===prev[0]&&d[1]===prev[1])continue;
+        for(let L=1;L<=8;L++){
+          const np=[pos[0]+d[0]*L,pos[1]+d[1]*L];
+          if(np[0]<0||np[1]<0||np[0]>=GEL_COLS||np[1]>=GEL_ROWS)break;
+          if(np[0]===GEL_CASA[0]&&np[1]===GEL_CASA[1])continue;
+          opcoes.push([d,L,np]);
+        }
+      }
+      embaralha(opcoes);
+      opcoes.sort((a,b)=>
+        Math.abs(a[2][0]-GEL_CASA[0])+Math.abs(a[2][1]-GEL_CASA[1])
+        +Math.random()*6-
+        (Math.abs(b[2][0]-GEL_CASA[0])+Math.abs(b[2][1]-GEL_CASA[1])
+        +Math.random()*6));
+      const [d,L,np]=opcoes[0];
+      const seg=[];
+      for(let k=1;k<=L;k++)seg.push([pos[0]+d[0]*k,pos[1]+d[1]*k]);
+      if(seg.some(s=>caminho.some(c=>c[0]===s[0]&&c[1]===s[1]))){ok=false;break}
+      caminho.push(...seg);paradas.push([np,d]);pos=np;prev=d;
+    }
+    if(!ok)continue;
+    if(pos[0]!==GEL_CASA[0]&&pos[1]!==GEL_CASA[1])continue;
+    const d=[Math.sign(GEL_CASA[0]-pos[0]),Math.sign(GEL_CASA[1]-pos[1])];
+    if(prev&&d[0]===-prev[0]&&d[1]===-prev[1])continue;
+    const L=Math.abs(GEL_CASA[0]-pos[0])+Math.abs(GEL_CASA[1]-pos[1]);
+    const seg=[];
+    for(let k=1;k<=L;k++)seg.push([pos[0]+d[0]*k,pos[1]+d[1]*k]);
+    if(seg.slice(0,-1).some(s=>caminho.some(c=>c[0]===s[0]&&c[1]===s[1])))
+      continue;
+    caminho.push(...seg);
+    const casas=caminho.filter(c=>!(c[0]===GEL_CASA[0]&&c[1]===GEL_CASA[1]));
+    if(casas.length<12)continue;
+    const peixes=embaralha(casas.slice()).slice(0,12);
+    const blocos=[];let ruim=false;
+    for(const [np,dd] of paradas){
+      const b=[np[0]+dd[0],np[1]+dd[1]];
+      if(b[0]>=0&&b[1]>=0&&b[0]<GEL_COLS&&b[1]<GEL_ROWS){
+        if(caminho.some(c=>c[0]===b[0]&&c[1]===b[1])||
+          (b[0]===GEL_INICIO[0]&&b[1]===GEL_INICIO[1])){ruim=true;break}
+        if(!blocos.some(x=>x[0]===b[0]&&x[1]===b[1]))blocos.push(b);
+      }
+    }
+    if(ruim)continue;
+    const livres=[];
+    for(let c=0;c<GEL_COLS;c++)for(let r=0;r<GEL_ROWS;r++){
+      if(caminho.some(x=>x[0]===c&&x[1]===r))continue;
+      if(c===GEL_INICIO[0]&&r===GEL_INICIO[1])continue;
+      if(blocos.some(x=>x[0]===c&&x[1]===r))continue;
+      livres.push([c,r]);
+    }
+    embaralha(livres);
+    while(blocos.length<10&&livres.length)blocos.push(livres.pop());
+    if(blocos.length!==10)continue;
+    const assinatura=blocos.map(b=>b.join(',')).sort().join(';')+'|'+
+      peixes.map(b=>b.join(',')).sort().join(';');
+    if(assinatura===gelAssinatura)continue;
+    if(gelMinimoPerfeito(blocos,peixes)!==8)continue;
+    GEL_BLOCOS=blocos;GEL_PEIXES=peixes;gelAssinatura=assinatura;
+    return;
+  }
+  GEL_BLOCOS=GEL_BLOCOS_BASE;GEL_PEIXES=GEL_PEIXES_BASE;
+}
 function gelHud(){
   $('gelPoints').textContent=gelPts;
   $('gelPeixes').textContent=gelPeixes.size+'/'+GEL_PEIXES.length;
@@ -322,6 +444,7 @@ function gelLoop(t,gen){
   requestAnimationFrame(tt=>gelLoop(tt,gen));
 }
 function gelComecar(){
+  gelSortearTabuleiro();
   gelPts=0;gelRestam=GEL_DESLIZES;gelPos=GEL_INICIO.slice();
   gelPx=gelCentro(GEL_INICIO[0],GEL_INICIO[1]);
   gelPeixes=new Set();gelDeslize=null;gelRastro=[];gelFx=[];

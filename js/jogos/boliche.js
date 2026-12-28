@@ -64,11 +64,11 @@ function bolPontuar(){
     if(bolJogada>=5){bolOn=false;const r=store.saveScore('boliche',bolPts);
       showEnd('Pista encerrada!',bolPts,r,()=>$('bolStart').click(),
       'Os pinos da guilda descansam até a próxima partida.','boliche');return}
-    bolJogada++;bolResetPinos();bolaX=160;bolaY=350;bolFase='mira';bolHud();
+    bolJogada++;bolResetPinos();bolaX=160;bolaY=350;bolFase='mira';bolMira=(Math.random()*2-1)*0.9;bolDir=Math.random()<.5?-1:1;bolHud();
   },1600);
 }
 function startBoliche(){
-  bolPts=0;bolJogada=1;bolOn=true;bolPaused=false;bolFase='mira';bolMira=0;bolDir=1;
+  bolPts=0;bolJogada=1;bolOn=true;bolPaused=false;bolFase='mira';bolMira=(Math.random()*2-1)*0.9;bolDir=Math.random()<.5?-1:1;
   bolaX=160;bolaY=350;bolResetPinos();bolHud();
   $('bolOverlay').classList.add('hide');
   bolGen++;bolLast=performance.now();const gen=bolGen;

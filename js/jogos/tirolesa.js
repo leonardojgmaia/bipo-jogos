@@ -14,13 +14,13 @@ function tirNovaDescida(){
   tirGemas=[];tirMorcegos=[];
   const padrao=[-26,16,30,-14,24,-30,12,30,-20,18,-8,26];
   for(let i=0;i<12;i++){
-    const p=0.08+i*0.075;
-    tirGemas.push({p,alt:padrao[(i+tirDescida*3)%12],pega:false});
+    const p=0.08+i*0.075+(Math.random()*0.04-0.02);
+    tirGemas.push({p,alt:padrao[Math.floor(Math.random()*12)],pega:false});
   }
   const qtd=2+tirDescida;
   for(let i=0;i<qtd;i++){
     tirMorcegos.push({p:0.2+i*(0.68/Math.max(1,qtd-1||1))+(Math.random()*0.04-0.02),
-      alt:[-24,26,-6,30,-28,10][i%6],fase:Math.random()*6,bateu:false});
+      alt:[-24,26,-6,30,-28,10][Math.floor(Math.random()*6)],fase:Math.random()*6,bateu:false});
   }
   tirMsg='Descida '+tirDescida+' — segure para frear!';tirMsgT=2.2;
 }
