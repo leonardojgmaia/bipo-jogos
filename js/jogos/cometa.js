@@ -5,7 +5,11 @@
    estrela do anel certo e desviando dos asteroides. São 3 voltas
    completas, cada uma mais rápida, até voltar ao observatório.
    Poeiras e asteroides sorteados a cada partida (nunca repete a
-   anterior), sempre com espaço para trocar de anel a tempo.
+   anterior), sempre com espaço para trocar de anel a tempo. O
+   asteroide fica na órbita volta após volta: só some se o cometa
+   bater nele (perdendo 1 vida); desviou, ele continua lá na
+   próxima volta. Entram 5 na 1ª volta, +1 na 2ª e +1 na 3ª
+   (5/6/7 ativos por volta).
    Máximo: 40 poeiras × 35 + 3 voltas × 150 + chegada 150 = 2000. */
 const cmtCv=$('cmtCanvas'),cmtCtx=cmtCv.getContext('2d');
 const CMT_CX=160,CMT_CY=215,CMT_ANEIS=[78,104,130];
@@ -22,15 +26,21 @@ const cmtVoltaAtual=()=>Math.min(CMT_VOLTAS,
 const cmtPos=(ang,raio)=>({x:CMT_CX+Math.cos(ang-Math.PI/2)*raio,
   y:CMT_CY+Math.sin(ang-Math.PI/2)*raio});
 
-/* Sorteio da partida: poeiras e asteroides de cada volta com ângulos
-   espaçados; poeira vizinha em anel distante exige ângulo maior para
-   dar tempo de trocar duas vezes, e asteroide nunca fica colado numa
-   poeira do mesmo anel (sempre dá para coletar sem bater). */
+/* Sorteio da partida: poeiras de cada volta com ângulos espaçados
+   (poeira vizinha em anel distante exige ângulo maior para dar
+   tempo de trocar duas vezes); asteroides cumulativos — 5 entram
+   na 1ª volta, +1 na 2ª e +1 na 3ª, e cada um PERMANECE na órbita
+   nas voltas seguintes até o cometa bater nele. Por isso um
+   asteroide novo confere distância das poeiras da volta em que
+   entra e de todas as seguintes: nunca a menos de 0,30 rad de uma
+   poeira do mesmo anel (tempo de sobra para trocar de anel entre
+   coletar e desviar, mesmo na volta mais rápida). */
 function cmtSortear(){
   const TAU=Math.PI*2;
   for(let tentativa=0;tentativa<600;tentativa++){
     const itens=[];
     let ok=true;
+    const poeirasPorVolta=[];
     for(let v=0;v<CMT_VOLTAS&&ok;v++){
       const poeiras=[];
       for(let t=0;t<300&&poeiras.length<CMT_POR_VOLTA[v];t++){
@@ -44,23 +54,36 @@ function cmtSortear(){
       }
       if(poeiras.length<CMT_POR_VOLTA[v]){ok=false;break}
       poeiras.sort((a,b)=>a.ang-b.ang);
-      const rochas=[];
-      for(let t=0;t<300&&rochas.length<CMT_ROCHAS[v];t++){
+      poeirasPorVolta.push(poeiras);
+      poeiras.forEach(p=>itens.push({total:v*TAU+p.ang,ang:p.ang,
+        anel:p.anel,tipo:'poeira',feito:false,
+        giro:Math.random()*TAU}));
+    }
+    if(!ok)continue;
+    const rochas=[];
+    for(let v=0;v<CMT_VOLTAS&&ok;v++){
+      const novas=CMT_ROCHAS[v]-(v?CMT_ROCHAS[v-1]:0);
+      let colocadas=0;
+      for(let t=0;t<600&&colocadas<novas;t++){
         const ang=0.7+Math.random()*(TAU-1.0);
         const anel=Math.floor(Math.random()*3);
         if(rochas.some(r=>Math.abs(r.ang-ang)<0.5))continue;
-        if(poeiras.some(p=>Math.abs(p.ang-ang)<0.16||
-          (p.anel===anel&&Math.abs(p.ang-ang)<0.44)))continue;
-        rochas.push({ang:ang,anel:anel});
+        let colado=false;
+        for(let u=v;u<CMT_VOLTAS&&!colado;u++)
+          colado=poeirasPorVolta[u].some(p=>
+            Math.abs(p.ang-ang)<0.05||
+            (p.anel===anel&&Math.abs(p.ang-ang)<0.30));
+        if(colado)continue;
+        rochas.push({ang:ang,anel:anel,voltaInicio:v});
+        colocadas++;
       }
-      if(rochas.length<CMT_ROCHAS[v]){ok=false;break}
-      poeiras.forEach(p=>itens.push({total:v*TAU+p.ang,anel:p.anel,
-        tipo:'poeira',feito:false,giro:Math.random()*TAU}));
-      rochas.forEach(r=>itens.push({total:v*TAU+r.ang,anel:r.anel,
-        tipo:'rocha',feito:false,giro:Math.random()*TAU,
-        tam:0.85+Math.random()*0.4}));
+      if(colocadas<novas)ok=false;
     }
     if(!ok)continue;
+    rochas.forEach(r=>itens.push({total:r.voltaInicio*TAU+r.ang,
+      ang:r.ang,voltaInicio:r.voltaInicio,anel:r.anel,tipo:'rocha',
+      feito:false,giro:Math.random()*TAU,
+      tam:0.85+Math.random()*0.4}));
     itens.sort((a,b)=>a.total-b.total);
     const assinatura=itens.map(i=>i.tipo[0]+i.anel+':'+
       i.total.toFixed(2)).join(';');
@@ -87,7 +110,7 @@ function cmtTrocarAnel(dir){
 function cmtAviso(txt){cmtMsg=txt;cmtMsgT=2.2}
 function cmtCruzar(item){
   const anelAgora=Math.round((cmtRaio-CMT_ANEIS[0])/26);
-  const p=cmtPos(item.total,CMT_ANEIS[item.anel]);
+  const p=cmtPos(item.ang,CMT_ANEIS[item.anel]);
   if(item.tipo==='poeira'){
     if(anelAgora!==item.anel)return;
     item.feito=true;cmtPoeiras++;cmtPts+=CMT_POEIRA;
@@ -288,15 +311,22 @@ function drawCmt(t){
     c.beginPath();c.arc(CMT_CX,CMT_CY,raio,0,7);c.stroke();
     c.setLineDash([]);
   });
-  /* itens da volta atual ainda à frente */
+  /* poeiras da volta atual ainda à frente; asteroides já entrados
+     ficam desenhados a volta inteira e nas seguintes (só somem ao
+     bater), mesmo atrás do cometa */
   const volta=cmtVoltaAtual()-1;
   cmtItens.forEach((item,i)=>{
     if(item.feito)return;
-    if(Math.floor(item.total/(Math.PI*2))!==volta)return;
-    if(item.total<cmtAng-0.12)return;
-    const p=cmtPos(item.total,CMT_ANEIS[item.anel]);
-    if(item.tipo==='poeira')cmtDesenharPoeira(c,p.x,p.y,now,i);
-    else cmtDesenharRocha(c,p.x,p.y,now,item);
+    if(item.tipo==='poeira'){
+      if(Math.floor(item.total/(Math.PI*2))!==volta)return;
+      if(item.total<cmtAng-0.12)return;
+      const p=cmtPos(item.ang,CMT_ANEIS[item.anel]);
+      cmtDesenharPoeira(c,p.x,p.y,now,i);
+    }else{
+      if(volta<item.voltaInicio)return;
+      const p=cmtPos(item.ang,CMT_ANEIS[item.anel]);
+      cmtDesenharRocha(c,p.x,p.y,now,item);
+    }
   });
   cmtDesenharPlaneta(c,dia,now);
   /* cometa (pisca enquanto invulnerável) */
@@ -338,8 +368,16 @@ function cmtLoop(t,gen){
     cmtRaio+=(alvo-cmtRaio)*Math.min(1,dt*11);
     if(Math.abs(alvo-cmtRaio)<0.4)cmtRaio=alvo;
     cmtItens.forEach(item=>{
-      if(!item.feito&&antes<item.total&&cmtAng>=item.total)
-        cmtCruzar(item);
+      if(item.feito)return;
+      if(item.tipo==='poeira'){
+        if(antes<item.total&&cmtAng>=item.total)cmtCruzar(item);
+      }else{
+        /* asteroide cruza em toda volta desde que entrou, até bater */
+        for(let v=item.voltaInicio;v<CMT_VOLTAS;v++){
+          const alvo=v*Math.PI*2+item.ang;
+          if(antes<alvo&&cmtAng>=alvo){cmtCruzar(item);break}
+        }
+      }
     });
     const voltaDepois=Math.floor(cmtAng/(Math.PI*2));
     if(!cmtFim&&voltaDepois>voltaAntes){

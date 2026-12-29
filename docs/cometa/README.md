@@ -14,7 +14,10 @@ observatório no topo do planeta. Poeiras de estrela e asteroides são
 sorteados a cada partida (nunca repete a anterior): a poeira vizinha
 em anel distante exige ângulo maior para dar tempo de trocar duas
 vezes, e asteroide nunca fica colado numa poeira do mesmo anel, então
-sempre dá para coletar sem bater. Cada poeira vale +35 (são 40),
+sempre dá para coletar sem bater. O asteroide permanece na órbita
+volta após volta — só some se o cometa bater nele; entram 5 na 1ª
+volta, +1 na 2ª e +1 na 3ª (5/6/7 ativos por volta). Cada poeira
+vale +35 (são 40),
 completar uma volta vale +150 e a chegada ao observatório vale +150,
 então o máximo é sempre 40×35 + 3×150 + 150 = 2000. Bater num
 asteroide tira 1 das 3 vidas, com invulnerabilidade curta; perder as

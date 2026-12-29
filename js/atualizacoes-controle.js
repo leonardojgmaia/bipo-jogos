@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.41.1',
+versao:'v0.41.2',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229b'],
+chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229c'],
 dias:[
-{data:'29/12/2026',versao:'v0.41.1',atual:true,itens:[
+{data:'29/12/2026',versao:'v0.41.2',atual:true,itens:[
+['jogos','v0.41.2: correção do Cometa a pedido do Leonardo (asteroides sumindo mesmo sem serem acertados): cada asteroide era sorteado para uma única volta e o desenho só mostrava os itens da volta atual à frente do cometa, então ao passar por ele em outro anel ele desaparecia. Agora o asteroide permanece na órbita volta após volta — desenhado a volta inteira, mesmo atrás do cometa, e cruzando em toda volta desde que entrou — e só some ao bater (perdendo 1 vida; invulnerável ou em outro anel, continua lá). Para não acumular dificuldade, o sorteio virou cumulativo: 5 asteroides entram na 1ª volta, +1 na 2ª e +1 na 3ª (5/6/7 ativos, como antes), e um asteroide novo confere distância das poeiras da volta em que entra e das seguintes, nunca colado em poeira do mesmo anel. Máximo 2.000 e teto 2.050 intactos; doc do Cometa atualizada. Entrada só nesta aba — página pública sem correções (só versão); cache 20261229c; revisões obrigatórias: Atualizações pública só versão, Estado revisado (regra do Cometa, cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['jogos','v0.41.1: correção do Cometa a pedido do Leonardo (não estava funcionando): o 1º frame podia vir com timestamp anterior ao clique, dt negativo deixava o ângulo negativo e no frame seguinte CMT_VEL[-1] virava NaN — cometa sumia e o loop morria congelado (dt agora limitado a >=0 e índice da velocidade protegido); além disso a troca de anel dependia só do pointerup — se o toque se perdesse (ex. toque duplo barrado), o clique não fazia nada; agora há reserva por clique sem duplicar o toque, e a faixa de mensagem não depende mais de roundRect. Também a área de jogo no desktop em janela baixa ficava cortada embaixo (piso de 380px na largura da stage em css/partidas.css): piso de 260px e reserva de altura menor, cabendo inteira sem rolagem. Máximo 2.000, teto 2.050 e sorteio intactos. Entrada só nesta aba — página pública sem correções (só versão); cache 20261229b; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['jogos','Cometa (jogo do dia, rotina das 8h30): o cometa gira sozinho em órbita ao redor do planeta do observatório (canvas 320×403) em 3 anéis (raios 78/104/130) — tocar dentro da órbita aproxima e fora afasta (deslizar p/ cima/baixo e setas também), com troca de anel suave e anel atual destacado em dourado. São 3 voltas cada vez mais rápidas (0,46/0,55/0,65 rad/s); poeiras e asteroides sorteados a cada partida (nunca repete a anterior; poeira vizinha em anel distante exige ângulo maior e asteroide nunca colado em poeira do mesmo anel, sempre dá para coletar sem bater). 40 poeiras × 35, volta completa +150, chegada ao observatório +150, máximo 1.400 + 450 + 150 = 2.000 (regra de máximo por volta de 2.000) e teto justo do porteiro 2.050 em TETOS (js/api/placar.js); asteroide tira 1 de 3 vidas com invulnerabilidade curta; fins Voltou ao observatório!/O cometa se apagou!. Noite com estrelas, nebulosa e lua; dia com sol e nuvens, sem lua nem estrelas. Contadores com símbolos próprios i-poeira e i-volta. Geleira perdeu o Novo e voltou ao lugar alfabético (abas e biblioteca); Trem entrou por último nos Em breve com capa dia/noite própria (fila: Deserto, Sino, Trem). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-cometa no index, no controle.html e na página de Atualizações), pausaDefs, som (tema próprio e efeito orbita), redesenharJogos do tema, rec cmtBest, doc docs/cometa/README.md. Versão v0.41.0; cache 20261229a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (27 jogos, teto e regra do Cometa, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).'],
 ]},
@@ -197,7 +198,7 @@ estado:[
 ['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.'],
 ['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.'],
 ['Geleira','Grade de gelo 7×9 sorteada a cada partida (BFS garante rota perfeita em 8 deslizes); deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.'],
-['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.']]},
+['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -212,9 +213,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261229b nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261229c nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.41.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.41.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};
