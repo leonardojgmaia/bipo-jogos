@@ -5,11 +5,14 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.40.1',
+versao:'v0.41.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['26 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261228e'],
+chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229a'],
 dias:[
-{data:'28/12/2026',versao:'v0.40.1',atual:true,itens:[
+{data:'29/12/2026',versao:'v0.41.0',atual:true,itens:[
+['jogos','Cometa (jogo do dia, rotina das 8h30): o cometa gira sozinho em órbita ao redor do planeta do observatório (canvas 320×403) em 3 anéis (raios 78/104/130) — tocar dentro da órbita aproxima e fora afasta (deslizar p/ cima/baixo e setas também), com troca de anel suave e anel atual destacado em dourado. São 3 voltas cada vez mais rápidas (0,46/0,55/0,65 rad/s); poeiras e asteroides sorteados a cada partida (nunca repete a anterior; poeira vizinha em anel distante exige ângulo maior e asteroide nunca colado em poeira do mesmo anel, sempre dá para coletar sem bater). 40 poeiras × 35, volta completa +150, chegada ao observatório +150, máximo 1.400 + 450 + 150 = 2.000 (regra de máximo por volta de 2.000) e teto justo do porteiro 2.050 em TETOS (js/api/placar.js); asteroide tira 1 de 3 vidas com invulnerabilidade curta; fins Voltou ao observatório!/O cometa se apagou!. Noite com estrelas, nebulosa e lua; dia com sol e nuvens, sem lua nem estrelas. Contadores com símbolos próprios i-poeira e i-volta. Geleira perdeu o Novo e voltou ao lugar alfabético (abas e biblioteca); Trem entrou por último nos Em breve com capa dia/noite própria (fila: Deserto, Sino, Trem). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-cometa no index, no controle.html e na página de Atualizações), pausaDefs, som (tema próprio e efeito orbita), redesenharJogos do tema, rec cmtBest, doc docs/cometa/README.md. Versão v0.41.0; cache 20261229a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (27 jogos, teto e regra do Cometa, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).'],
+]},
+{data:'28/12/2026',versao:'v0.40.1',itens:[
 ['publicidade','Vídeo da Geleira refeito a pedido do Leonardo: a capa/abertura estava sem as escritas dos vídeos anteriores — agora leva Guilda de Jogos, GELEIRA, Jogo novo de hoje e guildadejogos.vercel.app sobre a imagem, conferido frame a frame contra Colmeia/Tesouro/Vulcão; mesmo gameplay sorteado e mesma narração, Publicidade atualizada. Regra de revisão da capa registrada na rotina. Cache 20261228e; versão pública mantida v0.40.1.'],
 ['jogos','v0.40.1: randomização a pedido do Leonardo — Geleira não é mais sempre o mesmo tabuleiro: blocos e peixes sorteados a cada partida (nunca repete o anterior), gerador monta rota de 8 deslizes e solver BFS só aceita tabuleiro com rota perfeita em exatamente 8 deslizes, solução garantida e máximo sempre 2.000 (teto 2.050 intacto). Auditoria dos 26 jogos: já sorteavam fase/layout Draquinho, Runas, Arqueira, Estrela, Torres, Masmorra, Barco, Mago, Pipa, Dado, Pesca, Balão, Foguete, Farol, Circo, Ponte, Moinho, Natal, Vulcão, Tesouro e Colmeia; corrigidos os determinísticos — Forja (zona do ritmo e marcador sorteados a cada martelada/partida, máximo 500 intacto), Boliche (mira inicial sorteada a cada jogada; pinos na formação oficial), Tirolesa (gemas e morcegos sorteados a cada descida) e Mangueira (posição inicial dos cachorros sorteada). Pontuação/máximos/tetos dos lançados intactos. Regra registrada em docs/projeto/padroes.md e na rotina do jogo do dia; vídeo da Geleira refeito com tabuleiro sorteado e Publicidade atualizada. Entrada só nesta aba — página pública sem correções (só versão); cache 20261228e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status da Geleira (rotina das 8h45): abertura com imagem cinematográfica animada (sem ferramenta de vídeo por IA neste ambiente — abertura pendente de refazer quando o limite renovar, junto das de Boliche, Pesca, Tirolesa, Balão, Foguete, Farol, Circo, Vulcão, Tesouro e Colmeia), sem tela preta inicial + gameplay real fiel ao jogo publicado (grade de gelo 7×9, 10 blocos, 12 peixes, iglu no canto, rota perfeita em 8 deslizes valendo 2.000 pontos) + narração em português contando a história, explicando como joga e desafiando; 25s, 720×1280, texto do status com link direto ?geleira e 189 caracteres. Cópia comprimida (0,9 MB) e poster em base64 na aba Publicidade, entrada no topo da lista. Sem subida de versão (vídeo interno, segue v0.40.0); cache 20261228c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -165,7 +168,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -192,7 +195,8 @@ estado:[
 ['Vulcão','40 degraus com 2–3 caminhos alternativos bem espaçados (48–60px); +10 cada, cristal +50 numa das rotas, chegada +250; lava 27→~45 px/s sem reiniciar ao acertar; 3 vidas; máx. 1.100.'],
 ['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.'],
 ['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.'],
-['Geleira','Grade de gelo 7×9 sorteada a cada partida (BFS garante rota perfeita em 8 deslizes); deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.']]},
+['Geleira','Grade de gelo 7×9 sorteada a cada partida (BFS garante rota perfeita em 8 deslizes); deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.'],
+['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -207,9 +211,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261228e nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261229a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.40.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.41.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

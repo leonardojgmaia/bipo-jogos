@@ -93,6 +93,10 @@ const pausaDefs={
     pausar:()=>{gelPaused=true;gelToque=null},
     continuar:()=>{gelPaused=false;gelLast=performance.now();
       const gen=gelGen;requestAnimationFrame(t=>gelLoop(t,gen))}},
+  cometa:{start:'cmtStart',tema:'cometa',rodando:()=>cmtOn&&!cmtPaused,
+    pausar:()=>{cmtPaused=true;cmtToque=null},
+    continuar:()=>{cmtPaused=false;cmtLast=performance.now();
+      const gen=cmtGen;requestAnimationFrame(t=>cmtLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

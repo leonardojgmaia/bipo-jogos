@@ -39,8 +39,9 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-26 | [Tesouro](docs/tesouro/README.md) | Cave nos montinhos do monte seguindo as pistas de quente e frio |
 | 2026-12-27 | [Colmeia](docs/colmeia/README.md) | Atire gotas de pólen e estoure os favos da mesma cor |
 | 2026-12-28 | [Geleira](docs/geleira/README.md) | Deslize o pinguim pelo gelo, junte os peixes e pare no iglu |
+| 2026-12-29 | [Cometa](docs/cometa/README.md) | Troque de anel de órbita, junte a poeira de estrela e desvie dos asteroides |
 
-Em breve: Cometa (próximo), Deserto e Sino.
+Em breve: Deserto (próximo), Sino e Trem.
 
 ## Estrutura
 

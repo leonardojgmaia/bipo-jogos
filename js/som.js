@@ -21,6 +21,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     else if(nome==='alvo'){this.ruido(t,0.1,0.16,700);this.nota(392,t+0.02,0.16,'triangle',0.14)}
     else if(nome==='estrela'){this.nota(1568,t,0.1,'sine',0.14);this.nota(2093,t+0.05,0.16,'sine',0.12)}
     else if(nome==='agua'){this.ruido(t,0.25,0.05,900)}
+    else if(nome==='orbita'){this.ruido(t,0.22,0.06,1800);this.nota(880,t,0.16,'sine',0.07);this.nota(1175,t+0.08,0.18,'sine',0.06)}
     else if(nome==='gelo'){this.ruido(t,0.3,0.07,5200);this.nota(1568,t,0.16,'sine',0.05)}
     else if(nome==='pedra'){this.ruido(t,0.14,0.16,420);this.nota(98,t,0.2,'sine',0.2)}
     else if(nome==='perfeito'){[784,988,1175,1568].forEach((f,i)=>this.nota(f,t+i*0.07,0.22,'sine',0.15))}
@@ -54,6 +55,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     tesouro:{ritmo:310,mel:[392,0,494,587,0,494,392,0,440,0,523,659,587,494,392,0],baixo:[98,0,147,0,110,0,147,0]},
     colmeia:{ritmo:240,mel:[659,784,659,784,880,784,659,587,659,784,659,784,1047,880,784,0],baixo:[131,0,196,0,147,0,196,0]},
     geleira:{ritmo:340,mel:[784,0,988,1175,0,988,880,784,659,0,784,988,1175,1319,1175,0],baixo:[98,0,147,0,131,0,147,0]},
+    cometa:{ritmo:320,mel:[659,0,784,988,0,784,659,587,523,0,659,784,988,1175,988,0],baixo:[98,0,147,0,131,0,165,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
@@ -68,7 +70,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete'],['farStart','farol'],['cirStart','circo'],['ponStart','ponte'],['moiStart','moinho'],['natStart','natal'],['vulStart','vulcao'],['tesStart','tesouro'],['colStart','colmeia'],['gelStart','geleira']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete'],['farStart','farol'],['cirStart','circo'],['ponStart','ponte'],['moiStart','moinho'],['natStart','natal'],['vulStart','vulcao'],['tesStart','tesouro'],['colStart','colmeia'],['gelStart','geleira'],['cmtStart','cometa']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 /* iPhone: destrava o audio no primeiro toque */
 function destravarAudio(){som.init();if(!som.ctx)return;
