@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.41.0',
+versao:'v0.41.1',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229a'],
+chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229b'],
 dias:[
-{data:'29/12/2026',versao:'v0.41.0',atual:true,itens:[
+{data:'29/12/2026',versao:'v0.41.1',atual:true,itens:[
+['jogos','v0.41.1: correção do Cometa a pedido do Leonardo (não estava funcionando): o 1º frame podia vir com timestamp anterior ao clique, dt negativo deixava o ângulo negativo e no frame seguinte CMT_VEL[-1] virava NaN — cometa sumia e o loop morria congelado (dt agora limitado a >=0 e índice da velocidade protegido); além disso a troca de anel dependia só do pointerup — se o toque se perdesse (ex. toque duplo barrado), o clique não fazia nada; agora há reserva por clique sem duplicar o toque, e a faixa de mensagem não depende mais de roundRect. Também a área de jogo no desktop em janela baixa ficava cortada embaixo (piso de 380px na largura da stage em css/partidas.css): piso de 260px e reserva de altura menor, cabendo inteira sem rolagem. Máximo 2.000, teto 2.050 e sorteio intactos. Entrada só nesta aba — página pública sem correções (só versão); cache 20261229b; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['jogos','Cometa (jogo do dia, rotina das 8h30): o cometa gira sozinho em órbita ao redor do planeta do observatório (canvas 320×403) em 3 anéis (raios 78/104/130) — tocar dentro da órbita aproxima e fora afasta (deslizar p/ cima/baixo e setas também), com troca de anel suave e anel atual destacado em dourado. São 3 voltas cada vez mais rápidas (0,46/0,55/0,65 rad/s); poeiras e asteroides sorteados a cada partida (nunca repete a anterior; poeira vizinha em anel distante exige ângulo maior e asteroide nunca colado em poeira do mesmo anel, sempre dá para coletar sem bater). 40 poeiras × 35, volta completa +150, chegada ao observatório +150, máximo 1.400 + 450 + 150 = 2.000 (regra de máximo por volta de 2.000) e teto justo do porteiro 2.050 em TETOS (js/api/placar.js); asteroide tira 1 de 3 vidas com invulnerabilidade curta; fins Voltou ao observatório!/O cometa se apagou!. Noite com estrelas, nebulosa e lua; dia com sol e nuvens, sem lua nem estrelas. Contadores com símbolos próprios i-poeira e i-volta. Geleira perdeu o Novo e voltou ao lugar alfabético (abas e biblioteca); Trem entrou por último nos Em breve com capa dia/noite própria (fila: Deserto, Sino, Trem). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-cometa no index, no controle.html e na página de Atualizações), pausaDefs, som (tema próprio e efeito orbita), redesenharJogos do tema, rec cmtBest, doc docs/cometa/README.md. Versão v0.41.0; cache 20261229a; revisões obrigatórias: entrada na Atualizações pública (só a novidade), esta entrada, Estado atualizado (27 jogos, teto e regra do Cometa, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).'],
 ]},
 {data:'28/12/2026',versao:'v0.40.1',itens:[
@@ -211,9 +212,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261229a nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261229b nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.41.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.41.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

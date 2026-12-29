@@ -16,6 +16,7 @@ let cmtPts=0,cmtVidas=3,cmtOn=false,cmtPaused=false,cmtGen=0,cmtLast=0;
 let cmtAng=0,cmtAnel=1,cmtRaio=CMT_ANEIS[1],cmtItens=[],cmtPoeiras=0;
 let cmtMsg='',cmtMsgT=0,cmtFim=false,cmtFimT=0,cmtVenceu=false;
 let cmtFx=[],cmtFlutua=[],cmtToque=null,cmtInvuln=0,cmtAssinatura='';
+let cmtUltimoToque=0;
 const cmtVoltaAtual=()=>Math.min(CMT_VOLTAS,
   Math.floor(cmtAng/(Math.PI*2))+1);
 const cmtPos=(ang,raio)=>({x:CMT_CX+Math.cos(ang-Math.PI/2)*raio,
@@ -312,7 +313,7 @@ function drawCmt(t){
     c.font='bold 13.5px Georgia';
     const larg=Math.min(306,c.measureText(cmtMsg).width+26);
     c.fillStyle=dia?'rgba(255,246,221,.95)':'rgba(10,16,48,.92)';
-    c.beginPath();c.roundRect(160-larg/2,12,larg,26,13);c.fill();
+    if(c.roundRect){c.beginPath();c.roundRect(160-larg/2,12,larg,26,13);c.fill()}else c.fillRect(160-larg/2,12,larg,26);
     c.strokeStyle='#f5c542';c.lineWidth=2;c.stroke();
     c.fillStyle=dia?'#6e451f':'#ffe9a8';c.textAlign='center';
     c.textBaseline='middle';c.fillText(cmtMsg,160,26);
@@ -325,13 +326,13 @@ function drawCmt(t){
 }
 function cmtLoop(t,gen){
   if(!cmtOn||cmtPaused||gen!==cmtGen)return;
-  const dt=Math.min(.05,(t-cmtLast)/1000||0);cmtLast=t;
+  const dt=Math.max(0,Math.min(.05,(t-cmtLast)/1000||0));cmtLast=t;
   if(cmtMsgT>0)cmtMsgT-=dt;
   if(cmtInvuln>0)cmtInvuln-=dt;
   if(!cmtFim){
     const antes=cmtAng;
     const voltaAntes=Math.floor(antes/(Math.PI*2));
-    cmtAng+=CMT_VEL[Math.min(voltaAntes,CMT_VOLTAS-1)]*dt;
+    cmtAng+=CMT_VEL[Math.max(0,Math.min(voltaAntes,CMT_VOLTAS-1))]*dt;
     /* troca de anel suave */
     const alvo=CMT_ANEIS[cmtAnel];
     cmtRaio+=(alvo-cmtRaio)*Math.min(1,dt*11);
@@ -384,10 +385,8 @@ cmtCv.addEventListener('pointermove',e=>{
   cmtToque.usou=true;cmtToque.refY=e.clientY;
   cmtTrocarAnel(dy<0?1:-1); /* deslizar p/ cima afasta, p/ baixo aproxima */
 });
-cmtCv.addEventListener('pointerup',e=>{
-  if(!cmtToque)return;
-  const usou=cmtToque.usou;cmtToque=null;
-  if(usou||!cmtOn||cmtPaused||cmtFim)return;
+function cmtToqueAnel(e){
+  if(!cmtOn||cmtPaused||cmtFim)return;
   /* toque: dentro da órbita aproxima, fora afasta */
   const r=cmtCv.getBoundingClientRect();
   const x=(e.clientX-r.left)/r.width*320;
@@ -396,6 +395,18 @@ cmtCv.addEventListener('pointerup',e=>{
   if(dist>cmtRaio+12)cmtTrocarAnel(1);
   else if(dist<cmtRaio-12)cmtTrocarAnel(-1);
   else som.fx('clique');
+}
+cmtCv.addEventListener('pointerup',e=>{
+  if(!cmtToque)return;
+  const usou=cmtToque.usou;cmtToque=null;
+  if(usou)return;
+  cmtUltimoToque=Date.now();cmtToqueAnel(e);
+});
+/* reserva: se o pointerup se perder (ex. toque duplo barrado no
+   iPhone), o clique ainda troca de anel — sem duplicar o toque */
+cmtCv.addEventListener('click',e=>{
+  if(Date.now()-cmtUltimoToque<400)return;
+  cmtToqueAnel(e);
 });
 cmtCv.addEventListener('pointercancel',()=>{cmtToque=null});
 addEventListener('keydown',e=>{
