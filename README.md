@@ -40,8 +40,9 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-27 | [Colmeia](docs/colmeia/README.md) | Atire gotas de pólen e estoure os favos da mesma cor |
 | 2026-12-28 | [Geleira](docs/geleira/README.md) | Deslize o pinguim pelo gelo, junte os peixes e pare no iglu |
 | 2026-12-29 | [Cometa](docs/cometa/README.md) | Troque de anel de órbita, junte a poeira de estrela e desvie dos asteroides |
+| 2026-12-30 | [Deserto](docs/deserto/README.md) | Pule e plane com o camelo da caravana, junte as tâmaras e vá de oásis em oásis |
 
-Em breve: Deserto (próximo), Sino e Trem.
+Em breve: Sino (próximo), Trem e Jardim.
 
 ## Estrutura
 

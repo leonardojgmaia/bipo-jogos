@@ -5,11 +5,15 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.41.3',
+versao:'v0.42.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['27 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261229f'],
+chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230a'],
 dias:[
-{data:'29/12/2026',versao:'v0.41.3',atual:true,itens:[
+{data:'30/12/2026',versao:'v0.42.0',atual:true,itens:[
+['jogos','Deserto (jogo do dia, rotina das 8h30): a caravana da guilda cruza 5 trechos de dunas do acampamento ao grande oásis (canvas 320×403, mundo de 5.600px) — o camelo trota sozinho acelerando (132→172 px/s), tocar pula e segurar no ar abre a capa e plana (espaço/seta para cima/W também); obstáculos (pedra, escorpião que patrulha e cacto, 3 por trecho), tâmaras e relevo das dunas sorteados a cada partida (nunca repete a anterior), com grupo baixo de 3 tâmaras e arco de 3 sobre um obstáculo do trecho (baixo p/ pular ou alto p/ planar), tudo alcançável na mesma corrida; 30 tâmaras × 50, 4 oásis de parada × 75 (enchem os cantis e recuperam 1 vida), chegada ao grande oásis +200, máximo 2.000, teto do porteiro 2.050; bater tira 1 de 3 vidas com invulnerabilidade curta; barra de progresso com os oásis marcados; noite roxa com lua/estrelas e pirâmides, dia com sol e nuvens sem lua nem estrelas. Registrado em pausa, placar (rec/names/ICONES), perfil (NOMES/ICONES), controle (NOMES/ICONES + ícone na página), som (tema deserto + efeito pulo), tema (redesenharJogos), teto em TETOS e doc docs/deserto/README.md; ícones novos i-deserto, i-tamara e i-oasis.'],
+['estrutura','Deserto vira o Novo (primeiro nas abas e na biblioteca, página abre nele) e o Cometa perde a marcação e volta ao lugar alfabético (depois da Colmeia); fila Em breve = Sino (próximo), Trem e Jardim por último/mais à direita — Jardim entra com capa dia/noite própria (noite verde-escura com vagalumes e fonte; dia verde clarinho com sol, cerca branca e flores), fundo bem diferente do Trem e do Sino. Versão v0.42.0, cache 20261230a nas quatro páginas. Revisões obrigatórias: Atualizações pública só com a novidade do Deserto, esta aba completa, Estado (teto e regra do Deserto, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé; data mantida).']
+]},
+{data:'29/12/2026',versao:'v0.41.3',itens:[
 ['publicidade','Vídeo de status do Cometa refeito após a correção v0.41.3 (poeiras não coletadas permanecem nas voltas seguintes): gameplay real regenerado com o sorteio/desenho finais (40 poeiras em casas distintas, órbita perfeita de 2.000 pontos), mesma abertura com as quatro escritas padrão e mesma narração; 25s, 720×1280. Cópia comprimida (1,2 MB) e poster novos em base64 na aba Publicidade. Sem subida de versão (vídeo interno, segue v0.41.3); cache 20261229f; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['jogos','v0.41.3: correção do Cometa a pedido do Leonardo (estrelas/poeiras não pegas sumindo): igual aos asteroides, a poeira não coletada agora permanece na órbita nas voltas seguintes — desenhada a volta inteira, mesmo atrás do cometa, e cruzando em toda volta desde que entrou — e só some ao ser coletada. Sorteio refeito justo: as 40 poeiras ocupam casas distintas ao redor da órbita (13 entram na 1ª volta, 13 na 2ª e 14 na 3ª, sorteadas, sem sobrepor poeira de outra volta), anéis vizinhos diferem no máximo 1 e nenhuma poeira nasce a menos de 0,30 rad de asteroide do mesmo anel (asteroides sorteados primeiro); rota de coletar cada poeira na volta em que entra continua existindo, máximo 2.000 e teto 2.050 intactos. Testado em 200 sorteios (40 poeiras, 7 asteroides, distâncias respeitadas) e coleta de poeira perdida na volta seguinte. Doc do Cometa atualizada e vídeo de status refeito com o gameplay final. Entrada só nesta aba — página pública sem correções (só versão); cache 20261229e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (regra do Cometa, cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Cometa (rotina das 8h45, após a correção v0.41.1 e com o gameplay já no comportamento final v0.41.2): abertura com imagem cinematográfica animada (limite de vídeo de IA ainda esgotado — abertura pendente de refazer quando renovar, junto das de Boliche a Geleira) com as quatro escritas padrão conferidas contra o vídeo da Geleira (Guilda de Jogos dourado, COMETA grande, Jogo novo de hoje e endereço embaixo), sem tela preta + gameplay real fiel ao jogo publicado (3 anéis de órbita, 40 poeiras, 3 voltas, órbita perfeita de 2.000 pontos) + narração em português contando a história, explicando como joga e desafiando; 25s, 720×1280, texto do status com link direto ?cometa e 184 caracteres. Cópia comprimida (1,2 MB) e poster em base64 na aba Publicidade, entrada no topo da lista. Sem subida de versão (vídeo interno, segue v0.41.2); cache 20261229d; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -173,7 +177,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050'],['Deserto','2.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -201,7 +205,8 @@ estado:[
 ['Tesouro','Grade 5×5; baú +300, coroa +250, cálice +200, moeda +30; pista quente/frio por distância; 14 pás para usar todas (achar os 3 tesouros não encerra; fim sem pás ou com tudo desenterrado, bônus +20/pá restante); máx. 1.010.'],
 ['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.'],
 ['Geleira','Grade de gelo 7×9 sorteada a cada partida (BFS garante rota perfeita em 8 deslizes); deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.'],
-['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); poeira não coletada permanece até coletar; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.']]},
+['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); poeira não coletada permanece até coletar; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.'],
+['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -216,9 +221,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261229c nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261230a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.41.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.42.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

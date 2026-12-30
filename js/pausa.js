@@ -97,6 +97,10 @@ const pausaDefs={
     pausar:()=>{cmtPaused=true;cmtToque=null},
     continuar:()=>{cmtPaused=false;cmtLast=performance.now();
       const gen=cmtGen;requestAnimationFrame(t=>cmtLoop(t,gen))}},
+  deserto:{start:'desStart',tema:'deserto',rodando:()=>desOn&&!desPaused,
+    pausar:()=>{desPaused=true;desSegurando=false},
+    continuar:()=>{desPaused=false;desLast=performance.now();
+      const gen=desGen;requestAnimationFrame(t=>desLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

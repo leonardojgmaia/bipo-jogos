@@ -1,6 +1,6 @@
 # Documentação da Guilda de Jogos
 
-## Jogos (27)
+## Jogos (28)
 
 Um jogo novo por dia, mecânica realmente diferente a cada vez. O jogo do dia entra
 primeiro nas abas e na biblioteca com a marca **Novo** e a página abre nele; os
@@ -35,9 +35,10 @@ demais ficam em ordem alfabética.
 | Colmeia | 2026-12-27 | [colmeia](colmeia/README.md) |
 | Geleira | 2026-12-28 | [geleira](geleira/README.md) |
 | Cometa | 2026-12-29 | [cometa](cometa/README.md) |
+| Deserto | 2026-12-30 | [deserto](deserto/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Deserto (próximo),
-Sino, Trem — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Sino (próximo),
+Trem, Jardim — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto
