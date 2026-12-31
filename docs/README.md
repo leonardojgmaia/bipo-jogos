@@ -53,3 +53,5 @@ vizinhos.
 - [Tema dia/noite](projeto/tema-dia-noite.md)
 - [Banco de dados e querys](projeto/banco-de-dados.md)
 - [Publicação e rotina diária](projeto/publicacao.md)
+- [Padrões de todos os jogos](projeto/padroes.md)
+- [App instalável (PWA)](projeto/pwa.md)

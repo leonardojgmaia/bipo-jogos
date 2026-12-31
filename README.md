@@ -48,6 +48,8 @@ Em breve: Sino (próximo), Trem e Jardim.
 
 - `index.html` — página dos jogos (hub, painéis, capas SVG, biblioteca, placar)
 - `controle.html` — controle administrativo (`/controle`)
+- `privacidade.html` / `atualizacoes.html` — Privacidade e Atualizações públicas
+- `favicon.svg`, `manifest.webmanifest`, `sw.js` — ícone e app instalável (PWA)
 - `css/` — estilos por assunto (`base`, `cards`, `jogos`, `partidas`, `placar`,
   `carrosseis`, `tema-dia`, `ajustes`) + `controle.css`; a ordem dos `<link>`
   preserva a cascata
@@ -57,6 +59,9 @@ Em breve: Sino (próximo), Trem e Jardim.
 - `api/` — entradas mínimas exigidas pela Vercel (re-exportam `js/api/`)
 - `querys/` — scripts SQL do Supabase
 - `docs/` — documentação dos jogos e do projeto
+- `svg/` — biblioteca de avatares SVG
+- `publicidade/` — vídeos/posters dos status em base64 (`.b64`)
+- `grafica/` — propaganda impressa/digital em base64 (`.b64`)
 
 Placar e contato passam pelo porteiro na Vercel (`/api/placar`, `/api/contato`,
 `/api/controle`); a chave secreta do Supabase fica só em variável de ambiente
