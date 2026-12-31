@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.42.1',
+versao:'v0.42.2',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230d'],
+chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230e'],
 dias:[
-{data:'30/12/2026',versao:'v0.42.1',atual:true,itens:[
+{data:'30/12/2026',versao:'v0.42.2',atual:true,itens:[
+['controle','v0.42.2: correção da sessão do /controle a pedido do Leonardo — quando a sessão expirava, o painel continuava aberto meio-logado (carregar() engolia o 401 e só escrevia Erro ao carregar nos totalizadores) e só Sair + logar de novo resolvia. Agora qualquer chamada com 401 tendo token limpa a sessão (token/nome/e-mail/avatar), fecha modais, sai do estado logado, volta pra tela de login com o aviso Sua sessão expirou. Entre de novo para continuar. e foca a senha (e-mail já preenchido); login com senha errada (401 sem token) segue só com o erro do formulário. Varredura: todas as chamadas do controle passam pelo api() central; a sessão do jogador na página de jogos não tem token/expiração. Entrada só nesta aba — página pública sem correções (só versão); cache 20261230e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publico','v0.42.1: correção das menções a pedido do Leonardo — a frase de boas-vindas aparecia em perfis de quem ainda não tinha frase própria; agora ela é só do perfil do Leonardo. Agradecimentos fechado nos 20 primeiros (Alonso Von, Brunovisk, Cezana, Euglema, Fabi Maia, Fabricio, Gianluca, GMSkyels, Jj, Jotape, João, Let, Lívia, Maria Edua, Mario, MarvinhoX, Mavis, Renan Quin, SeH e TonLoiro18), ninguém mais entra mesmo pontuando depois; cada um com frase própria (GMSkyels, Renan Quin e SeH ganharam as deles; as existentes, incl. o texto exato da Fabi Maia, preservadas). Quem está fora dos 20 e não é o Leonardo fica sem olho e sem menção. js/mencoes.js com AGRADECIMENTOS fechado + MENCAO_LEONARDO, js/agradecimentos.js só renderiza os 20 (placar só confirma avatar) e js/perfil.js usa temMencao sem registro. Entrada só nesta aba — página pública sem correções (só versão); cache 20261230d; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade atualizada (lista fechada dos vinte primeiros).'],
 ['estrutura','Revisão de estrutura pedida pelo Leonardo: conferidos os 28 jogos (js/jogos + script no index + doc docs/<jogo>/README.md de todos), CSS segmentado, JS comuns, api/ reexportando js/api/, querys/, svg/, publicidade/ (28 vídeos+posters .b64) e grafica/ (12 arquivos .b64) — tudo nos lugares certos, sem binários nem arquivos órfãos. Corrigido o que faltava: índice docs/README.md agora lista também projeto/padroes.md e projeto/pwa.md; Estrutura do README.md completa (privacidade/atualizacoes, favicon/manifesto/sw.js, svg/, publicidade/, grafica/); aria-label duplicado removido do botão Adicionar usuário no controle.html. Interno: sem subida de versão pública (segue v0.42.0); cache 20261230c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
 ['publicidade','Vídeo de status do Deserto publicado na aba Publicidade (topo, texto exato do status, capa com as quatro escritas; abertura com imagem animada, pendente de refazer em vídeo de IA quando o limite renovar). Cache 20261230b.'],
@@ -224,9 +225,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261230d nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261230e nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.42.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.42.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

@@ -58,9 +58,33 @@ const nomePessoa=(n,avatarId)=>{
 };
 const fmtData=v=>v?new Date(v).toLocaleString('pt-BR'):'—';
 const dataLocal=v=>v?new Date(v).toLocaleDateString('en-CA'):'';
+/* Sessão expirada/inválida (401 com token): limpa tudo e volta pra tela
+   de login com aviso claro — nunca fica meio-logado no painel (relato do
+   Leonardo em 2026-12-30: só Sair + logar de novo resolvia). Login com
+   senha errada também é 401, mas sem token: aí é só o erro do formulário. */
+function encerrarSessaoExpirada(){
+  const email=sessionStorage.getItem('guilda-controle-email')||'';
+  token='';
+  ['guilda-controle-token','guilda-controle-nome','guilda-controle-email','guilda-controle-avatar']
+    .forEach(k=>sessionStorage.removeItem(k));
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  document.body.style.overflow='';
+  document.body.classList.remove('logado');
+  $('painel').classList.add('oculto');
+  $('loginCard').classList.remove('oculto');
+  $('logoTopo').setAttribute('aria-label','Controle Guilda — voltar ao topo');
+  $('nomeUsuarioTexto').textContent='';
+  if(email&&!$('email').value)$('email').value=email;
+  $('senha').value='';
+  $('loginErro').textContent='Sua sessão expirou. Entre de novo para continuar.';
+  ($('email').value?$('senha'):$('email')).focus();
+}
 async function api(caminho,opcoes={}){
+  const tinhaToken=!!token;
   const r=await fetch(caminho,{...opcoes,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opcoes.headers||{})}});
   const dados=await r.json().catch(()=>({}));
+  if(r.status===401&&tinhaToken){encerrarSessaoExpirada();
+    throw Object.assign(new Error('Sua sessão expirou. Entre de novo para continuar.'),{dados,status:r.status});}
   if(!r.ok)throw Object.assign(new Error(dados.erro||'erro'),{dados,status:r.status});
   return dados;
 }
@@ -91,7 +115,7 @@ function mostrarPainel(){document.body.classList.add('logado');
 }
 async function carregar(){
   const seguro=async(tipo,chave)=>{try{return await api('/api/controle?tipo='+tipo)}
-    catch(e){const el=$(chave+'Total');if(el)el.textContent='Erro ao carregar: '+e.message;return{}}};
+    catch(e){if(e.status!==401){const el=$(chave+'Total');if(el)el.textContent='Erro ao carregar: '+e.message}return{}}};
   const [m,r,u]=await Promise.all([seguro('mensagens','msg'),seguro('ranking','rank'),seguro('usuarios','usr')]);
   mensagens=m.mensagens||[];ranking=r.ranking||[];usuarios=u.usuarios||[];
   const jogos=[...new Set(ranking.map(x=>x.game))].sort((a,b)=>(NOMES[a]||a).localeCompare(NOMES[b]||b));
@@ -404,7 +428,7 @@ $('abaEstado').addEventListener('click',()=>aba('estado'));
 ['msgBusca','msgData','msgOrdem','msgVisto'].forEach(id=>$(id).addEventListener('input',renderMensagens));
 ['rankBusca','rankJogo','rankOrdem','rankData'].forEach(id=>$(id).addEventListener('input',renderRanking));
 $('sair').addEventListener('click',()=>{token='';sessionStorage.removeItem('guilda-controle-token');sessionStorage.removeItem('guilda-controle-nome');sessionStorage.removeItem('guilda-controle-email');sessionStorage.removeItem('guilda-controle-avatar');location.reload()});
-if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{token='';sessionStorage.removeItem('guilda-controle-token');location.reload()})}
+if(token){definirNome(sessionStorage.getItem('guilda-controle-nome')||'');mostrarPainel();carregar().catch(()=>{})}
 
 /* Logo/nome do site: volta ao topo — página no mobile e, no desktop,
    também o topo das áreas internas que rolam (registros e gráficos).
