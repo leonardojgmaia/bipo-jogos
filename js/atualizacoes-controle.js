@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.44.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['30 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261231a'],
+chips:['30 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261231b'],
 dias:[
 {data:'31/12/2026',versao:'v0.44.0',atual:true,itens:[
+['publicidade','Vídeos de status do Sino e do Fogos (rotinas adiantadas a pedido do Leonardo): abertura com imagem cinematográfica animada e as quatro escritas padrão conferidas nos frames (limite de vídeo de IA segue esgotado — aberturas pendentes de refazer quando renovar, junto das anteriores) + gameplay real fiel aos jogos publicados terminando em 2.000 + narração em português; 25s, 720×1280, textos com link direto ?sino (169 caracteres) e ?fogos (159). Cópias comprimidas e posters em base64 na aba Publicidade, Fogos e Sino no topo. Sem subida de versão (vídeo interno, segue v0.44.0); cache 20261231b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['jogos','Fogos (extra temático de Ano Novo aprovado pelo Leonardo, adiantado a pedido dele; v0.44.0): da barcaça na praia, um toque lança o foguete mirando para onde tocou e o segundo explode; anel de estrelas e vento sorteados a cada foguete (nunca repete a partida anterior), bandeira mostra o vento; 16 foguetes, centro do anel +125 (faixas 100/75/40/15 por distância), máximo 16×125 = 2.000 e teto justo 2.050; fim na contagem regressiva da virada com salva final. Extra não consome a fila nem gera Em breve novo; Fogos é o Novo em destaque (primeiro nas abas e na biblioteca, página abre nele) e o Deserto voltou ao lugar alfabético.'],
 ['jogos','Sino (jogo do dia da fila, adiantado a pedido do Leonardo; v0.43.0): os cinco sinos coloridos da torre tocam a canção e o jogador repete a melodia tocando nos sinos (teclas 1 a 5 também); 10 canções cada vez mais longas e rápidas, melodia sorteada a cada partida (nunca repete a anterior, sem nota repetida seguida); 50 notas × 30 + bônus de canção sem erro 10 × 50 = máximo 2.000, teto justo 2.050; errar tira 1 de 3 vidas e a canção toca de novo sem pontuar nota repetida. Fila Em breve = Trem, Jardim e Caverna por último/mais à direita (capa dia/noite própria). Registrados em placar/perfil/controle (NOMES/ICONES, símbolos i-sino/i-fogos no index, controle e Atualizações), pausaDefs, som (temas próprios), redesenharJogos, rec sinBest/fgsBest, docs/sino e docs/fogos. Cache 20261231a; revisões obrigatórias: Atualizações pública só com as novidades, esta aba completa, Estado (30 jogos, tetos e regras, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).']
 ]},
@@ -231,7 +232,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261231a nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261231b nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
 ['Versão','Atual v0.44.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
