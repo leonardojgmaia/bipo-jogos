@@ -101,6 +101,14 @@ const pausaDefs={
     pausar:()=>{desPaused=true;desSegurando=false},
     continuar:()=>{desPaused=false;desLast=performance.now();
       const gen=desGen;requestAnimationFrame(t=>desLoop(t,gen))}},
+  sino:{start:'sinStart',tema:'sino',rodando:()=>sinOn&&!sinPaused,
+    pausar:()=>{sinPaused=true},
+    continuar:()=>{sinPaused=false;sinLast=performance.now();
+      const gen=sinGen;requestAnimationFrame(t=>sinLoop(t,gen))}},
+  fogos:{start:'fgsStart',tema:'fogos',rodando:()=>fgsOn&&!fgsPaused,
+    pausar:()=>{fgsPaused=true},
+    continuar:()=>{fgsPaused=false;fgsLast=performance.now();
+      const gen=fgsGen;requestAnimationFrame(t=>fgsLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

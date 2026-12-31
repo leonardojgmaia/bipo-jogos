@@ -58,6 +58,8 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
     geleira:{ritmo:340,mel:[784,0,988,1175,0,988,880,784,659,0,784,988,1175,1319,1175,0],baixo:[98,0,147,0,131,0,147,0]},
     cometa:{ritmo:320,mel:[659,0,784,988,0,784,659,587,523,0,659,784,988,1175,988,0],baixo:[98,0,147,0,131,0,165,0]},
     deserto:{ritmo:300,mel:[440,0,523,587,0,659,587,523,466,0,523,440,392,0,440,0],baixo:[110,0,110,0,98,0,87,0]},
+    sino:{ritmo:340,mel:[659,0,784,0,880,784,659,0,587,0,659,784,1047,880,784,0],baixo:[131,0,0,0,165,0,0,0]},
+    fogos:{ritmo:260,mel:[523,659,784,1047,784,659,880,1047,1175,1047,880,784,659,784,523,0],baixo:[131,0,196,0,165,0,196,0]},
     torres:{ritmo:300,mel:[330,0,392,0,440,0,392,0,330,0,294,0,330,0,0,0],baixo:[82,0,0,0,98,0,0,0]}},
   tocarTema(nome){this.init();if(!this.ctx)return;if(this.ctx.state==='suspended')this.ctx.resume();
     this.pararTema();this.tema=this.temas[nome];if(!this.tema)return;this.passo=0;
@@ -72,7 +74,7 @@ const som={ctx:null,master:null,muted:localStorage.getItem('bipo-som')==='0',bgm
 function atualizarBotaoSom(){$('somUse').setAttribute('href',som.muted?'#i-mudo':'#i-som')}
 $('somBtn').onclick=()=>{som.alternar();atualizarBotaoSom();if(!som.muted)som.fx('clique')};
 atualizarBotaoSom();
-[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete'],['farStart','farol'],['cirStart','circo'],['ponStart','ponte'],['moiStart','moinho'],['natStart','natal'],['vulStart','vulcao'],['tesStart','tesouro'],['colStart','colmeia'],['gelStart','geleira'],['cmtStart','cometa'],['desStart','deserto']]
+[['snakeStart','cobrinha'],['memStart','memoria'],['archStart','alvo'],['starStart','estrela'],['hoseStart','mangueira'],['towerStart','torres'],['dunStart','masmorra'],['boatStart','barco'],['magoStart','mago'],['forjaStart','forja'],['pipaStart','pipa'],['dadoStart','dado'],['bolStart','boliche'],['pesStart','pesca'],['tirStart','tirolesa'],['balStart','balao'],['fogStart','foguete'],['farStart','farol'],['cirStart','circo'],['ponStart','ponte'],['moiStart','moinho'],['natStart','natal'],['vulStart','vulcao'],['tesStart','tesouro'],['colStart','colmeia'],['gelStart','geleira'],['cmtStart','cometa'],['desStart','deserto'],['sinStart','sino'],['fgsStart','fogos']]
   .forEach(([id,tema])=>$(id).addEventListener('click',()=>{som.fx('comecar');som.tocarTema(tema)}));
 /* iPhone: destrava o audio no primeiro toque */
 function destravarAudio(){som.init();if(!som.ctx)return;

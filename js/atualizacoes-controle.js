@@ -5,11 +5,15 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.42.2',
+versao:'v0.44.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230e'],
+chips:['30 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261231a'],
 dias:[
-{data:'30/12/2026',versao:'v0.42.2',atual:true,itens:[
+{data:'31/12/2026',versao:'v0.44.0',atual:true,itens:[
+['jogos','Fogos (extra temático de Ano Novo aprovado pelo Leonardo, adiantado a pedido dele; v0.44.0): da barcaça na praia, um toque lança o foguete mirando para onde tocou e o segundo explode; anel de estrelas e vento sorteados a cada foguete (nunca repete a partida anterior), bandeira mostra o vento; 16 foguetes, centro do anel +125 (faixas 100/75/40/15 por distância), máximo 16×125 = 2.000 e teto justo 2.050; fim na contagem regressiva da virada com salva final. Extra não consome a fila nem gera Em breve novo; Fogos é o Novo em destaque (primeiro nas abas e na biblioteca, página abre nele) e o Deserto voltou ao lugar alfabético.'],
+['jogos','Sino (jogo do dia da fila, adiantado a pedido do Leonardo; v0.43.0): os cinco sinos coloridos da torre tocam a canção e o jogador repete a melodia tocando nos sinos (teclas 1 a 5 também); 10 canções cada vez mais longas e rápidas, melodia sorteada a cada partida (nunca repete a anterior, sem nota repetida seguida); 50 notas × 30 + bônus de canção sem erro 10 × 50 = máximo 2.000, teto justo 2.050; errar tira 1 de 3 vidas e a canção toca de novo sem pontuar nota repetida. Fila Em breve = Trem, Jardim e Caverna por último/mais à direita (capa dia/noite própria). Registrados em placar/perfil/controle (NOMES/ICONES, símbolos i-sino/i-fogos no index, controle e Atualizações), pausaDefs, som (temas próprios), redesenharJogos, rec sinBest/fgsBest, docs/sino e docs/fogos. Cache 20261231a; revisões obrigatórias: Atualizações pública só com as novidades, esta aba completa, Estado (30 jogos, tetos e regras, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).']
+]},
+{data:'30/12/2026',versao:'v0.42.2',itens:[
 ['controle','v0.42.2: correção da sessão do /controle a pedido do Leonardo — quando a sessão expirava, o painel continuava aberto meio-logado (carregar() engolia o 401 e só escrevia Erro ao carregar nos totalizadores) e só Sair + logar de novo resolvia. Agora qualquer chamada com 401 tendo token limpa a sessão (token/nome/e-mail/avatar), fecha modais, sai do estado logado, volta pra tela de login com o aviso Sua sessão expirou. Entre de novo para continuar. e foca a senha (e-mail já preenchido); login com senha errada (401 sem token) segue só com o erro do formulário. Varredura: todas as chamadas do controle passam pelo api() central; a sessão do jogador na página de jogos não tem token/expiração. Entrada só nesta aba — página pública sem correções (só versão); cache 20261230e; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publico','v0.42.1: correção das menções a pedido do Leonardo — a frase de boas-vindas aparecia em perfis de quem ainda não tinha frase própria; agora ela é só do perfil do Leonardo. Agradecimentos fechado nos 20 primeiros (Alonso Von, Brunovisk, Cezana, Euglema, Fabi Maia, Fabricio, Gianluca, GMSkyels, Jj, Jotape, João, Let, Lívia, Maria Edua, Mario, MarvinhoX, Mavis, Renan Quin, SeH e TonLoiro18), ninguém mais entra mesmo pontuando depois; cada um com frase própria (GMSkyels, Renan Quin e SeH ganharam as deles; as existentes, incl. o texto exato da Fabi Maia, preservadas). Quem está fora dos 20 e não é o Leonardo fica sem olho e sem menção. js/mencoes.js com AGRADECIMENTOS fechado + MENCAO_LEONARDO, js/agradecimentos.js só renderiza os 20 (placar só confirma avatar) e js/perfil.js usa temMencao sem registro. Entrada só nesta aba — página pública sem correções (só versão); cache 20261230d; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade atualizada (lista fechada dos vinte primeiros).'],
 ['estrutura','Revisão de estrutura pedida pelo Leonardo: conferidos os 28 jogos (js/jogos + script no index + doc docs/<jogo>/README.md de todos), CSS segmentado, JS comuns, api/ reexportando js/api/, querys/, svg/, publicidade/ (28 vídeos+posters .b64) e grafica/ (12 arquivos .b64) — tudo nos lugares certos, sem binários nem arquivos órfãos. Corrigido o que faltava: índice docs/README.md agora lista também projeto/padroes.md e projeto/pwa.md; Estrutura do README.md completa (privacidade/atualizacoes, favicon/manifesto/sw.js, svg/, publicidade/, grafica/); aria-label duplicado removido do botão Adicionar usuário no controle.html. Interno: sem subida de versão pública (segue v0.42.0); cache 20261230c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
@@ -210,7 +214,9 @@ estado:[
 ['Colmeia','38 favos em 5 fileiras hexagonais; atirar gotas e estourar 3+ da mesma cor (+10/favo), soltos caem (+20); 20 gotas, bônus +5/gota ao limpar; perde sem gotas ou favos na fileira 9; máx. teórico ~1.110.'],
 ['Geleira','Grade de gelo 7×9 sorteada a cada partida (BFS garante rota perfeita em 8 deslizes); deslizar escorrega até bater em bloco/borda coletando peixes; 12 peixes × 100, iglu +500, bônus +25/deslize restante, 20 deslizes; rota perfeita em 8 deslizes (BFS); máx. 2.000.'],
 ['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); poeira não coletada permanece até coletar; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.'],
-['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.']]},
+['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.'],
+['Fogos','Extra de Ano Novo; 16 foguetes, explodir no centro do anel +125 (faixas por distância), vento empurra a subida; anel/vento sorteados; máx. 2.000.'],
+['Sino','10 canções nos 5 sinos da torre, melodia sorteada; nota +30 (50 notas), canção sem erro +50; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
@@ -225,9 +231,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261230e nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261231a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.42.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.44.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};
