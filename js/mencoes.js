@@ -1,14 +1,13 @@
 /* Menções e selo de apoiador — dados compartilhados entre o perfil
    (js/perfil.js) e os Agradecimentos (js/agradecimentos.js), sem
    duplicar. Quem apoiou com dinheiro entra em APOIADORES com o
-   rótulo do selo (Apoiador/Apoiadora). O olhinho/menção do perfil
-   é só para quem está na lista de Agradecimentos (texto próprio em
-   MENCOES ou registro no placar, fora os excluídos da lista) e,
-   por exceção do Leonardo, para o próprio Leonardo. Quem não está
-   na lista não tem olho nem menção; jogador novo só ganha a menção
-   (texto padrão de boas-vindas, até ganhar a própria) quando entra
-   nos Agradecimentos. Nos Agradecimentos todos os nomes aparecem
-   dourados. */
+   rótulo do selo (Apoiador/Apoiadora). A lista de Agradecimentos é
+   FECHADA nos 20 primeiros (ordem do Leonardo): ninguém mais entra,
+   mesmo jogando e pontuando depois. Cada um dos 20 tem frase
+   própria em MENCOES; a frase de boas-vindas (MENCAO_LEONARDO) é
+   só do perfil do Leonardo, que fica fora da lista. Quem não está
+   nos 20 nem é o Leonardo não tem olho nem menção. Nos
+   Agradecimentos todos os nomes aparecem dourados. */
 (function(){
   const APOIADORES={'Fabi Maia':'Apoiadora','Alonso Von':'Apoiador'};
   const MENCOES={
@@ -28,23 +27,20 @@
     'Mario':'Construtor paciente e engenhoso, Mario lançou tábuas sobre as águas e atravessou o rio com habilidade admirável. Graças à sua perícia, a Guilda encontrou passagem segura para a outra margem.',
     'MarvinhoX':'Artista do picadeiro e senhor do próprio equilíbrio, MarvinhoX enfrentou a corda bamba sob os olhares atentos da plateia. Cada passo seu transformou o risco em espetáculo e a tensão em aplausos.',
     'Mavis':'Desbravadora por excelência, Mavis percorreu todos os caminhos da Guilda, do mais antigo ao mais recente, abrindo trilhas para aqueles que vieram depois. Nem mesmo os dados ousaram contrariar sua sorte, pois também neles conquistou posição de destaque.',
+    'GMSkyels':'Viajante de mares, céus e crateras, GMSkyels cruzou quase todas as missões da Guilda sem temer distância nem altura. Do feixe do farol ao topo do vulcão, sua passagem deixou marcas de ousadia por onde a crônica alcança.',
+    'Renan Quin':'Arqueiro de mira certeira e domador dos ventos, Renan Quin fez a flecha encontrar o alvo e a pipa dançar sobre os telhados. Nem os montinhos do tesouro escaparam ao seu olhar atento.',
+    'SeH':'Com arco em punho e olhar firme no alvo, SeH apresentou-se à Guilda pela arte da arqueira. Sua flecha veloz anunciou a chegada de mais um nome às fileiras dos aventureiros.',
     'TonLoiro18':'Pescador paciente e observador atento, TonLoiro18 aguardou o momento exato para lançar sua isca nas águas tranquilas do lago da Guilda. Sua serenidade diante da espera revela a virtude dos grandes aventureiros.'
   };
-  /* fora da lista de Agradecimentos (teste/Visitante); o Leonardo
-     é a exceção: fora da lista, mas mantém a menção dele */
-  const EXCLUIDOS_AGRADECIMENTOS=new Set(['visitante','leonardo','maia','cookie','vamos']);
-  const MENCAO_PADRAO='Seja bem-vindo à Guilda, nobre aventureiro. Que sua chegada marque o início de uma jornada repleta de coragem, amizade e grandes conquistas.';
-  const mencaoDe=nome=>MENCOES[nome]||MENCAO_PADRAO;
-  /* temRegistro: jogador já aparece no placar (logo, nos
-     Agradecimentos). Sem registro e sem texto próprio, sem menção. */
-  const temMencao=(nome,temRegistro)=>{
-    if(!nome)return false;
-    const chave=nome.toLowerCase();
-    if(chave==='leonardo')return true;
-    if(EXCLUIDOS_AGRADECIMENTOS.has(chave))return false;
-    return !!MENCOES[nome]||!!temRegistro;
-  };
+  /* lista fechada dos Agradecimentos: os 20 primeiros, ninguém
+     mais entra (ordem do Leonardo) */
+  const AGRADECIMENTOS=['Alonso Von','Brunovisk','Cezana','Euglema','Fabi Maia','Fabricio','Gianluca','GMSkyels','Jj','Jotape','João','Let','Lívia','Maria Edua','Mario','MarvinhoX','Mavis','Renan Quin','SeH','TonLoiro18'];
+  const NOS_AGRADECIMENTOS=new Set(AGRADECIMENTOS);
+  /* frase só do perfil do Leonardo, nunca de outro jogador */
+  const MENCAO_LEONARDO='Seja bem-vindo à Guilda, nobre aventureiro. Que sua chegada marque o início de uma jornada repleta de coragem, amizade e grandes conquistas.';
+  const mencaoDe=nome=>nome==='Leonardo'?MENCAO_LEONARDO:(MENCOES[nome]||'');
+  const temMencao=nome=>nome==='Leonardo'||NOS_AGRADECIMENTOS.has(nome);
   const tagRotulo=rotulo=>'<span class="tag-apoiador"><svg aria-hidden="true"><use href="#i-apoiador"/></svg><span class="tag-apoiador-txt">'+esc(rotulo)+'</span></span>';
   const tagApoiador=nome=>APOIADORES[nome]?tagRotulo(APOIADORES[nome]):'';
-  window.GuildaMencoes={APOIADORES,MENCOES,MENCAO_PADRAO,EXCLUIDOS_AGRADECIMENTOS,mencaoDe,temMencao,tagApoiador,tagRotulo};
+  window.GuildaMencoes={APOIADORES,MENCOES,AGRADECIMENTOS,MENCAO_LEONARDO,mencaoDe,temMencao,tagApoiador,tagRotulo};
 })();

@@ -8,7 +8,7 @@
   const GM=()=>window.GuildaMencoes||{APOIADORES:{},MENCOES:{},mencaoDe:()=>'',temMencao:()=>false,tagApoiador:()=>''};
   /* Menção: olhinho no canto esquerdo do modal; fechada não mostra
      nada além do olho, aberta mostra a caixa com o texto. Só quem
-     está nos Agradecimentos (e o Leonardo, exceção) tem olho e
+     está nos 20 dos Agradecimentos (e o Leonardo) tem olho e
      menção. Selo de apoiador sempre abaixo do nome. */
   function aplicarMencao(aberta){
     mencaoAbertaAtual=aberta;
@@ -41,10 +41,10 @@
     perfilAtual=nome;renderizarAvatarPerfil();
     $('perfilNome').textContent=nome;
     $('perfilTag').innerHTML=GM().tagApoiador(nome);
-    /* olho/menção só para quem está nos Agradecimentos (texto
-       próprio ou registro no placar) e para o Leonardo; quem não
-       está na lista fica sem olho e sem caixa de menção */
-    const temMencao=GM().temMencao(nome,Object.keys(dele).length>0);
+    /* olho/menção só para os 20 dos Agradecimentos (lista fechada,
+       frase própria de cada um) e para o Leonardo (frase só dele);
+       quem está fora fica sem olho e sem caixa de menção */
+    const temMencao=GM().temMencao(nome);
     $('perfilMencaoOlho').hidden=!temMencao;
     $('perfilMencaoTexto').textContent=temMencao?GM().mencaoDe(nome):'';
     aplicarMencao(temMencao&&!!mencaoAberta);

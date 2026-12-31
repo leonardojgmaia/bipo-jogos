@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.42.0',
+versao:'v0.42.1',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230c'],
+chips:['28 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261230d'],
 dias:[
-{data:'30/12/2026',versao:'v0.42.0',atual:true,itens:[
+{data:'30/12/2026',versao:'v0.42.1',atual:true,itens:[
+['publico','v0.42.1: correção das menções a pedido do Leonardo — a frase de boas-vindas aparecia em perfis de quem ainda não tinha frase própria; agora ela é só do perfil do Leonardo. Agradecimentos fechado nos 20 primeiros (Alonso Von, Brunovisk, Cezana, Euglema, Fabi Maia, Fabricio, Gianluca, GMSkyels, Jj, Jotape, João, Let, Lívia, Maria Edua, Mario, MarvinhoX, Mavis, Renan Quin, SeH e TonLoiro18), ninguém mais entra mesmo pontuando depois; cada um com frase própria (GMSkyels, Renan Quin e SeH ganharam as deles; as existentes, incl. o texto exato da Fabi Maia, preservadas). Quem está fora dos 20 e não é o Leonardo fica sem olho e sem menção. js/mencoes.js com AGRADECIMENTOS fechado + MENCAO_LEONARDO, js/agradecimentos.js só renderiza os 20 (placar só confirma avatar) e js/perfil.js usa temMencao sem registro. Entrada só nesta aba — página pública sem correções (só versão); cache 20261230d; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade atualizada (lista fechada dos vinte primeiros).'],
 ['estrutura','Revisão de estrutura pedida pelo Leonardo: conferidos os 28 jogos (js/jogos + script no index + doc docs/<jogo>/README.md de todos), CSS segmentado, JS comuns, api/ reexportando js/api/, querys/, svg/, publicidade/ (28 vídeos+posters .b64) e grafica/ (12 arquivos .b64) — tudo nos lugares certos, sem binários nem arquivos órfãos. Corrigido o que faltava: índice docs/README.md agora lista também projeto/padroes.md e projeto/pwa.md; Estrutura do README.md completa (privacidade/atualizacoes, favicon/manifesto/sw.js, svg/, publicidade/, grafica/); aria-label duplicado removido do botão Adicionar usuário no controle.html. Interno: sem subida de versão pública (segue v0.42.0); cache 20261230c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
 ['publicidade','Vídeo de status do Deserto publicado na aba Publicidade (topo, texto exato do status, capa com as quatro escritas; abertura com imagem animada, pendente de refazer em vídeo de IA quando o limite renovar). Cache 20261230b.'],
 ['jogos','Deserto (jogo do dia, rotina das 8h30): a caravana da guilda cruza 5 trechos de dunas do acampamento ao grande oásis (canvas 320×403, mundo de 5.600px) — o camelo trota sozinho acelerando (132→172 px/s), tocar pula e segurar no ar abre a capa e plana (espaço/seta para cima/W também); obstáculos (pedra, escorpião que patrulha e cacto, 3 por trecho), tâmaras e relevo das dunas sorteados a cada partida (nunca repete a anterior), com grupo baixo de 3 tâmaras e arco de 3 sobre um obstáculo do trecho (baixo p/ pular ou alto p/ planar), tudo alcançável na mesma corrida; 30 tâmaras × 50, 4 oásis de parada × 75 (enchem os cantis e recuperam 1 vida), chegada ao grande oásis +200, máximo 2.000, teto do porteiro 2.050; bater tira 1 de 3 vidas com invulnerabilidade curta; barra de progresso com os oásis marcados; noite roxa com lua/estrelas e pirâmides, dia com sol e nuvens sem lua nem estrelas. Registrado em pausa, placar (rec/names/ICONES), perfil (NOMES/ICONES), controle (NOMES/ICONES + ícone na página), som (tema deserto + efeito pulo), tema (redesenharJogos), teto em TETOS e doc docs/deserto/README.md; ícones novos i-deserto, i-tamara e i-oasis.'],
@@ -223,9 +224,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261230c nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20261230d nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.42.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.42.1 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

@@ -1,14 +1,13 @@
-/* Agradecimentos — seção depois do Apoie com o avatar e o nome de
-   todos os jogadores do placar (fonte do porteiro /api/placar, sem
-   o Visitante; jogador novo entra sozinho). Todo nome é clicável e
-   abre o perfil normal já com a menção aberta, todos os nomes
-   dourados. Quem apoiou
-   com dinheiro ganha o selo de apoiador ao lado do nome. Dados em
-   js/mencoes.js. Usuários de teste do Leonardo ficam fora só desta
-   seção (placar e perfil continuam como estão). */
+/* Agradecimentos — seção depois do Apoie, lista FECHADA nos 20
+   primeiros (AGRADECIMENTOS em js/mencoes.js, ordem do Leonardo):
+   ninguém mais entra, mesmo pontuando depois. Todo nome é clicável
+   e abre o perfil normal já com a menção aberta, todos os nomes
+   dourados. Quem apoiou com dinheiro ganha o selo de apoiador ao
+   lado do nome. O /api/placar só confirma o avatar salvo de cada
+   um dos 20; não acrescenta nome nenhum. */
 (function(){
-  const GM=window.GuildaMencoes||{APOIADORES:{},MENCOES:{},tagApoiador:()=>''};
-  const EXCLUIDOS=GM.EXCLUIDOS_AGRADECIMENTOS||new Set(['visitante','leonardo','maia','cookie','vamos']);
+  const GM=window.GuildaMencoes||{APOIADORES:{},MENCOES:{},AGRADECIMENTOS:[],tagApoiador:()=>''};
+  const FIXOS=GM.AGRADECIMENTOS||[];
   const lista=$('agradNomes');
   if(!lista)return;
   let nomesAtuais=[];
@@ -20,7 +19,7 @@
       +Avatares.svg(id,document.body.classList.contains('dia'))+'</span>';
   }
   function render(nomes){
-    nomesAtuais=[...new Set(nomes.filter(n=>n&&!EXCLUIDOS.has(n.toLowerCase())))]
+    nomesAtuais=[...new Set(nomes.filter(n=>FIXOS.includes(n)))]
       .sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
     lista.innerHTML=nomesAtuais.map(nome=>'<li>'
       +'<button type="button" class="agrad-nome" data-mencao-nome="'+esc(nome)
@@ -29,17 +28,12 @@
   }
   /* avatares mudam com o tema dia/noite */
   window.atualizarAgradecimentos=()=>render(nomesAtuais);
-  /* primeira pintura com o que já houver (placar global/local);
-     depois a fonte do porteiro confirma e traz jogador novo */
-  const iniciais=new Set(Object.keys(GM.MENCOES));
-  [store.scores(),placarGlobal||{}].forEach(src=>Object.keys(src).forEach(n=>iniciais.add(n)));
-  render([...iniciais]);
+  render(FIXOS);
   fetch('/api/placar').then(r=>r.ok?r.json():null).then(rows=>{
     if(!Array.isArray(rows))return;
-    const nomes=new Set(Object.keys(GM.MENCOES));
-    rows.forEach(x=>{nomes.add(x.player);
+    rows.forEach(x=>{
       if(x.avatar&&window.registrarAvatarJogador)registrarAvatarJogador(x.player,x.avatar)});
-    render([...nomes]);
+    render(FIXOS);
   }).catch(()=>{});
   lista.addEventListener('click',e=>{
     const b=e.target.closest('[data-mencao-nome]');
