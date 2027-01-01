@@ -109,6 +109,10 @@ const pausaDefs={
     pausar:()=>{fgsPaused=true},
     continuar:()=>{fgsPaused=false;fgsLast=performance.now();
       const gen=fgsGen;requestAnimationFrame(t=>fgsLoop(t,gen))}},
+  trem:{start:'trmStart',tema:'trem',rodando:()=>trmOn&&!trmPaused,
+    pausar:()=>{trmPaused=true},
+    continuar:()=>{trmPaused=false;trmLast=performance.now();
+      const gen=trmGen;requestAnimationFrame(t=>trmLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

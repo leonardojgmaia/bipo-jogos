@@ -5,11 +5,14 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.44.0',
+versao:'v0.45.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['30 jogos','teto padrão 20.000','3 tabelas no banco','cache 20261231d'],
+chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101a'],
 dias:[
-{data:'31/12/2026',versao:'v0.44.0',atual:true,itens:[
+{data:'01/01/2027',versao:'v0.45.0',atual:true,itens:[
+['jogos','Trem (jogo do dia da fila, adiantado a pedido do Leonardo; sem extra de Ano Novo no dia 1/1): o trem da guilda sai da estação da colina rumo à estação do vale em 18 trechos — pedra ou tronco bloqueia um dos dois trilhos e a moeda espera no trilho livre; tocar em cima/embaixo (setas/W/S, espaço alterna) troca de trilho, com alavanca de bifurcação e trilho atual destacado; trilho bloqueado e tipo de obstáculo sorteados a cada partida (nunca repete a anterior, sem mais de 3 bloqueios seguidos no mesmo trilho); passar livre +75 e moeda +25, chegada +200, máximo 18×100 + 200 = 2.000, teto justo 2.050; bater tira 1 de 3 vidas e perde o trecho; trem acelera a cada trecho e freia na estação. Fogos perdeu o Novo e voltou ao lugar alfabético (depois do Farol); fila Em breve = Jardim, Caverna e Castelo por último/mais à direita (capa dia/noite própria, castelo com catapulta). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-trem no index, controle e Atualizações), pausaDefs, som (tema próprio), redesenharJogos, rec trmBest, doc docs/trem. Cache 20270101a; revisões obrigatórias: Atualizações pública só com a novidade, esta aba completa, Estado (31 jogos, teto e regra do Trem, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).']
+]},
+{data:'31/12/2026',versao:'v0.44.0',itens:[
 ['publicidade','Frases de desafio da publicidade variadas a pedido do Leonardo (2026-12-31): não precisa ser a frase exata Você consegue bater o recorde? nem igual em todos os vídeos — o sentido é desafiar o recorde/placar, variando a redação a cada jogo. Fogos: Topa tirar o líder do topo do placar?; Sino: O recorde aguenta a sua melodia?; textos de status e descrições dos Shorts atualizados, sem frisar 2.000. Sem subida de versão (interno, segue v0.44.0); cache 20261231d; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publicidade','Regra de publicidade do Leonardo (2026-12-31): não frisar os 2.000 pontos nos textos de divulgação; o desafio é perguntar Você consegue bater o recorde?. Textos de status do Fogos e do Sino atualizados na aba Publicidade (179 caracteres cada, link direto mantido) e descrições dos Shorts ajustadas. Sem subida de versão (interno, segue v0.44.0); cache 20261231c; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['publicidade','Vídeos de status do Sino e do Fogos (rotinas adiantadas a pedido do Leonardo): abertura com imagem cinematográfica animada e as quatro escritas padrão conferidas nos frames (limite de vídeo de IA segue esgotado — aberturas pendentes de refazer quando renovar, junto das anteriores) + gameplay real fiel aos jogos publicados terminando em 2.000 + narração em português; 25s, 720×1280, textos com link direto ?sino (169 caracteres) e ?fogos (159). Cópias comprimidas e posters em base64 na aba Publicidade, Fogos e Sino no topo. Sem subida de versão (vídeo interno, segue v0.44.0); cache 20261231b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -188,7 +191,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050'],['Deserto','2.050']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050'],['Deserto','2.050'],['Sino','2.050'],['Fogos','2.050'],['Trem','2.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -219,6 +222,7 @@ estado:[
 ['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); poeira não coletada permanece até coletar; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.'],
 ['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.'],
 ['Fogos','Extra de Ano Novo; 16 foguetes, explodir no centro do anel +125 (faixas por distância), vento empurra a subida; anel/vento sorteados; máx. 2.000.'],
+['Trem','18 trechos em 2 trilhos; pedra/tronco sorteados bloqueiam um trilho, moeda no livre; livre +75, moeda +25, chegada +200; 3 vidas; máx. 2.000.'],
 ['Sino','10 canções nos 5 sinos da torre, melodia sorteada; nota +30 (50 notas), canção sem erro +50; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
@@ -234,9 +238,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20261231b nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20270101a nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.44.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.45.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

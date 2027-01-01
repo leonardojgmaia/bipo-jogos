@@ -38,9 +38,10 @@ demais ficam em ordem alfabética.
 | Deserto | 2026-12-30 | [deserto](deserto/README.md) |
 | Sino | 2026-12-31 | [sino](sino/README.md) |
 | Fogos (extra de Ano Novo) | 2026-12-31 | [fogos](fogos/README.md) |
+| Trem | 2027-01-01 | [trem](trem/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Trem (próximo),
-Jardim, Caverna — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Jardim (próximo),
+Caverna, Castelo — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto
