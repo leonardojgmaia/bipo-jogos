@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.45.7',
+versao:'v0.45.8',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101l'],
+chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101m'],
 dias:[
-{data:'01/01/2027',versao:'v0.45.7',atual:true,itens:[
+{data:'01/01/2027',versao:'v0.45.8',atual:true,itens:[
+['publico','v0.45.8: olho de senha invertido a pedido do Leonardo, substituindo o padrão anterior em todos os campos — senha oculta mostra olho fechado e senha visível mostra olho aberto, com a piscada na troca. Auditados Entrar, Cadastre-se (senha e confirmação) e Editar meu usuário (atual, nova e confirmação) na página de jogos e login, Adicionar usuário e Editar usuário no /controle (11 campos, mesmo CSS/JS); reabrir modal ou voltar ao login do controle com sessão expirada volta a ocultar a senha e fechar o olho. Entrada só nesta aba — página pública sem correções (só versão); cache 20270101m; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Aberturas em vídeo de IA refeitas a pedido do Leonardo (mais antigos primeiro): Boliche, Pesca, Tirolesa, Balão, Foguete e Farol ganharam abertura cinematográfica animada gerada por IA a partir da cena original, com as quatro escritas padrão da capa, mantendo gameplay real e narração atuais; Publicidade republicada (vídeos/posters .b64 novos). Conferidas as aberturas seguintes: Ponte, Moinho e Natal já tinham abertura animada de IA; seguem pendentes Circo, Vulcão, Tesouro, Colmeia, Geleira, Cometa, Deserto, Sino e Fogos. Sem subida de versão (interno, segue v0.45.7); cache 20270101l; revisões obrigatórias: Atualizações pública sem novidade (só cache), Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['porteiro','v0.45.7: SUPABASE_URL padronizada com os outros projetos — o porteiro lê o endereço do banco só da variável de ambiente SUPABASE_URL da Vercel, sem URL embutida no código; sem SUPABASE_URL ou sem SUPABASE_SECRET_KEY responde só erro genérico (serviço indisponível), sem revelar configuração. Docs de ranking/banco/controle listam nomes e função das variáveis, nunca valores. Cache 20270101l; revisões obrigatórias: Atualizações pública só versão, Estado revisado (variáveis, cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Trem refeito com o gameplay final da v0.45.6 (seta vermelha sem painel/placas, bandeira verde, diagonal destacada, trechos de seguir reto), capa com as quatro escritas padrão conferida e narração explicando a seta vermelha; Publicidade republicada (vídeo/poster .b64 novos, 1,1 MB/25s). Cache 20270101j; revisões obrigatórias: Atualizações pública só cache, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -249,9 +250,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20270101l nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20270101m nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.45.7 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.45.8 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

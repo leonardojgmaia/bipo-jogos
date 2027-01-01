@@ -75,7 +75,7 @@ function encerrarSessaoExpirada(){
   $('logoTopo').setAttribute('aria-label','Controle Guilda — voltar ao topo');
   $('nomeUsuarioTexto').textContent='';
   if(email&&!$('email').value)$('email').value=email;
-  $('senha').value='';
+  $('senha').value='';$('senha').type='password';const olhoLogin=document.querySelector('[data-olho="senha"]');if(olhoLogin){olhoLogin.classList.remove('exibindo');olhoLogin.setAttribute('aria-pressed','false');olhoLogin.setAttribute('aria-label','Mostrar senha')}
   $('loginErro').textContent='Sua sessão expirou. Entre de novo para continuar.';
   ($('email').value?$('senha'):$('email')).focus();
 }
@@ -357,7 +357,7 @@ $('usrForm').addEventListener('submit',async e=>{
   }catch(err){$('usrErro').textContent=err.message}
 });
 ['usrBusca','usrPerfil','usrStatus','usrOrdem'].forEach(id=>$(id).addEventListener('input',renderUsuarios));
-$('abrirModalUsr').addEventListener('click',()=>{reiniciarAvatarModal('modalUsr');document.body.style.overflow='hidden';$('modalUsr').showModal()});
+$('abrirModalUsr').addEventListener('click',()=>{['usrSenha','usrSenha2'].forEach(id=>{$(id).type='password';const o=document.querySelector('[data-olho="'+id+'"]');o.classList.remove('exibindo');o.setAttribute('aria-pressed','false');o.setAttribute('aria-label','Mostrar senha')});reiniciarAvatarModal('modalUsr');document.body.style.overflow='hidden';$('modalUsr').showModal()});
 $('fecharModalUsr').addEventListener('click',()=>$('modalUsr').close());
 $('modalUsr').addEventListener('close',()=>document.body.style.overflow='');
 $('editarUsrForm').addEventListener('submit',async e=>{

@@ -80,6 +80,8 @@
   }
   window.atualizarAvatarTopo=atualizarAvatarTopo;
   function abrir(modal){
+    modal.querySelectorAll('input[type="text"][id$="Senha"],input[type="text"][id$="Senha2"],input[type="text"][id$="SenhaAtual"]').forEach(i=>{i.type='password'});
+    modal.querySelectorAll('[data-olho]').forEach(o=>{o.classList.remove('exibindo');o.setAttribute('aria-pressed','false');o.setAttribute('aria-label','Mostrar senha')});
     document.body.classList.add('modal-aberto');
     modal.showModal();
     const primeiro=modal.querySelector('input');if(primeiro)primeiro.focus();
