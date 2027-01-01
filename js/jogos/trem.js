@@ -9,6 +9,7 @@ const trmCv=$('trmCanvas'),trmCtx=trmCv.getContext('2d');
 const TRM_TOTAL=18,TRM_TRILHOS=[196,316];
 let trmPts=0,trmOn=false,trmPaused=false,trmGen=0,trmLast=0;
 let trmVidas=3,trmDist=0,trmVel=0,trmTrilho=1,trmY=TRM_TRILHOS[1];
+let trmChave=1,trmCruzando=null;
 let trmItens=[],trmFumaca=[],trmFlutua=[],trmAssinatura='';
 let trmMsg='',trmMsgT=0,trmFim=false,trmFimT=0,trmShake=0,trmInvuln=0;
 let trmChegou=false,trmPassados=0;
@@ -36,10 +37,11 @@ function trmHud(){
 function trmAviso(txt){trmMsg=txt;trmMsgT=2.6}
 function trmTrocar(destino){
   if(!trmOn||trmPaused||trmFim)return;
-  const novo=destino===undefined?1-trmTrilho:destino;
-  if(novo===trmTrilho)return;
-  trmTrilho=novo;som.fx('clique');
-  trmAviso(novo===0?'Trilho de cima!':'Trilho de baixo!');
+  const novo=destino===undefined?1-trmChave:destino;
+  if(novo===trmChave)return;
+  trmChave=novo;som.fx('clique');
+  trmAviso(novo===0?'Chave para cima: troca no desvio!'
+    :'Chave para baixo: troca no desvio!');
 }
 function trmTerminar(){
   trmOn=false;
@@ -62,21 +64,24 @@ function drawTrmTrain(c,x,y,now,dia){
   c.fillStyle=dia?'#dff4ff':'#ffe9a8';
   c.fillRect(-108,-36,16,16);c.fillRect(-84,-36,16,16);
   c.fillStyle='#8a5a2b';c.fillRect(-56,-30,10,8);
-  /* locomotiva */
+  /* locomotiva de frente para a direita (sentido da viagem) */
   c.fillStyle='#7b2ff7';c.beginPath();
   if(c.roundRect)c.roundRect(-46,-48,96,44,8);else c.rect(-46,-48,96,44);
   c.fill();
-  c.fillStyle='#5b3a8f';c.fillRect(14,-72,38,30);
-  c.fillStyle=dia?'#dff4ff':'#ffe9a8';c.fillRect(22,-66,22,18);
-  c.fillStyle='#3a2766';c.fillRect(-34,-70,15,24);
+  c.fillStyle='#5b3a8f';c.fillRect(-46,-72,38,30);
+  c.fillStyle=dia?'#dff4ff':'#ffe9a8';c.fillRect(-38,-66,22,18);
+  c.fillStyle='#3a2766';c.fillRect(22,-70,15,24);
   c.fillStyle='#f5c542';
-  c.beginPath();c.moveTo(-46,-18);c.lineTo(-64,-4);c.lineTo(-46,-4);
+  c.beginPath();c.moveTo(50,-18);c.lineTo(68,-4);c.lineTo(50,-4);
   c.closePath();c.fill();
-  c.fillStyle='#ffe066';c.beginPath();c.arc(-42,-34,6,0,7);c.fill();
+  c.fillStyle='#ffe066';c.beginPath();c.arc(46,-34,6,0,7);c.fill();
+  c.fillStyle='rgba(255,224,102,.28)';
+  c.beginPath();c.moveTo(50,-38);c.lineTo(96,-26);c.lineTo(96,-12);
+  c.lineTo(50,-28);c.closePath();c.fill();
   c.fillStyle='#f5c542';c.fillRect(-46,-14,96,5);
-  /* maquinista */
-  c.fillStyle='#f2c49b';c.beginPath();c.arc(33,-57,6,0,7);c.fill();
-  c.fillStyle='#2e7d46';c.fillRect(26,-64,14,5);
+  /* maquinista na cabine, atrás */
+  c.fillStyle='#f2c49b';c.beginPath();c.arc(-27,-57,6,0,7);c.fill();
+  c.fillStyle='#2e7d46';c.fillRect(-34,-64,14,5);
   /* rodas girando */
   [[-96,11],[-70,11],[-24,13],[8,13],[38,10]].forEach(roda=>{
     c.fillStyle='#241743';c.beginPath();
@@ -168,12 +173,44 @@ function drawTrm(t){
   c.save();c.translate(292,372);
   c.fillStyle='#6e451f';c.fillRect(-14,8,28,10);
   c.strokeStyle='#d8d8e8';c.lineWidth=4;c.lineCap='round';
-  const ang=trmTrilho===0?-0.65:0.65;
+  const ang=trmChave===0?-0.65:0.65;
   c.beginPath();c.moveTo(0,10);
   c.lineTo(Math.sin(ang)*26,10-Math.cos(ang)*26);c.stroke();
   c.fillStyle='#e2543e';c.beginPath();
   c.arc(Math.sin(ang)*26,10-Math.cos(ang)*26,7,0,7);c.fill();
   c.restore();
+  /* desvios: linha diagonal ligando os dois trilhos em cada chave */
+  trmItens.forEach(item=>{
+    const jx=150+((item.dist-240)-trmDist);
+    if(jx<-140||jx>460)return;
+    c.strokeStyle='#d8d8e8';c.lineWidth=3.4;c.lineCap='round';
+    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[0]);
+    c.lineTo(jx+85,TRM_TRILHOS[1]);c.stroke();
+    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[1]);
+    c.lineTo(jx+85,TRM_TRILHOS[0]);c.stroke();
+    c.strokeStyle='rgba(216,216,232,.55)';c.lineWidth=2.2;
+    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[0]+7);
+    c.lineTo(jx+85,TRM_TRILHOS[1]+7);c.stroke();
+    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[1]+7);
+    c.lineTo(jx+85,TRM_TRILHOS[0]+7);c.stroke();
+    c.strokeStyle='#8a5a2b';c.lineWidth=4;
+    for(let k=0;k<=6;k++){
+      const u=k/6,sx=jx-85+170*u;
+      const sy1=TRM_TRILHOS[0]+(TRM_TRILHOS[1]-TRM_TRILHOS[0])*u;
+      const sy2=TRM_TRILHOS[1]+(TRM_TRILHOS[0]-TRM_TRILHOS[1])*u;
+      c.beginPath();c.moveTo(sx-7,sy1+9);c.lineTo(sx+7,sy1+9);c.stroke();
+      c.beginPath();c.moveTo(sx-7,sy2+9);c.lineTo(sx+7,sy2+9);c.stroke();
+    }
+    /* sinal da chave: seta para o trilho escolhido */
+    const alvoY=TRM_TRILHOS[trmChave];
+    c.fillStyle='#f5c542';
+    c.beginPath();c.arc(jx-100,(TRM_TRILHOS[0]+TRM_TRILHOS[1])/2,10,0,7);
+    c.fill();c.strokeStyle='#7a5a00';c.lineWidth=2.4;c.stroke();
+    c.fillStyle='#241743';c.font='bold 13px Georgia';
+    c.textAlign='center';c.textBaseline='middle';
+    c.fillText(trmChave===0?'↑':'↓',jx-100,
+      (TRM_TRILHOS[0]+TRM_TRILHOS[1])/2+1);
+  });
   /* obstáculos e moedas */
   trmItens.forEach(item=>{
     const x=150+(item.dist-trmDist);
@@ -265,8 +302,17 @@ function trmLoop(t,gen){
     if(trmDist>total-330)trmVel=Math.max(52,trmVel-150*dt);
     trmDist+=trmVel*dt;
     if(Math.random()<dt*9)trmFumaca.push({
-      x:118,y:trmY-76,r:6+Math.random()*5,vida:.9});
+      x:180,y:trmY-76,r:6+Math.random()*5,vida:.9});
     trmItens.forEach(item=>{
+      const juncao=item.dist-240;
+      if(!item.cruzou&&trmDist>=juncao){
+        item.cruzou=true;
+        if(trmChave!==trmTrilho){
+          trmCruzando={de:trmTrilho,para:trmChave,inicio:juncao};
+          trmTrilho=trmChave;
+          trmAviso('Atravessando o desvio...');
+        }
+      }
       if(item.resolvido||trmDist<item.dist)return;
       item.resolvido=true;trmPassados++;
       if(trmTrilho===item.trilho){
@@ -291,7 +337,13 @@ function trmLoop(t,gen){
       trmAviso('Chegou à estação do vale!');
     }
   }
-  trmY+=(TRM_TRILHOS[trmTrilho]-trmY)*Math.min(1,dt*7);
+  if(trmCruzando){
+    const u=Math.max(0,Math.min(1,(trmDist-trmCruzando.inicio)/170));
+    const suave=u*u*(3-2*u);
+    trmY=TRM_TRILHOS[trmCruzando.de]
+      +(TRM_TRILHOS[trmCruzando.para]-TRM_TRILHOS[trmCruzando.de])*suave;
+    if(u>=1)trmCruzando=null;
+  }else trmY=TRM_TRILHOS[trmTrilho];
   trmFumaca=trmFumaca.filter(p=>{
     p.vida-=dt;p.x-=34*dt;p.y-=30*dt;p.r+=13*dt;return p.vida>0});
   trmFlutua=trmFlutua.filter(f=>{f.vida-=dt;f.y-=28*dt;return f.vida>0});
@@ -302,9 +354,9 @@ function trmLoop(t,gen){
 function trmComecar(){
   trmItens=trmSortear();
   trmPts=0;trmVidas=3;trmDist=0;trmVel=120;trmTrilho=1;
-  trmY=TRM_TRILHOS[1];trmFumaca=[];trmFlutua=[];
+  trmY=TRM_TRILHOS[1];trmChave=1;trmCruzando=null;trmFumaca=[];trmFlutua=[];
   trmFim=false;trmChegou=false;trmPassados=0;trmShake=0;trmInvuln=0;
-  trmAviso('Toque para trocar de trilho!');
+  trmAviso('Mova a chave: o trem troca no desvio!');
   trmMsgT=3.2;trmHud();
   trmOn=true;trmPaused=false;trmGen++;trmLast=performance.now();
   const gen=trmGen;requestAnimationFrame(t=>trmLoop(t,gen));

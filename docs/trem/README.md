@@ -20,7 +20,14 @@ com sol e nuvens, sem lua nem estrelas.
 
 ## Controles
 
-Toque ou clique em cima/embaixo para trocar de trilho; no
-teclado, setas para cima/baixo (ou W/S) e espaço/Enter alterna.
+Toque ou clique em cima/embaixo para mover a chave do desvio;
+no teclado, setas para cima/baixo (ou W/S) e espaço/Enter
+alterna. A troca não é instantânea: cada trecho tem um desvio
+(linhas diagonais ligando os dois trilhos, com sinal da chave)
+antes do obstáculo, e o trem só muda de trilho ao atravessar
+esse desvio, deslizando pela diagonal. Mover a chave depois de
+passar pelo desvio é tarde demais para aquele trecho. A
+locomotiva viaja de frente para a direita, no sentido da
+viagem, com o vagão atrás.
 
 Segue os [Padrões da Guilda](../projeto/padroes.md).
