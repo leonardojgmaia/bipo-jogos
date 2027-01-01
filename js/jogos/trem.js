@@ -181,13 +181,17 @@ function drawTrm(t){
   c.restore();
   /* desvios: linha diagonal ligando os dois trilhos em cada chave */
   trmItens.forEach(item=>{
-    const jx=150+((item.dist-240)-trmDist);
+    const jx=150+((item.dist-215)-trmDist);
     if(jx<-140||jx>460)return;
-    c.strokeStyle='#d8d8e8';c.lineWidth=3.4;c.lineCap='round';
-    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[0]);
-    c.lineTo(jx+85,TRM_TRILHOS[1]);c.stroke();
-    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[1]);
-    c.lineTo(jx+85,TRM_TRILHOS[0]);c.stroke();
+    c.lineCap='round';
+    /* diagonal do destino escolhido em amarelo vivo; a outra, apagada */
+    [[0,1],[1,0]].forEach(par=>{
+      const ativa=par[1]===trmChave;
+      c.strokeStyle=ativa?'#ffe066':'rgba(216,216,232,.4)';
+      c.lineWidth=ativa?5:2.6;
+      c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[par[0]]);
+      c.lineTo(jx+85,TRM_TRILHOS[par[1]]);c.stroke();
+    });
     c.strokeStyle='rgba(216,216,232,.55)';c.lineWidth=2.2;
     c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[0]+7);
     c.lineTo(jx+85,TRM_TRILHOS[1]+7);c.stroke();
@@ -304,7 +308,7 @@ function trmLoop(t,gen){
     if(Math.random()<dt*9)trmFumaca.push({
       x:180,y:trmY-76,r:6+Math.random()*5,vida:.9});
     trmItens.forEach(item=>{
-      const juncao=item.dist-240;
+      const juncao=item.dist-300;
       if(!item.cruzou&&trmDist>=juncao){
         item.cruzou=true;
         if(trmChave!==trmTrilho){

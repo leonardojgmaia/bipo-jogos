@@ -5,7 +5,16 @@
    continua acessível no rodapé. Some quando já está instalado/aberto
    como app e em tela cheia. */
 (function(){
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
+  if('serviceWorker' in navigator){
+    var tinhaControle=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!tinhaControle)return;
+      try{if(sessionStorage.getItem('guilda-sw-recarregou'))return;
+        sessionStorage.setItem('guilda-sw-recarregou','1')}catch(e){}
+      location.reload();
+    });
+    navigator.serviceWorker.register('/sw.js').then(function(r){r.update()}).catch(function(){});
+  }
   var instalado=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(instalado)return;
   var CHAVE='guilda-pwa-dispensado';
