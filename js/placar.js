@@ -22,6 +22,8 @@ const store={
 store.player=(sessaoJogador()||{}).nome||'Visitante';
 /* Placar global: passa pelo porteiro /api/placar (a chave secreta fica na Vercel) */
 let placarGlobal=null;
+let resolverLinhasPlacar;
+window.placarLinhas=new Promise(r=>{resolverLinhasPlacar=r});
 /* avatar salvo de cada jogador (vem do porteiro /api/placar junto das
    linhas; sem cadastro ou sem a coluna, padrão humano-homem) */
 let avataresJogadores={};
@@ -52,7 +54,7 @@ async function carregarPlacarGlobal(){
     const rows=await r.json(),all={};
     rows.forEach(x=>{all[x.player]=all[x.player]||{};all[x.player][x.game]=Math.max(all[x.player][x.game]||0,x.points);
       if(x.avatar)registrarAvatarJogador(x.player,x.avatar)});
-    placarGlobal=all;
+    placarGlobal=all;resolverLinhasPlacar(rows);
     const s=typeof sessaoJogador==='function'?sessaoJogador():null;
     if(s){const av=avatarDoJogador(s.nome);
       if(av&&av!==s.avatar){try{localStorage.setItem('guilda-jogador-sessao',JSON.stringify({nome:s.nome,email:s.email,avatar:av}))}catch(e){}

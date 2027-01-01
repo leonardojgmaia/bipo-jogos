@@ -711,3 +711,7 @@ body.dia .pwa-rodape{color:#8a5a00}
 header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
 body.pseudo-fs #jogar>.tabs-wrap{top:calc(48px + env(safe-area-inset-top,0px))}
 body.pseudo-fs .panel.active{top:calc(112px + env(safe-area-inset-top,0px))}
+
+/* Desempenho: seções pesadas abaixo do jogo só renderizam
+   quando se aproximam da tela (placar com 31 tabelas etc.) */
+#placar,#sobre,#apoie,#agradecimentos{content-visibility:auto;contain-intrinsic-size:auto 700px}

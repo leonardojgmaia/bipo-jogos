@@ -29,7 +29,7 @@
   /* avatares mudam com o tema dia/noite */
   window.atualizarAgradecimentos=()=>render(nomesAtuais);
   render(FIXOS);
-  fetch('/api/placar').then(r=>r.ok?r.json():null).then(rows=>{
+  (window.placarLinhas||fetch('/api/placar').then(r=>r.ok?r.json():null)).then(rows=>{
     if(!Array.isArray(rows))return;
     rows.forEach(x=>{
       if(x.avatar&&window.registrarAvatarJogador)registrarAvatarJogador(x.player,x.avatar)});

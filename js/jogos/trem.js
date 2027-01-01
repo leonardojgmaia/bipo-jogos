@@ -412,11 +412,16 @@ function trmComecar(){
   trmOn=true;trmPaused=false;trmGen++;trmLast=performance.now();
   const gen=trmGen;requestAnimationFrame(t=>trmLoop(t,gen));
 }
-trmCv.addEventListener('pointerdown',e=>{
-  const r=trmCv.getBoundingClientRect();
-  const y=(e.clientY-r.top)/r.height*403;
-  trmTrocar(y<256?0:1);
-});
+/* Toque/clique em QUALQUER ponto da área do jogo alterna a
+   chave (antes só no canvas e pela metade tocada: tocar na
+   metade onde a chave já estava não fazia nada e parecia que
+   o clique falhou). Overlays de começar/pausa/fim e botões
+   ficam de fora — o toque é deles. */
+document.querySelector('[data-stage="trem"]')
+  .addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,.start-overlay,.pause-overlay,.end-overlay'))return;
+    e.preventDefault();trmTrocar();
+  });
 addEventListener('keydown',e=>{
   if(!trmOn||trmPaused||trmFim)return;
   const painel=document.querySelector('[data-panel="trem"]');

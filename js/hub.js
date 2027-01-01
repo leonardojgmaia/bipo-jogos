@@ -48,6 +48,7 @@ addEventListener('touchend',e=>{
 
 function openGame(key){
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
+  if(typeof redesenharJogos==='function')redesenharJogos();
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
 }
 /* Link direto do jogo: ?<nome> (ex. ?vulcao) abre a página já no jogo
@@ -101,7 +102,8 @@ let tabArrasta=false,tabX=0,tabScroll=0,tabMexeu=false;
 tabsEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;tabArrasta=true;tabMexeu=false;tabX=e.clientX;tabScroll=tabsEl.scrollLeft});
 addEventListener('pointermove',e=>{if(!tabArrasta)return;const dx=e.clientX-tabX;if(Math.abs(dx)>4)tabMexeu=true;if(tabMexeu)tabsEl.scrollLeft=tabScroll-dx});
 addEventListener('pointerup',()=>{if(!tabArrasta)return;tabArrasta=false;if(tabMexeu){const b=ev=>{ev.preventDefault();ev.stopPropagation()};tabsEl.addEventListener('click',b,{capture:true,once:true});setTimeout(()=>tabsEl.removeEventListener('click',b,{capture:true}),50)}});
-tabsEl.addEventListener('scroll',tabsHint,{passive:true});addEventListener('resize',tabsHint);tabsHint();
+let tabsHintPendente=false;const tabsHintRaf=()=>{if(tabsHintPendente)return;tabsHintPendente=true;requestAnimationFrame(()=>{tabsHintPendente=false;tabsHint()})};
+tabsEl.addEventListener('scroll',tabsHintRaf,{passive:true});addEventListener('resize',tabsHintRaf);tabsHint();
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   openGame(b.dataset.open);
   document.querySelector('[data-panel="'+b.dataset.open+'"]').scrollIntoView({behavior:'smooth',block:'start'});
@@ -143,7 +145,8 @@ document.querySelectorAll('.car-wrap').forEach(w=>{
       setTimeout(()=>car.removeEventListener('click',bloquear,{capture:true}),50)}
   });
   const hint=()=>{w.classList.toggle('at-end',car.scrollLeft+car.clientWidth>=car.scrollWidth-6);w.classList.toggle('can-left',car.scrollLeft>6)};
-  car.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);
+  let hintPendente=false;const hintRaf=()=>{if(hintPendente)return;hintPendente=true;requestAnimationFrame(()=>{hintPendente=false;hint()})};
+  car.addEventListener('scroll',hintRaf,{passive:true});addEventListener('resize',hintRaf);
   new MutationObserver(hint).observe(car,{childList:true});hint();
 });
 
