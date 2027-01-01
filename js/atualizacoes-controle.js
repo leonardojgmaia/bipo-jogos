@@ -7,9 +7,10 @@
 window.ATUALIZACOES_CONTROLE={
 versao:'v0.45.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101a'],
+chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101b'],
 dias:[
 {data:'01/01/2027',versao:'v0.45.0',atual:true,itens:[
+['publicidade','Vídeo de status do Trem (rotina adiantada a pedido do Leonardo): abertura em vídeo de IA (limite renovado — testar/refazer as aberturas pendentes de Boliche a Fogos) com as quatro escritas padrão conferidas nos frames de 0,5s/2s/5s + gameplay real fiel ao jogo publicado (2 trilhos, obstáculos e moedas, chegada à estação) + narração em português; 25s, 720×1280, texto do status com link direto ?trem e 169 caracteres, desafio ao placar sem frisar 2.000. Cópia comprimida (1,2 MB) e poster em base64 na aba Publicidade, entrada no topo. Sem subida de versão (vídeo interno, segue v0.45.0); cache 20270101b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
 ['jogos','Trem (jogo do dia da fila, adiantado a pedido do Leonardo; sem extra de Ano Novo no dia 1/1): o trem da guilda sai da estação da colina rumo à estação do vale em 18 trechos — pedra ou tronco bloqueia um dos dois trilhos e a moeda espera no trilho livre; tocar em cima/embaixo (setas/W/S, espaço alterna) troca de trilho, com alavanca de bifurcação e trilho atual destacado; trilho bloqueado e tipo de obstáculo sorteados a cada partida (nunca repete a anterior, sem mais de 3 bloqueios seguidos no mesmo trilho); passar livre +75 e moeda +25, chegada +200, máximo 18×100 + 200 = 2.000, teto justo 2.050; bater tira 1 de 3 vidas e perde o trecho; trem acelera a cada trecho e freia na estação. Fogos perdeu o Novo e voltou ao lugar alfabético (depois do Farol); fila Em breve = Jardim, Caverna e Castelo por último/mais à direita (capa dia/noite própria, castelo com catapulta). Registrado em placar/perfil/controle (NOMES/ICONES, símbolo i-trem no index, controle e Atualizações), pausaDefs, som (tema próprio), redesenharJogos, rec trmBest, doc docs/trem. Cache 20270101a; revisões obrigatórias: Atualizações pública só com a novidade, esta aba completa, Estado (31 jogos, teto e regra do Trem, cache e versão) e Privacidade revisada sem mudança de dados (só versão no rodapé).']
 ]},
 {data:'31/12/2026',versao:'v0.44.0',itens:[
@@ -238,7 +239,7 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20270101a nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20270101b nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
 ['Versão','Atual v0.45.0 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
