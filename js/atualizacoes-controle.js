@@ -5,11 +5,11 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.45.2',
+versao:'v0.45.3',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101d'],
+chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101e'],
 dias:[
-{data:'01/01/2027',versao:'v0.45.2',atual:true,itens:[
+{data:'01/01/2027',versao:'v0.45.3',atual:true,itens:[
 ['jogos','v0.45.2: Leonardo relatou não ver o Trem corrigido no modo jogar (só o vídeo atualizado). Conferência: o trem.js servido já era o da v0.45.1, mas o ícone e as capas do Trem seguiam com a locomotiva invertida e o desvio começava desalinhado (o trem já estava no meio da diagonal quando começava a trocar). Correção: ícone i-trem e capas sc-trem/sc-trem-dia espelhados (frente para a direita, vagão atrás); desvio alinhado — a troca começa quando o trem chega ao início da diagonal e termina no fim dela, com a diagonal do destino escolhido em amarelo vivo e a outra apagada; service worker com cache novo (guilda-v20270101d) e atualização automática com recarga única quando uma versão nova assume, para o app aberto não ficar na versão antiga. Entrada só nesta aba — página pública sem correções (só versão); cache 20270101d; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['jogos','v0.45.1: correção do Trem a pedido do Leonardo — a locomotiva estava invertida (de frente para a esquerda, contra o sentido da viagem) e agora viaja de frente para a direita, com cabine atrás, chaminé na frente e vagão atrás; a troca de trilho não é mais instantânea: o toque move a chave do desvio (alavanca e sinal com seta) e o trem só muda de trilho ao atravessar o desvio de cada trecho, deslizando pelas linhas diagonais que ligam os dois trilhos (desenho do cruzamento com dormentes), igual a um trem de verdade — mover a chave depois do desvio é tarde demais para aquele trecho. Simulação: chave antes do desvio = viagem perfeita de 2.000; chave depois = bate. Vídeo de status refeito com o gameplay corrigido e Publicidade atualizada. Entrada só nesta aba — página pública sem correções (só versão); cache 20270101c; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Trem (rotina adiantada a pedido do Leonardo): abertura em vídeo de IA (limite renovado — testar/refazer as aberturas pendentes de Boliche a Fogos) com as quatro escritas padrão conferidas nos frames de 0,5s/2s/5s + gameplay real fiel ao jogo publicado (2 trilhos, obstáculos e moedas, chegada à estação) + narração em português; 25s, 720×1280, texto do status com link direto ?trem e 169 caracteres, desafio ao placar sem frisar 2.000. Cópia comprimida (1,2 MB) e poster em base64 na aba Publicidade, entrada no topo. Sem subida de versão (vídeo interno, segue v0.45.0); cache 20270101b; revisões obrigatórias: Atualizações pública sem novidade (só cache), esta entrada, Estado revisado (cache) e Privacidade sem mudança de dados (só cache).'],
@@ -225,7 +225,7 @@ estado:[
 ['Cometa','3 anéis de órbita (78/104/130) ao redor do planeta; tocar dentro/fora troca de anel; 3 voltas cada vez mais rápidas; poeiras/asteroides sorteados a cada partida; asteroide permanece nas voltas até bater (5/6/7 ativos); poeira não coletada permanece até coletar; 40 poeiras × 35, volta +150, chegada +150; 3 vidas; máx. 2.000.'],
 ['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.'],
 ['Fogos','Extra de Ano Novo; 16 foguetes, explodir no centro do anel +125 (faixas por distância), vento empurra a subida; anel/vento sorteados; máx. 2.000.'],
-['Trem','18 trechos em 2 trilhos; pedra/tronco sorteados bloqueiam um trilho, moeda no livre; livre +75, moeda +25, chegada +200; 3 vidas; máx. 2.000.'],
+['Trem','18 trechos em 2 trilhos; rota sorteada com trocas e trechos de seguir sem trocar (obstáculo no outro trilho, moeda no atual); placa antes do desvio mostra bloqueado (X vermelho)/livre (verde), bandeira verde no trilho da chave; desvio longe do obstáculo e colisão só após a travessia completa; livre +75, moeda +25, chegada +200; 3 vidas; máx. 2.000.'],
 ['Sino','10 canções nos 5 sinos da torre, melodia sorteada; nota +30 (50 notas), canção sem erro +50; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
@@ -241,9 +241,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20270101d nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20270101e nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.45.2 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.45.3 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

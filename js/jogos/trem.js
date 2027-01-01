@@ -1,12 +1,19 @@
 /* Trem — o trem da guilda sai da estação da colina e precisa
    chegar à estação do vale trocando de trilho nas bifurcações.
    São 18 trechos: em cada um, uma pedra ou tronco bloqueia um
-   trilho (sorteado a cada partida, nunca repete a anterior) e
-   uma moeda espera no trilho livre. Passar pelo trilho livre
-   vale +75 e a moeda +25; chegar à estação vale +200, então o
-   máximo é 18×100 + 200 = 2000. Bater tira 1 de 3 vidas. */
+   trilho e uma moeda espera no trilho livre. A rota é sorteada
+   a cada partida (nunca repete a anterior) com trechos em que o
+   melhor é seguir sem trocar (obstáculo no outro trilho, moeda
+   no atual) e trechos em que é preciso trocar. O desvio fica
+   bem antes do obstáculo, com placa de aviso mostrando o
+   trilho bloqueado. Passar pelo trilho livre vale +75 e a
+   moeda +25; chegar à estação vale +200, então o máximo é
+   18×100 + 200 = 2000. Bater tira 1 de 3 vidas. */
 const trmCv=$('trmCanvas'),trmCtx=trmCv.getContext('2d');
 const TRM_TOTAL=18,TRM_TRILHOS=[196,316];
+const TRM_X=126,TRM_PRIMEIRO=760,TRM_ESPACO=400;
+const TRM_DESVIO=240,TRM_DIAG=120,TRM_CHEGADA=520;
+const TRM_DIST_TOTAL=TRM_PRIMEIRO+(TRM_TOTAL-1)*TRM_ESPACO+TRM_CHEGADA;
 let trmPts=0,trmOn=false,trmPaused=false,trmGen=0,trmLast=0;
 let trmVidas=3,trmDist=0,trmVel=0,trmTrilho=1,trmY=TRM_TRILHOS[1];
 let trmChave=1,trmCruzando=null;
@@ -14,17 +21,23 @@ let trmItens=[],trmFumaca=[],trmFlutua=[],trmAssinatura='';
 let trmMsg='',trmMsgT=0,trmFim=false,trmFimT=0,trmShake=0,trmInvuln=0;
 let trmChegou=false,trmPassados=0;
 function trmSortear(){
-  for(let t=0;t<200;t++){
-    const lista=[];let seguidos=0,ultimo=-1;
+  for(let t=0;t<300;t++){
+    /* rota sorteada: parte dos trechos pede troca, parte pede
+       seguir no mesmo trilho (obstáculo no outro, moeda neste) */
+    const trocas=new Set();
+    const nTrocas=9+Math.floor(Math.random()*4); /* 9 a 12 trocas */
+    while(trocas.size<nTrocas)
+      trocas.add(Math.floor(Math.random()*TRM_TOTAL));
+    const lista=[];let rota=1,seguidas=0,ok=true;
     for(let i=0;i<TRM_TOTAL;i++){
-      let trilho=Math.random()<.5?0:1;
-      if(trilho===ultimo){seguidos++;if(seguidos>=3)trilho=1-trilho}
-      else seguidos=1;
-      ultimo=trilho;
-      lista.push({dist:640+i*270,trilho:trilho,
+      if(trocas.has(i)){rota=1-rota;seguidas++}else seguidas=0;
+      if(seguidas>3){ok=false;break}
+      lista.push({dist:TRM_PRIMEIRO+i*TRM_ESPACO,
+        trilho:1-rota,rota:rota,troca:trocas.has(i),
         tipo:Math.random()<.5?'pedra':'tronco',resolvido:false});
     }
-    const assinatura=lista.map(a=>a.trilho+a.tipo[0]).join('');
+    if(!ok)continue;
+    const assinatura=lista.map(a=>a.rota+a.tipo[0]).join('');
     if(assinatura===trmAssinatura)continue;
     trmAssinatura=assinatura;return lista;
   }
@@ -138,7 +151,7 @@ function drawTrm(t){
   /* chão */
   c.fillStyle=dia?'#a8d97e':'#2c5440';c.fillRect(0,348,320,55);
   /* estação de chegada aparece no fim */
-  const chegadaX=150+(640+TRM_TOTAL*270+420-trmDist);
+  const chegadaX=TRM_X+(TRM_DIST_TOTAL-trmDist);
   if(chegadaX<430){
     const sx=chegadaX;
     c.fillStyle=dia?'#e8dcc3':'#4a4470';c.fillRect(sx,238,96,112);
@@ -179,45 +192,68 @@ function drawTrm(t){
   c.fillStyle='#e2543e';c.beginPath();
   c.arc(Math.sin(ang)*26,10-Math.cos(ang)*26,7,0,7);c.fill();
   c.restore();
-  /* desvios: linha diagonal ligando os dois trilhos em cada chave */
+  /* desvios: diagonal ligando os trilhos, bem antes do obstáculo.
+     Placa retangular escura antes do desvio mostra o trilho
+     bloqueado (X vermelho) e o livre (círculo verde) — bem
+     diferente da moeda dourada. Bandeira verde no trilho que a
+     chave escolheu. Nada de seta amarela confundindo com moeda. */
   trmItens.forEach(item=>{
-    const jx=150+((item.dist-215)-trmDist);
-    if(jx<-140||jx>460)return;
+    const jx=TRM_X+((item.dist-TRM_DESVIO)-trmDist);
+    if(jx<-220||jx>520)return;
     c.lineCap='round';
-    /* diagonal do destino escolhido em amarelo vivo; a outra, apagada */
     [[0,1],[1,0]].forEach(par=>{
       const ativa=par[1]===trmChave;
       c.strokeStyle=ativa?'#ffe066':'rgba(216,216,232,.4)';
       c.lineWidth=ativa?5:2.6;
-      c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[par[0]]);
-      c.lineTo(jx+85,TRM_TRILHOS[par[1]]);c.stroke();
+      c.beginPath();c.moveTo(jx,TRM_TRILHOS[par[0]]);
+      c.lineTo(jx+TRM_DIAG,TRM_TRILHOS[par[1]]);c.stroke();
     });
     c.strokeStyle='rgba(216,216,232,.55)';c.lineWidth=2.2;
-    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[0]+7);
-    c.lineTo(jx+85,TRM_TRILHOS[1]+7);c.stroke();
-    c.beginPath();c.moveTo(jx-85,TRM_TRILHOS[1]+7);
-    c.lineTo(jx+85,TRM_TRILHOS[0]+7);c.stroke();
+    c.beginPath();c.moveTo(jx,TRM_TRILHOS[0]+7);
+    c.lineTo(jx+TRM_DIAG,TRM_TRILHOS[1]+7);c.stroke();
+    c.beginPath();c.moveTo(jx,TRM_TRILHOS[1]+7);
+    c.lineTo(jx+TRM_DIAG,TRM_TRILHOS[0]+7);c.stroke();
     c.strokeStyle='#8a5a2b';c.lineWidth=4;
     for(let k=0;k<=6;k++){
-      const u=k/6,sx=jx-85+170*u;
+      const u=k/6,sx=jx+TRM_DIAG*u;
       const sy1=TRM_TRILHOS[0]+(TRM_TRILHOS[1]-TRM_TRILHOS[0])*u;
       const sy2=TRM_TRILHOS[1]+(TRM_TRILHOS[0]-TRM_TRILHOS[1])*u;
       c.beginPath();c.moveTo(sx-7,sy1+9);c.lineTo(sx+7,sy1+9);c.stroke();
       c.beginPath();c.moveTo(sx-7,sy2+9);c.lineTo(sx+7,sy2+9);c.stroke();
     }
-    /* sinal da chave: seta para o trilho escolhido */
-    const alvoY=TRM_TRILHOS[trmChave];
-    c.fillStyle='#f5c542';
-    c.beginPath();c.arc(jx-100,(TRM_TRILHOS[0]+TRM_TRILHOS[1])/2,10,0,7);
-    c.fill();c.strokeStyle='#7a5a00';c.lineWidth=2.4;c.stroke();
-    c.fillStyle='#241743';c.font='bold 13px Georgia';
-    c.textAlign='center';c.textBaseline='middle';
-    c.fillText(trmChave===0?'↑':'↓',jx-100,
-      (TRM_TRILHOS[0]+TRM_TRILHOS[1])/2+1);
+    /* placa de aviso do trecho, entre os trilhos, antes do desvio */
+    const px=jx-62,py=(TRM_TRILHOS[0]+TRM_TRILHOS[1])/2;
+    c.fillStyle='#6e451f';c.fillRect(px-3,py+16,6,26);
+    c.fillStyle='#241743';c.beginPath();
+    if(c.roundRect)c.roundRect(px-19,py-27,38,54,6);
+    else c.rect(px-19,py-27,38,54);
+    c.fill();c.strokeStyle='#f5c542';c.lineWidth=2.4;c.stroke();
+    [0,1].forEach(tr=>{
+      const ry=py+(tr===0?-14:14);
+      c.strokeStyle='rgba(216,216,232,.8)';c.lineWidth=2.6;
+      c.beginPath();c.moveTo(px-14,ry+8);c.lineTo(px+14,ry+8);c.stroke();
+      if(tr===item.trilho){
+        c.strokeStyle='#e2543e';c.lineWidth=3.4;c.lineCap='round';
+        c.beginPath();
+        c.moveTo(px-7,ry-8);c.lineTo(px+7,ry+6);
+        c.moveTo(px+7,ry-8);c.lineTo(px-7,ry+6);c.stroke();
+      }else{
+        c.fillStyle='#57d977';c.beginPath();
+        c.arc(px,ry-1,6,0,7);c.fill();
+        c.strokeStyle='#1d5c33';c.lineWidth=2;c.stroke();
+      }
+    });
+    /* bandeira verde no início do trilho escolhido pela chave */
+    const fy=TRM_TRILHOS[trmChave];
+    c.strokeStyle='#d8d8e8';c.lineWidth=3;c.lineCap='round';
+    c.beginPath();c.moveTo(jx-16,fy);c.lineTo(jx-16,fy-34);c.stroke();
+    c.fillStyle='#57d977';c.beginPath();
+    c.moveTo(jx-16,fy-34);c.lineTo(jx+8,fy-27);c.lineTo(jx-16,fy-20);
+    c.closePath();c.fill();
   });
   /* obstáculos e moedas */
   trmItens.forEach(item=>{
-    const x=150+(item.dist-trmDist);
+    const x=TRM_X+(item.dist-trmDist);
     if(x<-60||x>380)return;
     const yObs=TRM_TRILHOS[item.trilho];
     const yLivre=TRM_TRILHOS[1-item.trilho];
@@ -262,10 +298,10 @@ function drawTrm(t){
   });
   c.globalAlpha=1;
   if(trmInvuln>0&&Math.floor(now/110)%2===0)c.globalAlpha=.55;
-  drawTrmTrain(c,150,trmY,now,dia);
+  drawTrmTrain(c,TRM_X,trmY,now,dia);
   c.globalAlpha=1;
   /* barra de progresso */
-  const total=640+TRM_TOTAL*270+420;
+  const total=TRM_DIST_TOTAL;
   c.fillStyle=dia?'rgba(255,246,221,.9)':'rgba(7,11,38,.85)';
   c.beginPath();
   if(c.roundRect)c.roundRect(18,382,220,9,5);else c.rect(18,382,220,9);
@@ -299,36 +335,38 @@ function trmLoop(t,gen){
   if(trmMsgT>0)trmMsgT-=dt;
   if(trmShake>0)trmShake-=dt;
   if(trmInvuln>0)trmInvuln-=dt;
-  const total=640+TRM_TOTAL*270+420;
+  const total=TRM_DIST_TOTAL;
   if(!trmFim){
-    const alvo=148+trmPassados*5.2;
+    const alvo=172+trmPassados*2.6;
     trmVel+=(alvo-trmVel)*Math.min(1,dt*1.6);
     if(trmDist>total-330)trmVel=Math.max(52,trmVel-150*dt);
     trmDist+=trmVel*dt;
     if(Math.random()<dt*9)trmFumaca.push({
-      x:180,y:trmY-76,r:6+Math.random()*5,vida:.9});
+      x:TRM_X+30,y:trmY-76,r:6+Math.random()*5,vida:.9});
     trmItens.forEach(item=>{
-      const juncao=item.dist-300;
+      const juncao=item.dist-TRM_DESVIO;
       if(!item.cruzou&&trmDist>=juncao){
         item.cruzou=true;
-        if(trmChave!==trmTrilho){
+        if(trmChave!==trmTrilho&&!trmCruzando){
+          /* trmTrilho só muda quando a travessia termina */
           trmCruzando={de:trmTrilho,para:trmChave,inicio:juncao};
-          trmTrilho=trmChave;
           trmAviso('Atravessando o desvio...');
         }
       }
-      if(item.resolvido||trmDist<item.dist)return;
+      /* resolve quando a frente da locomotiva alcança o trecho,
+         já com o desvio totalmente atravessado (120px antes) */
+      if(item.resolvido||trmDist<item.dist-50)return;
       item.resolvido=true;trmPassados++;
       if(trmTrilho===item.trilho){
         trmVidas--;trmShake=.55;trmInvuln=1.2;
         som.fx('queda');
-        trmFlutua.push({x:170,y:trmY-92,t:'Bateu! -1 vida',vida:1.25});
+        trmFlutua.push({x:150,y:trmY-92,t:'Bateu! -1 vida',vida:1.25});
         trmAviso(trmVidas>0?'Bateu! Troque de trilho antes do obstáculo.'
           :'O trem descarrilou!');
         if(trmVidas<=0){trmFim=true;trmFimT=1.5;trmChegou=false}
       }else{
         trmPts+=100;som.fx('perfeito');
-        trmFlutua.push({x:170,y:trmY-92,t:'+100 moeda!',vida:1.15});
+        trmFlutua.push({x:150,y:trmY-92,t:'+100 moeda!',vida:1.15});
         trmAviso(trmPassados>=TRM_TOTAL?'Estação à vista!'
           :'Trilho livre! Olho no próximo obstáculo.');
       }
@@ -337,16 +375,16 @@ function trmLoop(t,gen){
     if(!trmFim&&trmDist>=total){
       trmPts+=200;trmChegou=true;trmFim=true;trmFimT=1.6;
       som.fx('recorde');trmHud();
-      trmFlutua.push({x:170,y:trmY-100,t:'Chegada +200',vida:1.5});
+      trmFlutua.push({x:150,y:trmY-100,t:'Chegada +200',vida:1.5});
       trmAviso('Chegou à estação do vale!');
     }
   }
   if(trmCruzando){
-    const u=Math.max(0,Math.min(1,(trmDist-trmCruzando.inicio)/170));
+    const u=Math.max(0,Math.min(1,(trmDist-trmCruzando.inicio)/TRM_DIAG));
     const suave=u*u*(3-2*u);
     trmY=TRM_TRILHOS[trmCruzando.de]
       +(TRM_TRILHOS[trmCruzando.para]-TRM_TRILHOS[trmCruzando.de])*suave;
-    if(u>=1)trmCruzando=null;
+    if(u>=1){trmTrilho=trmCruzando.para;trmCruzando=null}
   }else trmY=TRM_TRILHOS[trmTrilho];
   trmFumaca=trmFumaca.filter(p=>{
     p.vida-=dt;p.x-=34*dt;p.y-=30*dt;p.r+=13*dt;return p.vida>0});
@@ -357,7 +395,7 @@ function trmLoop(t,gen){
 }
 function trmComecar(){
   trmItens=trmSortear();
-  trmPts=0;trmVidas=3;trmDist=0;trmVel=120;trmTrilho=1;
+  trmPts=0;trmVidas=3;trmDist=0;trmVel=150;trmTrilho=1;
   trmY=TRM_TRILHOS[1];trmChave=1;trmCruzando=null;trmFumaca=[];trmFlutua=[];
   trmFim=false;trmChegou=false;trmPassados=0;trmShake=0;trmInvuln=0;
   trmAviso('Mova a chave: o trem troca no desvio!');
