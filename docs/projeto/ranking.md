@@ -25,9 +25,10 @@ site principal: a identidade é só o nome do aventureiro (até 10 caracteres).
 O navegador nunca fala direto com o Supabase: tudo passa pelas funções na
 Vercel (`js/api/placar.js`, `js/api/contato.js`, `js/api/controle.js`,
 `js/api/_lib.js`; entradas mínimas em `api/` porque a Vercel só executa funções
-em `/api` na raiz). A chave secreta fica só na variável `SUPABASE_SECRET_KEY`
-da Vercel — nunca no git, no chat ou no cliente; nunca reintroduzir chave
-publishable no cliente. O porteiro valida a origem, aplica teto de pontos por
+em `/api` na raiz). O endereço do banco fica só na variável `SUPABASE_URL` e a chave secreta só
+na variável `SUPABASE_SECRET_KEY`, ambas na Vercel — nunca no git, no chat ou
+no cliente; nunca reintroduzir endereço embutido nem chave publishable no
+cliente. Sem uma das duas, o porteiro responde só erro genérico. O porteiro valida a origem, aplica teto de pontos por
 jogo (`TETOS` em `js/api/placar.js`), só deixa o recorde subir e tem anti-spam.
 O acesso público direto (anon) foi revogado; as tabelas têm grant para
 `service_role`.

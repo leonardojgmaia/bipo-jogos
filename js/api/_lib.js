@@ -1,5 +1,5 @@
 // Porteiro da Guilda: só estas funções falam com o Supabase (chave secreta na Vercel)
-const SB_URL=process.env.SUPABASE_URL||'https://aclivxisvrnjhvbhofrz.supabase.co';
+const SB_URL=(process.env.SUPABASE_URL||'').trim().replace(/\/+$/,'');
 const SB_SECRET=process.env.SUPABASE_SECRET_KEY||'';
 const hits=new Map();
 function origemOk(req){
@@ -17,8 +17,8 @@ async function sb(path,opts={}){
     apikey:SB_SECRET,'Content-Type':'application/json',...(opts.headers||{})}});
 }
 function configOk(res){
-  if(SB_SECRET)return true;
-  res.status(500).json({erro:'porteiro sem chave configurada'});return false;
+  if(SB_URL&&SB_SECRET)return true;
+  res.status(500).json({erro:'serviço indisponível'});return false;
 }
 /* Avatares de perfil: id classe+sexo (js/avatares.js), sem tema.
    Servidor só aceita id desta lista; ausente vira o padrão. */

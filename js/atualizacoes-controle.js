@@ -5,11 +5,12 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.45.6',
+versao:'v0.45.7',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101j'],
+chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101k'],
 dias:[
-{data:'01/01/2027',versao:'v0.45.6',atual:true,itens:[
+{data:'01/01/2027',versao:'v0.45.7',atual:true,itens:[
+['porteiro','v0.45.7: SUPABASE_URL padronizada com os outros projetos — o porteiro lê o endereço do banco só da variável de ambiente SUPABASE_URL da Vercel, sem URL embutida no código; sem SUPABASE_URL ou sem SUPABASE_SECRET_KEY responde só erro genérico (serviço indisponível), sem revelar configuração. Docs de ranking/banco/controle listam nomes e função das variáveis, nunca valores. Cache 20270101k; revisões obrigatórias: Atualizações pública só versão, Estado revisado (variáveis, cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Trem refeito com o gameplay final da v0.45.6 (seta vermelha sem painel/placas, bandeira verde, diagonal destacada, trechos de seguir reto), capa com as quatro escritas padrão conferida e narração explicando a seta vermelha; Publicidade republicada (vídeo/poster .b64 novos, 1,1 MB/25s). Cache 20270101j; revisões obrigatórias: Atualizações pública só cache, Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['correcao','v0.45.6: clique do Trem corrigido — tocar na metade onde a chave já estava não alternava nada e parecia clique falho; agora toque/clique em qualquer ponto da área do jogo alterna a alavanca (overlays de começar/pausa/fim e botões ficam de fora). Auditoria de desempenho sem mudar comportamento: troca de tema e abertura redesenham só o canvas do jogo ativo (antes os 27 de uma vez; openGame redesenha ao abrir), Agradecimentos reaproveita as linhas do placar já carregadas em vez de um segundo fetch /api/placar, dicas de rolagem dos carrosséis/abas agrupadas por requestAnimationFrame e seções pesadas abaixo do jogo (Placar/Sobre/Apoie/Agradecimentos) com content-visibility. Loops dos jogos inativos conferidos: param ao pausar/trocar (gen/paused) e timers de Masmorra/Mago/Estrela limpam ao terminar. Cache 20270101i; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Vídeo de status do Trem atualizado a pedido do Leonardo para a v0.45.5 final: gameplay real refeito sem painel PRÓXIMO nem placas pretas, com a seta vermelha de alerta no canto direito só quando há objeto na pista da chave (e trechos de seguir reto sem seta), bandeira verde e diagonal destacada, terminando na estação; capa com as quatro escritas padrão conferida nos frames de 0,5s/2s/5s e narração nova explicando a seta vermelha. Publicidade republicada (vídeo/poster .b64 novos, 1,1 MB/25s); cache 20270101h; revisões obrigatórias: Atualizações pública só cache, Estado revisado (cache) e Privacidade sem mudança de dados.'],
@@ -238,7 +239,7 @@ estado:[
 ['Anti-spam','Placar 30/min por IP; contato 5/10 min (nome ≤60, assunto ≤100, mensagem ≤2.000); login 10/10 min; avatar 60/10 min.'],
 ['Senhas','Só hash PBKDF2-SHA256, 210.000 iterações, salt de 16 bytes.'],
 ['Token do controle','HMAC-SHA256, validade de 12h.'],
-['Variáveis na Vercel','Nomes, nunca valores: SUPABASE_SECRET_KEY, CONTROLE_EMAIL, CONTROLE_SENHA_HASH, CONTROLE_SECRET, CONTROLE_NOME.']]},
+['Variáveis na Vercel','Nomes, nunca valores: SUPABASE_URL (endereço do banco), SUPABASE_SECRET_KEY (chave secreta do porteiro), CONTROLE_EMAIL (administrador principal), CONTROLE_SENHA_HASH (hash PBKDF2 da senha dele), CONTROLE_SECRET (assina a sessão do controle), CONTROLE_NOME opcional (nome exibido do administrador principal).']]},
 {titulo:'Banco (Supabase bipo-jogos-1)',pares:[
 ['scores','Chave jogador+jogo; points inteiro 0–100.000; updated_at; guarda só o recorde atual, sem histórico.'],
 ['mensagens','Contato do Sobre o criador; coluna visto; sem e-mail de aviso.'],
@@ -247,9 +248,9 @@ estado:[
 {titulo:'Estrutura',pares:[
 ['Páginas','index.html, controle.html, privacidade.html, atualizacoes.html — HTML só marcação.'],
 ['Código','CSS segmentado em css/; JS em js/ e js/jogos/ (um por jogo); porteiro em js/api/ com entradas mínimas em api/; SQL em querys/; docs em docs/<jogo>/ e docs/projeto/.'],
-['Cache','?v=20270101j nas quatro páginas; sobe a cada publicação.'],
+['Cache','?v=20270101k nas quatro páginas; sobe a cada publicação.'],
 ['Publicidade','Vídeos/posters em publicidade/ (.b64), lista em js/publicidade.js; vídeo novo sempre entra na aba.'],
 ['Gráfica','Propaganda impressa/digital em grafica/ (.b64), lista em js/grafica.js; GIFs servidos por api/propaganda.js (?banner=728x90 ou 300x250) pro código de outros sites.'],
-['Versão','Atual v0.45.6 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
+['Versão','Atual v0.45.7 — mesma na página pública, no rodapé e no controle (Atualizações e Estado).'],
 ['Rotinas','Jogo do dia 8h30; status 8h45. Toda atualização revisa Atualizações (pública + controle), Estado e Privacidade antes de publicar (+ Publicidade quando houver vídeo).']]}
 ]};

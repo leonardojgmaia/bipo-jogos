@@ -1,8 +1,10 @@
 # Banco de dados e querys
 
-Supabase (projeto da Guilda), acessado **só pelo porteiro** na Vercel com a
-chave secreta em variável de ambiente. Acesso público direto (anon) revogado;
-grants apenas para `service_role`. Nenhum segredo neste repositório.
+Supabase (projeto da Guilda), acessado **só pelo porteiro** na Vercel.
+Endereço e chave secreta ficam nas variáveis de ambiente `SUPABASE_URL` e
+`SUPABASE_SECRET_KEY` (valores nunca neste repositório); sem uma das duas, o
+porteiro responde só erro genérico. Acesso público direto (anon) revogado;
+grants apenas para `service_role`.
 
 ## Tabelas
 

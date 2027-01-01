@@ -48,8 +48,10 @@ onde couber) e setas nos dois lados do carrossel do menu superior.
 ## Autenticação
 
 Administrador principal via variáveis de ambiente da Vercel (valores nunca no
-git nem no chat): `CONTROLE_EMAIL`, `CONTROLE_SENHA_HASH` (hash PBKDF2, nunca a
-senha) e `CONTROLE_SECRET` (assina a sessão). Usuários cadastrados no painel
+git nem no chat): `CONTROLE_EMAIL` (identifica o administrador principal),
+`CONTROLE_SENHA_HASH` (hash PBKDF2 da senha dele, nunca a senha),
+`CONTROLE_SECRET` (assina o token da sessão) e `CONTROLE_NOME` opcional
+(nome exibido quando não há cadastro correspondente). Usuários cadastrados no painel
 ficam na tabela `usuarios` (ver [usuarios.md](usuarios.md)); só ativos com
 perfil Administrador entram. A API é `js/api/controle.js` (entrada em
 `api/controle.js`).
