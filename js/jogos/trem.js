@@ -5,10 +5,11 @@
    a cada partida (nunca repete a anterior) com trechos em que o
    melhor é seguir sem trocar (obstáculo no outro trilho, moeda
    no atual) e trechos em que é preciso trocar. O desvio fica
-   bem antes do obstáculo, com placa de aviso mostrando o
-   trilho bloqueado; além dela, o painel PRÓXIMO fica sempre
-   visível no topo mostrando em qual linha vem o objeto e em
-   qual vem a moeda, para decidir a chave com antecedência.
+   bem antes do obstáculo. Sem painel nem placa: se o objeto
+   próximo está na pista para onde a chave aponta, uma seta
+   vermelha de alerta no canto direito, perto do trilho, aponta
+   para a outra pista com antecedência; se não há objeto nessa
+   pista, nenhuma seta aparece.
    Passar pelo trilho livre vale +75 e a
    moeda +25; chegar à estação vale +200, então o máximo é
    18×100 + 200 = 2000. Bater tira 1 de 3 vidas. */
@@ -112,90 +113,31 @@ function drawTrmTrain(c,x,y,now,dia){
   });
   c.restore();
 }
-/* Painel PRÓXIMO: sempre visível enquanto há trecho pela
-   frente, mostrando o objeto (pedra/tronco) na linha em que
-   ele vem e a moeda na linha livre — o jogador decide a chave
-   antes de o objeto entrar na tela. A linha escolhida pela
-   chave ganha contorno dourado e a barrinha embaixo mostra
-   quanto falta para o desvio (prazo da decisão). */
-function drawTrmProximo(c,dia,now){
+/* Alerta de troca: seta vermelha no canto direito, perto do
+   trilho, só quando o objeto próximo está na pista para onde
+   a chave aponta (a pista em que o trem vai estar se nada
+   mudar) — ela aponta para a outra pista. Sem objeto nessa
+   pista, nenhuma seta. Aparece 420px antes do desvio (prazo
+   da decisão), ou seja, pelo menos ~1,9s antes na velocidade
+   máxima, e some ao passar pelo desvio ou ao mover a chave
+   para a pista livre. */
+function drawTrmAlerta(c,now){
+  if(!trmOn||trmFim)return;
   const item=trmItens.find(a=>!a.resolvido);
-  if(!item)return;
+  if(!item||item.trilho!==trmChave)return;
   const ateDesvio=(item.dist-TRM_DESVIO)-trmDist;
-  const px=104,py=42,pw=112,ph=88;
+  if(ateDesvio<=0||ateDesvio>420)return;
+  const paraBaixo=item.trilho===0;
+  const pulso=1+Math.sin(now/180)*0.1;
   c.save();
-  c.fillStyle=dia?'rgba(255,246,221,.94)':'rgba(20,14,52,.92)';
+  c.translate(292,TRM_TRILHOS[item.trilho]+(paraBaixo?34:-34));
+  c.scale(pulso,pulso*(paraBaixo?1:-1));
+  c.fillStyle='#e2543e';c.strokeStyle='#fff3c4';c.lineWidth=2.6;
+  c.lineJoin='round';
   c.beginPath();
-  if(c.roundRect)c.roundRect(px,py,pw,ph,10);else c.rect(px,py,pw,ph);
-  c.fill();
-  const urgente=ateDesvio>0&&ateDesvio<300;
-  c.strokeStyle=urgente&&Math.floor(now/280)%2===0?'#e2543e':'#f5c542';
-  c.lineWidth=urgente?3:2.2;c.stroke();
-  c.fillStyle=dia?'#6e451f':'#ffe9a8';
-  c.font='bold 11px Georgia';c.textAlign='center';
-  c.textBaseline='middle';c.fillText('PRÓXIMO',px+pw/2,py+13);
-  [0,1].forEach(tr=>{
-    const ry=py+(tr===0?36:64);
-    if(tr===trmChave){
-      c.strokeStyle='#f5c542';c.lineWidth=2.4;
-      c.beginPath();
-      if(c.roundRect)c.roundRect(px+6,ry-13,pw-12,26,7);
-      else c.rect(px+6,ry-13,pw-12,26);
-      c.stroke();
-    }
-    /* trilho da linha */
-    c.strokeStyle=dia?'#8a5a2b':'#d8d8e8';c.lineWidth=3;
-    c.lineCap='round';
-    c.beginPath();c.moveTo(px+14,ry+9);c.lineTo(px+pw-14,ry+9);c.stroke();
-    const ox=px+pw-34;
-    if(tr===item.trilho){
-      if(item.tipo==='pedra'){
-        c.fillStyle=dia?'#9aa3b2':'#6e7390';
-        c.beginPath();c.moveTo(ox-17,ry+9);c.lineTo(ox-11,ry-11);
-        c.lineTo(ox+1,ry-17);c.lineTo(ox+15,ry-7);c.lineTo(ox+18,ry+9);
-        c.closePath();c.fill();
-        c.strokeStyle=dia?'#6e7789':'#454a66';c.lineWidth=2;c.stroke();
-      }else{
-        c.fillStyle='#8a5a2b';c.beginPath();
-        if(c.roundRect)c.roundRect(ox-19,ry-7,38,16,8);
-        else c.rect(ox-19,ry-7,38,16);
-        c.fill();
-        c.fillStyle='#d9b380';c.beginPath();
-        c.arc(ox-19,ry+1,8,0,7);c.fill();
-        c.strokeStyle='#a8843f';c.lineWidth=1.8;
-        c.beginPath();c.arc(ox-19,ry+1,4.4,0,7);c.stroke();
-      }
-      /* X vermelho junto ao objeto: linha bloqueada */
-      c.strokeStyle='#e2543e';c.lineWidth=3;
-      c.beginPath();
-      c.moveTo(px+20,ry-8);c.lineTo(px+32,ry+4);
-      c.moveTo(px+32,ry-8);c.lineTo(px+20,ry+4);c.stroke();
-    }else{
-      /* moeda na linha livre, igual à da cena */
-      c.fillStyle='#ffe066';c.beginPath();
-      c.arc(ox,ry-3,10,0,7);c.fill();
-      c.strokeStyle='#b8860b';c.lineWidth=2.6;c.stroke();
-      c.fillStyle='#b8860b';c.font='bold 11px Georgia';
-      c.fillText('G',ox,ry-2);
-      c.fillStyle='#57d977';c.beginPath();
-      c.arc(px+26,ry-2,6,0,7);c.fill();
-      c.strokeStyle='#1d5c33';c.lineWidth=1.8;c.stroke();
-    }
-  });
-  /* barrinha: quanto falta para o desvio (prazo da chave) */
-  const frac=Math.max(0,Math.min(1,ateDesvio/560));
-  c.fillStyle=dia?'rgba(110,69,31,.25)':'rgba(255,233,168,.25)';
-  c.beginPath();
-  if(c.roundRect)c.roundRect(px+14,py+ph-9,pw-28,5,3);
-  else c.rect(px+14,py+ph-9,pw-28,5);
-  c.fill();
-  if(frac>0){
-    c.fillStyle=urgente?'#e2543e':'#f5c542';
-    c.beginPath();
-    if(c.roundRect)c.roundRect(px+14,py+ph-9,(pw-28)*frac,5,3);
-    else c.rect(px+14,py+ph-9,(pw-28)*frac,5);
-    c.fill();
-  }
+  c.moveTo(-8,-20);c.lineTo(8,-20);c.lineTo(8,2);
+  c.lineTo(19,2);c.lineTo(0,24);c.lineTo(-19,2);c.lineTo(-8,2);
+  c.closePath();c.fill();c.stroke();
   c.restore();
 }
 function drawTrm(t){
@@ -281,11 +223,10 @@ function drawTrm(t){
   c.fillStyle='#e2543e';c.beginPath();
   c.arc(Math.sin(ang)*26,10-Math.cos(ang)*26,7,0,7);c.fill();
   c.restore();
-  /* desvios: diagonal ligando os trilhos, bem antes do obstáculo.
-     Placa retangular escura antes do desvio mostra o trilho
-     bloqueado (X vermelho) e o livre (círculo verde) — bem
-     diferente da moeda dourada. Bandeira verde no trilho que a
-     chave escolheu. Nada de seta amarela confundindo com moeda. */
+  /* desvios: diagonal ligando os trilhos, bem antes do
+     obstáculo, com bandeira verde no trilho que a chave
+     escolheu. Sem placas pretas; o aviso de objeto na pista
+     é a seta vermelha do canto direito (drawTrmAlerta). */
   trmItens.forEach(item=>{
     const jx=TRM_X+((item.dist-TRM_DESVIO)-trmDist);
     if(jx<-220||jx>520)return;
@@ -310,28 +251,6 @@ function drawTrm(t){
       c.beginPath();c.moveTo(sx-7,sy1+9);c.lineTo(sx+7,sy1+9);c.stroke();
       c.beginPath();c.moveTo(sx-7,sy2+9);c.lineTo(sx+7,sy2+9);c.stroke();
     }
-    /* placa de aviso do trecho, entre os trilhos, antes do desvio */
-    const px=jx-62,py=(TRM_TRILHOS[0]+TRM_TRILHOS[1])/2;
-    c.fillStyle='#6e451f';c.fillRect(px-3,py+16,6,26);
-    c.fillStyle='#241743';c.beginPath();
-    if(c.roundRect)c.roundRect(px-19,py-27,38,54,6);
-    else c.rect(px-19,py-27,38,54);
-    c.fill();c.strokeStyle='#f5c542';c.lineWidth=2.4;c.stroke();
-    [0,1].forEach(tr=>{
-      const ry=py+(tr===0?-14:14);
-      c.strokeStyle='rgba(216,216,232,.8)';c.lineWidth=2.6;
-      c.beginPath();c.moveTo(px-14,ry+8);c.lineTo(px+14,ry+8);c.stroke();
-      if(tr===item.trilho){
-        c.strokeStyle='#e2543e';c.lineWidth=3.4;c.lineCap='round';
-        c.beginPath();
-        c.moveTo(px-7,ry-8);c.lineTo(px+7,ry+6);
-        c.moveTo(px+7,ry-8);c.lineTo(px-7,ry+6);c.stroke();
-      }else{
-        c.fillStyle='#57d977';c.beginPath();
-        c.arc(px,ry-1,6,0,7);c.fill();
-        c.strokeStyle='#1d5c33';c.lineWidth=2;c.stroke();
-      }
-    });
     /* bandeira verde no início do trilho escolhido pela chave */
     const fy=TRM_TRILHOS[trmChave];
     c.strokeStyle='#d8d8e8';c.lineWidth=3;c.lineCap='round';
@@ -399,7 +318,7 @@ function drawTrm(t){
   const larg=Math.max(0,Math.min(220,220*trmDist/total));
   if(c.roundRect)c.roundRect(18,382,larg,9,5);else c.rect(18,382,larg,9);
   c.fill();
-  drawTrmProximo(c,dia,now);
+  drawTrmAlerta(c,now);
   if(trmMsg&&trmMsgT>0){
     c.font='bold 13.5px Georgia';
     const w=Math.min(306,c.measureText(trmMsg).width+26);
