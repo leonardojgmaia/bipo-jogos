@@ -29,7 +29,12 @@ alterna. A troca não é instantânea: cada trecho tem um desvio
 obstáculo, com uma placa de aviso retangular mostrando o
 trilho bloqueado (X vermelho) e o livre (círculo verde) e uma
 bandeira verde no trilho escolhido pela chave — nenhum sinal
-parecido com a moeda. O trem só muda de trilho ao atravessar
+parecido com a moeda. Além da placa, o painel PRÓXIMO fica
+sempre visível no topo da tela mostrando o objeto (pedra ou
+tronco) na linha em que ele vem e a moeda na linha livre, com
+contorno dourado na linha escolhida pela chave e barrinha do
+tempo que falta para o desvio; os trechos são espaçados para
+dar tempo de ver, decidir e mover a chave antes do desvio. O trem só muda de trilho ao atravessar
 o desvio, deslizando pela diagonal, e a colisão só é decidida
 depois da travessia completa, no trilho em que o trem está.
 Mover a chave depois de passar pelo desvio é tarde demais
