@@ -2,6 +2,7 @@
    A rotina das 8h45 acrescenta o jogo novo aqui (mais recente
    primeiro) junto do vídeo comprimido e do poster em publicidade/. */
 window.PUBLICIDADE=[
+{nome:'Jardim',icone:'i-jardim',arquivo:'publicidade/status-jardim.mp4.b64',poster:'publicidade/status-jardim.jpg.b64',tamanho:'0,9 MB',duracao:'25s',data:'2027-01-02',texto:'🌸 Jogo novo: JARDIM! Regue as 20 flores na faixa dourada, com a gota pulsando, antes do pôr do sol. Quem rega melhor que o líder? 🌻 https://guildadejogos.vercel.app/?jardim'},
 {nome:'Trem',icone:'i-trem',arquivo:'publicidade/status-trem.mp4.b64',poster:'publicidade/status-trem.jpg.b64',tamanho:'1,1 MB',duracao:'25s',data:'2027-01-01',texto:'🚂 Jogo novo: TREM! Troque de trilho, desvie das pedras e troncos e pegue as moedas até a estação. Quem assume o topo do placar? 🛤️ https://guildadejogos.vercel.app/?trem'},
 {nome:'Fogos',icone:'i-fogos',arquivo:'publicidade/status-fogos.mp4.b64',poster:'publicidade/status-fogos.jpg.b64',tamanho:'0,9 MB',duracao:'25s',data:'2026-12-31',texto:'🎆 Especial de Ano Novo: FOGOS! Lance os foguetes da barcaça e exploda no centro do anel, de olho no vento. Topa tirar o líder do topo do placar? ✨ https://guildadejogos.vercel.app/?fogos'},
 {nome:'Sino',icone:'i-sino',arquivo:'publicidade/status-sino.mp4.b64',poster:'publicidade/status-sino.jpg.b64',tamanho:'0,9 MB',duracao:'25s',data:'2026-12-31',texto:'🔔 Jogo novo: SINO! Ouça a canção dos 5 sinos da torre e repita a melodia: 10 canções cada vez mais rápidas. O recorde aguenta a sua melodia? 🎵 https://guildadejogos.vercel.app/?sino'},
