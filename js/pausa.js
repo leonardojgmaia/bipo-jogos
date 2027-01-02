@@ -113,6 +113,10 @@ const pausaDefs={
     pausar:()=>{trmPaused=true},
     continuar:()=>{trmPaused=false;trmLast=performance.now();
       const gen=trmGen;requestAnimationFrame(t=>trmLoop(t,gen))}},
+  jardim:{start:'jarStart',tema:'jardim',rodando:()=>jarOn&&!jarPaused,
+    pausar:()=>{jarPaused=true},
+    continuar:()=>{jarPaused=false;jarLast=performance.now();
+      const gen=jarGen;requestAnimationFrame(t=>jarLoop(t,gen))}},
   torres:{start:'towerStart',tema:'torres',rodando:()=>towerOn&&!towerPaused,
     pausar:()=>{towerPaused=true},
     continuar:()=>{towerPaused=false;towerLast=performance.now();

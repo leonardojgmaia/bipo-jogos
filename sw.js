@@ -1,6 +1,6 @@
 /* Service worker da Guilda: página rede-primeiro (jogo do dia aparece
    na hora), CSS/JS com ?v= em cache pela versão, /api/* nunca em cache. */
-const CACHE='guilda-v20270101m';
+const CACHE='guilda-v20270102a';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -1,6 +1,6 @@
 # Documentação da Guilda de Jogos
 
-## Jogos (30)
+## Jogos (32)
 
 Um jogo novo por dia, mecânica realmente diferente a cada vez. O jogo do dia entra
 primeiro nas abas e na biblioteca com a marca **Novo** e a página abre nele; os
@@ -39,9 +39,10 @@ demais ficam em ordem alfabética.
 | Sino | 2026-12-31 | [sino](sino/README.md) |
 | Fogos (extra de Ano Novo) | 2026-12-31 | [fogos](fogos/README.md) |
 | Trem | 2027-01-01 | [trem](trem/README.md) |
+| Jardim | 2027-01-02 | [jardim](jardim/README.md) |
 
-**Em breve** (fila, sempre o novo por último/mais à direita): Jardim (próximo),
-Caverna, Castelo — cada um já com capa dia/noite própria e fundo bem diferente dos
+**Em breve** (fila, sempre o novo por último/mais à direita): Caverna (próximo),
+Castelo, Mercado — cada um já com capa dia/noite própria e fundo bem diferente dos
 vizinhos.
 
 ## Projeto

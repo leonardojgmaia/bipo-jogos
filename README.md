@@ -42,7 +42,12 @@ tema dia/noite, banco de dados e publicação).
 | 2026-12-29 | [Cometa](docs/cometa/README.md) | Troque de anel de órbita, junte a poeira de estrela e desvie dos asteroides |
 | 2026-12-30 | [Deserto](docs/deserto/README.md) | Pule e plane com o camelo da caravana, junte as tâmaras e vá de oásis em oásis |
 
-Em breve: Sino (próximo), Trem e Jardim.
+| 2026-12-31 | [Sino](docs/sino/README.md) | Ouça as canções dos sinos da torre e repita cada melodia |
+| 2026-12-31 | [Fogos](docs/fogos/README.md) | Jogo extra de Ano Novo: lance e exploda os foguetes dentro do anel de estrelas |
+| 2027-01-01 | [Trem](docs/trem/README.md) | Mova a chave do desvio e troque de trilho para desviar das pedras e troncos |
+| 2027-01-02 | [Jardim](docs/jardim/README.md) | Regue cada flor na faixa dourada, antes que a terra seque |
+
+Em breve: Caverna (próximo), Castelo e Mercado.
 
 ## Estrutura
 

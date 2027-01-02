@@ -5,11 +5,14 @@
    A rotina diária acrescenta a entrada completa do dia no topo,
    junto com a entrada pública e a versão. */
 window.ATUALIZACOES_CONTROLE={
-versao:'v0.45.8',
+versao:'v0.46.0',
 categorias:{publico:'Público',jogos:'Jogos/Regras',porteiro:'Porteiro',banco:'Banco',controle:'Controle',publicidade:'Publicidade',estrutura:'Estrutura/Técnico'},
-chips:['31 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270101m'],
+chips:['32 jogos','teto padrão 20.000','3 tabelas no banco','cache 20270102a'],
 dias:[
-{data:'01/01/2027',versao:'v0.45.8',atual:true,itens:[
+{data:'02/01/2027',versao:'v0.46.0',atual:true,itens:[
+['jogos','Jardim (jogo do dia da fila, rotina das 8h30; v0.46.0): ao amanhecer as flores brotam nos 9 canteiros ao redor da fonte e a terra vai secando — tocar no canteiro (ou teclas 1 a 9) rega a flor; a barrinha mostra a secagem com faixas azul/verde/dourada e a gota pulsa na faixa dourada. Rega perfeita (75–100% seco) +100 e flor maior, boa (45–75%) +60, cedo +30, terra seca de vez murcha (0); são 20 flores sorteadas a cada partida (canteiro preferido, cor, pétalas 5/6/8 e tempo de secagem 6,6s→4,1s, nunca repete a anterior), com 2 a 4 flores ativas ao mesmo tempo conforme o dia passa; máximo 20×100 = 2.000, teto do porteiro 2.050. O sol (dia) ou a lua (noite) atravessa o céu conforme as flores se resolvem, as regadas enfeitam a cerca embaixo e a partida termina ao pôr do sol. Canvas 320×403, capa dia/noite já existente do Em breve reaproveitada na biblioteca, ícone i-jardim próprio (aba, painel, placar, perfil, controle e Atualizações), tema de som próprio, pausa, redesenho dia/noite e registro em todos os mapas (placar names/ICONES/rec, perfil NOMES/ICONES, controle NOMES/ICONES). Jardim vira o Novo (primeiro nas abas e na biblioteca, página abre nele) e o Trem perde a marcação e volta ao lugar alfabético (entre Torres e Vulcão); fila Em breve = Caverna (próximo), Castelo e Mercado novo por último/mais à direita, com capas dia/noite próprias (barracas de feira com lanternas, sem estrelas/lua de dia). Cache 20270102a em index/controle/privacidade/atualizacoes e no service worker; revisões obrigatórias: Atualizações pública só com o lançamento do Jardim, esta aba completa, Estado (tetos e regras com o Jardim, chips 32 jogos/cache), Privacidade revisada sem mudança de dados (só versão no rodapé).'],
+]},
+{data:'01/01/2027',versao:'v0.45.8',itens:[
 ['publico','v0.45.8: olho de senha invertido a pedido do Leonardo, substituindo o padrão anterior em todos os campos — senha oculta mostra olho fechado e senha visível mostra olho aberto, com a piscada na troca. Auditados Entrar, Cadastre-se (senha e confirmação) e Editar meu usuário (atual, nova e confirmação) na página de jogos e login, Adicionar usuário e Editar usuário no /controle (11 campos, mesmo CSS/JS); reabrir modal ou voltar ao login do controle com sessão expirada volta a ocultar a senha e fechar o olho. Entrada só nesta aba — página pública sem correções (só versão); cache 20270101m; revisões obrigatórias: Atualizações pública só versão, Estado revisado (cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
 ['publicidade','Aberturas em vídeo de IA refeitas a pedido do Leonardo (mais antigos primeiro): Boliche, Pesca, Tirolesa, Balão, Foguete e Farol ganharam abertura cinematográfica animada gerada por IA a partir da cena original, com as quatro escritas padrão da capa, mantendo gameplay real e narração atuais; Publicidade republicada (vídeos/posters .b64 novos). Conferidas as aberturas seguintes: Ponte, Moinho e Natal já tinham abertura animada de IA; seguem pendentes Circo, Vulcão, Tesouro, Colmeia, Geleira, Cometa, Deserto, Sino e Fogos. Sem subida de versão (interno, segue v0.45.7); cache 20270101l; revisões obrigatórias: Atualizações pública sem novidade (só cache), Estado revisado (cache) e Privacidade sem mudança de dados.'],
 ['porteiro','v0.45.7: SUPABASE_URL padronizada com os outros projetos — o porteiro lê o endereço do banco só da variável de ambiente SUPABASE_URL da Vercel, sem URL embutida no código; sem SUPABASE_URL ou sem SUPABASE_SECRET_KEY responde só erro genérico (serviço indisponível), sem revelar configuração. Docs de ranking/banco/controle listam nomes e função das variáveis, nunca valores. Cache 20270101l; revisões obrigatórias: Atualizações pública só versão, Estado revisado (variáveis, cache/versão) e Privacidade sem mudança de dados (só versão no rodapé).'],
@@ -203,7 +206,7 @@ estado:[
 ['Mangueira','600'],['Torres','1.000'],['Masmorra','800'],['Barco','1.000'],['Mago','1.800'],
 ['Forja','500'],['Pipa','1.500'],['Dado','550'],['Boliche','750'],['Pesca','1.000'],
 ['Tirolesa','1.200'],['Balão','1.000'],['Foguete','3.500'],['Farol','10.000'],['Circo','8.000'],
-['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050'],['Deserto','2.050'],['Sino','2.050'],['Fogos','2.050'],['Trem','2.050']]},
+['Ponte','1.000'],['Moinho','1.000'],['Natal','700'],['Vulcão','1.100'],['Tesouro','1.050'],['Colmeia','1.150'],['Geleira','2.050'],['Cometa','2.050'],['Deserto','2.050'],['Sino','2.050'],['Fogos','2.050'],['Trem','2.050'],['Jardim','2.050']]},
 {titulo:'Regras e máximos por jogo',pares:[
 ['Draquinho','Gema 10; fim ao bater ou encher o tabuleiro; máx. 2.530.'],
 ['Runas','8 pares; max(10, 200 − jogadas×10); máx. 120.'],
@@ -235,6 +238,7 @@ estado:[
 ['Deserto','5 trechos de dunas (5.600px); camelo trota sozinho 132→172 px/s, tocar pula e segurar no ar plana; obstáculos/tâmaras/relevo sorteados a cada partida; 30 tâmaras × 50, 4 oásis × 75 (recupera 1 vida), chegada +200; 3 vidas; máx. 2.000.'],
 ['Fogos','Extra de Ano Novo; 16 foguetes, explodir no centro do anel +125 (faixas por distância), vento empurra a subida; anel/vento sorteados; máx. 2.000.'],
 ['Trem','18 trechos em 2 trilhos espaçados (480px); rota sorteada com trocas e trechos de seguir sem trocar (obstáculo no outro trilho, moeda no atual); sem painel nem placas — seta vermelha no canto direito só quando o objeto próximo está na pista para onde a chave aponta, apontando para a outra pista (some sem objeto nessa pista, ao mover a chave ou ao passar do desvio), bandeira verde no trilho escolhido; colisão só após a travessia completa; livre +75, moeda +25, chegada +200; 3 vidas; máx. 2.000.'],
+['Jardim','20 flores nos 9 canteiros; rega perfeita (terra 75–100% seca) +100, boa +60, cedo +30, murcha 0; 2–4 ativas, secagem 6,6s→4,1s sorteada; máx. 2.000.'],
 ['Sino','10 canções nos 5 sinos da torre, melodia sorteada; nota +30 (50 notas), canção sem erro +50; 3 vidas; máx. 2.000.']]},
 {titulo:'Validações e limites do porteiro',pares:[
 ['Placar','Origem do site validada; pontos inteiros entre 0 e o teto do jogo; nome 1–10 caracteres; chave do jogo [a-z0-9-]{1,40}; recorde só sobe.'],
