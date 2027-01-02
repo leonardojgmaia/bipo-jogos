@@ -7,7 +7,7 @@
 ## Mecânica
 
 Ao amanhecer, as flores do jardim da guilda brotam nos
-9 canteiros ao redor da fonte e a terra de cada uma vai
+9 canteiros do jardim e a terra de cada uma vai
 secando. São 20 flores sorteadas a cada partida (canteiro
 preferido, cor, número de pétalas e tempo de secagem mudam;
 nunca repete a anterior), com 2 a 4 flores ativas ao mesmo

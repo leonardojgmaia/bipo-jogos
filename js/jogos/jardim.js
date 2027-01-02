@@ -246,17 +246,6 @@ function drawJar(t){
   }
   c.lineWidth=3.4;
   c.beginPath();c.moveTo(0,124);c.lineTo(320,124);c.stroke();
-  /* fonte no canto, igual à capa */
-  c.fillStyle=dia?'#37b6d9':'#2e8fb8';
-  c.beginPath();c.ellipse(288,382,30,8,0,0,7);c.fill();
-  c.fillStyle=dia?'#c9d2ee':'#8d99c9';
-  c.fillRect(282,356,12,24);
-  c.beginPath();c.ellipse(288,356,15,4.6,0,0,7);c.fill();
-  c.strokeStyle=dia?'#37b6d9':'#7fd4ff';c.lineWidth=2.6;
-  c.beginPath();c.moveTo(288,356);
-  c.quadraticCurveTo(276,340,266,350);c.stroke();
-  c.beginPath();c.moveTo(288,356);
-  c.quadraticCurveTo(300,340,310,350);c.stroke();
   /* canteiros de terra (clareiam conforme a flor seca) */
   for(let i=0;i<9;i++){
     const x=JAR_CAN_X[i%3],y=JAR_CAN_Y[(i/3)|0];
